@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import { footerNavGroups, siteConfig, contactCta } from '@/lib/content';
+import { isAerospaceRoute } from '@/lib/site-paths';
 
 const Footer = () => {
   const pathname = usePathname();
-  const isAerospace = pathname === '/aerospace' || pathname?.startsWith('/aerospace/');
+  const isAerospace = isAerospaceRoute(pathname);
 
   const bgClass = isAerospace
     ? 'bg-[#d4d0c8] border-[#1a1a1a]'

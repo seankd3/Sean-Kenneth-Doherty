@@ -3,17 +3,27 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
+import { isAerospaceRoute, isAstronomyRoute, isProjectRoute } from '@/lib/site-paths';
 
 /**
  * Sticky mobile inquire bar — always one tap from booking.
- * Hidden on contact (you're already there) and desktop (header CTA covers it).
+ * Hidden on desktop (header CTA covers it), on /contact, on /pricing & /weddings
+ * (which have WeddingPricingBuilder's own mobile sticky bar), and on project/research pages.
  */
 export default function InquireStrip() {
   const pathname = usePathname();
-  if (!pathname || pathname.startsWith('/contact')) return null;
+  if (
+    !pathname ||
+    pathname.startsWith('/contact') ||
+    pathname.startsWith('/pricing') ||
+    pathname.startsWith('/weddings') ||
+    isProjectRoute(pathname) ||
+    isAstronomyRoute(pathname)
+  ) {
+    return null;
+  }
 
-  const isAerospace =
-    pathname.startsWith('/aerospace') || pathname.startsWith('/starbase-aerospace');
+  const isAerospace = isAerospaceRoute(pathname);
   const isEvents =
     pathname.startsWith('/events') || pathname.startsWith('/austin-event-concert');
   const isWedding =

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { filedDiscoveries } from '@/lib/content/astronomy-data';
 
 export const dynamic = 'force-static';
 
@@ -22,16 +23,26 @@ const indexableRoutes = [
   { path: '/hire', changeFrequency: 'monthly', priority: 0.98 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.8 },
   { path: '/galleries', changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/astronomy', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/projects/photoarchive', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/projects/photoarchive/devlog', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/openreviews', changeFrequency: 'monthly', priority: 0.6 },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return indexableRoutes.map((route) => ({
+  const staticEntries: MetadataRoute.Sitemap = indexableRoutes.map((route) => ({
     url: `${siteUrl}${route.path}`,
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+
+  const discoveryEntries: MetadataRoute.Sitemap = filedDiscoveries.map((d) => ({
+    url: `${siteUrl}/astronomy/${d.id}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
+  return [...staticEntries, ...discoveryEntries];
 }

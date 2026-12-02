@@ -19,88 +19,183 @@ export type Project = {
   eyebrow: string;
   status: string;
   summary: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  /** Short typographic callouts shown in the card preview when no screenshot is attached. */
+  cardStats?: Array<{ value: string; label: string }>;
   sourceUrl?: string;
   tags: string[];
   highlights: string[];
   updates: ProjectUpdate[];
   links?: ProjectLink[];
-  /** In-browser playable build, hosted under /play/. */
+  /** In-browser playable/interactive build, hosted under /play/. */
   playUrl?: string;
+  playLabel?: string;
   playNote?: string;
+  /** Dedicated route outside /projects/[slug] (e.g. /projects/photoarchive or /openreviews). */
+  detailHref?: string;
+  detailLabel?: string;
 };
 
 export const projectsPage = {
   title: 'Projects',
   subtitle: 'Working Projects',
   description:
-    'A low-key index for software, simulation, and experimental tools that are still changing too quickly for the main portfolio.',
+    'Software, astronomy pipelines, camera engineering, and interactive simulations built alongside my photography work.',
 };
 
 export const projects: Project[] = [
   {
+    slug: 'photoarchive',
+    title: 'Azimuth',
+    eyebrow: 'Media System · Photo / Video / Astro / Android',
+    status: 'In active use',
+    summary:
+      'Formerly photoArchive — now unified as One Azimuth: a local-first media system for stills, camera footage, astrophotography, and mobile sync. Keeps every original authoritative, records every decision in an oplog, and computes everything else from those two.',
+    image: '/images/photoarchive/library-grid.jpg',
+    imageAlt: 'Azimuth (photoArchive) library grid showing curated landscapes with folder tree and ranking panels.',
+    sourceUrl: 'https://github.com/seankd3/Azimuth',
+    detailHref: '/projects/photoarchive',
+    detailLabel: 'photoArchive Tour',
+    tags: ['Native Desktop', 'Python', 'SQLite', 'RAW Darkroom', 'Kotlin / Compose', 'Astrophotography'],
+    highlights: [
+      '151,000+ active stills in the author’s working catalog with Elo taste ranking and three-engine search.',
+      'Unified monorepo spanning photo/ (Darkroom RAW engine, Meridian tone curves & color wheels, tethered Capture), video/, astro/, android/, design/, and site/.',
+      'Native Kotlin + Jetpack Compose Android companion with offline library browsing, decision oplog sync, and GPX tracks.',
+      'Dedicated live data-driven product showcase at azimuthphoto.com built directly from real catalog exports.',
+    ],
+    updates: [
+      {
+        date: '2026-12-02',
+        title: 'One Azimuth: native Meridian curves, color wheels & Android parity',
+        summary:
+          'Consolidated photo, video, astro, tethered Capture, design system, and Kotlin Android companion into the One Azimuth monorepo with native Meridian tone-curve and color-grading wheels.',
+        commit: '3d5666ae',
+      },
+    ],
+    links: [
+      {
+        label: 'azimuthphoto.com',
+        href: 'https://azimuthphoto.com',
+      },
+      {
+        label: 'Development Log',
+        href: '/projects/photoarchive/devlog',
+      },
+      {
+        label: 'Source',
+        href: 'https://github.com/seankd3/Azimuth',
+      },
+    ],
+  },
+  {
+    slug: 'decam-asteroid-discovery',
+    title: 'DECam Asteroid Discovery Engine',
+    eyebrow: 'Astronomy / Archival Discovery Pipeline',
+    status: '31 MPC Submissions',
+    detailHref: '/astronomy',
+    detailLabel: 'Open Astronomy Dashboard',
+    summary:
+      'End-to-end minor-planet discovery, Gaia DR3 native-pixel astrometry, JPL DE440s topocentric RK4 orbit fitting, live MPChecker originality vetting, and ADES 2022 submission pipeline over public NOIRLab DECam (W84) exposures.',
+    cardStats: [
+      { value: '31', label: 'MPC-accepted objects' },
+      { value: '0.094"', label: 'Median radial RMS' },
+      { value: '57 / hr', label: 'Cold discovery rate' },
+      { value: '393', label: 'Gaia DR3 obs' },
+    ],
+    tags: ['Python', 'Numba', 'Gaia DR3', 'JPL DE440s', 'NOIRLab DECam', 'ADES 2022'],
+    highlights: [
+      '31 verified, live-MPChecker-clean discoveries (AHT0007–AHT0037) accepted by the IAU Minor Planet Center with 0 faults — including 4 Jupiter L4 Trojans, 2 Mars-Crossers, 1 Hilda, and 24 MBAs.',
+      '393 Gaia DR3 native-pixel observations with 0.094" median DE440s radial RMS (0.141" max).',
+      'Hill-climbed from 0.0 to 57.0 live-MPChecker-clean cold discoveries per wall-clock hour on 2 local CPU workers.',
+      'V4 pipeline pairs ephemeral RAM-disk FITS streaming, strided sky-background SEP extraction, 4D (pos + vel) held-out night verification, and Q3C spatial Gaia DR3 validation.',
+    ],
+    updates: [
+      {
+        date: '2026-12-02',
+        title: '31 discoveries filed with IAU Minor Planet Center & Data Lab Q3C validation',
+        summary:
+          'Submitted four clean ADES 2022 batches (AHT0007–AHT0037, all accepted with 0 faults) and switched Gaia DR3 cross-matching to NOIRLab Data Lab Q3C spatial queries (1.65s).',
+        commit: '1041899',
+      },
+    ],
+  },
+  {
     slug: 'tenfold',
     title: 'Tenfold',
+    playUrl: '/play/tenfold/',
+    playLabel: 'Open App',
+    playNote: 'Interactive essay — scroll, swipe, or use arrow keys to glide rung by rung.',
     eyebrow: 'Interactive / History of Computing',
     status: 'Live',
     summary:
-      'Computing power, one factor of ten at a time. Each page is one rung: the machine that first reached that speed, what it made possible, and how long it took to get there, from three astronomers computing by hand in 1758 to the AI clusters of 2025.',
+      'Computing power, one factor of ten at a time. Each page is one rung on the frontier: the machine that first reached that speed, what it made possible, and how long it took to get there, from three astronomers computing by hand in 1758 to the AI clusters of 2025.',
     image: '/images/projects/tenfold.png',
     imageAlt: 'Tenfold at the 10³ rung: ENIAC in 1945, with a field of base-ten blocks and the acceleration curve on punch-card paper.',
     tags: ['React', 'TypeScript', 'Canvas', 'Data Story', 'History of Computing'],
     highlights: [
       '23 rungs, from 10⁻¹ to 10²¹ operations per second, plus four projected rungs bracketed by two paces.',
-      'Every figure is sourced: 28 record-holding machines, 33 unlocks and 56 sources, each one a tap away.',
-      'One rung took about 4.6 years across the electronic era, and about 2.5 in the AI era. The acceleration curve draws itself as you go.',
-      'The page wears its era: ten looks, from ledger paper to green phosphor to near-black glow, arriving faster toward the present.',
-      'Magnetic paging: one wheel notch, swipe, or key glides to the next rung on the ladder, never resting in between. Rungs that history skipped fly past mid-glide.',
+      'Every figure is sourced: 28 record-holding machines, 33 unlocks, and 56 sources, each one a tap away.',
+      'Ten era themes — from ledger paper to green phosphor to near-black glow — arriving faster toward the present.',
+      'Magnetic paging: one wheel notch, swipe, or key glides to the next rung on the ladder, flying past skipped rungs mid-glide.',
     ],
-    updates: [],
-    links: [
+    updates: [
       {
-        label: 'Open App',
-        href: '/play/tenfold/',
+        date: '2026-10-12',
+        title: 'Frontier-only edition & magnetic paging',
+        summary:
+          'Focused Tenfold exclusively on frontier computing machines with desktop hero cards, relative asset paths for standalone hosting, and magnetic paging that glides cleanly past skipped rungs.',
+        commit: 'ee08f69',
       },
     ],
   },
   {
-    slug: 'photoarchive',
-    title: 'photoArchive',
-    eyebrow: 'Software / Self-hosted',
-    status: 'In active use',
+    slug: 'obscura',
+    title: 'Obscura',
+    eyebrow: 'Hardware / Film Camera CAD',
+    status: 'Working tool',
     summary:
-      'Open-source, self-hosted photo software for a local-first archive: fast library browsing, three-engine search, taste-learning ranking, Develop workflows, mobile access, proofing, and publishing.',
-    image: '/images/photoarchive/library-grid.jpg',
-    imageAlt: 'photoArchive library grid showing a curated landscape collection with folder tree and ranking panels.',
-    sourceUrl: 'https://github.com/Sean-Kenneth-Doherty/photo-archive',
-    tags: ['FastAPI', 'SQLite', 'Local AI', 'Elo Ranking', 'PWA', 'Develop'],
-    highlights: [
-      '138,573 active photos in the author’s working archive.',
-      '2.4M ranking signals, three search engines, and 73 presets.',
-      'Local-first originals with rebuildable previews, indexes, captions, and embeddings.',
-      'Dev7 shipped with film UI, reference compare, soft proof, XMP write-back, saved views, and timeline.',
+      'Spec-driven design-engineering toolkit for custom 35mm and 120 medium-format film cameras. Describe a camera body, lens, shutter, and film gate in one TOML file; Obscura validates optics and clearances, then emits machine-shop STEP, DXF, and drawings.',
+    cardStats: [
+      { value: '135 / 120', label: 'Film formats' },
+      { value: '6×9', label: 'Universal spec' },
+      { value: 'STEP + DXF', label: 'CAD outputs' },
+      { value: 'TOML', label: 'Single-file spec' },
     ],
-    updates: [],
-    links: [],
+    tags: ['Python', 'CAD', 'Optics', 'Film Cameras', 'STEP / DXF', 'Engineering'],
+    highlights: [
+      'Single-file TOML camera specs covering 135 (full, half, pano) and 120 (645 through 6×17), plus dual-film checks behind the same gate.',
+      'Automated optical and mechanical verification: focus travel, lens image circle, shutter geometry, and finder coverage across every lens.',
+      'CI-style `obscura check` gate that fails on clearance or optical violations before `obscura build` emits shop-ready CAD files.',
+    ],
+    updates: [
+      {
+        date: '2026-11-15',
+        title: 'Universal 6×9 spec, dual-film gates & focus-travel checks',
+        summary:
+          'Added the Universal 6×9 camera specification, multi-format alt-film checks behind a shared gate, and per-lens focus travel and finder coverage validation.',
+        commit: '8ef772a',
+      },
+    ],
   },
   {
     slug: 'orbital-mechanics',
     playUrl: '/play/orbital-mechanics/',
+    playLabel: 'Play',
     title: 'Orbital Mechanics',
     eyebrow: 'Simulation / Game',
     status: 'Active prototype',
     summary:
-      'A retro CRT vector-display orbital mechanics game: Apollo-style CSM on patched-conic physics with maneuver nodes, trans-lunar flights to a kinematic Moon, and a green-phosphor mission-control console.',
+      'A retro CRT vector-display orbital mechanics simulator: full Apollo stack (S-IVB, CSM, and LM) on patched-conic physics with maneuver nodes, trans-lunar flights, powered lunar touchdown, ascent, rendezvous, and hard-docking on a green-phosphor mission-control console.',
     image: '/images/projects/orbital-mechanics.png',
     imageAlt: 'Orbital Mechanics showing a vector Earth map, spacecraft, maneuver node editor, and navball.',
     sourceUrl: 'https://github.com/Sean-Kenneth-Doherty/orbital-mechanics',
-    tags: ['Three.js', 'Orbital Mechanics', 'Apollo', 'Vector UI', 'Game Prototype'],
+    tags: ['Three.js', 'Orbital Mechanics', 'Apollo CSM + LM', 'Vector UI', 'TypeScript'],
     highlights: [
-      'Patched-conic physics: RK4 + exact Kepler on-rails time warp, SOI handoff to a kinematic Moon.',
+      'Full Apollo stack: S-IVB trans-lunar injection, LM undocking, powered lunar descent and touchdown, ascent, rendezvous, and hard-docking with the CSM.',
+      'Patched-conic physics: SI-unit RK4 + exact Kepler on-rails time warp to 100,000× and SOI handoff to a kinematic Moon.',
       'Maneuver node editor with TIG/prograde/normal/radial planning, predicted orbit, and finite auto-aligned burns.',
-      'Apollo orbit-ops assists: attitude holds, solved TLI/CIRC burns, LOI/TEI, orbit checkpoints, navball.',
-      'Real HYG star catalog and Natural Earth coastlines on a green-phosphor vector globe (Vite + TypeScript).',
+      'Real HYG star catalog and Natural Earth coastlines on a green-phosphor vector globe.',
     ],
     updates: orbitalMechanicsUpdates,
     links: [
@@ -109,7 +204,7 @@ export const projects: Project[] = [
         href: 'https://github.com/Sean-Kenneth-Doherty/orbital-mechanics',
       },
       {
-        label: 'Build Log',
+        label: 'Commit History',
         href: 'https://github.com/Sean-Kenneth-Doherty/orbital-mechanics/commits/main',
       },
     ],
@@ -117,27 +212,21 @@ export const projects: Project[] = [
   {
     slug: 'marshlight-sanctuary',
     playUrl: '/play/marshlight-sanctuary/',
-    playNote: 'Two-thumb controls on phone; keyboard, click-to-walk, tile building, town schedules, gifts, and a full garden loop on desktop.',
+    playLabel: 'Play',
+    playNote: 'Two-thumb controls on phone; keyboard, click-to-walk, tile building, town schedules, fishing, and garden loop on desktop.',
     title: 'Marshlight Sanctuary',
     eyebrow: 'Game / Cozy Simulation',
-    status: 'Living multi-day sanctuary build',
+    status: 'Playable build',
     summary:
-      'A cozy wetland restoration game where every capybara in town is helping turn an overgrown riverside into a safe sanctuary for guinea pigs, chinchillas, degus, and other small residents.',
+      'A cozy wetland restoration game where capybara caretakers turn an overgrown riverside into a safe sanctuary for guinea pigs, chinchillas, degus, and other small residents.',
     image: '/images/projects/marshlight-sanctuary.png',
     imageAlt: 'Marshlight Sanctuary pixel-art scene with capybara caretakers, a guinea pig, cottages, flowers, and a river.',
-    tags: ['Cozy Game', 'Pixel Art', 'Capybaras', 'Canvas', 'TypeScript', 'Mobile'],
+    tags: ['Cozy Game', 'Pixel Art', 'Canvas', 'TypeScript', 'Mobile'],
     highlights: [
-      'A complete first-day story: meet the town, gather materials, clear a meadow, build a habitat, care for it, and welcome Pip home.',
-      'Purpose-built phone play with an analog thumb stick, context-aware action button, safe-area layouts, and tap-to-walk.',
-      'A deterministic 32-pixel world with clustered grass, paths, banks, and water, plus a player-centered camera and expressive original capybara art.',
-      'A persistent tile-building system for paths, fences, garden beds, and shelters, now connected to planting, watering, multi-stage crop growth, and harvest income.',
-      'A four-season calendar, daily forecast, rainy-day auto-watering, seed cabinet, three crop economies, and overnight earnings recap create a repeatable sanctuary rhythm.',
-      'Mayor Mallow, Dr. Nori, and Juniper now follow weather-aware daily schedules; conversations react to time, weather, and friendship, while one daily gift deepens each relationship.',
-      'A richer original pixel-art pass adds lanterns, flower beds, a cottage garden, river life, roof fringe, layered grass clusters, and direction-aware capybara movement.',
-      'The sanctuary now grows past its first resident: clear, build, prepare, and welcome Mochi and Bean into two additional habitats, each with its own arrival moment and ledger trail.',
-      'A deterministic seven-day town-event rhythm now gives every morning a bulletin and every overnight a preview, while layered Web Audio cues make gathering, gifts, welcomes, and celebrations feel distinct.',
-      'Each town moment is playable: walk to its location, join it once per day, collect a themed reward, and watch the bulletin mark the gathering complete.',
-      'The river is now a real activity: equip the Rod, cast from the bank, and earn deterministic fish catches that respond to the day, weather, and time.',
+      'Multi-resident sanctuary arcs: clear habitats, build paths/fences/beds/shelters, and welcome Pip, Mochi, and Bean home.',
+      'Four-season calendar with deterministic weather, rainy-day auto-watering, three crop economies, and riverbank fishing.',
+      'Weather-aware NPC schedules, daily gifts, ten-heart neighbor ledger, and a seven-day playable town-event rhythm with Web Audio cues.',
+      'Purpose-built phone controls with an analog thumb stick, context-aware action button, safe-area layout, and tap-to-walk.',
     ],
     updates: [
       {
@@ -202,6 +291,9 @@ export const projects: Project[] = [
   {
     slug: 'machine-frame-lab',
     title: 'Machine Frame Lab',
+    playUrl: '/play/machine-frame-lab/',
+    playLabel: 'Open App',
+    playNote: 'Runs in your browser — compare extrusion stacks, modal shapes, and safer-RPM bands.',
     eyebrow: 'Engineering / Simulation',
     status: 'Working tool',
     summary:
@@ -227,12 +319,37 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: 'Open App',
-        href: '/play/machine-frame-lab/',
-      },
-      {
         label: 'Source',
         href: 'https://github.com/Sean-Kenneth-Doherty/machine-frame-lab',
+      },
+    ],
+  },
+  {
+    slug: 'openreviews',
+    title: 'OpenReviews',
+    eyebrow: 'Software / Open Source',
+    status: 'Live showcase',
+    summary:
+      'An open-source, self-hosted alternative to paywalled customer-review widgets — own your verified review data, embed lightweight cards, and skip recurring SaaS fees.',
+    detailHref: '/openreviews',
+    detailLabel: 'View Showcase',
+    sourceUrl: 'https://github.com/Sean-Kenneth-Doherty/openreviews',
+    cardStats: [
+      { value: 'MIT', label: 'Open source' },
+      { value: 'Self-hosted', label: 'Zero SaaS lock-in' },
+      { value: 'Embed', label: 'Drop-in widget' },
+      { value: 'JSON-LD', label: 'Schema ready' },
+    ],
+    tags: ['Open Source', 'Self-Hosted', 'Review Widget', 'Web'],
+    highlights: [
+      'Own your customer reviews without monthly seat or impression tiers.',
+      'Embeddable review widget preview and side-by-side comparison live at /openreviews.',
+    ],
+    updates: [],
+    links: [
+      {
+        label: 'Source',
+        href: 'https://github.com/Sean-Kenneth-Doherty/openreviews',
       },
     ],
   },

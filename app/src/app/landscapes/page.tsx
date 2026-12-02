@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, Mountain, ChevronDown, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Mountain, ChevronDown } from 'lucide-react';
 import { getGalleryImages, getFirstGalleryImage, type GalleryImage } from '@/lib/gallery-config';
 import { landscapeAlbums as landscapeAlbumContent, landscapesPage } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
+import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 
 interface LandscapeAlbum {
   id: string;
@@ -18,7 +19,6 @@ interface LandscapeAlbum {
 }
 
 const emptyImage: GalleryImage = { filename: '', src: '', width: 0, height: 0 };
-const onImgLoad = (e: React.SyntheticEvent<HTMLImageElement>) => { e.currentTarget.classList.add('loaded'); };
 
 // Landscape albums - metadata from content layer, images from gallery config
 const landscapeAlbums: LandscapeAlbum[] = landscapeAlbumContent.map(content => ({
@@ -33,92 +33,12 @@ const landscapeAlbums: LandscapeAlbum[] = landscapeAlbumContent.map(content => (
 const heroImage = (getFirstGalleryImage('landscapes-american-landscapes') || landscapeAlbums[0].coverImage).src;
 
 export default function LandscapesPage() {
-  const [lightboxState, setLightboxState] = useState<{ albumIndex: number; imageIndex: number } | null>(null);
+  const [lightboxState, setLightboxState] = useState<LightboxPosition | null>(null);
   const galleryRefs = useRef<Record<string, HTMLElement | null>>({});
-
-  // Get current lightbox image
-  const lightboxImage = lightboxState
-    ? landscapeAlbums[lightboxState.albumIndex].images[lightboxState.imageIndex]
-    : null;
-
-  // Preload adjacent images
-  useEffect(() => {
-    if (lightboxState) {
-      const { albumIndex, imageIndex } = lightboxState;
-      const album = landscapeAlbums[albumIndex];
-      const imagesToPreload = [
-        album.images[imageIndex - 1],
-        album.images[imageIndex + 1]
-      ].filter(Boolean);
-
-      imagesToPreload.forEach(imgObj => {
-        const img = new Image();
-        img.src = imgObj.src;
-      });
-    }
-  }, [lightboxState]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    if (!lightboxState) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const { albumIndex, imageIndex } = lightboxState;
-      const album = landscapeAlbums[albumIndex];
-
-      switch (e.key) {
-        case 'ArrowRight':
-          if (imageIndex < album.images.length - 1) {
-            setLightboxState({ albumIndex, imageIndex: imageIndex + 1 });
-          } else if (albumIndex < landscapeAlbums.length - 1) {
-            setLightboxState({ albumIndex: albumIndex + 1, imageIndex: 0 });
-          }
-          break;
-        case 'ArrowLeft':
-          if (imageIndex > 0) {
-            setLightboxState({ albumIndex, imageIndex: imageIndex - 1 });
-          } else if (albumIndex > 0) {
-            const prevAlbum = landscapeAlbums[albumIndex - 1];
-            setLightboxState({ albumIndex: albumIndex - 1, imageIndex: prevAlbum.images.length - 1 });
-          }
-          break;
-        case 'Escape':
-          setLightboxState(null);
-          break;
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxState]);
 
   const openLightbox = (albumIndex: number, imageIndex: number) => {
     setLightboxState({ albumIndex, imageIndex });
   };
-
-  const closeLightbox = () => setLightboxState(null);
-
-  const goToPrev = useCallback(() => {
-    if (!lightboxState) return;
-    const { albumIndex, imageIndex } = lightboxState;
-    if (imageIndex > 0) {
-      setLightboxState({ albumIndex, imageIndex: imageIndex - 1 });
-    } else if (albumIndex > 0) {
-      const prevAlbum = landscapeAlbums[albumIndex - 1];
-      setLightboxState({ albumIndex: albumIndex - 1, imageIndex: prevAlbum.images.length - 1 });
-    }
-  }, [lightboxState]);
-
-  const goToNext = useCallback(() => {
-    if (!lightboxState) return;
-    const { albumIndex, imageIndex } = lightboxState;
-    const album = landscapeAlbums[albumIndex];
-    if (imageIndex < album.images.length - 1) {
-      setLightboxState({ albumIndex, imageIndex: imageIndex + 1 });
-    } else if (albumIndex < landscapeAlbums.length - 1) {
-      setLightboxState({ albumIndex: albumIndex + 1, imageIndex: 0 });
-    }
-  }, [lightboxState]);
 
   const scrollToGallery = (albumId: string) => {
     const element = galleryRefs.current[albumId];
@@ -212,16 +132,18 @@ export default function LandscapesPage() {
           </motion.div>
 
           {/* Masonry Grid */}
-          <div className="columns-2 md:columns-2 gap-4">
+          <div className="columns-1 sm:columns-2 gap-4">
             {landscapeAlbums.map((album, index) => (
-              <motion.div
+              <motion.button
                 key={album.id}
+                type="button"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 onClick={() => scrollToGallery(album.id)}
-                className="group cursor-pointer break-inside-avoid mb-4"
+                aria-label={`View ${album.title} gallery`}
+                className="group cursor-pointer break-inside-avoid mb-4 w-full text-left block"
               >
                 <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
                   <img
@@ -229,9 +151,8 @@ export default function LandscapesPage() {
                     alt={album.title}
                     width={album.coverImage.width}
                     height={album.coverImage.height}
-                    className="gallery-fade w-full object-contain"
+                    className="w-full h-auto object-contain"
                     style={{ aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }}
-                    onLoad={onImgLoad}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
 
@@ -246,7 +167,7 @@ export default function LandscapesPage() {
                     <p className="text-[#a0a0a0] text-sm">{album.images.length} Photos</p>
                   </div>
                 </div>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
         </div>
@@ -287,7 +208,6 @@ export default function LandscapesPage() {
               title={album.title}
               onOpen={(index) => openLightbox(albumIndex, index)}
               theme="dark"
-              onImgLoad={onImgLoad}
             />
 
 
@@ -305,65 +225,11 @@ export default function LandscapesPage() {
       ))}
 
       {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxState && lightboxImage?.src && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
-            onClick={closeLightbox}
-          >
-            {/* Close button */}
-            <button
-              className="absolute top-4 right-4 z-10 text-white/70 hover:text-white transition-colors"
-              onClick={closeLightbox}
-            >
-              <X size={32} />
-            </button>
-
-            {/* Navigation arrows */}
-            <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white/50 hover:text-white transition-colors p-2 disabled:opacity-0"
-              onClick={(e) => { e.stopPropagation(); goToPrev(); }}
-              disabled={lightboxState.albumIndex === 0 && lightboxState.imageIndex === 0}
-            >
-              <ChevronLeft size={48} />
-            </button>
-            <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white/50 hover:text-white transition-colors p-2 disabled:opacity-0"
-              onClick={(e) => { e.stopPropagation(); goToNext(); }}
-              disabled={lightboxState.albumIndex === landscapeAlbums.length - 1 && lightboxState.imageIndex === landscapeAlbums[landscapeAlbums.length - 1].images.length - 1}
-            >
-              <ChevronRight size={48} />
-            </button>
-
-            {/* Image counter */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white/70 text-sm tracking-wider">
-              {landscapeAlbums[lightboxState.albumIndex].title} — {lightboxState.imageIndex + 1} / {landscapeAlbums[lightboxState.albumIndex].images.length}
-            </div>
-
-            {/* Image with loading state */}
-            <motion.img
-              key={lightboxImage.src}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              src={lightboxImage.src}
-              alt={`${landscapeAlbums[lightboxState.albumIndex]?.title || 'Landscape'} - photo ${lightboxState.imageIndex + 1}`}
-              className="max-w-[calc(100%-120px)] max-h-[85vh] object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
-
-            {/* Keyboard hint */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-wider hidden sm:block">
-              Use ← → arrow keys to navigate, ESC to close
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <GalleryLightbox
+        albums={landscapeAlbums}
+        position={lightboxState}
+        onChange={setLightboxState}
+      />
 
       {/* Prints CTA */}
       <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">

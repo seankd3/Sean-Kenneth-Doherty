@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight, Music } from 'lucide-react';
-import { getFirstImage, getGalleryImages } from '@/lib/gallery-config';
+import { getFirstLandscapeImage, getGalleryImages } from '@/lib/gallery-config';
 
 export default function LiveMusicPhotographerAustinPage() {
-  const hero = getFirstImage('events/beach-house-concert') || '/og-image.jpg';
+  const hero = getFirstLandscapeImage('events/beach-house-concert') || '/og-image.jpg';
   const samples = getGalleryImages('events/beach-house-concert').slice(0, 6);
 
   return (
@@ -48,17 +48,22 @@ export default function LiveMusicPhotographerAustinPage() {
       </section>
 
       {samples.length > 0 && (
-        <section className="px-4 py-12 max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-2">
-          {samples.map((img, i) => (
-            <div key={img.src + i} className="relative aspect-[3/2] overflow-hidden border border-[#2a2a2a]">
-              <img
-                src={img.src}
-                alt={`Live music photo ${i + 1}`}
-                className="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          ))}
+        <section className="px-4 py-12 max-w-6xl mx-auto">
+          <div className="columns-2 md:columns-3 gap-2 md:gap-3">
+            {samples.map((img, i) => (
+              <div key={img.src + i} className="break-inside-avoid mb-2 md:mb-3 overflow-hidden border border-[#2a2a2a] bg-[#111]">
+                <img
+                  src={img.src}
+                  alt={`Live music photo ${i + 1}`}
+                  width={img.width}
+                  height={img.height}
+                  className="w-full h-auto block"
+                  style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : undefined }}
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
         </section>
       )}
 

@@ -247,7 +247,7 @@ export default function WeddingPricingBuilder() {
       </div>
 
       {/* Mobile Bottom Summary Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40">
         <AnimatePresence>
           {mobileExpanded && (
             <motion.div

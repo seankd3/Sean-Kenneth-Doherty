@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, User, X, ChevronDown } from 'lucide-react';
+import { ArrowRight, User, ChevronDown } from 'lucide-react';
 import {
   getGalleryImages,
   getFirstGalleryImage,
@@ -12,9 +12,9 @@ import {
 } from '@/lib/gallery-config';
 import { portraitAlbums as portraitAlbumContent, portraitsPage } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
+import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 
 const emptyImage: GalleryImage = { filename: '', src: '', width: 0, height: 0 };
-const onImgLoad = (e: React.SyntheticEvent<HTMLImageElement>) => { e.currentTarget.classList.add('loaded'); };
 
 interface SubAlbum {
   id: string;
@@ -25,26 +25,27 @@ interface SubAlbum {
   category?: string;
 }
 
-export default function PortraitsPage() {
-  const [lightboxImage, setLightboxImage] = useState<GalleryImage | null>(null);
-  const galleryRefs = useRef<Record<string, HTMLElement | null>>({});
+const heroImage = getFirstImage('portraits/hillary-astrid') || '';
 
-  const heroImage = getFirstImage('portraits/hillary-astrid') || '';
-
-  // Image arrays from gallery config, metadata from content layer
-  const imageMap: Record<string, GalleryImage[]> = {
-    'hillary-astrid': getGalleryImages('portraits/hillary-astrid'),
-    'blackbeltbbj': getGalleryImages('portraits/blackbeltbbj'),
-  };
-
-  const subAlbums: SubAlbum[] = portraitAlbumContent.map(content => ({
+const subAlbums: SubAlbum[] = portraitAlbumContent.map((content) => {
+  const images = getGalleryImages(content.galleryId);
+  return {
     id: content.id,
     title: content.title,
     description: content.description,
-    images: imageMap[content.id] || [],
-    coverImage: getFirstGalleryImage(content.legacyId || content.galleryId) || imageMap[content.id]?.[0] || emptyImage,
+    images,
+    coverImage: getFirstGalleryImage(content.legacyId || content.galleryId) || images[0] || emptyImage,
     category: content.category,
-  }));
+  };
+});
+
+export default function PortraitsPage() {
+  const [lightboxState, setLightboxState] = useState<LightboxPosition | null>(null);
+  const galleryRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  const openLightbox = (albumIndex: number, imageIndex: number) => {
+    setLightboxState({ albumIndex, imageIndex });
+  };
 
   const scrollToGallery = (albumId: string) => {
     const element = galleryRefs.current[albumId];
@@ -142,16 +143,18 @@ export default function PortraitsPage() {
           </motion.div>
 
           {/* Masonry Grid */}
-          <div className="columns-2 md:columns-2 gap-4">
+          <div className="columns-1 sm:columns-2 gap-4">
             {subAlbums.map((album, index) => (
-              <motion.div
+              <motion.button
                 key={album.id}
+                type="button"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 onClick={() => scrollToGallery(album.id)}
-                className="group cursor-pointer break-inside-avoid mb-4"
+                aria-label={`View ${album.title} gallery`}
+                className="group cursor-pointer break-inside-avoid mb-4 w-full text-left block"
               >
                 <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
                   <img
@@ -159,9 +162,8 @@ export default function PortraitsPage() {
                     alt={album.title}
                     width={album.coverImage.width}
                     height={album.coverImage.height}
-                    className="gallery-fade w-full object-contain"
+                    className="w-full h-auto object-contain"
                     style={{ aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }}
-                    onLoad={onImgLoad}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
 
@@ -178,7 +180,7 @@ export default function PortraitsPage() {
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
         </div>
@@ -221,9 +223,8 @@ export default function PortraitsPage() {
             <ProgressiveGalleryGrid
               images={album.images}
               title={album.title}
-              onOpen={(index) => setLightboxImage(album.images[index])}
+              onOpen={(index) => openLightbox(albumIndex, index)}
               theme="dark"
-              onImgLoad={onImgLoad}
             />
 
 
@@ -241,29 +242,11 @@ export default function PortraitsPage() {
       ))}
 
       {/* Lightbox */}
-      {lightboxImage?.src && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
-          onClick={() => setLightboxImage(null)}
-        >
-          <button
-            className="absolute top-4 right-4 text-white/70 hover:text-white"
-            onClick={() => setLightboxImage(null)}
-          >
-            <X size={32} />
-          </button>
-          <img
-            key={lightboxImage.src}
-            src={lightboxImage.src}
-            alt="Portrait photography by Sean Kenneth Doherty"
-            className="max-w-full max-h-[90vh] object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </motion.div>
-      )}
+      <GalleryLightbox
+        albums={subAlbums}
+        position={lightboxState}
+        onChange={setLightboxState}
+      />
 
       {/* CTA */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">

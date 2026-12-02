@@ -10,13 +10,15 @@ import {
   contactCta,
   workNavigationLinks,
 } from '@/lib/content';
+import { isAerospaceRoute } from '@/lib/site-paths';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const isAerospace = pathname === '/aerospace' || pathname?.startsWith('/aerospace/');
+  const isAerospace = isAerospaceRoute(pathname);
+  const isAerospaceHome = pathname === '/aerospace' || pathname?.startsWith('/aerospace/');
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 40);
@@ -41,7 +43,7 @@ const Navigation = () => {
     : 'bg-[#0a0a0a] border-[#2a2a2a]';
 
   const headerSurfaceClass =
-    isAerospace && !isScrolled && !isMobileMenuOpen
+    isAerospaceHome && !isScrolled && !isMobileMenuOpen
       ? 'bg-transparent'
       : `${bgClass} border-b backdrop-blur-md`;
 

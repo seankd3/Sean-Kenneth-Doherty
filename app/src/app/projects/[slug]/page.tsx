@@ -6,7 +6,7 @@ import { projects, type Project, type ProjectUpdate } from '@/lib/content';
 
 export function generateStaticParams() {
   return projects
-    .filter((project) => project.slug !== 'photoarchive')
+    .filter((project) => !project.detailHref)
     .map((project) => ({ slug: project.slug }));
 }
 
@@ -84,31 +84,44 @@ export default async function ProjectDetailPage({
             All Projects
           </Link>
 
-          <div className="relative overflow-hidden border border-[#2a2a2a] bg-black">
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              className="max-h-[520px] w-full object-contain"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-              <p className="mb-3 text-xs uppercase tracking-[0.25em] text-[#c9a962]">
-                {project.eyebrow}
-              </p>
-              <h1 className="font-wedding-display text-4xl text-white md:text-6xl">
-                {project.title}
-              </h1>
-            </div>
+          <div className="mb-8">
+            <p className="mb-3 text-xs uppercase tracking-[0.25em] text-[#c9a962]">
+              {project.eyebrow}
+            </p>
+            <h1 className="font-wedding-display text-4xl text-white md:text-6xl">
+              {project.title}
+            </h1>
           </div>
+
+          {project.image ? (
+            <div className="overflow-hidden border border-[#2a2a2a] bg-[#0b0b0b] p-3 sm:p-5">
+              <img
+                src={project.image}
+                alt={project.imageAlt || project.title}
+                className="w-full h-auto max-h-[560px] object-contain mx-auto"
+              />
+            </div>
+          ) : project.cardStats && project.cardStats.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 border border-[#2a2a2a] bg-[#111] p-6">
+              {project.cardStats.map((stat) => (
+                <div key={stat.label} className="border border-[#222] bg-[#0d0d0d] p-4">
+                  <p className="font-aerospace-display text-2xl text-[#c9a962]">{stat.value}</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.15em] text-[#8a8a8a]">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : null}
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             {project.playUrl && (
               <a
                 href={project.playUrl}
-                className="inline-flex items-center gap-3 border border-[#c9a962] bg-[#c9a962]/10 px-8 py-4 text-sm uppercase tracking-[0.25em] text-[#c9a962] transition-colors hover:bg-[#c9a962] hover:text-black"
+                className="inline-flex items-center gap-3 border border-[#c9a962] bg-[#c9a962] px-8 py-4 text-sm font-medium uppercase tracking-[0.25em] text-black transition-colors hover:bg-white hover:border-white"
               >
-                <Gamepad2 size={18} />
-                Play the Game
+                {project.playLabel ? <ArrowUpRight size={18} /> : <Gamepad2 size={18} />}
+                {project.playLabel || 'Play the Game'}
               </a>
             )}
             <span className="border border-[#2a2a2a] px-3 py-1 text-xs uppercase tracking-[0.2em] text-[#a0a0a0]">

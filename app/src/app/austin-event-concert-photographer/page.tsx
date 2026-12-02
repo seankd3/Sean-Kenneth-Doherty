@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight, Music, Sparkles, Users, Zap } from 'lucide-react';
 import { siteConfig } from '@/lib/content';
-import { getFirstImage, getGalleryImages } from '@/lib/gallery-config';
+import { getFirstImage, getFirstLandscapeImage, getGalleryImages } from '@/lib/gallery-config';
 
 export default function AustinEventConcertPhotographerPage() {
   const hero =
-    getFirstImage('events/beach-house-concert') ||
+    getFirstLandscapeImage('events/beach-house-concert') ||
     getFirstImage('events/fire-dancer') ||
     '/og-image.jpg';
 
@@ -101,13 +101,16 @@ export default function AustinEventConcertPhotographerPage() {
                 <ArrowRight size={14} className="ml-2" />
               </Link>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
+            <div className="columns-2 md:columns-3 gap-2 md:gap-3">
               {samples.map((img, i) => (
-                <div key={img.src + i} className="relative aspect-[3/2] overflow-hidden border border-[#2a2a2a] bg-[#111]">
+                <div key={img.src + i} className="break-inside-avoid mb-2 md:mb-3 overflow-hidden border border-[#2a2a2a] bg-[#111]">
                   <img
                     src={img.src}
                     alt={`Event photography sample ${i + 1}`}
-                    className="absolute inset-0 w-full h-full object-cover object-center"
+                    width={img.width}
+                    height={img.height}
+                    className="w-full h-auto block"
+                    style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : undefined }}
                     loading="lazy"
                   />
                 </div>

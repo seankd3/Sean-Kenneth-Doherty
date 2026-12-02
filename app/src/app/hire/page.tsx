@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, Camera, Music, Rocket, Check, Clock, MessageSquare, Calendar } from 'lucide-react';
 import { siteConfig, weddingsPage, aerospacePage } from '@/lib/content';
-import { homeHeroImage, getFirstImage } from '@/lib/gallery-config';
+import { homeHeroImage, getFirstImage, getFirstLandscapeImage } from '@/lib/gallery-config';
 
 export const metadata: Metadata = {
   title: 'Hire Sean Kenneth Doherty | Wedding, Event & Aerospace Photography',
@@ -43,7 +43,7 @@ const lanes = [
     title: 'Nights that still feel loud',
     body: 'Live music, festivals, brand nights, private parties. Stage light, crowd heat, promo-ready stills.',
     image:
-      getFirstImage('events/beach-house-concert') ||
+      getFirstLandscapeImage('events/beach-house-concert') ||
       getFirstImage('events/fire-dancer') ||
       homeHeroImage,
     imageAlt: 'Concert and event photography',
@@ -219,11 +219,13 @@ export default function HirePage() {
                 i % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''
               }`}
             >
-              <div className="relative min-h-[260px] lg:min-h-full aspect-[16/11] lg:aspect-auto">
+              <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[340px] bg-[#0a0a0a]">
                 <img
                   src={lane.image}
                   alt={lane.imageAlt}
-                  className="absolute inset-0 w-full h-full object-cover object-center"
+                  className={`absolute inset-0 w-full h-full object-cover ${
+                    lane.key === 'weddings' ? 'object-[50%_20%]' : 'object-center'
+                  }`}
                   loading={i === 0 ? 'eager' : 'lazy'}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#141414]/30" />

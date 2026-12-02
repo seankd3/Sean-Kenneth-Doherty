@@ -79,6 +79,17 @@ export function getFirstImage(albumId: string): string | undefined {
 }
 
 /**
+ * Get the first landscape (width >= height) image src from an album,
+ * falling back to the first image when none are landscape.
+ * Prevents portrait shots from getting heavily cropped in wide cards/heroes.
+ */
+export function getFirstLandscapeImage(albumId: string): string | undefined {
+  const images = getGalleryImages(albumId);
+  const landscape = images.find((img) => img.width > 0 && img.height > 0 && img.width >= img.height);
+  return (landscape || images[0])?.src;
+}
+
+/**
  * Get all gallery IDs
  */
 export function getAllGalleryIds(): string[] {
@@ -140,7 +151,7 @@ export const homeCategoryCards = [
     title: 'Events',
     link: '/events',
     icon: 'Music',
-    image: getFirstImage('events/beach-house-concert') || '',
+    image: getFirstLandscapeImage('events/beach-house-concert') || '',
     description: 'Capturing the energy of special occasions',
   },
   {

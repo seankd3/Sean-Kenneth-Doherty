@@ -303,8 +303,7 @@ body {
 /* Prevent text from overflowing on mobile */
 @media (max-width: 640px) {
   h1, h2, h3 {
-    word-break: break-word;
-    hyphens: auto;
+    overflow-wrap: break-word;
   }
 }
 
@@ -341,21 +340,6 @@ body {
 /* Remove default focus outline (focus-visible handles it) */
 :focus:not(:focus-visible) {
   outline: none;
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 /* High Contrast Mode Support */

@@ -8,7 +8,8 @@
     "start": "node ../scripts/preview-static-export.mjs out",
     "lint": "next lint",
     "build-gallery": "node ../scripts/build-gallery.js",
-    "sync-projects": "node ../scripts/sync-orbital-project.js"
+    "sync-projects": "node ../scripts/sync-orbital-project.js",
+    "sync-astronomy": "node ../scripts/sync-astronomy.js"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
