@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useState, useRef, useCallback } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useEffect, useState, useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, Target, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ExternalLink, Target } from 'lucide-react';
+import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
+import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 import {
   getGalleryImages,
   getFirstGalleryImage,
@@ -38,26 +40,14 @@ const aerospaceAlbums: AerospaceAlbum[] = aerospaceAlbumContent.map(content => (
   specs: content.specs,
 }));
 
-const onImgLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
-  e.currentTarget.classList.add('loaded');
-};
-
 export default function AerospacePage() {
   const statsRef = useRef(null);
   const statsInView = useInView(statsRef, { once: true, margin: "-100px" });
   const galleryRefs = useRef<Record<string, HTMLElement | null>>({});
-  const [lightboxState, setLightboxState] = useState<{ albumIndex: number; imageIndex: number } | null>(null);
-  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
-  const lightboxRef = useRef<HTMLDivElement>(null);
+  const [lightboxState, setLightboxState] = useState<LightboxPosition | null>(null);
 
   const [showMissionControl, setShowMissionControl] = useState(true);
   const lastScrollY = useRef(0);
-  /** Progressive reveal: album id → how many images currently shown */
-  const INITIAL_GALLERY_COUNT = 12;
-  const [visibleCounts, setVisibleCounts] = useState<Record<string, number>>(() =>
-    Object.fromEntries(aerospaceAlbums.map((a) => [a.id, Math.min(INITIAL_GALLERY_COUNT, a.images.length)]))
-  );
-  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -118,102 +108,9 @@ export default function AerospacePage() {
     }
   }, [statsInView]);
 
-  // Get current lightbox image
-  const lightboxImage = lightboxState
-    ? aerospaceAlbums[lightboxState.albumIndex].images[lightboxState.imageIndex]
-    : null;
-
-  // Preload adjacent images
-  useEffect(() => {
-    if (lightboxState) {
-      const { albumIndex, imageIndex } = lightboxState;
-      const album = aerospaceAlbums[albumIndex];
-      const imagesToPreload = [
-        album.images[imageIndex - 1],
-        album.images[imageIndex + 1]
-      ].filter(Boolean);
-
-      imagesToPreload.forEach(imgObj => {
-        const img = new Image();
-        img.src = imgObj.src;
-      });
-    }
-  }, [lightboxState]);
-
-  // Lock body scroll and manage focus when lightbox is open
-  useEffect(() => {
-    if (lightboxState) {
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(() => {
-        lightboxCloseRef.current?.focus();
-      });
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [lightboxState]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    if (!lightboxState) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const { albumIndex, imageIndex } = lightboxState;
-      const album = aerospaceAlbums[albumIndex];
-
-      switch (e.key) {
-        case 'ArrowRight':
-          if (imageIndex < album.images.length - 1) {
-            setLightboxState({ albumIndex, imageIndex: imageIndex + 1 });
-          } else if (albumIndex < aerospaceAlbums.length - 1) {
-            setLightboxState({ albumIndex: albumIndex + 1, imageIndex: 0 });
-          }
-          break;
-        case 'ArrowLeft':
-          if (imageIndex > 0) {
-            setLightboxState({ albumIndex, imageIndex: imageIndex - 1 });
-          } else if (albumIndex > 0) {
-            const prevAlbum = aerospaceAlbums[albumIndex - 1];
-            setLightboxState({ albumIndex: albumIndex - 1, imageIndex: prevAlbum.images.length - 1 });
-          }
-          break;
-        case 'Escape':
-          setLightboxState(null);
-          break;
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxState]);
-
   const openLightbox = (albumIndex: number, imageIndex: number) => {
     setLightboxState({ albumIndex, imageIndex });
   };
-
-  const closeLightbox = () => setLightboxState(null);
-
-  const goToPrev = useCallback(() => {
-    if (!lightboxState) return;
-    const { albumIndex, imageIndex } = lightboxState;
-    if (imageIndex > 0) {
-      setLightboxState({ albumIndex, imageIndex: imageIndex - 1 });
-    } else if (albumIndex > 0) {
-      const prevAlbum = aerospaceAlbums[albumIndex - 1];
-      setLightboxState({ albumIndex: albumIndex - 1, imageIndex: prevAlbum.images.length - 1 });
-    }
-  }, [lightboxState]);
-
-  const goToNext = useCallback(() => {
-    if (!lightboxState) return;
-    const { albumIndex, imageIndex } = lightboxState;
-    const album = aerospaceAlbums[albumIndex];
-    if (imageIndex < album.images.length - 1) {
-      setLightboxState({ albumIndex, imageIndex: imageIndex + 1 });
-    } else if (albumIndex < aerospaceAlbums.length - 1) {
-      setLightboxState({ albumIndex: albumIndex + 1, imageIndex: 0 });
-    }
-  }, [lightboxState]);
 
   const scrollToGallery = (albumId: string) => {
     const element = galleryRefs.current[albumId];
@@ -222,31 +119,6 @@ export default function AerospacePage() {
       const top = element.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     }
-  };
-
-  const showMoreImages = (albumId: string, total: number) => {
-    setVisibleCounts((prev) => ({
-      ...prev,
-      [albumId]: Math.min(total, (prev[albumId] || INITIAL_GALLERY_COUNT) + 24),
-    }));
-  };
-
-  const showAllImages = (albumId: string, total: number) => {
-    setVisibleCounts((prev) => ({ ...prev, [albumId]: total }));
-  };
-
-  const onLightboxTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.changedTouches[0]?.clientX ?? null;
-  };
-
-  const onLightboxTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current == null) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const delta = endX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(delta) < 50) return;
-    if (delta < 0) goToNext();
-    else goToPrev();
   };
 
   const equipment = aerospacePage.equipment;
@@ -449,18 +321,29 @@ export default function AerospacePage() {
                     </div>
                   </div>
 
-                  {/* 3:2 frame matches native cover aspect — avoids the old max-h + object-top chop */}
-                  <div className="relative overflow-hidden bg-[#1a1a1a] aspect-[3/2]">
-                    <img
-                      src={album.coverImage.src}
-                      alt={album.title}
-                      width={album.coverImage.width}
-                      height={album.coverImage.height}
-                      className="absolute inset-0 h-full w-full object-cover object-center"
-                      fetchPriority={index < 2 ? 'high' : 'auto'}
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                    />
-                  </div>
+                  {/* Show full uncropped frame for portrait/ultrawide covers (e.g. Fred Haise, Rallycross) */}
+                  {(() => {
+                    const ratio =
+                      album.coverImage.width && album.coverImage.height
+                        ? album.coverImage.width / album.coverImage.height
+                        : 1.5;
+                    const useContain = Math.abs(ratio - 1.5) > 0.35;
+                    return (
+                      <div className="relative overflow-hidden bg-[#1a1a1a] aspect-[3/2]">
+                        <img
+                          src={album.coverImage.src}
+                          alt={album.title}
+                          width={album.coverImage.width}
+                          height={album.coverImage.height}
+                          className={`absolute inset-0 h-full w-full ${
+                            useContain ? 'object-contain p-2' : 'object-cover object-center'
+                          }`}
+                          fetchPriority={index < 2 ? 'high' : 'auto'}
+                          loading={index < 2 ? 'eager' : 'lazy'}
+                        />
+                      </div>
+                    );
+                  })()}
                 </div>
               </motion.div>
             ))}
@@ -499,53 +382,12 @@ export default function AerospacePage() {
             </motion.div>
 
             {/* Masonry Grid — progressive load (covers-first, expand on demand) */}
-            <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-2">
-              {album.images
-                .slice(0, visibleCounts[album.id] ?? INITIAL_GALLERY_COUNT)
-                .map((image, index) => (
-                <div
-                  key={index}
-                  className="group relative break-inside-avoid mb-2 cursor-pointer"
-                  onClick={() => openLightbox(albumIndex, index)}
-                >
-                  <div className="relative overflow-hidden border-2 border-[#1a1a1a] bg-[#c4c0b8]">
-                    <img
-                      src={image.src}
-                      alt={`${album.title} - photo ${index + 1} of ${album.images.length}`}
-                      width={image.width}
-                      height={image.height}
-                      className={`${index < 6 ? '' : 'gallery-fade'} w-full h-auto group-hover:scale-[1.02] transition-transform duration-700 ease-out`}
-                      style={{ aspectRatio: `${image.width} / ${image.height}` }}
-                      loading={index < 4 ? 'eager' : 'lazy'}
-                      onLoad={index >= 4 ? onImgLoad : undefined}
-                    />
-                    <div className="absolute top-1 left-1 bg-[#1a1a1a] text-[#e8e6e1] text-[10px] px-1.5 py-0.5 font-aerospace-display opacity-80 group-hover:bg-[#c41e3a] transition-colors duration-300">
-                      {String(index + 1).padStart(3, '0')}
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {(visibleCounts[album.id] ?? 0) < album.images.length && (
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => showMoreImages(album.id, album.images.length)}
-                  className="border-2 border-[#1a1a1a] bg-[#1a1a1a] text-[#e8e6e1] px-5 py-2 font-aerospace-display text-xs tracking-wider hover:bg-[#c41e3a] hover:border-[#c41e3a] transition-colors"
-                >
-                  LOAD MORE (+{Math.min(24, album.images.length - (visibleCounts[album.id] ?? 0))})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => showAllImages(album.id, album.images.length)}
-                  className="border-2 border-[#1a1a1a] text-[#1a1a1a] px-5 py-2 font-aerospace-display text-xs tracking-wider hover:border-[#c41e3a] hover:text-[#c41e3a] transition-colors"
-                >
-                  SHOW ALL {String(album.images.length).padStart(3, '0')}
-                </button>
-              </div>
-            )}
+            <ProgressiveGalleryGrid
+              images={album.images}
+              title={album.title}
+              onOpen={(index) => openLightbox(albumIndex, index)}
+              theme="aerospace"
+            />
 
             <div className="mt-12 text-center">
               <button
@@ -560,90 +402,11 @@ export default function AerospacePage() {
       ))}
 
       {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxState && lightboxImage?.src && (
-          <motion.div
-            ref={lightboxRef}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center touch-pan-y"
-            onClick={closeLightbox}
-            onTouchStart={onLightboxTouchStart}
-            onTouchEnd={onLightboxTouchEnd}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Image lightbox"
-            onKeyDown={(e) => {
-              if (e.key === 'Tab' && lightboxRef.current) {
-                const focusable = lightboxRef.current.querySelectorAll<HTMLElement>('button:not([disabled])');
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-                if (e.shiftKey && document.activeElement === first) {
-                  e.preventDefault();
-                  last?.focus();
-                } else if (!e.shiftKey && document.activeElement === last) {
-                  e.preventDefault();
-                  first?.focus();
-                }
-              }
-            }}
-          >
-            {/* Close button */}
-            <button
-              ref={lightboxCloseRef}
-              className="absolute top-4 right-4 z-10 text-white/70 hover:text-white transition-colors p-2"
-              onClick={closeLightbox}
-              aria-label="Close lightbox"
-            >
-              <X size={32} />
-            </button>
-
-            {/* Navigation arrows */}
-            <button
-              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 text-white/50 hover:text-white transition-colors p-3 disabled:opacity-0"
-              onClick={(e) => { e.stopPropagation(); goToPrev(); }}
-              disabled={lightboxState.albumIndex === 0 && lightboxState.imageIndex === 0}
-              aria-label="Previous image"
-            >
-              <ChevronLeft size={36} className="sm:w-12 sm:h-12" />
-            </button>
-            <button
-              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 text-white/50 hover:text-white transition-colors p-3 disabled:opacity-0"
-              onClick={(e) => { e.stopPropagation(); goToNext(); }}
-              disabled={lightboxState.albumIndex === aerospaceAlbums.length - 1 && lightboxState.imageIndex === aerospaceAlbums[aerospaceAlbums.length - 1].images.length - 1}
-              aria-label="Next image"
-            >
-              <ChevronRight size={36} className="sm:w-12 sm:h-12" />
-            </button>
-
-            {/* Image counter */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white/70 text-sm tracking-wider">
-              {aerospaceAlbums[lightboxState.albumIndex].title} — {lightboxState.imageIndex + 1} / {aerospaceAlbums[lightboxState.albumIndex].images.length}
-            </div>
-
-            {/* Image with loading state */}
-            <motion.img
-              key={lightboxImage.src}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              src={lightboxImage.src}
-              alt={`${aerospaceAlbums[lightboxState.albumIndex]?.title || 'Aerospace'} - photo ${lightboxState.imageIndex + 1}`}
-              className="max-w-[calc(100%-120px)] max-h-[85vh] object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
-
-            {/* Keyboard / swipe hint */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-wider">
-              <span className="hidden sm:inline">Use ← → arrow keys to navigate, ESC to close</span>
-              <span className="sm:hidden">Swipe to navigate · tap outside to close</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <GalleryLightbox
+        albums={aerospaceAlbums}
+        position={lightboxState}
+        onChange={setLightboxState}
+      />
 
       {/* Equipment Section */}
       <section className="py-20 md:py-32">
@@ -673,7 +436,7 @@ export default function AerospacePage() {
             transition={{ duration: 0.6 }}
             className="border-2 border-[#1a1a1a]"
           >
-            <div className="grid grid-cols-4 gap-4 p-4 border-b-2 border-[#1a1a1a] bg-[#1a1a1a] text-[#e8e6e1]">
+            <div className="hidden sm:grid sm:grid-cols-4 gap-4 p-4 border-b-2 border-[#1a1a1a] bg-[#1a1a1a] text-[#e8e6e1]">
               <span className="font-aerospace-display text-xs tracking-wider">ID</span>
               <span className="font-aerospace-display text-xs tracking-wider">EQUIPMENT</span>
               <span className="font-aerospace-display text-xs tracking-wider">TYPE</span>
@@ -683,12 +446,18 @@ export default function AerospacePage() {
             {equipment.map((item, index) => (
               <div
                 key={item.code}
-                className={`grid grid-cols-4 gap-4 p-4 ${index !== equipment.length - 1 ? 'border-b border-[#1a1a1a]/20' : ''}`}
+                className={`grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-1 p-4 items-center ${index !== equipment.length - 1 ? 'border-b border-[#1a1a1a]/20' : ''}`}
               >
-                <span className="font-aerospace-display text-sm text-[#4a4a4a]">{item.code}</span>
-                <span className="font-aerospace-body text-sm text-[#1a1a1a] font-medium">{item.name}</span>
-                <span className="font-aerospace-display text-xs text-[#4a4a4a] tracking-wider">{item.type}</span>
-                <span className="font-aerospace-display text-xs text-[#1a3a5c] tracking-wider">{item.status}</span>
+                <span className="font-aerospace-display text-xs sm:text-sm text-[#4a4a4a]">{item.code}</span>
+                <span className="font-aerospace-body text-sm text-[#1a1a1a] font-medium col-span-2 sm:col-span-1 order-3 sm:order-none">{item.name}</span>
+                <span className="font-aerospace-display text-[11px] sm:text-xs text-[#4a4a4a] tracking-wider col-span-2 sm:col-span-1 order-4 sm:order-none">{item.type}</span>
+                <span
+                  className={`font-aerospace-display text-xs tracking-wider text-right sm:text-left order-2 sm:order-none ${
+                    item.status === 'DESTROYED' ? 'text-[#c41e3a] font-bold' : 'text-[#1a3a5c]'
+                  }`}
+                >
+                  {item.status}
+                </span>
               </div>
             ))}
           </motion.div>

@@ -14,18 +14,6 @@ export const homePage = {
     cta: 'Hire me',
     ctaSecondary: 'View the work',
   },
-  dualPaths: {
-    weddings: {
-      label: 'Planning a wedding?',
-      description: 'Galleries, collections from $1,400, and a simple path to book.',
-      href: '/hire',
-    },
-    aerospace: {
-      label: 'Need launch coverage?',
-      description: 'Starbase documentation, press, and technical storytelling.',
-      href: '/starbase-aerospace-photographer',
-    },
-  },
   hirePaths: {
     weddings: {
       label: 'Weddings',
@@ -98,14 +86,6 @@ export const homePage = {
     { value: '8+', label: 'Years Experience' },
     { value: 'Austin', label: 'Based · Worldwide Travel' },
   ],
-  trustStrip: {
-    title: 'Book the next shoot',
-    items: [
-      { label: 'How to hire', href: '/hire' },
-      { label: 'Wedding packages', href: '/pricing' },
-      { label: 'Start an inquiry', href: '/contact' },
-    ],
-  },
 };
 
 // ─── WEDDINGS PAGE ─────────────────────────────────────────────────────────────
@@ -155,7 +135,7 @@ export const aerospacePage = {
     { code: 'CAM-01', name: 'Canon R5', type: 'PRIMARY BODY', status: 'ACTIVE' },
     { code: 'CAM-02', name: 'Canon RP', type: 'REMOTE BODY', status: 'ACTIVE' },
     { code: 'CAM-03', name: 'Canon A-1', type: '35MM FILM', status: 'DESTROYED' },
-    { code: 'CAM-04', name: 'Minolta Maxxium 5000', type: '35MM FILM', status: 'ACTIVE' },
+    { code: 'CAM-04', name: 'Minolta Maxxum 5000', type: '35MM FILM', status: 'ACTIVE' },
     { code: 'CAM-05', name: 'Polaroid Now+', type: 'INSTANT FILM', status: 'ACTIVE' },
     { code: 'LENS-01', name: 'RF 85mm f/1.2L', type: 'PRIME', status: 'ACTIVE' },
     { code: 'LENS-02', name: 'RF 50mm f/1.8', type: 'PRIME', status: 'ACTIVE' },
@@ -312,7 +292,7 @@ export const contactPage = {
     {
       question: "What's included in your collections?",
       answer:
-        'Every collection includes professional editing, an online gallery with full-resolution downloads, and a print release. Collections range from intimate elopement coverage starting at $1,500 to full photo + cinema packages. Flexible payment plans are available on all collections — only 25% is due at booking.',
+        'Every collection includes professional editing, an online gallery with full-resolution downloads, and a print release. Collections range from intimate elopement coverage starting at $1,400 to full photo + cinema packages. Flexible payment plans are available on all collections — only 25% is due at booking.',
     },
     {
       question: 'How do I book?',

@@ -307,7 +307,7 @@ export default function ContactPage() {
       icon: MapPin,
       label: 'Location',
       value: siteConfig.location,
-      href: '#',
+      href: undefined,
     },
   ];
 
@@ -356,23 +356,38 @@ export default function ContactPage() {
               <h2 className="font-wedding-display text-2xl text-white mb-8">Get In Touch</h2>
 
               <div className="space-y-6 mb-10">
-                {contactInfo.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="flex items-center space-x-4 group"
-                  >
-                    <div className="w-12 h-12 border border-[#2a2a2a] flex items-center justify-center group-hover:border-[#c9a962] transition-colors">
-                      <item.icon size={20} className="text-[#c9a962]" />
+                {contactInfo.map((item) => {
+                  const content = (
+                    <>
+                      <div className="w-12 h-12 border border-[#2a2a2a] flex items-center justify-center group-hover:border-[#c9a962] transition-colors">
+                        <item.icon size={20} className="text-[#c9a962]" />
+                      </div>
+                      <div>
+                        <p className="text-[#a0a0a0] text-sm">{item.label}</p>
+                        <p className={`text-white ${item.href ? 'group-hover:text-[#c9a962] transition-colors' : ''}`}>
+                          {item.value}
+                        </p>
+                      </div>
+                    </>
+                  );
+
+                  return item.href ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className="flex items-center space-x-4 group"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div
+                      key={item.label}
+                      className="flex items-center space-x-4"
+                    >
+                      {content}
                     </div>
-                    <div>
-                      <p className="text-[#a0a0a0] text-sm">{item.label}</p>
-                      <p className="text-white group-hover:text-[#c9a962] transition-colors">
-                        {item.value}
-                      </p>
-                    </div>
-                  </a>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="mb-10">

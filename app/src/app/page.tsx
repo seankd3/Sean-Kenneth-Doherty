@@ -3,7 +3,13 @@
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Camera, Rocket, Music, Mountain, User, Sparkles } from 'lucide-react';
-import { homeCategoryCards, homeHeroImage, homeAboutImage, getFirstImage } from '@/lib/gallery-config';
+import {
+  homeCategoryCards,
+  homeHeroImage,
+  homeAboutImage,
+  getFirstImage,
+  getFirstLandscapeImage,
+} from '@/lib/gallery-config';
 import { homePage, aerospacePage } from '@/lib/content';
 import { featuredTestimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
@@ -138,33 +144,36 @@ export default function HomePage() {
               ...homePage.hirePaths.weddings,
               img: homeHeroImage,
               kicker: '01',
+              extraLink: { href: '/pricing', label: 'Pricing' },
             },
             {
               ...homePage.hirePaths.events,
               img:
-                getFirstImage('events/beach-house-concert') ||
+                getFirstLandscapeImage('events/beach-house-concert') ||
                 getFirstImage('events/fire-dancer') ||
                 homeHeroImage,
               kicker: '02',
+              extraLink: null,
             },
             {
               ...homePage.hirePaths.aerospace,
-              img: getFirstImage('aerospace/starbase') || homeHeroImage,
+              img: getFirstLandscapeImage('aerospace/starbase') || homeHeroImage,
               kicker: '03',
+              extraLink: null,
             },
           ].map((card) => (
             <div
               key={card.label}
               className="group relative overflow-hidden border border-[#2a2a2a] bg-[#141414] min-h-[220px] flex flex-col"
             >
-              <div className="relative h-36 overflow-hidden">
+              <div className="relative aspect-[3/2] overflow-hidden bg-[#111]">
                 <img
                   src={card.img}
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
               </div>
               <div className="p-5 flex flex-col flex-1">
                 <p className="text-[#c9a962] text-[10px] tracking-[0.25em] uppercase mb-1">{card.kicker}</p>
@@ -184,6 +193,14 @@ export default function HomePage() {
                   >
                     Gallery
                   </Link>
+                  {card.extraLink && (
+                    <Link
+                      href={card.extraLink.href}
+                      className="text-xs tracking-wider uppercase text-[#c9a962]/80 hover:text-white transition-colors"
+                    >
+                      {card.extraLink.label}
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -296,7 +313,7 @@ export default function HomePage() {
             </div>
 
             <div className="relative">
-              <div className="overflow-hidden aspect-[4/5] bg-[#0a0a0a]">
+              <div className="overflow-hidden aspect-[3/2] bg-[#0a0a0a]">
                 <img
                   src={homeAboutImage}
                   alt="Portrait work by Sean Kenneth Doherty, photographer based in Austin, Texas"
@@ -314,76 +331,8 @@ export default function HomePage() {
       </section>
 
 
-      {/* Conversion — wedding packages callout */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-20 bg-[#141414]">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          <div className="border border-[#2a2a2a] p-6 md:p-8 bg-[#0a0a0a]/40">
-            <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">Weddings</p>
-            <h2 className="font-wedding-display text-2xl md:text-3xl text-white mb-4">
-              Collections from $1,400
-            </h2>
-            <p className="text-[#a0a0a0] text-sm leading-relaxed mb-6">
-              Transparent packages you can build yourself — then inquire with pricing already filled in.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/pricing"
-                className="inline-flex items-center bg-[#c9a962] text-[#0a0a0a] px-5 py-2.5 text-xs tracking-wider uppercase font-medium hover:bg-white transition-colors"
-              >
-                Build a package
-              </Link>
-              <Link
-                href="/austin-wedding-photographer"
-                className="inline-flex items-center text-[#c9a962] text-xs tracking-wider uppercase hover:text-white transition-colors"
-              >
-                Austin weddings →
-              </Link>
-            </div>
-          </div>
-          <div className="border border-[#2a2a2a] p-6 md:p-8">
-            <p className="text-[#c9a962] text-xs tracking-[0.25em] uppercase mb-4">Events & concerts</p>
-            <h3 className="font-wedding-display text-2xl md:text-3xl text-white mb-3">
-              Live music & night energy
-            </h3>
-            <p className="text-[#a0a0a0] text-sm leading-relaxed mb-6">
-              Concerts, festivals, private parties, and brand nights — stage light, crowd heat, and the frames that travel on social.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/contact?type=Concert%2FFestival"
-                className="inline-flex items-center bg-[#c9a962] text-[#0a0a0a] px-5 py-2.5 text-xs tracking-wider uppercase font-medium hover:bg-white transition-colors"
-              >
-                Book a show
-              </Link>
-              <Link
-                href="/austin-event-concert-photographer"
-                className="inline-flex items-center text-[#c9a962] text-xs tracking-wider uppercase hover:text-white transition-colors"
-              >
-                Events marketing →
-              </Link>
-            </div>
-          </div>
-          <div className="border border-[#2a2a2a] p-6 md:p-8">
-            <p className="text-[#c9a962] text-xs tracking-[0.25em] uppercase mb-4">Aerospace & press</p>
-            <h3 className="font-wedding-display text-2xl md:text-3xl text-white mb-3">
-              Launch documentation
-            </h3>
-            <p className="text-[#a0a0a0] text-sm leading-relaxed mb-6">
-              Former SpaceX avionics tech. Starbase coverage, remote cameras, and technical storytelling for teams that need it right.
-            </p>
-            <Link
-              href="/contact?type=Aerospace%2FCommercial"
-              className="inline-flex items-center text-[#c9a962] text-xs tracking-wider uppercase hover:text-white transition-colors"
-            >
-              Request coverage →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-
       {/* Trust logos — already proven on aerospace; surface for wedding + commercial visitors */}
-      <section className="px-4 sm:px-6 lg:px-8 py-14 border-t border-[#1a1a1a]">
+      <section className="px-4 sm:px-6 lg:px-8 py-14 border-y border-[#1a1a1a]">
         <div className="max-w-6xl mx-auto">
           <p className="text-center text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-8">
             Worked with
@@ -416,27 +365,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust strip before final CTA */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12 border-y border-[#1a1a1a]">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-6">
-            {homePage.trustStrip.title}
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-            {homePage.trustStrip.items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-white hover:text-[#c9a962] text-sm tracking-wider uppercase transition-colors inline-flex items-center"
-              >
-                {item.label}
-                <ArrowRight size={14} className="ml-2" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <Testimonials testimonials={featuredTestimonials} />
 
       {/* CTA Section */}
@@ -448,7 +376,7 @@ export default function HomePage() {
             <span className="text-[#c9a962]">Extraordinary</span>
           </h2>
           <p className="text-[#a0a0a0] mb-10 max-w-xl mx-auto">
-            Whether you&apos;re planning your dream wedding or need aerospace documentation,
+            Whether you&apos;re planning a wedding, live event, or aerospace documentation,
             I&apos;d love to hear about your project.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

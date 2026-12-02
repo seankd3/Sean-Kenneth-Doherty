@@ -2,15 +2,16 @@
 
 ## Project Overview
 
-This is a **React + TypeScript + Vite** photography portfolio website for Sean Kenneth Doherty, a photographer and cinematographer based in Austin, TX. The site showcases four photography categories: Weddings, Aerospace, Events, and Landscapes.
+This is a **Next.js 15 (App Router, static export) + React 19 + TypeScript** portfolio website for Sean Kenneth Doherty, a photographer and cinematographer based in Austin, TX. The site showcases six photography categories (Weddings, Aerospace, Events, Landscapes, Portraits, Abstract), an interactive wedding pricing builder, SEO landing pages, client gallery deliveries, and a `noindex` `/projects` lab.
 
-**Project Location**: All source code is located in the `/app` subdirectory (not the repository root).
+**Project Location**: All source code is located in the `/app` subdirectory (not the repository root). Build/sync/deploy scripts live in `/scripts`.
 
 ### Key Characteristics
-- **Static single-page application (SPA)** with client-side routing
-- **Dual-theme design**: Wedding theme (dark/gold elegance) and Aerospace theme (light/military technical)
-- **Animation-heavy** with Framer Motion for page transitions and scroll animations
-- **shadcn/ui** component system built on Radix UI primitives
+- **Static export (`output: 'export'`)** deployed to Cloudflare Pages (`seankennethdoherty.com`) and optional GitHub Pages subpath (`basePath`)
+- **Dual-theme design**: Dark/gold editorial theme (`#0a0a0a` / `#c9a962`) across general/wedding routes and light/technical Aerospace theme (`#e8e6e1` / `#c41e3a`) on `/aerospace` and `/starbase-aerospace-photographer` (controlled via `isAerospaceRoute()` in `src/lib/site-paths.ts`)
+- **Centralized content layer** in `app/src/lib/content/` (`site.ts`, `pages.ts`, `albums.ts`, `wedding-pricing.ts`, `projects.ts`, `photoarchive.ts`)
+- **Auto-generated gallery manifest** in `app/src/lib/gallery-config-auto.ts` via `npm run build-gallery`
+- **Framer Motion** animations with `prefers-reduced-motion` support
 
 ---
 
@@ -18,220 +19,110 @@ This is a **React + TypeScript + Vite** photography portfolio website for Sean K
 
 | Category | Technology |
 |----------|------------|
-| Framework | React 19.2 |
+| Framework | Next.js 15.3 (App Router, static export) |
+| UI Library | React 19.2 |
 | Language | TypeScript 5.9 |
-| Build Tool | Vite 7.2 |
 | Styling | Tailwind CSS 3.4 |
-| UI Components | shadcn/ui + Radix UI |
-| Routing | react-router-dom 7 |
-| Animation | framer-motion |
+| UI Primitives | Radix UI (`@radix-ui/react-accordion`, `@radix-ui/react-slot`) |
+| Animation | framer-motion 12 |
 | Icons | lucide-react |
-| Form Handling | react-hook-form + zod |
-| Charts | recharts |
+| Image Processing | sharp (`scripts/build-gallery.js`) |
 
 ---
 
 ## Project Structure
 
 ```
+scripts/
+├── build-gallery.js           # Optimizes Photos/ -> WebP in public/images/galleries/ & generates gallery-config-auto.ts
+├── preview-static-export.mjs  # Local static server for app/out
+├── deploy.sh                  # Build + smoke checks + deploy
+├── deploy-galleries.sh        # Client gallery (/g/) publish + Cloudflare Pages deploy
+└── sync-orbital-project.js    # Syncs orbital-mechanics project updates
+
 app/
 ├── src/
+│   ├── app/                   # Next.js App Router pages & layouts
+│   │   ├── layout.tsx         # Root layout, Google Fonts, JSON-LD, nav/banner/footer
+│   │   ├── globals.css        # Tailwind directives + theme variables
+│   │   ├── page.tsx           # Landing page
+│   │   ├── hire/              # Conversion hub
+│   │   ├── pricing/           # Interactive wedding package builder
+│   │   ├── contact/           # Static-host form delivery (FormSubmit / Web3Forms) + /thanks
+│   │   ├── galleries/         # Portfolio hub + published client deliveries (/public/g/manifest.json)
+│   │   ├── weddings/, aerospace/, events/, landscapes/, portraits/, abstract/
+│   │   ├── austin-wedding-photographer/, texas-wedding-photographer/,
+│   │   │   austin-event-concert-photographer/, live-music-photographer-austin/,
+│   │   │   starbase-aerospace-photographer/
+│   │   ├── projects/          # noindex software/game index, [slug], photoarchive/
+│   │   ├── openreviews/       # OpenReviews showcase page
+│   │   └── sitemap.ts         # Static sitemap generator
 │   ├── components/
-│   │   ├── ui/              # shadcn/ui components (buttons, dialogs, etc.)
-│   │   ├── Navigation.tsx   # Site navigation with mobile menu
-│   │   └── Footer.tsx       # Site footer
-│   ├── pages/               # Route-level page components
-│   │   ├── Home.tsx         # Landing page with hero section
-│   │   ├── Weddings.tsx     # Wedding portfolio gallery
-│   │   ├── Aerospace.tsx    # Aerospace portfolio gallery
-│   │   ├── Events.tsx       # Events portfolio gallery
-│   │   ├── Landscapes.tsx   # Landscapes portfolio gallery
-│   │   └── Contact.tsx      # Contact form page
-│   ├── hooks/
-│   │   └── use-mobile.ts    # Mobile breakpoint detection hook
-│   ├── lib/
-│   │   └── utils.ts         # Utility functions (cn helper for Tailwind)
-│   ├── App.tsx              # Root component with route definitions
-│   ├── App.css              # Global styles and theme variables
-│   ├── index.css            # Tailwind directives + CSS variables
-│   └── main.tsx             # React app entry point
+│   │   ├── Navigation.tsx, Footer.tsx, BookingBanner.tsx, InquireStrip.tsx
+│   │   ├── ProgressiveGalleryGrid.tsx, WeddingPricingBuilder.tsx, Testimonials.tsx
+│   │   ├── photoarchive/      # photoArchive showcase & devlog components
+│   │   └── ui/                # Radix/shadcn primitives
+│   └── lib/
+│       ├── content/           # Site copy, albums, pricing, projects
+│       ├── gallery-config.ts  # Gallery lookup helpers + hero/card image selections
+│       ├── gallery-config-auto.ts  # Auto-generated image manifest (do not edit manually)
+│       ├── site-paths.ts      # Base path & route theme helpers (isAerospaceRoute)
+│       ├── submit-inquiry.ts  # FormSubmit / Web3Forms client submission
+│       ├── testimonials.ts    # Verified client quotes (empty until real quotes added)
+│       └── utils.ts           # cn(), safeImageSrc()
 ├── public/
-│   └── images/              # Static image assets
-├── dist/                    # Build output (generated)
-├── index.html               # HTML entry point
-├── package.json             # Dependencies and scripts
-├── vite.config.ts           # Vite configuration
-├── tailwind.config.js       # Tailwind CSS configuration
-├── components.json          # shadcn/ui configuration
-├── tsconfig.json            # TypeScript project references
-├── tsconfig.app.json        # TypeScript app configuration
-├── tsconfig.node.json       # TypeScript node configuration
-└── eslint.config.js         # ESLint configuration
+│   ├── images/                # Static & generated WebP gallery assets
+│   ├── g/                     # Published client delivery galleries + manifest.json
+│   └── play/                  # Static playable project builds (tenfold, orbital-mechanics, etc.)
+├── out/                       # Static export output (generated by next build)
+├── next.config.ts             # Static export + basePath configuration
+└── package.json
 ```
 
 ---
 
 ## Available Scripts
 
-All commands should be run from the `app/` directory:
+Run from the `app/` directory:
 
 ```bash
-# Development server (runs on http://localhost:5173 by default)
+# Development server (http://localhost:3000)
 npm run dev
 
-# Production build (outputs to dist/)
+# Static production build (outputs to app/out/)
 npm run build
 
-# Preview production build locally
-npm run preview
+# Preview static export locally
+npm run start
 
 # Run ESLint
 npm run lint
+
+# Optimize Photos/ into public/images/galleries/ and regenerate gallery-config-auto.ts
+npm run build-gallery
+
+# Sync orbital-mechanics project updates
+npm run sync-projects
 ```
 
 ---
 
 ## Build and Deployment
 
-### Build Process
-1. `tsc -b` - TypeScript compilation with project references
-2. `vite build` - Vite bundling and optimization
-3. Output is generated in `app/dist/` as static HTML/CSS/JS files
-
-### Deployment Notes
-- The site is configured for **relative paths** (`base: './'` in vite.config.ts)
-- All routes are client-side; server should be configured for SPA fallback to index.html
-- Static images in `public/images/` are copied as-is to `dist/images/`
+- `next build` exports static HTML/CSS/JS to `app/out/` (`output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`).
+- Production deploys to Cloudflare Pages via `scripts/deploy-galleries.sh` / `scripts/deploy.sh` with `NEXT_PUBLIC_SITE_BASE_PATH=""`.
+- GitHub Actions builds default `basePath` to `/Sean-Kenneth-Doherty` unless `NEXT_PUBLIC_SITE_BASE_PATH` is overridden.
 
 ---
 
-## Code Style Guidelines
+## Code Style & Conventions
 
-### TypeScript
-- Strict mode enabled with additional checks (`noUnusedLocals`, `noUnusedParameters`)
-- Path alias `@/*` maps to `./src/*`
-- Components use `.tsx` extension
-- Type imports should use `type` keyword (enforced by `verbatimModuleSyntax`)
-
-### Component Patterns
-- Functional components with explicit return types preferred
-- Props interfaces defined inline or at component top
-- Use `cn()` utility from `@/lib/utils` for conditional Tailwind classes
-
-```tsx
-import { cn } from '@/lib/utils';
-
-interface ButtonProps {
-  className?: string;
-  variant?: 'primary' | 'secondary';
-}
-
-const Button = ({ className, variant = 'primary' }: ButtonProps) => {
-  return (
-    <button className={cn(
-      'base-classes',
-      variant === 'primary' && 'primary-classes',
-      className
-    )}>
-      {/* ... */}
-    </button>
-  );
-};
-```
-
-### Styling Conventions
-- Tailwind classes for all styling
-- Custom theme colors defined in CSS variables in `index.css`
-- Two distinct visual themes:
-  - **Wedding Theme**: Dark backgrounds (`#0a0a0a`), gold accent (`#c9a962`)
-  - **Aerospace Theme**: Light backgrounds (`#e8e6e1`), red accent (`#c41e3a`)
-- Custom font classes:
-  - `font-wedding-display` - Cormorant Garamond serif
-  - `font-aerospace-display` - Space Mono monospace
-
-### Animation Patterns
-- Use `framer-motion` for all animations
-- Page transitions use `AnimatePresence` with `mode="wait"`
-- Standard animation variants defined at component level
-- Scroll-triggered animations use `whileInView` with `viewport={{ once: true }}`
-
----
-
-## Testing
-
-**Note**: This project currently has **no automated tests** configured. The testing strategy is manual visual verification.
-
-To add tests in the future, consider:
-- Vitest (aligns with Vite)
-- React Testing Library for component tests
-- Playwright for E2E tests
-
----
-
-## Adding New Components
-
-This project uses **shadcn/ui**. To add new components:
-
-```bash
-# From the app/ directory
-npx shadcn add <component-name>
-
-# Example
-npx shadcn add dialog
-```
-
-Components are installed to `src/components/ui/` and can be imported via `@/components/ui/<component>`.
-
----
-
-## Adding New Pages
-
-1. Create a new `.tsx` file in `src/pages/`
-2. Add the route in `src/App.tsx`:
-```tsx
-import NewPage from './pages/NewPage';
-
-// In the Routes component:
-<Route path="/new-path" element={<NewPage />} />
-```
-3. Add navigation link in `src/components/Navigation.tsx`
-4. Add footer link in `src/components/Footer.tsx`
-
----
-
-## Security Considerations
-
-- No sensitive data is stored in the frontend
-- Contact form should be connected to a backend service or form provider (Netlify Forms, Formspree, etc.) before deployment
-- External links use `target="_blank"` with `rel="noopener noreferrer"`
-- No authentication or authorization implemented
-
----
-
-## Dependencies of Note
-
-| Package | Purpose |
-|---------|---------|
-| `framer-motion` | Page transitions and scroll animations |
-| `react-router-dom` | Client-side routing |
-| `lucide-react` | Icon library |
-| `class-variance-authority` | Component variant management |
-| `tailwind-merge` + `clsx` | Conditional class merging |
-| `embla-carousel-react` | Image carousels |
-| `react-day-picker` | Date selection |
-| `sonner` | Toast notifications |
-| `recharts` | Data visualization |
-| `zod` | Schema validation |
-
----
-
-## Development Tips
-
-1. **Always work from the `app/` directory** - The project root has no package.json
-2. **Images go in `public/images/`** - They are served at `/images/` path
-3. **Theme switching** - The Aerospace page has a unique theme; check `Navigation.tsx` and `Footer.tsx` for theme-aware styling patterns
-4. **Mobile-first** - The design is responsive; test at all breakpoints
-5. **Font loading** - Google Fonts are loaded in `index.html`; add new fonts there if needed
+- Strict TypeScript with `@/*` mapped to `./src/*`.
+- Functional components; use `cn()` from `@/lib/utils` for conditional Tailwind classes.
+- Keep global copy, pricing, and album metadata in `app/src/lib/content/` rather than scattering hardcoded strings across pages.
+- Use `isAerospaceRoute(pathname)` from `@/lib/site-paths` for Aerospace theme switching so `/aerospace` and `/starbase-aerospace-photographer` stay visually consistent.
+- Never fabricate testimonials or review structured data; [testimonials.ts](app/src/lib/testimonials.ts) intentionally suppresses review sections and `aggregateRating` when empty.
+- No automated test suite is currently configured; verify changes with `npm run lint` and `npm run build` from `app/`.
 
 <!-- REVIEW_CHARTER_START 2026-10-21 -->
 ## When you review (Sean, 2026-10-21)

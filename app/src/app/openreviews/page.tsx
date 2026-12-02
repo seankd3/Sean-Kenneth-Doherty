@@ -51,17 +51,24 @@ function AnimatedCounter({ value, suffix = '' }: { value: number; suffix?: strin
   return <span>{displayValue.toLocaleString()}{suffix}</span>;
 }
 
+const FLOATING_PARTICLES = Array.from({ length: 20 }, (_, i) => ({
+  left: `${((i * 37 + 13) % 97) + 1}%`,
+  top: `${((i * 53 + 29) % 95) + 2}%`,
+  duration: 5 + ((i * 19) % 50) / 10,
+  delay: ((i * 23) % 50) / 10,
+}));
+
 // Floating particles background
 function FloatingParticles() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {[...Array(20)].map((_, i) => (
+      {FLOATING_PARTICLES.map((particle, i) => (
         <motion.div
           key={i}
           className="absolute w-1 h-1 bg-emerald-400/30 rounded-full"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: particle.left,
+            top: particle.top,
           }}
           animate={{
             y: [0, -100, 0],
@@ -69,9 +76,9 @@ function FloatingParticles() {
             scale: [1, 1.5, 1],
           }}
           transition={{
-            duration: 5 + Math.random() * 5,
+            duration: particle.duration,
             repeat: Infinity,
-            delay: Math.random() * 5,
+            delay: particle.delay,
             ease: "easeInOut",
           }}
         />
