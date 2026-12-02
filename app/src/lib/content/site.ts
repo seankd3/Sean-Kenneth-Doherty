@@ -65,6 +65,7 @@ export const footerNavGroups = [
       { path: '/texas-wedding-photographer', label: 'Texas weddings' },
       { path: '/live-music-photographer-austin', label: 'Live music Austin' },
       { path: '/contact', label: 'Inquire' },
+      { path: '/astronomy', label: 'Astronomy Research' },
       { path: '/projects', label: 'Projects' },
     ],
   },
@@ -74,6 +75,7 @@ export const footerNavGroups = [
 export const footerNavigationLinks = [
   ...workNavigationLinks,
   { path: '/pricing', label: 'Pricing' },
+  { path: '/astronomy', label: 'Astronomy' },
   { path: '/projects', label: 'Projects' },
   { path: '/contact', label: 'Contact' },
 ];
