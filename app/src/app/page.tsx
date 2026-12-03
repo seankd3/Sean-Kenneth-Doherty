@@ -346,13 +346,15 @@ export default function HomePage() {
                   {astronomySummary.totalFiled} Minor Planets Filed with the IAU
                 </h2>
                 <p className="mt-4 text-[#a0a0a0] text-base leading-relaxed max-w-2xl">
-                  Alongside commercial photography, I run an archival asteroid discovery pipeline
-                  over Cerro Tololo DECam (W84) exposures —{' '}
-                  {astronomySummary.classCounts['Jupiter L4 Trojan'] || 4} Jupiter L4 Trojans,{' '}
-                  {astronomySummary.classCounts['Mars-Crosser'] || 2} Mars-Crossers, a Hilda, and{' '}
-                  {astronomySummary.classCounts['Main-Belt Asteroid'] || 24} main-belt asteroids
-                  accepted with 0 faults ({astronomySummary.medianRmsArcsec.toFixed(3)}&Prime;
-                  median RMS).
+                  Alongside commercial photography, I run an archival discovery pipeline over
+                  Cerro Tololo DECam (W84) and public sky surveys —{' '}
+                  {astronomySummary.totalFiled} minor planets accepted by the IAU MPC with 0
+                  faults ({astronomySummary.classCounts['Jupiter L4 Trojan'] || 4} Jupiter L4
+                  Trojans, {astronomySummary.classCounts['Mars-Crosser'] || 2} Mars-Crossers, a
+                  Hilda, and {astronomySummary.classCounts['Main-Belt Asteroid'] || 24} main-belt
+                  asteroids at {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median RMS),
+                  with {astronomySummary.pipeline.totalVerified.toLocaleString()} total verified
+                  discoveries across the active research pipeline.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   <Link

@@ -101,11 +101,91 @@ const PROJECT_ROOT = path.join(__dirname, '..');
 const SOURCE_DIR =
   process.env.ASTRONOMY_SOURCE_DIR ||
   '/home/sean/Projects/decam-asteroid-discovery/submissions';
+const REPO_ROOT = path.dirname(SOURCE_DIR);
 
 const OUT_IMG_DIR = path.join(PROJECT_ROOT, 'app/public/images/astronomy');
 const OUT_XML_DIR = path.join(PROJECT_ROOT, 'app/public/astronomy/ades');
 const OUT_TS_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-data.ts');
 const OUT_SUMMARY_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-summary.ts');
+
+/**
+ * Reads STRICTLY aggregate pipeline counts (integer totals & domain counts only;
+ * NEVER individual unfiled IDs, coordinates, or stamps) from dashboard/state.py.
+ */
+function readAggregatePipelineStats(fallbackFiledCount) {
+  const pyScript = `
+import json, sys, time
+from collections import Counter
+
+repo = sys.argv[1]
+sys.path.insert(0, repo)
+from dashboard import state
+
+LABELS = {
+    "xray_ulx": "X-Ray ULXs & Compact Accretors",
+    "technosignature": "Optical SETI / Narrowband Lines",
+    "compact_remnant": "Exotic Compact Remnants (WD/CV/PCEB)",
+    "lsb_galaxy": "Ultra-Diffuse & LSB Galaxies",
+    "jwst_frontier": "JWST High-z & Little Red Dots",
+    "hypervelocity_star": "Hypervelocity & Unbound Halo Stars",
+    "strong_lens": "Strong Gravitational Lenses",
+    "changing_look_agn": "Changing-Look AGN & Blazars",
+    "variable_star": "Variable Stars & Eclipsing Binaries",
+    "optical_transient": "Optical Transients & Supernovae",
+    "exoplanet_transit": "TESS Exoplanet Transits",
+    "gamma_counterpart": "Fermi Gamma-Ray Counterparts",
+    "outer_solar_system": "Outer Solar System TNOs",
+    "radio_universe": "Giant & High-z Radio Galaxies",
+}
+
+s = state.build(time.time())
+kpis = s.get("kpis", {})
+disc = kpis.get("discoveries", {})
+vel = kpis.get("velocity", {}).get("peak") or {}
+items = s.get("multidomain", {}).get("items", [])
+counts = Counter(it.get("domain") or "other" for it in items)
+
+breakdown = [
+    {"domain": dom, "label": LABELS.get(dom, dom.replace("_", " ").title()), "count": cnt}
+    for dom, cnt in counts.most_common()
+    if cnt > 0
+]
+
+filed = int(disc.get("filed") or 0)
+ready = int(disc.get("ready") or 0)
+mp_total = int(disc.get("total") or (filed + ready))
+md_total = int(disc.get("multidomain") or len(items))
+
+print(json.dumps({
+    "totalVerified": mp_total + md_total,
+    "minorPlanetsTotal": mp_total,
+    "minorPlanetsFiled": filed,
+    "minorPlanetsQueued": ready,
+    "multidomainVerified": md_total,
+    "peakRatePerHr": round(float(vel.get("rate") or 0), 1),
+    "multidomainBreakdown": breakdown,
+}))
+`;
+
+  try {
+    const out = execFileSync('python3', ['-c', pyScript, REPO_ROOT], {
+      encoding: 'utf8',
+      timeout: 20000,
+    });
+    return JSON.parse(out.trim());
+  } catch (err) {
+    console.warn(`⚠️  Could not read aggregate pipeline stats (${err.message}); using filed-only fallback`);
+    return {
+      totalVerified: fallbackFiledCount,
+      minorPlanetsTotal: fallbackFiledCount,
+      minorPlanetsFiled: fallbackFiledCount,
+      minorPlanetsQueued: 0,
+      multidomainVerified: 0,
+      peakRatePerHr: 0,
+      multidomainBreakdown: [],
+    };
+  }
+}
 
 function parseCsvLine(line) {
   const fields = [];
@@ -510,10 +590,28 @@ async function main() {
     classCounts,
   };
 
+  const pipelineStats = readAggregatePipelineStats(discoveries.length);
+
   const summaryOutput = `/**
  * AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.
  * Lightweight summary for homepage / metadata without pulling full epoch tables.
  */
+
+export interface DomainTally {
+  domain: string;
+  label: string;
+  count: number;
+}
+
+export interface PipelineStats {
+  totalVerified: number;
+  minorPlanetsTotal: number;
+  minorPlanetsFiled: number;
+  minorPlanetsQueued: number;
+  multidomainVerified: number;
+  peakRatePerHr: number;
+  multidomainBreakdown: DomainTally[];
+}
 
 export interface AstronomySummary {
   totalFiled: number;
@@ -530,6 +628,7 @@ export interface AstronomySummary {
   submitter: string;
   lastFiledUtc: string;
   classCounts: Record<string, number>;
+  pipeline: PipelineStats;
   featured: {
     id: string;
     orbitalClass: string;
@@ -546,6 +645,7 @@ export interface AstronomySummary {
 export const astronomySummary: AstronomySummary = ${JSON.stringify(
     {
       ...summary,
+      pipeline: pipelineStats,
       featured: (() => {
         const f =
           discoveries.find((d) => d.orbitalClass === 'Jupiter L4 Trojan') ||
