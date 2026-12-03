@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 5559,
+    "totalVerified": 6439,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 5320,
+    "multidomainVerified": 6200,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -84,12 +84,22 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "compact_remnant",
         "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 1092
+        "count": 1123
       },
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 937
+        "count": 966
+      },
+      {
+        "domain": "radio_universe",
+        "label": "Giant & High-z Radio Galaxies",
+        "count": 927
+      },
+      {
+        "domain": "changing_look_agn",
+        "label": "Changing-Look AGN & Blazars",
+        "count": 477
       },
       {
         "domain": "xray_ulx",
@@ -97,29 +107,19 @@ export const astronomySummary: AstronomySummary = {
         "count": 448
       },
       {
-        "domain": "changing_look_agn",
-        "label": "Changing-Look AGN & Blazars",
-        "count": 367
-      },
-      {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 345
+        "count": 370
       },
       {
-        "domain": "radio_universe",
-        "label": "Giant & High-z Radio Galaxies",
-        "count": 277
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 124
       },
       {
         "domain": "exoplanet_transit",
         "label": "TESS Exoplanet Transits",
         "count": 107
-      },
-      {
-        "domain": "hypervelocity_star",
-        "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 97
       },
       {
         "domain": "lsb_galaxy",
@@ -134,12 +134,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 56
+        "count": 63
       },
       {
         "domain": "gamma_counterpart",
         "label": "Fermi Gamma-Ray Counterparts",
-        "count": 13
+        "count": 14
       },
       {
         "domain": "outer_solar_system",
