@@ -97,7 +97,7 @@ export const projects: Project[] = [
     detailHref: '/astronomy',
     detailLabel: 'Open Astronomy Dashboard',
     summary:
-      'End-to-end archival astronomy discovery platform: Gaia DR3 native-pixel minor-planet astrometry, JPL DE440s topocentric RK4 orbit fitting, live MPChecker vetting, ADES 2022 MPC filing, and AstroOS cloud engines spanning 14 astrophysical domains.',
+      `End-to-end archival astronomy discovery platform: Gaia DR3 native-pixel minor-planet astrometry, JPL DE440s topocentric RK4 orbit fitting, live MPChecker vetting, ADES 2022 MPC filing, and AstroOS cloud engines spanning ${astronomySummary.pipeline.multidomainBreakdown.length} astrophysical domains.`,
     cardStats: [
       { value: String(astronomySummary.totalFiled), label: 'MPC-accepted objects' },
       {
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     tags: ['Python', 'Numba', 'Gaia DR3', 'JPL DE440s', 'NOIRLab DECam', 'ADES 2022', 'AstroOS'],
     highlights: [
       `${astronomySummary.totalFiled} verified, live-MPChecker-clean discoveries (AHT0007–AHT0037) accepted by the IAU Minor Planet Center with 0 faults — including 4 Jupiter L4 Trojans, 2 Mars-Crossers, 1 Hilda, and 24 MBAs.`,
-      `${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} verified minor planets (${astronomySummary.pipeline.minorPlanetsQueued.toLocaleString()} queued for filing) plus ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} verified multi-domain candidates across 14 astrophysical domains.`,
+      `${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} verified minor planets (${astronomySummary.pipeline.minorPlanetsQueued.toLocaleString()} queued for filing) plus ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} verified multi-domain candidates across ${astronomySummary.pipeline.multidomainBreakdown.length} astrophysical domains.`,
       `Scaled from 0.0 to ${Math.round(astronomySummary.pipeline.peakRatePerHr)} cold discoveries per wall-clock hour across distributed GPU/CPU cloud workers with ${astronomySummary.medianRmsArcsec.toFixed(3)}" median DE440s radial RMS.`,
       'AstroOS unifies archival FITS/parquet mining across DECam, SDSS DR18, DESI DR10, Chandra, TESS, Fermi, and JWST with automated SIMBAD/MPC control vetting.',
     ],
@@ -122,7 +122,7 @@ export const projects: Project[] = [
         date: '2026-12-02',
         title: `${astronomySummary.pipeline.totalVerified.toLocaleString()} total verified discoveries & 11 AstroOS cloud engines online`,
         summary:
-          `Expanded beyond DECam minor planets (${astronomySummary.totalFiled} MPC-filed, ${astronomySummary.pipeline.minorPlanetsQueued} queued, ${Math.round(astronomySummary.pipeline.peakRatePerHr)}/hr peak rate) to ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain candidates across 14 domains.`,
+          `Expanded beyond DECam minor planets (${astronomySummary.totalFiled} MPC-filed, ${astronomySummary.pipeline.minorPlanetsQueued} queued, ${Math.round(astronomySummary.pipeline.peakRatePerHr)}/hr peak rate) to ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain candidates across ${astronomySummary.pipeline.multidomainBreakdown.length} domains.`,
       },
     ],
   },
