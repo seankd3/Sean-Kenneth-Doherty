@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import { isAerospaceRoute, isAstronomyRoute, isProjectRoute } from '@/lib/site-paths';
+import { isAerospaceRoute, showsMobileInquireStrip } from '@/lib/site-paths';
 
 /**
  * Sticky mobile inquire bar — always one tap from booking.
@@ -12,14 +12,7 @@ import { isAerospaceRoute, isAstronomyRoute, isProjectRoute } from '@/lib/site-p
  */
 export default function InquireStrip() {
   const pathname = usePathname();
-  if (
-    !pathname ||
-    pathname.startsWith('/contact') ||
-    pathname.startsWith('/pricing') ||
-    pathname.startsWith('/weddings') ||
-    isProjectRoute(pathname) ||
-    isAstronomyRoute(pathname)
-  ) {
+  if (!pathname || !showsMobileInquireStrip(pathname)) {
     return null;
   }
 

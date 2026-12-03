@@ -19,7 +19,7 @@ export default function StarbaseAerospacePhotographerPage() {
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/40 to-transparent" />
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-40 w-full">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-20 md:pt-24 w-full">
           <div className="inline-flex items-center space-x-2 mb-6 border-2 border-[#1a1a1a] bg-[#e8e6e1]/90 px-3 py-1.5">
             <div className="w-2 h-2 bg-[#c41e3a] animate-pulse" />
             <span className="font-aerospace-display text-xs tracking-[0.25em] text-[#1a1a1a]">

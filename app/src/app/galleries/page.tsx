@@ -39,7 +39,7 @@ const formatPhotoCount = (count: number) =>
 export default function GalleriesPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
-      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-32 pb-16 md:pt-40 md:pb-20">
+      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 pb-14 md:pt-16 md:pb-20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(201,169,98,0.14),transparent_36rem)]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0f0f0f] to-transparent" />
 

@@ -11,6 +11,8 @@ import {
   getFirstLandscapeImage,
 } from '@/lib/gallery-config';
 import { homePage, aerospacePage } from '@/lib/content';
+import { astronomySummary } from '@/lib/content/astronomy-summary';
+import { withBasePath } from '@/lib/site-paths';
 import { featuredTestimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
 
@@ -321,7 +323,7 @@ export default function HomePage() {
                   loading="lazy"
                 />
               </div>
-              <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-[#c9a962] text-[#0a0a0a] p-4 sm:p-6 max-w-[calc(100%-1rem)]">
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-[#c9a962] text-[#0a0a0a] p-4 sm:p-6">
                 <p className="font-wedding-display text-xl sm:text-2xl">Austin, TX</p>
                 <p className="text-xs sm:text-sm">Available for travel worldwide</p>
               </div>
@@ -329,6 +331,81 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Astronomy Research Highlight */}
+      {(() => {
+        const featured = astronomySummary.featured;
+        const featuredSrc = featured
+          ? withBasePath(reduceMotion ? featured.montageSrc : featured.blinkSrc)
+          : null;
+        return (
+          <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-20 bg-[#0a0a0a] border-t border-[#1a1a1a]">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8">
+                <h2 className="font-wedding-display text-3xl sm:text-4xl md:text-5xl text-white">
+                  {astronomySummary.totalFiled} Minor Planets Filed with the IAU
+                </h2>
+                <p className="mt-4 text-[#a0a0a0] text-base leading-relaxed max-w-2xl">
+                  Alongside commercial photography, I run an archival asteroid discovery pipeline
+                  over Cerro Tololo DECam (W84) exposures —{' '}
+                  {astronomySummary.classCounts['Jupiter L4 Trojan'] || 4} Jupiter L4 Trojans,{' '}
+                  {astronomySummary.classCounts['Mars-Crosser'] || 2} Mars-Crossers, a Hilda, and{' '}
+                  {astronomySummary.classCounts['Main-Belt Asteroid'] || 24} main-belt asteroids
+                  accepted with 0 faults ({astronomySummary.medianRmsArcsec.toFixed(3)}&Prime;
+                  median RMS).
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-6">
+                  <Link
+                    href="/astronomy"
+                    className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-6 py-3 text-xs tracking-[0.16em] uppercase font-medium hover:bg-white transition-colors"
+                  >
+                    <span>Explore Astronomy Catalog</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  {featured && (
+                    <Link
+                      href={`/astronomy/${featured.id}`}
+                      className="inline-flex items-center space-x-2 text-xs tracking-[0.16em] uppercase text-white/70 hover:text-[#c9a962] transition-colors"
+                    >
+                      <span>Inspect {featured.id}</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  )}
+                </div>
+              </div>
+
+              {featured && featuredSrc && (
+                <div className="lg:col-span-4 flex lg:justify-end">
+                  <Link
+                    href={`/astronomy/${featured.id}`}
+                    className="group block border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-3 w-full max-w-[260px]"
+                    aria-label={`Inspect ${featured.id} ${featured.orbitalClass} discovery`}
+                  >
+                    <div className="bg-black p-2 border border-[#1c1c1c]">
+                      <img
+                        src={featuredSrc}
+                        alt={`${featured.id} ${featured.orbitalClass} DECam CCD detection blink timelapse`}
+                        width={reduceMotion ? featured.montageWidth : featured.blinkWidth}
+                        height={reduceMotion ? featured.montageHeight : featured.blinkHeight}
+                        loading="lazy"
+                        className="w-full h-auto block"
+                      />
+                    </div>
+                    <div className="mt-2.5 flex items-center justify-between font-aerospace-display text-[11px]">
+                      <span className="text-white font-bold group-hover:text-[#c9a962] transition-colors">
+                        {featured.id}
+                      </span>
+                      <span className="text-[#8a8a8a]">
+                        L4 Trojan · {featured.pixRms.toFixed(3)}&Prime;
+                      </span>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })()}
 
 
       {/* Trust logos — already proven on aerospace; surface for wedding + commercial visitors */}

@@ -8,7 +8,7 @@ import WeddingPricingBuilder from '@/components/WeddingPricingBuilder';
 export default function PricingPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
-      <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8">
+      <section className="pt-10 pb-10 md:pt-14 md:pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <motion.p
             initial={{ opacity: 0, y: 12 }}

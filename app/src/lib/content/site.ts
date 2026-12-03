@@ -33,6 +33,7 @@ export const primaryNavigationLinks = [
   { path: '/aerospace', label: 'Aerospace' },
   { path: '/galleries', label: 'Portfolio' },
   { path: '/pricing', label: 'Pricing' },
+  { path: '/astronomy', label: 'Astronomy' },
 ];
 
 /** Prominent inquire action in the header */
@@ -51,22 +52,22 @@ export const workNavigationLinks = [
 
 export const footerNavGroups = [
   {
-    title: 'Work',
+    title: 'Photography',
     links: workNavigationLinks,
   },
   {
-    title: 'Plan',
+    title: 'Booking & Research',
     links: [
+      { path: '/hire', label: 'Hire / book' },
       { path: '/pricing', label: 'Wedding pricing' },
+      { path: '/astronomy', label: 'Astronomy discoveries' },
+      { path: '/projects', label: 'Software & projects' },
       { path: '/austin-wedding-photographer', label: 'Austin weddings' },
       { path: '/starbase-aerospace-photographer', label: 'Aerospace / Starbase' },
-      { path: '/hire', label: 'Hire / book' },
       { path: '/austin-event-concert-photographer', label: 'Events & concerts' },
       { path: '/texas-wedding-photographer', label: 'Texas weddings' },
       { path: '/live-music-photographer-austin', label: 'Live music Austin' },
       { path: '/contact', label: 'Inquire' },
-      { path: '/astronomy', label: 'Astronomy Research' },
-      { path: '/projects', label: 'Projects' },
     ],
   },
 ];

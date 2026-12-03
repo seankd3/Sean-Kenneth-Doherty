@@ -150,7 +150,7 @@ export default function AerospacePage() {
       </motion.div>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-40 md:pt-48 pb-20">
+      <section className="relative min-h-[82vh] flex items-center justify-center pt-16 md:pt-24 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

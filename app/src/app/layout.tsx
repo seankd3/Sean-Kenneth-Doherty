@@ -214,7 +214,7 @@ export default function RootLayout({
           <div className="pt-16 md:pt-20">
             <BookingBanner />
           </div>
-          <main id="main-content" className="pb-20 lg:pb-0">
+          <main id="main-content">
             {children}
           </main>
           <Footer />

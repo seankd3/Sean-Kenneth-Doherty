@@ -32,8 +32,15 @@ const GALLERIES_DIR = path.join(PROJECT_ROOT, 'app/public/images/galleries');
 const OUTPUT_FILE = path.join(PROJECT_ROOT, 'app/src/lib/gallery-config-auto.ts');
 
 // Image settings
-const MAX_WIDTH = 1920;  // Max width for web display
+const MAX_WIDTH = 1920;  // Max width for lightbox display
 const WEBP_QUALITY = 85; // WebP quality (0-100)
+const THUMB_WIDTH = 720; // Responsive grid thumbnail width (~80-85% smaller on mobile)
+const THUMB_QUALITY = 78;
+
+if (sharp) {
+  // Keep CPU footprint polite on shared multi-agent machines
+  sharp.concurrency(2);
+}
 
 // Category definitions (Photos folder name -> Gallery ID)
 const CATEGORIES = {
@@ -139,6 +146,78 @@ async function optimizeImage(srcPath, destPath) {
   }
 }
 
+async function ensureThumb(fullImagePath) {
+  if (!sharp) return null;
+  const dir = path.dirname(fullImagePath);
+  const name = path.basename(fullImagePath);
+  const thumbDir = path.join(dir, 'thumbs');
+  const thumbPath = path.join(thumbDir, name);
+
+  fs.mkdirSync(thumbDir, { recursive: true });
+  if (fs.existsSync(thumbPath)) {
+    const srcStat = fs.statSync(fullImagePath);
+    const thumbStat = fs.statSync(thumbPath);
+    if (thumbStat.mtime >= srcStat.mtime) {
+      return { thumbPath, skipped: true, size: thumbStat.size };
+    }
+  }
+
+  await sharp(fullImagePath)
+    .resize(THUMB_WIDTH, THUMB_WIDTH, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: THUMB_QUALITY, effort: 4 })
+    .toFile(thumbPath);
+
+  return { thumbPath, skipped: false, size: fs.statSync(thumbPath).size };
+}
+
+async function generateAllExistingThumbs() {
+  if (!sharp) {
+    console.error('sharp is required to generate thumbnails');
+    process.exit(1);
+  }
+  console.log('🖼️  Generating 720px WebP thumbnails for existing gallery images...');
+  let generated = 0;
+  let skipped = 0;
+  let totalFullBytes = 0;
+  let totalThumbBytes = 0;
+
+  const catDirs = fs.readdirSync(GALLERIES_DIR, { withFileTypes: true }).filter((d) => d.isDirectory());
+  for (const cat of catDirs) {
+    const catPath = path.join(GALLERIES_DIR, cat.name);
+    const albumDirs = fs.readdirSync(catPath, { withFileTypes: true }).filter((d) => d.isDirectory());
+    for (const album of albumDirs) {
+      const albumPath = path.join(catPath, album.name);
+      const files = fs.readdirSync(albumPath).filter((f) => isImage(f));
+      const keepThumbs = new Set();
+      for (const file of files) {
+        const fullPath = path.join(albumPath, file);
+        totalFullBytes += fs.statSync(fullPath).size;
+        const res = await ensureThumb(fullPath);
+        if (res) {
+          keepThumbs.add(file);
+          totalThumbBytes += res.size;
+          if (res.skipped) skipped++;
+          else generated++;
+        }
+      }
+      // Clean up stale thumbnails if source photo was removed
+      const thumbDir = path.join(albumPath, 'thumbs');
+      if (fs.existsSync(thumbDir)) {
+        for (const existing of fs.readdirSync(thumbDir)) {
+          if (!keepThumbs.has(existing)) {
+            fs.unlinkSync(path.join(thumbDir, existing));
+          }
+        }
+      }
+    }
+  }
+
+  const pct = totalFullBytes > 0 ? Math.round((1 - totalThumbBytes / totalFullBytes) * 100) : 0;
+  console.log(
+    `✅ Thumbnails ready: ${generated} generated, ${skipped} up-to-date (${formatBytes(totalThumbBytes)} vs ${formatBytes(totalFullBytes)} full-res, -${pct}% grid payload)`
+  );
+}
+
 async function scanAlbum(albumPath, categoryId, albumId) {
   const images = [];
 
@@ -163,7 +242,9 @@ async function scanAlbum(albumPath, categoryId, albumId) {
       const result = await optimizeImage(srcPath, destPath);
 
       if (result.success) {
-        const outputFilename = path.basename(result.destPath || destPath);
+        const finalPath = result.destPath || destPath;
+        await ensureThumb(finalPath);
+        const outputFilename = path.basename(finalPath);
         images.push({
           filename: outputFilename,
           src: `/images/galleries/${categoryId}/${albumId}/${outputFilename}`,
@@ -333,6 +414,11 @@ function cleanGalleries() {
 }
 
 async function buildGallery() {
+  if (process.argv.includes('--thumbs-only')) {
+    await generateAllExistingThumbs();
+    return;
+  }
+
   console.log('=========================================');
   console.log('  Building Gallery with Optimization');
   console.log('=========================================');
