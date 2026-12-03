@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 6774,
+    "totalVerified": 7137,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 6535,
+    "multidomainVerified": 6898,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -89,7 +89,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 966
+        "count": 967
       },
       {
         "domain": "radio_universe",
@@ -99,7 +99,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 600
+        "count": 712
       },
       {
         "domain": "xray_ulx",
@@ -109,7 +109,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 403
+        "count": 406
+      },
+      {
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 270
       },
       {
         "domain": "jwst_frontier",
@@ -117,9 +122,9 @@ export const astronomySummary: AstronomySummary = {
         "count": 196
       },
       {
-        "domain": "hypervelocity_star",
-        "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 173
+        "domain": "lsb_galaxy",
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "count": 148
       },
       {
         "domain": "exoplanet_transit",
@@ -127,9 +132,9 @@ export const astronomySummary: AstronomySummary = {
         "count": 107
       },
       {
-        "domain": "lsb_galaxy",
-        "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 86
+        "domain": "outer_solar_system",
+        "label": "Outer Solar System TNOs",
+        "count": 91
       },
       {
         "domain": "strong_lens",
@@ -142,9 +147,9 @@ export const astronomySummary: AstronomySummary = {
         "count": 14
       },
       {
-        "domain": "outer_solar_system",
-        "label": "Outer Solar System TNOs",
-        "count": 9
+        "domain": "dwarf_galaxy",
+        "label": "Extreme Dwarf & Green Pea Galaxies",
+        "count": 6
       }
     ]
   },
