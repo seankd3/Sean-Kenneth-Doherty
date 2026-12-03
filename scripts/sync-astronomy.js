@@ -114,7 +114,7 @@ const OUT_SUMMARY_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-
  */
 function readAggregatePipelineStats(fallbackFiledCount) {
   const pyScript = `
-import fcntl, json, sys, time
+import csv, fcntl, json, sys
 from collections import Counter
 
 repo = sys.argv[1]
@@ -122,39 +122,49 @@ sys.path.insert(0, repo)
 from dashboard import state
 
 LABELS = {
-    "xray_ulx": "X-Ray ULXs & Compact Accretors",
-    "technosignature": "Optical SETI / Narrowband Lines",
-    "compact_remnant": "Exotic Compact Remnants (WD/CV/PCEB)",
+    "xray_ulx": "X-Ray ULXs & Multi-Mission Flares",
+    "technosignature": "Optical SETI / Narrowband & Sync Signals",
+    "compact_remnant": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
     "lsb_galaxy": "Ultra-Diffuse & LSB Galaxies",
-    "jwst_frontier": "JWST High-z & Little Red Dots",
+    "jwst_frontier": "JWST Cosmic Dawn & Abell 2744 Frontier",
     "hypervelocity_star": "Hypervelocity & Unbound Halo Stars",
     "strong_lens": "Strong Gravitational Lenses",
-    "changing_look_agn": "Changing-Look AGN & Blazars",
+    "changing_look_agn": "Changing-Look, Coronal & Binary SMBH AGN",
     "variable_star": "Variable Stars & Eclipsing Binaries",
     "optical_transient": "Optical Transients & Supernovae",
-    "exoplanet_transit": "TESS Exoplanet Transits",
+    "exoplanet_transit": "Kepler & TESS Exoplanet Transits",
     "gamma_counterpart": "Fermi Gamma-Ray Counterparts",
-    "outer_solar_system": "Outer Solar System TNOs",
-    "radio_universe": "Giant & High-z Radio Galaxies",
+    "outer_solar_system": "Outer Solar System TNOs & Sednoids",
+    "radio_universe": "VLASS 3 GHz, ASKAP & High-z Radio",
     "dwarf_galaxy": "Extreme Dwarf & Green Pea Galaxies",
 }
 
 lock_path = state.MD_CATALOG.parent / ".catalog_merge.lock"
 lock_fh = None
+counts = Counter()
+md_total = 0
 try:
     if lock_path.parent.exists():
         lock_fh = open(lock_path, "a+")
         fcntl.flock(lock_fh.fileno(), fcntl.LOCK_SH)
-    s = state.build(time.time())
+    if state.MD_CATALOG.is_file():
+        with state.MD_CATALOG.open(newline="") as f:
+            for row in csv.DictReader(f):
+                dom = (row.get("domain") or "other").strip() or "other"
+                counts[dom] += 1
+                md_total += 1
 finally:
     if lock_fh is not None:
         fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
         lock_fh.close()
-kpis = s.get("kpis", {})
-disc = kpis.get("discoveries", {})
-vel = kpis.get("velocity", {}).get("peak") or {}
-items = s.get("multidomain", {}).get("items", [])
-counts = Counter(it.get("domain") or "other" for it in items)
+
+folders = state.filed_folders()
+objs = state.objects(folders)
+status_counts = Counter(o["status"] for o in objs)
+status_of = {(o["run"], o["chain"]): o["status"] for o in objs}
+run_rows = state.runs(status_of)
+rated = [r["rate"] for r in run_rows if r.get("rate") is not None]
+peak_rate = max(rated) if rated else 0.0
 
 breakdown = [
     {"domain": dom, "label": LABELS.get(dom, dom.replace("_", " ").title()), "count": cnt}
@@ -162,10 +172,9 @@ breakdown = [
     if cnt > 0
 ]
 
-filed = int(disc.get("filed") or 0)
-ready = int(disc.get("ready") or 0)
-mp_total = int(disc.get("total") or (filed + ready))
-md_total = int(disc.get("multidomain") or len(items))
+filed = int(status_counts.get("filed", 0))
+ready = int(status_counts.get("ready", 0))
+mp_total = filed + ready
 
 print(json.dumps({
     "totalVerified": mp_total + md_total,
@@ -173,7 +182,7 @@ print(json.dumps({
     "minorPlanetsFiled": filed,
     "minorPlanetsQueued": ready,
     "multidomainVerified": md_total,
-    "peakRatePerHr": round(float(vel.get("rate") or 0), 1),
+    "peakRatePerHr": round(float(peak_rate), 1),
     "multidomainBreakdown": breakdown,
 }))
 `;
@@ -181,20 +190,27 @@ print(json.dumps({
   try {
     const out = execFileSync('python3', ['-c', pyScript, REPO_ROOT], {
       encoding: 'utf8',
-      timeout: 20000,
+      timeout: 60000,
     });
-    return JSON.parse(out.trim());
+    const parsed = JSON.parse(out.trim());
+    if (!parsed || typeof parsed.totalVerified !== 'number' || parsed.totalVerified < fallbackFiledCount) {
+      throw new Error(`Invalid aggregate stats payload: ${out.trim()}`);
+    }
+    return parsed;
   } catch (err) {
-    console.warn(`⚠️  Could not read aggregate pipeline stats (${err.message}); using filed-only fallback`);
-    return {
-      totalVerified: fallbackFiledCount,
-      minorPlanetsTotal: fallbackFiledCount,
-      minorPlanetsFiled: fallbackFiledCount,
-      minorPlanetsQueued: 0,
-      multidomainVerified: 0,
-      peakRatePerHr: 0,
-      multidomainBreakdown: [],
-    };
+    if (process.env.ASTRONOMY_ALLOW_FALLBACK === '1') {
+      console.warn(`⚠️  Could not read aggregate pipeline stats (${err.message}); using filed-only fallback`);
+      return {
+        totalVerified: fallbackFiledCount,
+        minorPlanetsTotal: fallbackFiledCount,
+        minorPlanetsFiled: fallbackFiledCount,
+        minorPlanetsQueued: 0,
+        multidomainVerified: 0,
+        peakRatePerHr: 0,
+        multidomainBreakdown: [],
+      };
+    }
+    throw new Error(`Failed to read aggregate pipeline stats (set ASTRONOMY_ALLOW_FALLBACK=1 to override): ${err.message}`);
   }
 }
 
