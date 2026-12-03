@@ -69,17 +69,17 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 30974,
+    "totalVerified": 32951,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 30735,
+    "multidomainVerified": 32712,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 13369
+        "count": 14771
       },
       {
         "domain": "lsb_galaxy",
@@ -89,22 +89,22 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 1803
+        "count": 2204
       },
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 1324
+        "count": 1393
       },
       {
         "domain": "compact_remnant",
         "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 1201
+        "count": 1208
       },
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 1042
+        "count": 1085
       },
       {
         "domain": "radio_universe",
@@ -119,12 +119,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "jwst_frontier",
         "label": "JWST High-z & Little Red Dots",
-        "count": 522
+        "count": 535
       },
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 505
+        "count": 532
       },
       {
         "domain": "xray_ulx",
@@ -134,12 +134,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 370
+        "count": 372
       },
       {
         "domain": "exoplanet_transit",
         "label": "TESS Exoplanet Transits",
-        "count": 174
+        "count": 187
       },
       {
         "domain": "outer_solar_system",
