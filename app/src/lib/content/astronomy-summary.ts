@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 5389,
+    "totalVerified": 5559,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 5150,
+    "multidomainVerified": 5320,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -107,13 +107,13 @@ export const astronomySummary: AstronomySummary = {
         "count": 345
       },
       {
-        "domain": "exoplanet_transit",
-        "label": "TESS Exoplanet Transits",
-        "count": 107
-      },
-      {
         "domain": "radio_universe",
         "label": "Giant & High-z Radio Galaxies",
+        "count": 277
+      },
+      {
+        "domain": "exoplanet_transit",
+        "label": "TESS Exoplanet Transits",
         "count": 107
       },
       {
