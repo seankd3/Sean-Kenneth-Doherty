@@ -19,6 +19,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const https = require('https');
 const { execFileSync } = require('child_process');
 
 let sharp;
@@ -194,6 +195,87 @@ function cleanStaleFiles(dir, keepSet) {
   }
 }
 
+function fetchLiveWamo(trkSubKeys) {
+  if (process.argv.includes('--no-wamo') || trkSubKeys.length === 0) {
+    return Promise.resolve(null);
+  }
+  return new Promise((resolve) => {
+    const payload = JSON.stringify(trkSubKeys);
+    const req = https.request(
+      'https://data.minorplanetcenter.net/api/wamo',
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload),
+        },
+        timeout: 12000,
+      },
+      (res) => {
+        if (res.statusCode !== 200) {
+          res.resume();
+          resolve(null);
+          return;
+        }
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', (chunk) => {
+          body += chunk;
+        });
+        res.on('end', () => {
+          try {
+            const parsed = JSON.parse(body);
+            resolve(parsed && Array.isArray(parsed.found) ? parsed : null);
+          } catch {
+            resolve(null);
+          }
+        });
+      }
+    );
+    req.on('timeout', () => {
+      req.destroy();
+      resolve(null);
+    });
+    req.on('error', () => resolve(null));
+    req.write(payload);
+    req.end();
+  });
+}
+
+function decodeWamoStatus(statuses) {
+  if (statuses.includes('P')) return 'Published (MPC)';
+  if (statuses.includes('I')) return 'Isolated Tracklet File';
+  if (statuses.length === 1 && statuses[0] === 'W') return 'MPC whatcode queue';
+  return statuses.join(', ') || 'MPC whatcode queue';
+}
+
+function parseWamoPayload(wamoJson) {
+  const map = new Map();
+  for (const entry of wamoJson?.found || []) {
+    for (const [key, records] of Object.entries(entry)) {
+      const id = key.split(/\s+/)[0];
+      if (!Array.isArray(records) || records.length === 0) continue;
+      const statuses = [...new Set(records.map((r) => r.status).filter(Boolean))];
+      const desig =
+        records
+          .map((r) => (typeof r.iau_desig === 'string' ? r.iau_desig.trim() : ''))
+          .find((v) => v && v.toLowerCase() !== 'hidden') || null;
+      const ref =
+        records
+          .map((r) => (typeof r.ref === 'string' ? r.ref.trim() : ''))
+          .find((v) => v && v.toLowerCase() !== 'hidden') || null;
+      map.set(id, {
+        count: records.length,
+        statusCodes: statuses,
+        statusLabel: decodeWamoStatus(statuses),
+        iauDesignation: desig,
+        mpcRef: ref,
+      });
+    }
+  }
+  return map;
+}
+
 async function main() {
   const receiptsPath = path.join(SOURCE_DIR, 'submission_receipts.json');
   const wamoPath = path.join(SOURCE_DIR, 'wamo-after-submission.json');
@@ -204,27 +286,9 @@ async function main() {
   }
 
   const receiptsJson = JSON.parse(fs.readFileSync(receiptsPath, 'utf8'));
-  const wamoJson = fs.existsSync(wamoPath)
+  const localWamoJson = fs.existsSync(wamoPath)
     ? JSON.parse(fs.readFileSync(wamoPath, 'utf8'))
     : { found: [] };
-
-  // Build WAMO lookup keyed by AHT ID (e.g., "AHT0007 W84" -> "AHT0007")
-  const wamoById = new Map();
-  for (const entry of wamoJson.found || []) {
-    for (const [key, records] of Object.entries(entry)) {
-      const id = key.split(/\s+/)[0];
-      if (!Array.isArray(records) || records.length === 0) continue;
-      const statuses = [...new Set(records.map((r) => r.status).filter(Boolean))];
-      wamoById.set(id, {
-        count: records.length,
-        statusCodes: statuses,
-        statusLabel:
-          statuses.length === 1 && statuses[0] === 'W'
-            ? 'MPC whatcode queue'
-            : statuses.join(', '),
-      });
-    }
-  }
 
   // Strictly accept ONLY live, accepted, zero-fault receipts
   const acceptedReceipts = (receiptsJson.receipts || []).filter(
@@ -236,6 +300,13 @@ async function main() {
       typeof r.live_id === 'string' &&
       r.live_id.length > 0
   );
+
+  const acceptedIds = acceptedReceipts.flatMap((r) => r.aht_ids || []);
+  const liveWamoJson = await fetchLiveWamo(acceptedIds.map((id) => `${id} W84`));
+  const wamoById = parseWamoPayload(liveWamoJson || localWamoJson);
+  if (liveWamoJson) {
+    console.log(`Live MPC WAMO check succeeded for ${wamoById.size}/${acceptedIds.length} objects`);
+  }
 
   const receiptByObjectId = new Map();
   const batches = acceptedReceipts.map((r) => {
@@ -343,6 +414,8 @@ async function main() {
       count: observations.length,
       statusCodes: ['W'],
       statusLabel: 'MPC whatcode queue',
+      iauDesignation: null,
+      mpcRef: null,
     };
 
     const a = round(Number(obj.a), 4);
@@ -382,6 +455,8 @@ async function main() {
       batchSha256: receipt.sha256,
       wamoCount: wamo.count,
       wamoStatus: wamo.statusLabel,
+      iauDesignation: wamo.iauDesignation,
+      mpcRef: wamo.mpcRef,
       montage: {
         src: `/images/astronomy/${imgFilename}`,
         width: meta.width || 1512,
@@ -557,6 +632,8 @@ export interface FiledDiscovery {
   batchSha256: string;
   wamoCount: number;
   wamoStatus: string;
+  iauDesignation: string | null;
+  mpcRef: string | null;
   montage: {
     src: string;
     width: number;

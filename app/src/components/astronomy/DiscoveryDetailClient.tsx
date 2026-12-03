@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ArrowUpRight,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -177,6 +178,11 @@ export default function DiscoveryDetailClient({
                 <h1 className="font-aerospace-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
                   {discovery.id}
                 </h1>
+                {discovery.iauDesignation && (
+                  <span className="font-aerospace-display text-xl sm:text-2xl text-[#c9a962]">
+                    {discovery.iauDesignation}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-2 font-aerospace-display text-sm text-[#b5b5b5]">
                   <span
                     className="w-2 h-2 rounded-full"
@@ -200,6 +206,28 @@ export default function DiscoveryDetailClient({
             </div>
 
             <div className="flex flex-wrap gap-2.5 shrink-0">
+              {discovery.iauDesignation && (
+                <>
+                  <a
+                    href={`https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(discovery.iauDesignation)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#c9a962] text-[#0a0a0a] hover:bg-white transition-colors font-aerospace-display text-xs tracking-wider uppercase font-bold"
+                  >
+                    JPL SBDB
+                    <ArrowUpRight size={13} />
+                  </a>
+                  <a
+                    href={`https://data.minorplanetcenter.net/explorer/?desig=${encodeURIComponent(discovery.iauDesignation)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#262626] text-[#d4d4d4] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors font-aerospace-display text-xs tracking-wider uppercase"
+                  >
+                    MPC Explorer
+                    <ArrowUpRight size={13} />
+                  </a>
+                </>
+              )}
               <a
                 href={withBasePath(discovery.adesXmlHref)}
                 download={`${discovery.id}.xml`}

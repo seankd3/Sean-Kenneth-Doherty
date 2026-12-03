@@ -58,6 +58,8 @@ export interface FiledDiscovery {
   batchSha256: string;
   wamoCount: number;
   wamoStatus: string;
+  iauDesignation: string | null;
+  mpcRef: string | null;
   montage: {
     src: string;
     width: number;
@@ -229,6 +231,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 14,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0007.webp",
       "width": 1512,
@@ -471,6 +475,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 11,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0008.webp",
       "width": 1512,
@@ -671,6 +677,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 14,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0009.webp",
       "width": 1512,
@@ -913,6 +921,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 14,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0010.webp",
       "width": 1512,
@@ -1155,6 +1165,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 12,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0011.webp",
       "width": 1512,
@@ -1369,6 +1381,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 14,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0012.webp",
       "width": 1512,
@@ -1611,6 +1625,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 14,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0013.webp",
       "width": 1512,
@@ -1853,6 +1869,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 13,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0014.webp",
       "width": 1512,
@@ -2081,6 +2099,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 11,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0015.webp",
       "width": 1512,
@@ -2281,6 +2301,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 12,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0016.webp",
       "width": 1512,
@@ -2495,6 +2517,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 13,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0017.webp",
       "width": 1512,
@@ -2723,6 +2747,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 12,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0018.webp",
       "width": 1512,
@@ -2937,6 +2963,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 11,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0019.webp",
       "width": 1512,
@@ -3137,6 +3165,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 9,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0020.webp",
       "width": 1512,
@@ -3309,6 +3339,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 13,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0021.webp",
       "width": 1512,
@@ -3537,6 +3569,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 12,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0022.webp",
       "width": 1512,
@@ -3751,6 +3785,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 12,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0023.webp",
       "width": 1512,
@@ -3965,6 +4001,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 12,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0024.webp",
       "width": 1512,
@@ -4179,6 +4217,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 15,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0025.webp",
       "width": 1512,
@@ -4435,6 +4475,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "79ad4f27e940df3fd9e8a1cea6a020561079dbecff499463f1adc84eafe165bd",
     "wamoCount": 10,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0026.webp",
       "width": 1512,
@@ -4621,6 +4663,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "d5f35e51e1ba3ce88e8f4071ca3c2bb3092b006e3fee3dff59d28c72f0d030ab",
     "wamoCount": 18,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0027.webp",
       "width": 1512,
@@ -4919,6 +4963,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "d5f35e51e1ba3ce88e8f4071ca3c2bb3092b006e3fee3dff59d28c72f0d030ab",
     "wamoCount": 17,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0028.webp",
       "width": 1512,
@@ -5203,6 +5249,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "d5f35e51e1ba3ce88e8f4071ca3c2bb3092b006e3fee3dff59d28c72f0d030ab",
     "wamoCount": 14,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0029.webp",
       "width": 1512,
@@ -5445,6 +5493,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "d5f35e51e1ba3ce88e8f4071ca3c2bb3092b006e3fee3dff59d28c72f0d030ab",
     "wamoCount": 15,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0030.webp",
       "width": 1512,
@@ -5701,6 +5751,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "2415346a19f9f6da566fb952159bb3159786c4a07c61449ba086288f5eb4987a",
     "wamoCount": 11,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0031.webp",
       "width": 1512,
@@ -5901,6 +5953,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "2415346a19f9f6da566fb952159bb3159786c4a07c61449ba086288f5eb4987a",
     "wamoCount": 10,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0032.webp",
       "width": 1512,
@@ -6087,6 +6141,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "2415346a19f9f6da566fb952159bb3159786c4a07c61449ba086288f5eb4987a",
     "wamoCount": 12,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0033.webp",
       "width": 1512,
@@ -6301,6 +6357,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "2415346a19f9f6da566fb952159bb3159786c4a07c61449ba086288f5eb4987a",
     "wamoCount": 11,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0034.webp",
       "width": 1512,
@@ -6501,6 +6559,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "2415346a19f9f6da566fb952159bb3159786c4a07c61449ba086288f5eb4987a",
     "wamoCount": 13,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0035.webp",
       "width": 1512,
@@ -6729,6 +6789,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "2415346a19f9f6da566fb952159bb3159786c4a07c61449ba086288f5eb4987a",
     "wamoCount": 11,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0036.webp",
       "width": 1512,
@@ -6929,6 +6991,8 @@ export const filedDiscoveries: FiledDiscovery[] = [
     "batchSha256": "f31facd1599813d127e1ce7eb931df5877d71686e17d18bd89f1e31c8af38fbd",
     "wamoCount": 13,
     "wamoStatus": "MPC whatcode queue",
+    "iauDesignation": null,
+    "mpcRef": null,
     "montage": {
       "src": "/images/astronomy/AHT0037.webp",
       "width": 1512,
