@@ -69,87 +69,87 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 34539,
+    "totalVerified": 39818,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 34300,
+    "multidomainVerified": 39579,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 16305
+        "count": 18138
       },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 8108
+        "count": 8284
       },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 2204
-      },
-      {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 1393
-      },
-      {
-        "domain": "compact_remnant",
-        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 1208
-      },
-      {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 1085
-      },
-      {
-        "domain": "radio_universe",
-        "label": "Giant & High-z Radio Galaxies",
-        "count": 932
+        "count": 2222
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 813
+        "count": 1523
       },
       {
-        "domain": "jwst_frontier",
-        "label": "JWST High-z & Little Red Dots",
-        "count": 553
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 1456
       },
       {
-        "domain": "technosignature",
-        "label": "Optical SETI / Narrowband Lines",
-        "count": 549
+        "domain": "compact_remnant",
+        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
+        "count": 1393
       },
       {
-        "domain": "xray_ulx",
-        "label": "X-Ray ULXs & Compact Accretors",
-        "count": 460
-      },
-      {
-        "domain": "hypervelocity_star",
-        "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 374
+        "domain": "radio_universe",
+        "label": "Giant & High-z Radio Galaxies",
+        "count": 1310
       },
       {
         "domain": "exoplanet_transit",
         "label": "TESS Exoplanet Transits",
-        "count": 204
+        "count": 1150
+      },
+      {
+        "domain": "technosignature",
+        "label": "Optical SETI / Narrowband Lines",
+        "count": 1108
+      },
+      {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 1093
+      },
+      {
+        "domain": "jwst_frontier",
+        "label": "JWST High-z & Little Red Dots",
+        "count": 608
+      },
+      {
+        "domain": "xray_ulx",
+        "label": "X-Ray ULXs & Compact Accretors",
+        "count": 566
+      },
+      {
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 410
       },
       {
         "domain": "outer_solar_system",
         "label": "Outer Solar System TNOs",
-        "count": 91
+        "count": 295
       },
       {
         "domain": "gamma_counterpart",
         "label": "Fermi Gamma-Ray Counterparts",
-        "count": 21
+        "count": 23
       }
     ]
   },
