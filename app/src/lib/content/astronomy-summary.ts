@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 8175,
+    "totalVerified": 8411,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 7936,
+    "multidomainVerified": 8172,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -87,6 +87,11 @@ export const astronomySummary: AstronomySummary = {
         "count": 1123
       },
       {
+        "domain": "lsb_galaxy",
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "count": 1096
+      },
+      {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
         "count": 967
@@ -95,11 +100,6 @@ export const astronomySummary: AstronomySummary = {
         "domain": "radio_universe",
         "label": "Giant & High-z Radio Galaxies",
         "count": 932
-      },
-      {
-        "domain": "lsb_galaxy",
-        "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 873
       },
       {
         "domain": "changing_look_agn",
@@ -144,7 +144,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 60
+        "count": 73
       },
       {
         "domain": "gamma_counterpart",
