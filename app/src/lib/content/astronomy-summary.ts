@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 7583,
+    "totalVerified": 7992,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 7344,
+    "multidomainVerified": 7753,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -97,6 +97,11 @@ export const astronomySummary: AstronomySummary = {
         "count": 932
       },
       {
+        "domain": "lsb_galaxy",
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "count": 755
+      },
+      {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
         "count": 712
@@ -105,11 +110,6 @@ export const astronomySummary: AstronomySummary = {
         "domain": "xray_ulx",
         "label": "X-Ray ULXs & Compact Accretors",
         "count": 456
-      },
-      {
-        "domain": "lsb_galaxy",
-        "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 416
       },
       {
         "domain": "technosignature",
@@ -129,7 +129,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 139
+        "count": 182
       },
       {
         "domain": "exoplanet_transit",
@@ -144,7 +144,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 29
+        "count": 56
       },
       {
         "domain": "gamma_counterpart",
