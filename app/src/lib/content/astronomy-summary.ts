@@ -69,22 +69,22 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 8700,
+    "totalVerified": 8856,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 8461,
+    "multidomainVerified": 8617,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
+      {
+        "domain": "lsb_galaxy",
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "count": 1401
+      },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
         "count": 1400
-      },
-      {
-        "domain": "lsb_galaxy",
-        "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 1292
       },
       {
         "domain": "compact_remnant",
@@ -117,14 +117,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 406
       },
       {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 362
+      },
+      {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
         "count": 356
-      },
-      {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 324
       },
       {
         "domain": "jwst_frontier",
@@ -137,14 +137,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 107
       },
       {
+        "domain": "dwarf_galaxy",
+        "label": "Extreme Dwarf & Green Pea Galaxies",
+        "count": 94
+      },
+      {
         "domain": "outer_solar_system",
         "label": "Outer Solar System TNOs",
         "count": 91
-      },
-      {
-        "domain": "dwarf_galaxy",
-        "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 85
       },
       {
         "domain": "gamma_counterpart",
