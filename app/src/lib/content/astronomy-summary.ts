@@ -15,7 +15,8 @@ export interface PipelineStats {
   minorPlanetsFiled: number;
   minorPlanetsQueued: number;
   multidomainVerified: number;
-  peakRatePerHr: number;
+  rolling6hRatePerHr: number;
+  rolling24hRatePerHr: number;
   multidomainBreakdown: DomainTally[];
 }
 
@@ -69,17 +70,18 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 50643,
+    "totalVerified": 53208,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 50404,
-    "peakRatePerHr": 600.5,
+    "multidomainVerified": 52969,
+    "rolling6hRatePerHr": 1991.7,
+    "rolling24hRatePerHr": 2204.1,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 24677
+        "count": 26499
       },
       {
         "domain": "lsb_galaxy",
@@ -89,37 +91,37 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 2818
-      },
-      {
-        "domain": "optical_transient",
-        "label": "Optical Transients & Supernovae",
-        "count": 2244
+        "count": 2997
       },
       {
         "domain": "exoplanet_transit",
         "label": "Kepler & TESS Exoplanet Transits",
-        "count": 2183
+        "count": 2471
       },
       {
-        "domain": "compact_remnant",
-        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 1748
+        "domain": "optical_transient",
+        "label": "Optical Transients & Supernovae",
+        "count": 2248
       },
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband & Sync Signals",
-        "count": 1646
+        "count": 1797
       },
       {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 1542
+        "domain": "compact_remnant",
+        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
+        "count": 1749
       },
       {
         "domain": "radio_universe",
         "label": "VLASS 3 GHz, ASKAP & High-z Radio",
-        "count": 1539
+        "count": 1645
+      },
+      {
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 1556
       },
       {
         "domain": "strong_lens",
