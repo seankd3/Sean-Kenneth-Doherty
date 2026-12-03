@@ -69,27 +69,27 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 10261,
+    "totalVerified": 10669,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 10022,
+    "multidomainVerified": 10430,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 2027
+        "count": 2258
+      },
+      {
+        "domain": "changing_look_agn",
+        "label": "Changing-Look AGN & Blazars",
+        "count": 1451
       },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
         "count": 1401
-      },
-      {
-        "domain": "changing_look_agn",
-        "label": "Changing-Look AGN & Blazars",
-        "count": 1303
       },
       {
         "domain": "compact_remnant",
@@ -107,14 +107,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 932
       },
       {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 463
+      },
+      {
         "domain": "xray_ulx",
         "label": "X-Ray ULXs & Compact Accretors",
         "count": 456
-      },
-      {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 453
       },
       {
         "domain": "technosignature",
@@ -127,14 +127,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 356
       },
       {
+        "domain": "dwarf_galaxy",
+        "label": "Extreme Dwarf & Green Pea Galaxies",
+        "count": 200
+      },
+      {
         "domain": "jwst_frontier",
         "label": "JWST High-z & Little Red Dots",
         "count": 196
-      },
-      {
-        "domain": "dwarf_galaxy",
-        "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 181
       },
       {
         "domain": "exoplanet_transit",
