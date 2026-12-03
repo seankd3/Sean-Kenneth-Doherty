@@ -69,27 +69,27 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 19314,
+    "totalVerified": 19728,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 19075,
+    "multidomainVerified": 19489,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 7365
+        "count": 7510
       },
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 4200
+        "count": 4437
       },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 1401
+        "count": 1402
       },
       {
         "domain": "compact_remnant",
@@ -99,7 +99,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 973
+        "count": 978
       },
       {
         "domain": "radio_universe",
@@ -114,7 +114,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 609
+        "count": 617
       },
       {
         "domain": "xray_ulx",
@@ -124,7 +124,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 438
+        "count": 445
       },
       {
         "domain": "hypervelocity_star",
@@ -134,12 +134,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "jwst_frontier",
         "label": "JWST High-z & Little Red Dots",
-        "count": 208
+        "count": 210
       },
       {
         "domain": "exoplanet_transit",
         "label": "TESS Exoplanet Transits",
-        "count": 107
+        "count": 116
       },
       {
         "domain": "outer_solar_system",
