@@ -114,7 +114,7 @@ const OUT_SUMMARY_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-
  */
 function readAggregatePipelineStats(fallbackFiledCount) {
   const pyScript = `
-import json, sys, time
+import fcntl, json, sys, time
 from collections import Counter
 
 repo = sys.argv[1]
@@ -138,7 +138,17 @@ LABELS = {
     "radio_universe": "Giant & High-z Radio Galaxies",
 }
 
-s = state.build(time.time())
+lock_path = state.MD_CATALOG.parent / ".catalog_merge.lock"
+lock_fh = None
+try:
+    if lock_path.parent.exists():
+        lock_fh = open(lock_path, "a+")
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_SH)
+    s = state.build(time.time())
+finally:
+    if lock_fh is not None:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+        lock_fh.close()
 kpis = s.get("kpis", {})
 disc = kpis.get("discoveries", {})
 vel = kpis.get("velocity", {}).get("peak") or {}
