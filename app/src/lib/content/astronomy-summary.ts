@@ -69,22 +69,22 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 16161,
+    "totalVerified": 16557,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 15922,
+    "multidomainVerified": 16318,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 5701
+        "count": 5920
       },
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 3014
+        "count": 3131
       },
       {
         "domain": "optical_transient",
@@ -109,12 +109,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 643
+        "count": 680
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 484
+        "count": 505
       },
       {
         "domain": "xray_ulx",
@@ -124,7 +124,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 426
+        "count": 428
       },
       {
         "domain": "hypervelocity_star",
