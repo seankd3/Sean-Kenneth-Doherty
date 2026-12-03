@@ -69,17 +69,17 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 28637,
+    "totalVerified": 30974,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 28398,
+    "multidomainVerified": 30735,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 11992
+        "count": 13369
       },
       {
         "domain": "lsb_galaxy",
@@ -89,27 +89,27 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 1404
-      },
-      {
-        "domain": "compact_remnant",
-        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 1165
+        "count": 1803
       },
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 989
+        "count": 1324
+      },
+      {
+        "domain": "compact_remnant",
+        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
+        "count": 1201
+      },
+      {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 1042
       },
       {
         "domain": "radio_universe",
         "label": "Giant & High-z Radio Galaxies",
         "count": 932
-      },
-      {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 910
       },
       {
         "domain": "dwarf_galaxy",
@@ -119,12 +119,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "jwst_frontier",
         "label": "JWST High-z & Little Red Dots",
-        "count": 516
+        "count": 522
       },
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 487
+        "count": 505
       },
       {
         "domain": "xray_ulx",
@@ -134,12 +134,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 369
+        "count": 370
       },
       {
         "domain": "exoplanet_transit",
         "label": "TESS Exoplanet Transits",
-        "count": 141
+        "count": 174
       },
       {
         "domain": "outer_solar_system",
