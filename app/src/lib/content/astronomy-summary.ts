@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 2481,
+    "totalVerified": 2477,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 2242,
+    "multidomainVerified": 2238,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -104,7 +104,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 147
+        "count": 143
       },
       {
         "domain": "exoplanet_transit",
