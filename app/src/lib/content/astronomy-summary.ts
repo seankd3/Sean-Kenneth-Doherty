@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 7137,
+    "totalVerified": 7583,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 6898,
+    "multidomainVerified": 7344,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -94,7 +94,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "radio_universe",
         "label": "Giant & High-z Radio Galaxies",
-        "count": 927
+        "count": 932
       },
       {
         "domain": "changing_look_agn",
@@ -104,7 +104,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "xray_ulx",
         "label": "X-Ray ULXs & Compact Accretors",
-        "count": 448
+        "count": 456
+      },
+      {
+        "domain": "lsb_galaxy",
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "count": 416
       },
       {
         "domain": "technosignature",
@@ -114,7 +119,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 270
+        "count": 356
       },
       {
         "domain": "jwst_frontier",
@@ -122,9 +127,9 @@ export const astronomySummary: AstronomySummary = {
         "count": 196
       },
       {
-        "domain": "lsb_galaxy",
-        "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 148
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 139
       },
       {
         "domain": "exoplanet_transit",
@@ -137,19 +142,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 91
       },
       {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 83
+        "domain": "dwarf_galaxy",
+        "label": "Extreme Dwarf & Green Pea Galaxies",
+        "count": 29
       },
       {
         "domain": "gamma_counterpart",
         "label": "Fermi Gamma-Ray Counterparts",
         "count": 14
-      },
-      {
-        "domain": "dwarf_galaxy",
-        "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 6
       }
     ]
   },
