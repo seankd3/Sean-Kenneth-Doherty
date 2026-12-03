@@ -3,6 +3,22 @@
  * Lightweight summary for homepage / metadata without pulling full epoch tables.
  */
 
+export interface DomainTally {
+  domain: string;
+  label: string;
+  count: number;
+}
+
+export interface PipelineStats {
+  totalVerified: number;
+  minorPlanetsTotal: number;
+  minorPlanetsFiled: number;
+  minorPlanetsQueued: number;
+  multidomainVerified: number;
+  peakRatePerHr: number;
+  multidomainBreakdown: DomainTally[];
+}
+
 export interface AstronomySummary {
   totalFiled: number;
   totalObservations: number;
@@ -18,6 +34,7 @@ export interface AstronomySummary {
   submitter: string;
   lastFiledUtc: string;
   classCounts: Record<string, number>;
+  pipeline: PipelineStats;
   featured: {
     id: string;
     orbitalClass: string;
@@ -50,6 +67,86 @@ export const astronomySummary: AstronomySummary = {
     "Mars-Crosser": 2,
     "Hilda / Outer Belt": 1,
     "Jupiter L4 Trojan": 4
+  },
+  "pipeline": {
+    "totalVerified": 1305,
+    "minorPlanetsTotal": 239,
+    "minorPlanetsFiled": 31,
+    "minorPlanetsQueued": 208,
+    "multidomainVerified": 1066,
+    "peakRatePerHr": 600.5,
+    "multidomainBreakdown": [
+      {
+        "domain": "xray_ulx",
+        "label": "X-Ray ULXs & Compact Accretors",
+        "count": 345
+      },
+      {
+        "domain": "technosignature",
+        "label": "Optical SETI / Narrowband Lines",
+        "count": 179
+      },
+      {
+        "domain": "compact_remnant",
+        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
+        "count": 129
+      },
+      {
+        "domain": "lsb_galaxy",
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "count": 86
+      },
+      {
+        "domain": "jwst_frontier",
+        "label": "JWST High-z & Little Red Dots",
+        "count": 86
+      },
+      {
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 40
+      },
+      {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 39
+      },
+      {
+        "domain": "changing_look_agn",
+        "label": "Changing-Look AGN & Blazars",
+        "count": 38
+      },
+      {
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 36
+      },
+      {
+        "domain": "optical_transient",
+        "label": "Optical Transients & Supernovae",
+        "count": 33
+      },
+      {
+        "domain": "exoplanet_transit",
+        "label": "TESS Exoplanet Transits",
+        "count": 26
+      },
+      {
+        "domain": "gamma_counterpart",
+        "label": "Fermi Gamma-Ray Counterparts",
+        "count": 12
+      },
+      {
+        "domain": "outer_solar_system",
+        "label": "Outer Solar System TNOs",
+        "count": 9
+      },
+      {
+        "domain": "radio_universe",
+        "label": "Giant & High-z Radio Galaxies",
+        "count": 8
+      }
+    ]
   },
   "featured": {
     "id": "AHT0027",

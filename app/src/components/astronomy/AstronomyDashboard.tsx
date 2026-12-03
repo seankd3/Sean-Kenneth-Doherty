@@ -540,6 +540,83 @@ export default function AstronomyDashboard() {
             </Link>
           </p>
         </section>
+
+        {/* Active Research Pipeline — Strictly Aggregate Counts Only */}
+        {astronomySummary.pipeline.totalVerified > astronomySummary.totalFiled && (
+          <section aria-labelledby="pipeline-heading" className="pt-16 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <h2
+                id="pipeline-heading"
+                className="font-wedding-display text-3xl sm:text-4xl text-white"
+              >
+                Active Research Pipeline
+              </h2>
+              <span className="font-aerospace-display text-xs text-[#737373]">
+                Aggregate verified totals · unfiled targets kept private
+              </span>
+            </div>
+
+            <dl className="border-y border-[#222] py-5 grid grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6 font-aerospace-display tabular-nums">
+              <div>
+                <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
+                  Total Verified
+                </dt>
+                <dd className="text-2xl text-[#c9a962] mt-0.5">
+                  {astronomySummary.pipeline.totalVerified.toLocaleString()}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
+                  Minor Planets Queued
+                </dt>
+                <dd className="text-2xl text-white mt-0.5">
+                  {astronomySummary.pipeline.minorPlanetsQueued.toLocaleString()}
+                  <span className="text-xs text-[#737373] ml-1.5">
+                    +{astronomySummary.totalFiled} filed
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
+                  Multi-Domain Verified
+                </dt>
+                <dd className="text-2xl text-white mt-0.5">
+                  {astronomySummary.pipeline.multidomainVerified.toLocaleString()}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
+                  Peak Discovery Rate
+                </dt>
+                <dd className="text-2xl text-white mt-0.5">
+                  {Math.round(astronomySummary.pipeline.peakRatePerHr)}/hr
+                </dd>
+              </div>
+            </dl>
+
+            {astronomySummary.pipeline.multidomainBreakdown.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 font-aerospace-display text-xs tabular-nums">
+                {astronomySummary.pipeline.multidomainBreakdown.map((item) => (
+                  <div
+                    key={item.domain}
+                    className="py-2.5 border-b border-[#181818] flex items-center justify-between gap-3"
+                  >
+                    <span className="text-[#a3a3a3] truncate">{item.label}</span>
+                    <span className="text-white font-bold shrink-0">
+                      {item.count.toLocaleString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <p className="text-xs text-[#737373] leading-relaxed max-w-4xl">
+              Individual coordinates, detection stamps, and designations are published to the
+              official catalog above only after formal submission and acceptance by their
+              respective astronomical registries (IAU MPC, AAVSO VSX, IAU TNS, ExoFOP).
+            </p>
+          </section>
+        )}
       </div>
     </div>
   );

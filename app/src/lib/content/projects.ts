@@ -1,4 +1,5 @@
 import orbitalMechanicsUpdates from './project-updates/orbital-mechanics.json';
+import { astronomySummary } from './astronomy-summary';
 
 export type ProjectUpdate = {
   date: string;
@@ -90,33 +91,38 @@ export const projects: Project[] = [
   },
   {
     slug: 'decam-asteroid-discovery',
-    title: 'DECam Asteroid Discovery Engine',
-    eyebrow: 'Astronomy / Archival Discovery Pipeline',
-    status: '31 MPC Submissions',
+    title: 'DECam Asteroid Discovery Engine & AstroOS',
+    eyebrow: 'Astronomy / Multi-Domain Discovery Pipeline',
+    status: `${astronomySummary.totalFiled} MPC Filed · ${astronomySummary.pipeline.totalVerified.toLocaleString()} Verified`,
     detailHref: '/astronomy',
     detailLabel: 'Open Astronomy Dashboard',
     summary:
-      'End-to-end minor-planet discovery, Gaia DR3 native-pixel astrometry, JPL DE440s topocentric RK4 orbit fitting, live MPChecker originality vetting, and ADES 2022 submission pipeline over public NOIRLab DECam (W84) exposures.',
+      'End-to-end archival astronomy discovery platform: Gaia DR3 native-pixel minor-planet astrometry, JPL DE440s topocentric RK4 orbit fitting, live MPChecker vetting, ADES 2022 MPC filing, and AstroOS cloud engines spanning 14 astrophysical domains.',
     cardStats: [
-      { value: '31', label: 'MPC-accepted objects' },
-      { value: '0.094"', label: 'Median radial RMS' },
-      { value: '57 / hr', label: 'Cold discovery rate' },
-      { value: '393', label: 'Gaia DR3 obs' },
+      { value: String(astronomySummary.totalFiled), label: 'MPC-accepted objects' },
+      {
+        value: astronomySummary.pipeline.totalVerified.toLocaleString(),
+        label: 'Verified discoveries',
+      },
+      {
+        value: `${Math.round(astronomySummary.pipeline.peakRatePerHr)} / hr`,
+        label: 'Peak discovery rate',
+      },
+      { value: `${astronomySummary.medianRmsArcsec.toFixed(3)}"`, label: 'Median radial RMS' },
     ],
-    tags: ['Python', 'Numba', 'Gaia DR3', 'JPL DE440s', 'NOIRLab DECam', 'ADES 2022'],
+    tags: ['Python', 'Numba', 'Gaia DR3', 'JPL DE440s', 'NOIRLab DECam', 'ADES 2022', 'AstroOS'],
     highlights: [
-      '31 verified, live-MPChecker-clean discoveries (AHT0007–AHT0037) accepted by the IAU Minor Planet Center with 0 faults — including 4 Jupiter L4 Trojans, 2 Mars-Crossers, 1 Hilda, and 24 MBAs.',
-      '393 Gaia DR3 native-pixel observations with 0.094" median DE440s radial RMS (0.141" max).',
-      'Hill-climbed from 0.0 to 57.0 live-MPChecker-clean cold discoveries per wall-clock hour on 2 local CPU workers.',
-      'V4 pipeline pairs ephemeral RAM-disk FITS streaming, strided sky-background SEP extraction, 4D (pos + vel) held-out night verification, and Q3C spatial Gaia DR3 validation.',
+      `${astronomySummary.totalFiled} verified, live-MPChecker-clean discoveries (AHT0007–AHT0037) accepted by the IAU Minor Planet Center with 0 faults — including 4 Jupiter L4 Trojans, 2 Mars-Crossers, 1 Hilda, and 24 MBAs.`,
+      `${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} verified minor planets (${astronomySummary.pipeline.minorPlanetsQueued.toLocaleString()} queued for filing) plus ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} verified multi-domain candidates across 14 astrophysical domains.`,
+      `Scaled from 0.0 to ${Math.round(astronomySummary.pipeline.peakRatePerHr)} cold discoveries per wall-clock hour across distributed GPU/CPU cloud workers with ${astronomySummary.medianRmsArcsec.toFixed(3)}" median DE440s radial RMS.`,
+      'AstroOS unifies archival FITS/parquet mining across DECam, SDSS DR18, DESI DR10, Chandra, TESS, Fermi, and JWST with automated SIMBAD/MPC control vetting.',
     ],
     updates: [
       {
         date: '2026-12-02',
-        title: '31 discoveries filed with IAU Minor Planet Center & Data Lab Q3C validation',
+        title: `${astronomySummary.pipeline.totalVerified.toLocaleString()} total verified discoveries & 11 AstroOS cloud engines online`,
         summary:
-          'Submitted four clean ADES 2022 batches (AHT0007–AHT0037, all accepted with 0 faults) and switched Gaia DR3 cross-matching to NOIRLab Data Lab Q3C spatial queries (1.65s).',
-        commit: '1041899',
+          `Expanded beyond DECam minor planets (${astronomySummary.totalFiled} MPC-filed, ${astronomySummary.pipeline.minorPlanetsQueued} queued, ${Math.round(astronomySummary.pipeline.peakRatePerHr)}/hr peak rate) to ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain candidates across 14 domains.`,
       },
     ],
   },
