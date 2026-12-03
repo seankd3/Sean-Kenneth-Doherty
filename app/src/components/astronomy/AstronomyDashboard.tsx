@@ -164,7 +164,7 @@ export default function AstronomyDashboard() {
                 {astronomySummary.pipeline.multidomainBreakdown.length}-Domain Discovery Portfolio
               </h2>
               <span className="font-aerospace-display text-xs text-[#737373]">
-                Aggregate verified totals · peak {Math.round(astronomySummary.pipeline.peakRatePerHr)}/hr · unfiled targets kept private
+                {Math.round(astronomySummary.pipeline.rolling6hRatePerHr).toLocaleString()}/hr (6h avg) · {Math.round(astronomySummary.pipeline.rolling24hRatePerHr).toLocaleString()}/hr (24h avg) · unfiled targets kept private
               </span>
             </div>
 

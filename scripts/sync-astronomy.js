@@ -114,8 +114,9 @@ const OUT_SUMMARY_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-
  */
 function readAggregatePipelineStats(fallbackFiledCount) {
   const pyScript = `
-import csv, fcntl, json, sys
+import csv, fcntl, json, sys, time
 from collections import Counter
+from datetime import datetime, timezone
 
 repo = sys.argv[1]
 sys.path.insert(0, repo)
@@ -139,10 +140,23 @@ LABELS = {
     "dwarf_galaxy": "Extreme Dwarf & Green Pea Galaxies",
 }
 
+def parse_ts(raw):
+    s = (raw or "").strip()
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except ValueError:
+        return None
+
 lock_path = state.MD_CATALOG.parent / ".catalog_merge.lock"
 lock_fh = None
 counts = Counter()
 md_total = 0
+timestamps = []
 try:
     if lock_path.parent.exists():
         lock_fh = open(lock_path, "a+")
@@ -153,18 +167,23 @@ try:
                 dom = (row.get("domain") or "other").strip() or "other"
                 counts[dom] += 1
                 md_total += 1
+                ts = parse_ts(row.get("timestamp"))
+                if ts is not None:
+                    timestamps.append(ts)
 finally:
     if lock_fh is not None:
         fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
         lock_fh.close()
 
+now = time.time()
+c6 = sum(1 for t in timestamps if t >= now - 6 * 3600)
+c24 = sum(1 for t in timestamps if t >= now - 24 * 3600)
+rolling_6h = round(c6 / 6.0, 1)
+rolling_24h = round(c24 / 24.0, 1)
+
 folders = state.filed_folders()
 objs = state.objects(folders)
 status_counts = Counter(o["status"] for o in objs)
-status_of = {(o["run"], o["chain"]): o["status"] for o in objs}
-run_rows = state.runs(status_of)
-rated = [r["rate"] for r in run_rows if r.get("rate") is not None]
-peak_rate = max(rated) if rated else 0.0
 
 breakdown = [
     {"domain": dom, "label": LABELS.get(dom, dom.replace("_", " ").title()), "count": cnt}
@@ -182,7 +201,8 @@ print(json.dumps({
     "minorPlanetsFiled": filed,
     "minorPlanetsQueued": ready,
     "multidomainVerified": md_total,
-    "peakRatePerHr": round(float(peak_rate), 1),
+    "rolling6hRatePerHr": rolling_6h,
+    "rolling24hRatePerHr": rolling_24h,
     "multidomainBreakdown": breakdown,
 }))
 `;
@@ -206,7 +226,8 @@ print(json.dumps({
         minorPlanetsFiled: fallbackFiledCount,
         minorPlanetsQueued: 0,
         multidomainVerified: 0,
-        peakRatePerHr: 0,
+        rolling6hRatePerHr: 0,
+        rolling24hRatePerHr: 0,
         multidomainBreakdown: [],
       };
     }
@@ -636,7 +657,8 @@ export interface PipelineStats {
   minorPlanetsFiled: number;
   minorPlanetsQueued: number;
   multidomainVerified: number;
-  peakRatePerHr: number;
+  rolling6hRatePerHr: number;
+  rolling24hRatePerHr: number;
   multidomainBreakdown: DomainTally[];
 }
 
