@@ -4,11 +4,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import { footerNavGroups, siteConfig, contactCta } from '@/lib/content';
-import { isAerospaceRoute } from '@/lib/site-paths';
+import { isAerospaceRoute, showsMobileInquireStrip } from '@/lib/site-paths';
 
 const Footer = () => {
   const pathname = usePathname();
   const isAerospace = isAerospaceRoute(pathname);
+  const hasMobileStickyBar = showsMobileInquireStrip(pathname);
 
   const bgClass = isAerospace
     ? 'bg-[#d4d0c8] border-[#1a1a1a]'
@@ -29,7 +30,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className={`${bgClass} border-t`}>
+    <footer className={`${bgClass} border-t ${hasMobileStickyBar ? 'pb-20 lg:pb-0' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand */}

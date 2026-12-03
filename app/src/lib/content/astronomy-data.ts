@@ -4,6 +4,8 @@
  * Strictly includes officially filed, accepted, zero-fault discoveries only.
  */
 
+export { astronomySummary, type AstronomySummary } from './astronomy-summary';
+
 export type OrbitalClass =
   | 'Main-Belt Asteroid'
   | 'Jupiter L4 Trojan'
@@ -88,45 +90,6 @@ export interface MpcBatchReceipt {
   faultCount: number;
   sha256: string;
 }
-
-export interface AstronomySummary {
-  totalFiled: number;
-  totalObservations: number;
-  totalBatches: number;
-  totalFaults: number;
-  wamoConfirmedObjects: number;
-  medianRmsArcsec: number;
-  minRmsArcsec: number;
-  maxRmsArcsec: number;
-  observatoryCode: string;
-  observatoryName: string;
-  telescope: string;
-  submitter: string;
-  lastFiledUtc: string;
-  classCounts: Record<string, number>;
-}
-
-export const astronomySummary: AstronomySummary = {
-  "totalFiled": 31,
-  "totalObservations": 393,
-  "totalBatches": 4,
-  "totalFaults": 0,
-  "wamoConfirmedObjects": 31,
-  "medianRmsArcsec": 0.0943,
-  "minRmsArcsec": 0.0579,
-  "maxRmsArcsec": 0.1405,
-  "observatoryCode": "W84",
-  "observatoryName": "Cerro Tololo-DECam",
-  "telescope": "Victor M. Blanco 4-meter Telescope",
-  "submitter": "Sean Kenneth Doherty",
-  "lastFiledUtc": "2026-12-02T06:29:14.169267+00:00",
-  "classCounts": {
-    "Main-Belt Asteroid": 24,
-    "Mars-Crosser": 2,
-    "Hilda / Outer Belt": 1,
-    "Jupiter L4 Trojan": 4
-  }
-};
 
 export const mpcBatches: MpcBatchReceipt[] = [
   {

@@ -8,6 +8,7 @@
     "start": "node ../scripts/preview-static-export.mjs out",
     "lint": "next lint",
     "build-gallery": "node ../scripts/build-gallery.js",
+    "build-thumbs": "node ../scripts/build-gallery.js --thumbs-only",
     "sync-projects": "node ../scripts/sync-orbital-project.js",
     "sync-astronomy": "node ../scripts/sync-astronomy.js"
   },

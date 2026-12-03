@@ -14,7 +14,7 @@ export default function TexasWeddingPhotographerPage() {
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 to-transparent" />
-        <div className="relative z-10 max-w-4xl mx-auto px-4 pb-16 pt-40 w-full">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
           <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
             <MapPin size={14} /> Texas · Wedding photography
           </p>

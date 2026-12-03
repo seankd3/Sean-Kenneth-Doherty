@@ -89,7 +89,7 @@ const Navigation = () => {
 
             {/* Desktop — short primary + CTA */}
             <nav
-              className="hidden lg:flex items-center gap-7 xl:gap-9"
+              className="hidden lg:flex items-center gap-5 xl:gap-7"
               aria-label="Main navigation"
             >
               {primaryNavigationLinks.map((link) => {

@@ -37,3 +37,15 @@ export function isAstronomyRoute(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
   return pathname === '/astronomy' || pathname.startsWith('/astronomy/');
 }
+
+/** Single source of truth for whether the mobile sticky InquireStrip renders. */
+export function showsMobileInquireStrip(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return !(
+    pathname.startsWith('/contact') ||
+    pathname.startsWith('/pricing') ||
+    pathname.startsWith('/weddings') ||
+    isProjectRoute(pathname) ||
+    isAstronomyRoute(pathname)
+  );
+}

@@ -74,7 +74,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
-      <section className="px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-24 lg:pt-32">
+      <section className="px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-14">
         <div className="mx-auto max-w-5xl">
           <Link
             href="/projects"

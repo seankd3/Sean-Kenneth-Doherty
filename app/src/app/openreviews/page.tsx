@@ -290,7 +290,7 @@ export default function OpenReviewsPage() {
       <FloatingParticles />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 px-6">
+      <section className="relative pt-10 pb-14 md:pt-14 md:pb-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left column - Text content */}

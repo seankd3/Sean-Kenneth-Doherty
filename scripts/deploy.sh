@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Build + deploy seankennethdoherty.com to Cloudflare Pages.
-# Run from repo root or app/:  bash scripts/deploy.sh   OR   bash deploy.sh
+# Build + smoke-check + deploy seankennethdoherty.com to Cloudflare Pages production.
+# Run from repo root or app/:  bash scripts/deploy.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-# Support both repo-root/scripts and app/ placement
 if [[ -d "$ROOT/app" ]]; then
   APP="$ROOT/app"
 elif [[ -f "$ROOT/package.json" ]]; then
@@ -18,9 +17,14 @@ if [[ -z "${APP:-}" || ! -f "$APP/package.json" ]]; then
   exit 1
 fi
 
+PROJECT_NAME="seankennethdoherty"
+# Cloudflare Pages treats uploads labelled with its production branch ("master") as live.
+CF_BRANCH="master"
+MAX_PAGES_FILE_BYTES=$((25 * 1024 * 1024))
+
 cd "$APP"
-echo "==> Building static export…"
-npm run build
+echo "==> Building static export (root basePath)…"
+NEXT_PUBLIC_SITE_BASE_PATH="" npm run build
 
 if [[ ! -d out ]]; then
   echo "Build did not produce app/out" >&2
@@ -39,13 +43,24 @@ if ! grep -q 'aspect-\[3/2\]' out/aerospace/index.html 2>/dev/null; then
   exit 1
 fi
 
-# Smoke: pricing route exists
-if [[ ! -f out/pricing/index.html ]]; then
-  echo "SMOKE FAIL: /pricing not exported" >&2
-  exit 1
-fi
+# Smoke: key routes exported
+for route in pricing astronomy astronomy/AHT0027; do
+  if [[ ! -f "out/${route}/index.html" ]]; then
+    echo "SMOKE FAIL: /${route} not exported" >&2
+    exit 1
+  fi
+done
 
-echo "==> Deploying to Cloudflare Pages (seankennethdoherty)…"
-npx wrangler pages deploy out --project-name seankennethdoherty
+DEPLOY_DIR="$(mktemp -d -t skd-pages-XXXXXXXXXX)"
+cleanup() {
+  rm -rf "$DEPLOY_DIR"
+}
+trap cleanup EXIT
+
+cp -a out/. "$DEPLOY_DIR/"
+find "$DEPLOY_DIR" -type f -size +"${MAX_PAGES_FILE_BYTES}"c -delete
+
+echo "==> Deploying to Cloudflare Pages (${PROJECT_NAME}, branch=${CF_BRANCH})…"
+npx wrangler pages deploy "$DEPLOY_DIR" --project-name "$PROJECT_NAME" --branch "$CF_BRANCH"
 
 echo "==> Done. Live: https://seankennethdoherty.com"

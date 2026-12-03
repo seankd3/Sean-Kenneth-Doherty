@@ -69,13 +69,25 @@ export default function ProgressiveGalleryGrid({
             <div className={`relative overflow-hidden ${cellBorder} transition-all duration-500`}>
               <img
                 ref={index >= 4 ? markIfComplete : undefined}
-                src={image.src}
+                src={image.thumbSrc || image.src}
+                srcSet={
+                  image.thumbSrc
+                    ? `${image.thumbSrc} 720w, ${image.src} ${image.width || 1920}w`
+                    : undefined
+                }
+                sizes={
+                  image.thumbSrc
+                    ? '(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw'
+                    : undefined
+                }
                 alt={`${title} - photo ${index + 1} of ${images.length}`}
                 width={image.width}
                 height={image.height}
                 className={`${index < 4 ? '' : 'gallery-fade'} w-full h-auto object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out`}
                 style={{ aspectRatio: image.width && image.height ? `${image.width} / ${image.height}` : undefined }}
                 loading={index < 4 ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchPriority={index < 2 ? 'high' : undefined}
                 onLoad={index >= 4 ? handleLoad : undefined}
               />
               {isAero && (
