@@ -69,17 +69,17 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 39818,
+    "totalVerified": 50643,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 39579,
+    "multidomainVerified": 50404,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
-        "label": "Changing-Look AGN & Blazars",
-        "count": 18138
+        "label": "Changing-Look, Coronal & Binary SMBH AGN",
+        "count": 24677
       },
       {
         "domain": "lsb_galaxy",
@@ -87,69 +87,69 @@ export const astronomySummary: AstronomySummary = {
         "count": 8284
       },
       {
-        "domain": "optical_transient",
-        "label": "Optical Transients & Supernovae",
-        "count": 2222
-      },
-      {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 1523
+        "count": 2818
+      },
+      {
+        "domain": "optical_transient",
+        "label": "Optical Transients & Supernovae",
+        "count": 2244
+      },
+      {
+        "domain": "exoplanet_transit",
+        "label": "Kepler & TESS Exoplanet Transits",
+        "count": 2183
+      },
+      {
+        "domain": "compact_remnant",
+        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
+        "count": 1748
+      },
+      {
+        "domain": "technosignature",
+        "label": "Optical SETI / Narrowband & Sync Signals",
+        "count": 1646
       },
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 1456
-      },
-      {
-        "domain": "compact_remnant",
-        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 1393
+        "count": 1542
       },
       {
         "domain": "radio_universe",
-        "label": "Giant & High-z Radio Galaxies",
-        "count": 1310
-      },
-      {
-        "domain": "exoplanet_transit",
-        "label": "TESS Exoplanet Transits",
-        "count": 1150
-      },
-      {
-        "domain": "technosignature",
-        "label": "Optical SETI / Narrowband Lines",
-        "count": 1108
+        "label": "VLASS 3 GHz, ASKAP & High-z Radio",
+        "count": 1539
       },
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 1093
+        "count": 1202
       },
       {
         "domain": "jwst_frontier",
-        "label": "JWST High-z & Little Red Dots",
-        "count": 608
+        "label": "JWST Cosmic Dawn & Abell 2744 Frontier",
+        "count": 1158
       },
       {
         "domain": "xray_ulx",
-        "label": "X-Ray ULXs & Compact Accretors",
-        "count": 566
+        "label": "X-Ray ULXs & Multi-Mission Flares",
+        "count": 590
       },
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 410
+        "count": 414
       },
       {
         "domain": "outer_solar_system",
-        "label": "Outer Solar System TNOs",
+        "label": "Outer Solar System TNOs & Sednoids",
         "count": 295
       },
       {
         "domain": "gamma_counterpart",
         "label": "Fermi Gamma-Ray Counterparts",
-        "count": 23
+        "count": 64
       }
     ]
   },
