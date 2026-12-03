@@ -22,7 +22,7 @@ interface OrbitalExplorerProps {
   onSelectClass: (cls: OrbitalClass | 'ALL') => void;
 }
 
-type ViewMode = 'map' | 'ae';
+type ViewMode = 'map' | 'ae' | 'sky';
 
 const MAP_SIZE = 540;
 const MAP_CENTER = MAP_SIZE / 2;
@@ -36,6 +36,9 @@ const AE_A_MAX = 7.0;
 const AE_E_MIN = 0;
 const AE_E_MAX = 0.64;
 
+const SKY_DEC_MIN = -45;
+const SKY_DEC_MAX = 45;
+
 function mapA(a: number) {
   const usableW = AE_W - AE_PAD.left - AE_PAD.right;
   return AE_PAD.left + ((a - AE_A_MIN) / (AE_A_MAX - AE_A_MIN)) * usableW;
@@ -44,6 +47,19 @@ function mapA(a: number) {
 function mapE(e: number) {
   const usableH = AE_H - AE_PAD.top - AE_PAD.bottom;
   return AE_PAD.top + (1 - (e - AE_E_MIN) / (AE_E_MAX - AE_E_MIN)) * usableH;
+}
+
+/** Astronomical sky chart convention: RA runs 24h (360°) on left to 0h (0°) on right. */
+function mapRa(raDeg: number) {
+  const usableW = AE_W - AE_PAD.left - AE_PAD.right;
+  const clamped = ((raDeg % 360) + 360) % 360;
+  return AE_PAD.left + ((360 - clamped) / 360) * usableW;
+}
+
+function mapDec(decDeg: number) {
+  const usableH = AE_H - AE_PAD.top - AE_PAD.bottom;
+  const clamped = Math.min(Math.max(decDeg, SKY_DEC_MIN), SKY_DEC_MAX);
+  return AE_PAD.top + (1 - (clamped - SKY_DEC_MIN) / (SKY_DEC_MAX - SKY_DEC_MIN)) * usableH;
 }
 
 export default function OrbitalExplorer({
@@ -86,6 +102,21 @@ export default function OrbitalExplorer({
           `${pts.length === 0 ? 'M' : 'L'} ${mapA(a).toFixed(1)} ${mapE(e).toFixed(1)}`
         );
       }
+    }
+    return pts.join(' ');
+  }, []);
+
+  // Exact ecliptic plane curve on equatorial (RA, Dec) sky chart: tan(dec) = tan(eps) * sin(ra)
+  const eclipticPath = useMemo(() => {
+    const epsRad = (23.439 * Math.PI) / 180;
+    const tanEps = Math.tan(epsRad);
+    const pts: string[] = [];
+    for (let ra = 360; ra >= 0; ra -= 4) {
+      const raRad = (ra * Math.PI) / 180;
+      const dec = (Math.atan(tanEps * Math.sin(raRad)) * 180) / Math.PI;
+      pts.push(
+        `${pts.length === 0 ? 'M' : 'L'} ${mapRa(ra).toFixed(1)} ${mapDec(dec).toFixed(1)}`
+      );
     }
     return pts.join(' ');
   }, []);
@@ -154,6 +185,19 @@ export default function OrbitalExplorer({
             }`}
           >
             (a, e) Space
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'sky'}
+            onClick={() => setView('sky')}
+            className={`px-3 py-1 text-[11px] font-aerospace-display tracking-wider uppercase transition-colors ${
+              view === 'sky'
+                ? 'bg-[#c9a962] text-[#0a0a0a] font-bold'
+                : 'text-[#8a8a8a] hover:text-white'
+            }`}
+          >
+            Sky Map
           </button>
         </div>
       </div>
@@ -316,7 +360,7 @@ export default function OrbitalExplorer({
                 <circle cx={MAP_CENTER} cy={MAP_CENTER} r={3.5} fill="#fef3c7" />
               </svg>
             </div>
-          ) : (
+          ) : view === 'ae' ? (
             <div className="w-full max-w-[560px] mx-auto my-auto">
               <svg
                 viewBox={`0 0 ${AE_W} ${AE_H}`}
@@ -507,6 +551,184 @@ export default function OrbitalExplorer({
                 })}
               </svg>
             </div>
+          ) : (
+            <div className="w-full max-w-[560px] mx-auto my-auto">
+              <svg
+                viewBox={`0 0 ${AE_W} ${AE_H}`}
+                className="w-full h-auto select-none"
+                role="img"
+                aria-label="Equatorial sky map plotting right ascension and declination of all filed discoveries relative to the ecliptic plane"
+              >
+                {/* RA grid lines (24h -> 0h) */}
+                {[24, 20, 16, 12, 8, 4, 0].map((hr) => {
+                  const x = mapRa(hr === 24 ? 359.999 : hr * 15);
+                  return (
+                    <g key={`ra-${hr}`}>
+                      <line
+                        x1={x}
+                        y1={AE_PAD.top}
+                        x2={x}
+                        y2={AE_H - AE_PAD.bottom}
+                        stroke="#1c1c1c"
+                        strokeWidth={1}
+                      />
+                      <text
+                        x={x}
+                        y={AE_H - AE_PAD.bottom + 18}
+                        fill="#737373"
+                        fontSize="10"
+                        fontFamily="var(--font-space-mono), monospace"
+                        textAnchor="middle"
+                      >
+                        {hr}h
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Dec grid lines (-45° to +45°) */}
+                {[-30, -15, 0, 15, 30].map((dec) => (
+                  <g key={`dec-${dec}`}>
+                    <line
+                      x1={AE_PAD.left}
+                      y1={mapDec(dec)}
+                      x2={AE_W - AE_PAD.right}
+                      y2={mapDec(dec)}
+                      stroke={dec === 0 ? '#2a2a2a' : '#1c1c1c'}
+                      strokeWidth={1}
+                      strokeDasharray={dec === 0 ? '4 4' : undefined}
+                    />
+                    <text
+                      x={AE_PAD.left - 10}
+                      y={mapDec(dec) + 3}
+                      fill="#737373"
+                      fontSize="10"
+                      fontFamily="var(--font-space-mono), monospace"
+                      textAnchor="end"
+                    >
+                      {dec > 0 ? `+${dec}°` : `${dec}°`}
+                    </text>
+                  </g>
+                ))}
+
+                {/* Ecliptic Plane curve */}
+                <path
+                  d={eclipticPath}
+                  fill="none"
+                  stroke="#c9a962"
+                  strokeOpacity={0.5}
+                  strokeWidth={1.3}
+                  strokeDasharray="5 4"
+                />
+                <text
+                  x={mapRa(90)}
+                  y={mapDec(23.439) - 8}
+                  fill="#c9a962"
+                  fillOpacity={0.8}
+                  fontSize="9"
+                  fontFamily="var(--font-space-mono), monospace"
+                  textAnchor="middle"
+                >
+                  ECLIPTIC PLANE
+                </text>
+
+                {/* Celestial Equator label */}
+                <text
+                  x={AE_W - AE_PAD.right - 6}
+                  y={mapDec(0) - 5}
+                  fill="#666"
+                  fontSize="8.5"
+                  fontFamily="var(--font-space-mono), monospace"
+                  textAnchor="end"
+                >
+                  EQUATOR
+                </text>
+
+                {/* Plot border */}
+                <rect
+                  x={AE_PAD.left}
+                  y={AE_PAD.top}
+                  width={AE_W - AE_PAD.left - AE_PAD.right}
+                  height={AE_H - AE_PAD.top - AE_PAD.bottom}
+                  fill="none"
+                  stroke="#2a2a2a"
+                />
+
+                {/* Axis labels */}
+                <text
+                  x={(AE_PAD.left + AE_W - AE_PAD.right) / 2}
+                  y={AE_H - 10}
+                  fill="#8a8a8a"
+                  fontSize="10.5"
+                  fontFamily="var(--font-space-mono), monospace"
+                  textAnchor="middle"
+                >
+                  Right Ascension (J2000 · East Left)
+                </text>
+                <text
+                  x={16}
+                  y={(AE_PAD.top + AE_H - AE_PAD.bottom) / 2}
+                  fill="#8a8a8a"
+                  fontSize="10.5"
+                  fontFamily="var(--font-space-mono), monospace"
+                  textAnchor="middle"
+                  transform={`rotate(-90 16 ${(AE_PAD.top + AE_H - AE_PAD.bottom) / 2})`}
+                >
+                  Declination (°)
+                </text>
+
+                {/* Discovery sky positions */}
+                {discoveries.map((d) => {
+                  const cx = mapRa(d.raMed);
+                  const cy = mapDec(d.decMed);
+                  const isActive = activeDiscovery?.id === d.id;
+                  const style = ORBITAL_CLASS_STYLES[d.orbitalClass];
+
+                  return (
+                    <g
+                      key={d.id}
+                      className="cursor-pointer"
+                      onMouseEnter={() => setHoveredId(d.id)}
+                      onMouseLeave={() => setHoveredId(null)}
+                      onClick={() => setPinnedId(d.id)}
+                    >
+                      {isActive && (
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r={11}
+                          fill={style.color}
+                          fillOpacity={0.18}
+                          stroke={style.color}
+                          strokeWidth={1}
+                        />
+                      )}
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={isActive ? 5.5 : 3.8}
+                        fill={style.color}
+                        stroke="#0a0a0a"
+                        strokeWidth={1}
+                      />
+                      <circle cx={cx} cy={cy} r={12} fill="transparent" />
+                      {isActive && (
+                        <text
+                          x={cx + (d.raMed < 60 ? -10 : 10)}
+                          y={cy - 9}
+                          fill="#ffffff"
+                          fontSize="10"
+                          fontFamily="var(--font-space-mono), monospace"
+                          textAnchor={d.raMed < 60 ? 'end' : 'start'}
+                        >
+                          {d.id}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
           )}
 
           {/* Subtle legend / filter */}
@@ -538,7 +760,9 @@ export default function OrbitalExplorer({
             <span className="font-aerospace-display text-[10px] text-[#666]">
               {view === 'map'
                 ? 'Click any orbit · schematic orientation'
-                : 'Click any point to inspect'}
+                : view === 'ae'
+                  ? 'Click any point to inspect'
+                  : 'J2000 equatorial · all 4 DECam fields'}
             </span>
           </div>
         </div>

@@ -41,6 +41,7 @@ export default function AstronomyDashboard() {
       if (!q) return true;
       return (
         d.id.toLowerCase().includes(q) ||
+        (d.iauDesignation && d.iauDesignation.toLowerCase().includes(q)) ||
         d.orbitalClass.toLowerCase().includes(q) ||
         d.proposal.toLowerCase().includes(q) ||
         d.batchTitle.toLowerCase().includes(q) ||
