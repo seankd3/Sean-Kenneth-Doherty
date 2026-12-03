@@ -69,27 +69,57 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 1367,
+    "totalVerified": 2481,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 1128,
+    "multidomainVerified": 2242,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
+        "domain": "compact_remnant",
+        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
+        "count": 455
+      },
+      {
         "domain": "xray_ulx",
         "label": "X-Ray ULXs & Compact Accretors",
-        "count": 345
+        "count": 448
       },
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 182
+        "count": 273
       },
       {
-        "domain": "compact_remnant",
-        "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 173
+        "domain": "optical_transient",
+        "label": "Optical Transients & Supernovae",
+        "count": 212
+      },
+      {
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 160
+      },
+      {
+        "domain": "changing_look_agn",
+        "label": "Changing-Look AGN & Blazars",
+        "count": 147
+      },
+      {
+        "domain": "exoplanet_transit",
+        "label": "TESS Exoplanet Transits",
+        "count": 107
+      },
+      {
+        "domain": "radio_universe",
+        "label": "Giant & High-z Radio Galaxies",
+        "count": 107
+      },
+      {
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 92
       },
       {
         "domain": "lsb_galaxy",
@@ -107,44 +137,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 47
       },
       {
-        "domain": "changing_look_agn",
-        "label": "Changing-Look AGN & Blazars",
-        "count": 43
-      },
-      {
-        "domain": "hypervelocity_star",
-        "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 40
-      },
-      {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 38
-      },
-      {
-        "domain": "optical_transient",
-        "label": "Optical Transients & Supernovae",
-        "count": 33
-      },
-      {
-        "domain": "exoplanet_transit",
-        "label": "TESS Exoplanet Transits",
-        "count": 26
-      },
-      {
         "domain": "gamma_counterpart",
         "label": "Fermi Gamma-Ray Counterparts",
-        "count": 12
+        "count": 13
       },
       {
         "domain": "outer_solar_system",
         "label": "Outer Solar System TNOs",
         "count": 9
-      },
-      {
-        "domain": "radio_universe",
-        "label": "Giant & High-z Radio Galaxies",
-        "count": 8
       }
     ]
   },
