@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 1305,
+    "totalVerified": 1344,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 1066,
+    "multidomainVerified": 1105,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -89,7 +89,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "compact_remnant",
         "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 129
+        "count": 166
       },
       {
         "domain": "lsb_galaxy",
@@ -112,14 +112,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 39
       },
       {
-        "domain": "changing_look_agn",
-        "label": "Changing-Look AGN & Blazars",
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
         "count": 38
       },
       {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 36
+        "domain": "changing_look_agn",
+        "label": "Changing-Look AGN & Blazars",
+        "count": 38
       },
       {
         "domain": "optical_transient",
