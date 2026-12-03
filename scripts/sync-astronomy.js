@@ -136,6 +136,7 @@ LABELS = {
     "gamma_counterpart": "Fermi Gamma-Ray Counterparts",
     "outer_solar_system": "Outer Solar System TNOs",
     "radio_universe": "Giant & High-z Radio Galaxies",
+    "dwarf_galaxy": "Extreme Dwarf & Green Pea Galaxies",
 }
 
 lock_path = state.MD_CATALOG.parent / ".catalog_merge.lock"

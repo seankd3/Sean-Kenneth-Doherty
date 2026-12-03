@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 6439,
+    "totalVerified": 6774,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 6200,
+    "multidomainVerified": 6535,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -99,7 +99,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 477
+        "count": 600
       },
       {
         "domain": "xray_ulx",
@@ -109,12 +109,17 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 370
+        "count": 403
+      },
+      {
+        "domain": "jwst_frontier",
+        "label": "JWST High-z & Little Red Dots",
+        "count": 196
       },
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 124
+        "count": 173
       },
       {
         "domain": "exoplanet_transit",
@@ -127,14 +132,9 @@ export const astronomySummary: AstronomySummary = {
         "count": 86
       },
       {
-        "domain": "jwst_frontier",
-        "label": "JWST High-z & Little Red Dots",
-        "count": 86
-      },
-      {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 63
+        "count": 83
       },
       {
         "domain": "gamma_counterpart",
