@@ -69,11 +69,11 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 1344,
+    "totalVerified": 1367,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 1105,
+    "multidomainVerified": 1128,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
@@ -84,12 +84,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 179
+        "count": 182
       },
       {
         "domain": "compact_remnant",
         "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 166
+        "count": 173
       },
       {
         "domain": "lsb_galaxy",
@@ -102,23 +102,23 @@ export const astronomySummary: AstronomySummary = {
         "count": 86
       },
       {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 47
+      },
+      {
+        "domain": "changing_look_agn",
+        "label": "Changing-Look AGN & Blazars",
+        "count": 43
+      },
+      {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
         "count": 40
       },
       {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 39
-      },
-      {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 38
-      },
-      {
-        "domain": "changing_look_agn",
-        "label": "Changing-Look AGN & Blazars",
         "count": 38
       },
       {
