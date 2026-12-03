@@ -69,17 +69,27 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 2477,
+    "totalVerified": 4437,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 2238,
+    "multidomainVerified": 4198,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
       {
+        "domain": "optical_transient",
+        "label": "Optical Transients & Supernovae",
+        "count": 955
+      },
+      {
         "domain": "compact_remnant",
         "label": "Exotic Compact Remnants (WD/CV/PCEB)",
-        "count": 455
+        "count": 915
+      },
+      {
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 752
       },
       {
         "domain": "xray_ulx",
@@ -89,22 +99,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband Lines",
-        "count": 273
-      },
-      {
-        "domain": "optical_transient",
-        "label": "Optical Transients & Supernovae",
-        "count": 212
-      },
-      {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 160
+        "count": 345
       },
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look AGN & Blazars",
-        "count": 143
+        "count": 227
       },
       {
         "domain": "exoplanet_transit",
@@ -134,7 +134,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 47
+        "count": 56
       },
       {
         "domain": "gamma_counterpart",
