@@ -69,22 +69,22 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 23185,
+    "totalVerified": 25547,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 22946,
+    "multidomainVerified": 25308,
     "peakRatePerHr": 600.5,
     "multidomainBreakdown": [
+      {
+        "domain": "changing_look_agn",
+        "label": "Changing-Look AGN & Blazars",
+        "count": 9232
+      },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
         "count": 8108
-      },
-      {
-        "domain": "changing_look_agn",
-        "label": "Changing-Look AGN & Blazars",
-        "count": 6984
       },
       {
         "domain": "optical_transient",
@@ -99,7 +99,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 978
+        "count": 982
       },
       {
         "domain": "radio_universe",
@@ -107,14 +107,19 @@ export const astronomySummary: AstronomySummary = {
         "count": 932
       },
       {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 872
+      },
+      {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
         "count": 813
       },
       {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 795
+        "domain": "technosignature",
+        "label": "Optical SETI / Narrowband Lines",
+        "count": 465
       },
       {
         "domain": "xray_ulx",
@@ -122,24 +127,19 @@ export const astronomySummary: AstronomySummary = {
         "count": 456
       },
       {
-        "domain": "technosignature",
-        "label": "Optical SETI / Narrowband Lines",
-        "count": 446
-      },
-      {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 359
+        "count": 361
       },
       {
         "domain": "jwst_frontier",
         "label": "JWST High-z & Little Red Dots",
-        "count": 322
+        "count": 327
       },
       {
         "domain": "exoplanet_transit",
         "label": "TESS Exoplanet Transits",
-        "count": 116
+        "count": 123
       },
       {
         "domain": "outer_solar_system",
