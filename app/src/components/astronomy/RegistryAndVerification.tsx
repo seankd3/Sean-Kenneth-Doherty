@@ -227,6 +227,104 @@ export default function RegistryAndVerification() {
         </section>
       )}
 
+      {/* Official Open Science Data Release & RNAAS Preprints */}
+      <section aria-labelledby="release-heading" className="space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#222]">
+          <div>
+            <p className="font-aerospace-display text-[10px] uppercase tracking-[0.2em] text-[#c9a962]">
+              Open Science Archive · CC-BY-4.0 · SHA-256 Verified
+            </p>
+            <h2
+              id="release-heading"
+              className="font-wedding-display text-2xl sm:text-3xl text-white mt-1"
+            >
+              Public Data Release (v1.0.0) &amp; RNAAS Manuscripts
+            </h2>
+          </div>
+          <a
+            href="https://github.com/seankd3/astro-discoveries/releases/tag/v1.0.0"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#c9a962] text-[#c9a962] hover:bg-[#c9a962] hover:text-[#0a0a0a] font-aerospace-display text-[11px] uppercase tracking-wider transition-colors self-start sm:self-auto"
+          >
+            <span>Open GitHub Release v1.0.0</span>
+            <ArrowUpRight size={13} />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-6 bg-[#0e0e0e] border border-[#1f1f1f] p-5 space-y-3">
+            <p className="font-aerospace-display text-[10px] uppercase tracking-[0.18em] text-[#737373]">
+              Machine-Readable Catalogs &amp; Cryptographic Proofs
+            </p>
+            <div className="divide-y divide-[#1a1a1a] font-aerospace-display text-xs">
+              {[
+                {
+                  label: `AAS / CDS Machine-Readable Table (${astronomySummary.totalFiled} MPC Minor Planets)`,
+                  href: 'https://github.com/seankd3/astro-discoveries/blob/main/tables/mpc_accepted_minor_planets.mrt',
+                },
+                {
+                  label: `All ${astronomySummary.totalFiled} Official ADES 2022 XMLs + MPC Receipts`,
+                  href: 'https://github.com/seankd3/astro-discoveries/tree/main/mpc',
+                },
+                {
+                  label: 'Live-Vetted Gold Samples (AAVSO VSX · ExoFOP-TESS · X-Ray Swings)',
+                  href: 'https://github.com/seankd3/astro-discoveries/tree/main/gold_samples',
+                },
+                {
+                  label: 'CITATION.cff & SHA256SUMS.txt Manifest',
+                  href: 'https://github.com/seankd3/astro-discoveries/blob/main/SHA256SUMS.txt',
+                },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 flex items-center justify-between gap-3 text-[#d4d4d4] hover:text-[#c9a962] transition-colors"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={13} className="shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 bg-[#0e0e0e] border border-[#1f1f1f] p-5 space-y-3">
+            <p className="font-aerospace-display text-[10px] uppercase tracking-[0.18em] text-[#737373]">
+              Research Notes of the AAS (AASTeX 6.3.1 Drafts + 300-DPI Figures)
+            </p>
+            <div className="divide-y divide-[#1a1a1a] font-aerospace-display text-xs">
+              {[
+                {
+                  label: `Note 1: Archival Discovery & Gaia DR3 Astrometry of ${astronomySummary.totalFiled} Minor Planets (W84 / T14 / 568)`,
+                  href: 'https://github.com/seankd3/astro-discoveries/blob/main/manuscripts/rnaas_paper1_mpc_minor_planets.tex',
+                },
+                {
+                  label: 'Note 2: Null-Sky Audited Multi-Mission X-Ray Flux Swings (Swift × eRASS1 × 5XMM × Chandra)',
+                  href: 'https://github.com/seankd3/astro-discoveries/blob/main/manuscripts/rnaas_paper2_xray_swings.tex',
+                },
+                {
+                  label: 'Note 3: AstroOS Multi-Archive Candidate Discovery & Honesty-Audit Framework',
+                  href: 'https://github.com/seankd3/astro-discoveries/blob/main/manuscripts/rnaas_paper3_astroos_framework.tex',
+                },
+              ].map((paper) => (
+                <a
+                  key={paper.href}
+                  href={paper.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 flex items-center justify-between gap-3 text-[#d4d4d4] hover:text-[#c9a962] transition-colors"
+                >
+                  <span>{paper.label}</span>
+                  <ArrowUpRight size={13} className="shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Official IAU MPC Submission Ledger Table */}
       <section aria-labelledby="ledger-heading" className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">

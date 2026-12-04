@@ -27,9 +27,18 @@ export default function AstronomyDashboard() {
   const reduceMotion = useReducedMotion();
   const [selectedDomain, setSelectedDomain] = useState<string | 'ALL'>('ALL');
   const [selectedClass, setSelectedClass] = useState<OrbitalClass | 'ALL'>('ALL');
+  const [selectedObs, setSelectedObs] = useState<string | 'ALL'>('ALL');
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('id');
   const [catalogView, setCatalogView] = useState<CatalogView>('blink');
+
+  const observatoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const d of filedDiscoveries) {
+      counts[d.observatoryCode] = (counts[d.observatoryCode] || 0) + 1;
+    }
+    return counts;
+  }, []);
 
   useEffect(() => {
     if (reduceMotion) setCatalogView('sheet');
@@ -47,11 +56,13 @@ export default function AstronomyDashboard() {
     const q = query.trim().toLowerCase();
     const list = filedDiscoveries.filter((d) => {
       if (selectedClass !== 'ALL' && d.orbitalClass !== selectedClass) return false;
+      if (selectedObs !== 'ALL' && d.observatoryCode !== selectedObs) return false;
       if (!q) return true;
       return (
         d.id.toLowerCase().includes(q) ||
         (d.iauDesignation && d.iauDesignation.toLowerCase().includes(q)) ||
         d.orbitalClass.toLowerCase().includes(q) ||
+        d.observatoryCode.toLowerCase().includes(q) ||
         d.proposal.toLowerCase().includes(q) ||
         d.batchTitle.toLowerCase().includes(q) ||
         d.submissionId.toLowerCase().includes(q) ||
@@ -79,7 +90,7 @@ export default function AstronomyDashboard() {
         break;
     }
     return sorted;
-  }, [selectedClass, query, sortBy]);
+  }, [selectedClass, selectedObs, query, sortBy]);
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white pb-24">
@@ -90,28 +101,35 @@ export default function AstronomyDashboard() {
             Astronomical Discoveries
           </h1>
           <p className="mt-3 text-base sm:text-lg text-[#a3a3a3] max-w-3xl leading-relaxed">
-            {astronomySummary.pipeline.totalVerified.toLocaleString()} original discoveries
-            verified across {astronomyAtlas.domains.length} astrophysical domains and{' '}
-            {astronomyAtlas.uniqueSubtypes.toLocaleString()} classified subtypes — spanning
-            radio, infrared, optical, X-ray, and gamma-ray archives across{' '}
-            {astronomyAtlas.surveyCount} observatories, including {astronomySummary.totalFiled}{' '}
-            DECam ({astronomySummary.observatoryCode}) minor planets accepted by the IAU Minor
-            Planet Center with 0 faults.
+            <strong className="text-white font-normal">
+              {astronomySummary.totalFiled} officially IAU Minor Planet Center–accepted minor
+              planets
+            </strong>{' '}
+            ({astronomySummary.totalObservations.toLocaleString()} Gaia DR3 native-pixel
+            observations across Cerro Tololo DECam <code className="text-[#c9a962]">W84</code> and
+            Maunakea CFHT <code className="text-[#c9a962]">T14</code>/<code className="text-[#c9a962]">568</code>,
+            0 faults, 100% live WAMO-confirmed) alongside{' '}
+            {astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted archival
+            candidates across {astronomyAtlas.domains.length} astrophysical domains and{' '}
+            {astronomyAtlas.surveyCount} public observatories.
           </p>
 
           {/* Compact hairline-ruled summary bar */}
           <dl className="mt-7 pt-5 border-t border-[#222] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-6 font-aerospace-display tabular-nums">
             <div>
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                Verified Discoveries
+                MPC Accepted
               </dt>
               <dd className="text-xl sm:text-2xl text-[#c9a962] mt-0.5">
-                {astronomySummary.pipeline.totalVerified.toLocaleString()}
+                {astronomySummary.totalFiled}
+                <span className="text-xs text-[#737373] ml-1.5">
+                  0 faults · {astronomySummary.totalBatches} batches
+                </span>
               </dd>
             </div>
             <div>
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                Multi-Domain
+                Vetted Candidates
               </dt>
               <dd className="text-xl sm:text-2xl text-white mt-0.5">
                 {astronomySummary.pipeline.multidomainVerified.toLocaleString()}
@@ -133,12 +151,12 @@ export default function AstronomyDashboard() {
             </div>
             <div>
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                MPC Filed
+                MPC Observations
               </dt>
               <dd className="text-xl sm:text-2xl text-white mt-0.5">
-                {astronomySummary.totalFiled}
+                {astronomySummary.totalObservations.toLocaleString()}
                 <span className="text-xs text-[#737373] ml-1.5">
-                  +{astronomySummary.pipeline.minorPlanetsQueued} queued · 0 faults
+                  +{astronomySummary.pipeline.minorPlanetsQueued} queued
                 </span>
               </dd>
             </div>
@@ -149,7 +167,7 @@ export default function AstronomyDashboard() {
               <dd className="text-xl sm:text-2xl text-white mt-0.5">
                 {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime;
                 <span className="text-xs text-[#737373] ml-1.5">
-                  {astronomySummary.totalObservations} obs
+                  {astronomySummary.observatoryCode}
                 </span>
               </dd>
             </div>
@@ -176,10 +194,10 @@ export default function AstronomyDashboard() {
         {/* Solar System Minor-Planet Orbital Explorer (Officially Filed MPC Catalog) */}
         <div className="pt-4 pb-5 border-t border-[#222]">
           <p className="font-aerospace-display text-[10px] uppercase tracking-[0.2em] text-[#c9a962]">
-            Solar System · Cerro Tololo DECam ({astronomySummary.observatoryCode})
+            Solar System · Cerro Tololo DECam (W84) &amp; Maunakea CFHT (T14 / 568)
           </p>
           <h2 className="font-wedding-display text-2xl sm:text-3xl text-white mt-1">
-            Officially Filed Minor Planets ({filedDiscoveries.length} MPC-Accepted)
+            Officially Filed Minor Planets ({astronomySummary.totalFiled} MPC-Accepted · {filedDiscoveries.length} DE440s Cataloged)
           </h2>
         </div>
 
@@ -284,11 +302,48 @@ export default function AstronomyDashboard() {
               })}
             </div>
 
-            <div
-              className="inline-flex border border-[#262626] p-0.5 shrink-0"
-              role="group"
-              aria-label="Catalog display mode"
-            >
+            <div className="flex flex-wrap items-center gap-3">
+              {Object.keys(observatoryCounts).length > 1 && (
+                <div
+                  className="inline-flex border border-[#262626] p-0.5 shrink-0"
+                  role="group"
+                  aria-label="Observatory filter"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedObs('ALL')}
+                    className={`px-2 py-1 text-[10px] font-aerospace-display uppercase tracking-wider transition-colors ${
+                      selectedObs === 'ALL'
+                        ? 'bg-[#262626] text-white font-bold'
+                        : 'text-[#8a8a8a] hover:text-white'
+                    }`}
+                  >
+                    All Sites
+                  </button>
+                  {Object.entries(observatoryCounts)
+                    .sort()
+                    .map(([code, cnt]) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => setSelectedObs(selectedObs === code ? 'ALL' : code)}
+                        className={`px-2 py-1 text-[10px] font-aerospace-display uppercase tracking-wider transition-colors ${
+                          selectedObs === code
+                            ? 'bg-[#c9a962] text-[#0a0a0a] font-bold'
+                            : 'text-[#8a8a8a] hover:text-white'
+                        }`}
+                      >
+                        {code} ({cnt})
+                      </button>
+                    ))}
+                </div>
+              )}
+
+              <div
+                className="inline-flex border border-[#262626] p-0.5 shrink-0"
+                role="group"
+                aria-label="Catalog display mode"
+              >
               {(
                 [
                   { id: 'blink', label: 'Blink' },
@@ -309,6 +364,7 @@ export default function AstronomyDashboard() {
                   {mode.label}
                 </button>
               ))}
+              </div>
             </div>
           </div>
 
@@ -442,7 +498,7 @@ export default function AstronomyDashboard() {
                       </p>
 
                       <p className="font-aerospace-display text-[10px] text-[#666] tabular-nums">
-                        {d.magMed.toFixed(1)} mag · {d.nObs} obs · {d.dateStart}
+                        {d.observatoryCode} · {d.magMed.toFixed(1)} mag · {d.nObs} obs · {d.dateStart}
                       </p>
                     </div>
                   </Link>

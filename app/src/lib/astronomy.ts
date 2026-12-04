@@ -8,6 +8,7 @@ export interface OrbitalClassStyle {
 
 export const ORBITAL_CLASS_ORDER: OrbitalClass[] = [
   'Jupiter L4 Trojan',
+  'Jupiter Trojan',
   'Mars-Crosser',
   'Hilda / Outer Belt',
   'Main-Belt Asteroid',
@@ -18,6 +19,11 @@ export const ORBITAL_CLASS_STYLES: Record<OrbitalClass, OrbitalClassStyle> = {
     label: 'Jupiter L4 Trojan',
     shortLabel: 'L4 Trojan',
     color: '#38bdf8',
+  },
+  'Jupiter Trojan': {
+    label: 'Jupiter Trojan',
+    shortLabel: 'Jupiter Trojan',
+    color: '#0ea5e9',
   },
   'Mars-Crosser': {
     label: 'Mars-Crosser',
@@ -86,7 +92,7 @@ export function getSchematicOrbitAngleRad(
   raMed: number,
   indexSeed: number
 ): number {
-  if (orbitalClass === 'Jupiter L4 Trojan') {
+  if (orbitalClass === 'Jupiter L4 Trojan' || orbitalClass === 'Jupiter Trojan') {
     // Jupiter is placed at 0 deg (3 o'clock); L4 leads counter-clockwise at -60 deg in SVG coords
     const spread = ((indexSeed % 4) - 1.5) * 0.14;
     return -Math.PI / 3 + spread;
@@ -135,7 +141,7 @@ export function keplerEllipseGeometry(
 }
 
 export const MPEC_CREDIT_NOTE =
-  'All 31 discoveries are live-MPChecker-clean, accepted by the IAU Minor Planet Center with 0 faults, and confirmed in the MPC WAMO whatcode processing queue. Per IAU / MPC policy (MPEC 2010-U20), provisional designations, multi-opposition linkages, and formal discovery credit are assigned by the MPC upon orbit verification and future numbering.';
+  'Every published minor planet is live-MPChecker-clean, live-CND-clean, accepted by the IAU Minor Planet Center with 0 faults, and confirmed in the live MPC WAMO whatcode processing queue. Per IAU / MPC policy (MPEC 2010-U20), provisional designations, multi-opposition linkages, and formal discovery credit are assigned by the MPC upon orbit verification and future numbering.';
 
 /** Exact stamp cell crop boxes inside every 1512×504 DECam montage (6 cols × 2 rows). */
 export const MONTAGE_STAMP_BOXES: ReadonlyArray<{

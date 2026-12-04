@@ -372,7 +372,7 @@ export default function AllSkyExplorer({
                   onChange={(e) => setShowFiledMarkers(e.target.checked)}
                   className="accent-[#c9a962]"
                 />
-                31 MPC Filed
+                {filedDiscoveries.length} MPC Filed
               </label>
             </div>
           </div>

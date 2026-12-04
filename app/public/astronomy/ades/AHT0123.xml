@@ -1,0 +1,274 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ades version="2022">
+  <obsBlock>
+    <obsContext>
+      <observatory>
+        <mpcCode>W84</mpcCode>
+        <name>Cerro Tololo-DECam</name>
+      </observatory>
+      <submitter>
+        <name>Sean Kenneth Doherty</name>
+      </submitter>
+      <observers>
+        <name>Andrew</name>
+        <name>Jeff</name>
+        <name>David</name>
+        <name>Erik</name>
+      </observers>
+      <measurers>
+        <name>Sean Kenneth Doherty</name>
+      </measurers>
+      <telescope>
+        <name>Victor M. Blanco 4-meter Telescope</name>
+        <design>reflector</design>
+        <aperture>4.0</aperture>
+        <detector>CCD</detector>
+      </telescope>
+      <comment>
+        <line>Archival DECam InstCal images (NOIRLab 2019A-0305) measured from native CCD pixels.</line>
+        <line>Astrometry tied per-CCD to Gaia DR3 (30% held-out stars); 2D Gaussian PSF fits.</line>
+        <line>Single-object record AHT0123 (W84).</line>
+      </comment>
+    </obsContext>
+    <obsData>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-03-02T05:15:08.41Z</obsTime>
+        <ra>151.935527</ra>
+        <dec>6.100990</dec>
+        <rmsRA>0.153</rmsRA>
+        <rmsDec>0.153</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>23.79</mag>
+        <rmsMag>0.13</rmsMag>
+        <band>g</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-03-02T05:26:05.80Z</obsTime>
+        <ra>151.934077</ra>
+        <dec>6.101688</dec>
+        <rmsRA>0.031</rmsRA>
+        <rmsDec>0.032</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>24.02</mag>
+        <rmsMag>0.15</rmsMag>
+        <band>g</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-03-02T05:37:03.55Z</obsTime>
+        <ra>151.932747</ra>
+        <dec>6.102314</dec>
+        <rmsRA>0.153</rmsRA>
+        <rmsDec>0.153</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>23.67</mag>
+        <rmsMag>0.13</rmsMag>
+        <band>g</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-03-02T05:53:28.55Z</obsTime>
+        <ra>151.930492</ra>
+        <dec>6.103328</dec>
+        <rmsRA>0.153</rmsRA>
+        <rmsDec>0.153</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>24.02</mag>
+        <rmsMag>0.21</rmsMag>
+        <band>g</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-03-02T06:04:24.79Z</obsTime>
+        <ra>151.929150</ra>
+        <dec>6.103910</dec>
+        <rmsRA>0.040</rmsRA>
+        <rmsDec>0.031</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>24.04</mag>
+        <rmsMag>0.17</rmsMag>
+        <band>g</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+    </obsData>
+  </obsBlock>
+  <obsBlock>
+    <obsContext>
+      <observatory>
+        <mpcCode>W84</mpcCode>
+        <name>Cerro Tololo-DECam</name>
+      </observatory>
+      <submitter>
+        <name>Sean Kenneth Doherty</name>
+      </submitter>
+      <observers>
+        <name>Jeff Carlin</name>
+        <name>Yumi Choi</name>
+      </observers>
+      <measurers>
+        <name>Sean Kenneth Doherty</name>
+      </measurers>
+      <telescope>
+        <name>Victor M. Blanco 4-meter Telescope</name>
+        <design>reflector</design>
+        <aperture>4.0</aperture>
+        <detector>CCD</detector>
+      </telescope>
+      <comment>
+        <line>Archival DECam InstCal images (NOIRLab 2019A-0305) measured from native CCD pixels.</line>
+        <line>Astrometry tied per-CCD to Gaia DR3 (30% held-out stars); 2D Gaussian PSF fits.</line>
+        <line>Single-object record AHT0123 (W84).</line>
+      </comment>
+    </obsContext>
+    <obsData>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-02-27T06:09:30.50Z</obsTime>
+        <ra>152.482814</ra>
+        <dec>5.841425</dec>
+        <rmsRA>0.030</rmsRA>
+        <rmsDec>0.031</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>22.85</mag>
+        <rmsMag>0.14</rmsMag>
+        <band>i</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-02-27T06:20:29.08Z</obsTime>
+        <ra>152.481303</ra>
+        <dec>5.842122</dec>
+        <rmsRA>0.030</rmsRA>
+        <rmsDec>0.031</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>23.12</mag>
+        <rmsMag>0.18</rmsMag>
+        <band>i</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-02-27T06:25:57.89Z</obsTime>
+        <ra>152.480674</ra>
+        <dec>5.842360</dec>
+        <rmsRA>0.032</rmsRA>
+        <rmsDec>0.032</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>23.36</mag>
+        <rmsMag>0.20</rmsMag>
+        <band>i</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+    </obsData>
+  </obsBlock>
+  <obsBlock>
+    <obsContext>
+      <observatory>
+        <mpcCode>W84</mpcCode>
+        <name>Cerro Tololo-DECam</name>
+      </observatory>
+      <submitter>
+        <name>Sean Kenneth Doherty</name>
+      </submitter>
+      <observers>
+        <name>Sid Mau</name>
+        <name>Douglas Tucker</name>
+      </observers>
+      <measurers>
+        <name>Sean Kenneth Doherty</name>
+      </measurers>
+      <telescope>
+        <name>Victor M. Blanco 4-meter Telescope</name>
+        <design>reflector</design>
+        <aperture>4.0</aperture>
+        <detector>CCD</detector>
+      </telescope>
+      <comment>
+        <line>Archival DECam InstCal images (NOIRLab 2019A-0305) measured from native CCD pixels.</line>
+        <line>Astrometry tied per-CCD to Gaia DR3 (30% held-out stars); 2D Gaussian PSF fits.</line>
+        <line>Single-object record AHT0123 (W84).</line>
+      </comment>
+    </obsContext>
+    <obsData>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-02-26T06:13:21.98Z</obsTime>
+        <ra>152.669474</ra>
+        <dec>5.754258</dec>
+        <rmsRA>0.030</rmsRA>
+        <rmsDec>0.031</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>22.84</mag>
+        <rmsMag>0.14</rmsMag>
+        <band>i</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-02-26T06:18:50.89Z</obsTime>
+        <ra>152.668728</ra>
+        <dec>5.754582</dec>
+        <rmsRA>0.153</rmsRA>
+        <rmsDec>0.153</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>22.78</mag>
+        <rmsMag>0.13</rmsMag>
+        <band>i</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+      <optical>
+        <trkSub>AHT0123</trkSub>
+        <mode>CCD</mode>
+        <stn>W84</stn>
+        <obsTime>2019-02-26T06:24:19.01Z</obsTime>
+        <ra>152.667959</ra>
+        <dec>5.754937</dec>
+        <rmsRA>0.153</rmsRA>
+        <rmsDec>0.153</rmsDec>
+        <astCat>Gaia3</astCat>
+        <mag>22.65</mag>
+        <rmsMag>0.13</rmsMag>
+        <band>i</band>
+        <photCat>Gaia3</photCat>
+        <exp>300.0</exp>
+      </optical>
+    </obsData>
+  </obsBlock>
+</ades>
