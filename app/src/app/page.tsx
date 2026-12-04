@@ -351,19 +351,17 @@ export default function HomePage() {
                   {astronomySummary.pipeline.surveyCount} Public Archives
                 </p>
                 <h2 className="font-wedding-display text-3xl sm:text-4xl md:text-5xl text-white">
-                  {astronomySummary.pipeline.totalVerified.toLocaleString()} Verified Astronomical
-                  Discoveries
+                  {astronomySummary.totalFiled} MPC-Accepted Minor Planets &amp; All-Sky Atlas
                 </h2>
                 <p className="mt-4 text-[#a0a0a0] text-base leading-relaxed max-w-2xl">
-                  Alongside commercial photography, I run AstroOS — an archival discovery pipeline
-                  spanning {astronomySummary.pipeline.uniqueSubtypes.toLocaleString()} classified
-                  subtypes across {astronomySummary.pipeline.skyCoveragePct}% of the celestial
-                  sphere, from LOFAR radio and JWST infrared to DECam optical, eROSITA X-ray, and
-                  Fermi gamma-ray archives. Totals include {astronomySummary.totalFiled} minor
-                  planets accepted by the IAU MPC with 0 faults (
-                  {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median RMS) and{' '}
+                  Alongside commercial photography, I run AstroOS — an archival astronomy pipeline
+                  with {astronomySummary.totalFiled} minor planets officially accepted by the IAU
+                  Minor Planet Center ({astronomySummary.totalObservations.toLocaleString()} Gaia
+                  DR3 observations across DECam W84 &amp; CFHT T14/568,{' '}
+                  {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median RMS, 0 faults) and{' '}
                   {astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted
-                  multi-domain candidates.
+                  archival candidates across {astronomySummary.pipeline.multidomainBreakdown.length}{' '}
+                  domains ({astronomySummary.pipeline.skyCoveragePct}% sky coverage).
                 </p>
 
                 {bands.length > 0 && (
