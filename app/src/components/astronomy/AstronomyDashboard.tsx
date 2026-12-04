@@ -1,37 +1,46 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Search } from 'lucide-react';
+import { ArrowUpRight, Search } from 'lucide-react';
 import {
   astronomySummary,
   filedDiscoveries,
-  mpcBatches,
   type OrbitalClass,
 } from '@/lib/content/astronomy-data';
+import { astronomyAtlas } from '@/lib/content/astronomy-atlas';
 import {
-  MPEC_CREDIT_NOTE,
   ORBITAL_CLASS_ORDER,
   ORBITAL_CLASS_STYLES,
-  formatUtcShort,
 } from '@/lib/astronomy';
 import { withBasePath } from '@/lib/site-paths';
+import AllSkyExplorer from './AllSkyExplorer';
+import DomainPortfolioExplorer from './DomainPortfolioExplorer';
 import OrbitalExplorer from './OrbitalExplorer';
+import RegistryAndVerification from './RegistryAndVerification';
 
 type SortKey = 'id' | 'rms' | 'mag' | 'a-desc' | 'obs';
 type CatalogView = 'blink' | 'sheet' | 'table';
 
 export default function AstronomyDashboard() {
   const reduceMotion = useReducedMotion();
+  const [selectedDomain, setSelectedDomain] = useState<string | 'ALL'>('ALL');
   const [selectedClass, setSelectedClass] = useState<OrbitalClass | 'ALL'>('ALL');
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('id');
   const [catalogView, setCatalogView] = useState<CatalogView>('blink');
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (reduceMotion) setCatalogView('sheet');
+  }, [reduceMotion]);
+
+  const handleHighlightOnSkyMap = useCallback((domain: string) => {
+    setSelectedDomain(domain);
+    const el = document.getElementById('all-sky-atlas');
+    if (el) {
+      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
   }, [reduceMotion]);
 
   const filtered = useMemo(() => {
@@ -72,33 +81,25 @@ export default function AstronomyDashboard() {
     return sorted;
   }, [selectedClass, query, sortBy]);
 
-  const copyText = (key: string, text: string) => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(text).catch(() => {});
-      setCopiedKey(key);
-      setTimeout(() => {
-        setCopiedKey((prev) => (prev === key ? null : prev));
-      }, 1800);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Clean Editorial Hero + Single Hairline Telemetry Strip */}
+        {/* Editorial Hero + Hairline Telemetry Strip */}
         <header className="pt-8 pb-8 sm:pt-12 sm:pb-10">
           <h1 className="font-wedding-display text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.06]">
             Astronomical Discoveries
           </h1>
           <p className="mt-3 text-base sm:text-lg text-[#a3a3a3] max-w-3xl leading-relaxed">
             {astronomySummary.pipeline.totalVerified.toLocaleString()} original discoveries
-            verified across {astronomySummary.pipeline.multidomainBreakdown.length} astrophysical
-            domains — spanning Cerro Tololo DECam (W84) minor planets filed with the IAU Minor
-            Planet Center, JWST &amp; ESA Euclid Space Telescope Cosmic Dawn galaxies, DESI DR1
-            spectroscopic starbursts &amp; binary SMBHs, cold brown dwarfs, and strong lenses.
+            verified across {astronomyAtlas.domains.length} astrophysical domains and{' '}
+            {astronomyAtlas.uniqueSubtypes.toLocaleString()} classified subtypes — spanning
+            radio, infrared, optical, X-ray, and gamma-ray archives across{' '}
+            {astronomyAtlas.surveyCount} observatories, including {astronomySummary.totalFiled}{' '}
+            DECam ({astronomySummary.observatoryCode}) minor planets accepted by the IAU Minor
+            Planet Center with 0 faults.
           </p>
 
-          {/* Compact hairline-ruled summary bar — no boxed KPI bloat */}
+          {/* Compact hairline-ruled summary bar */}
           <dl className="mt-7 pt-5 border-t border-[#222] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-6 font-aerospace-display tabular-nums">
             <div>
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
@@ -115,7 +116,18 @@ export default function AstronomyDashboard() {
               <dd className="text-xl sm:text-2xl text-white mt-0.5">
                 {astronomySummary.pipeline.multidomainVerified.toLocaleString()}
                 <span className="text-xs text-[#737373] ml-1.5">
-                  {astronomySummary.pipeline.multidomainBreakdown.length} domains
+                  {astronomyAtlas.uniqueSubtypes} classes
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
+                All-Sky Footprint
+              </dt>
+              <dd className="text-xl sm:text-2xl text-white mt-0.5">
+                {astronomyAtlas.skyGrid.skyCoveragePct}%
+                <span className="text-xs text-[#737373] ml-1.5">
+                  {astronomyAtlas.surveyCount} archives
                 </span>
               </dd>
             </div>
@@ -130,7 +142,7 @@ export default function AstronomyDashboard() {
                 </span>
               </dd>
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
                 Median RMS
               </dt>
@@ -141,58 +153,36 @@ export default function AstronomyDashboard() {
                 </span>
               </dd>
             </div>
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                Observatories
-              </dt>
-              <dd className="text-xl sm:text-2xl text-white mt-0.5">
-                {astronomySummary.observatoryCode}
-                <span className="text-xs text-[#737373] ml-1.5">+ 20+ surveys</span>
-              </dd>
-            </div>
           </dl>
         </header>
 
-        {/* Multi-Domain Discovery Portfolio — Strictly Aggregate Counts Only */}
-        {astronomySummary.pipeline.totalVerified > astronomySummary.totalFiled && (
-          <section aria-labelledby="pipeline-heading" className="pb-10 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-              <h2
-                id="pipeline-heading"
-                className="font-wedding-display text-2xl sm:text-3xl text-white"
-              >
-                {astronomySummary.pipeline.multidomainBreakdown.length}-Domain Discovery Portfolio
-              </h2>
-              <span className="font-aerospace-display text-xs text-[#737373]">
-                {Math.round(astronomySummary.pipeline.rolling6hRatePerHr).toLocaleString()}/hr (6h avg) · {Math.round(astronomySummary.pipeline.rolling24hRatePerHr).toLocaleString()}/hr (24h avg) · unfiled targets kept private
-              </span>
-            </div>
-
-            {astronomySummary.pipeline.multidomainBreakdown.length > 0 && (
-              <div className="border-t border-[#222] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 font-aerospace-display text-xs tabular-nums">
-                {astronomySummary.pipeline.multidomainBreakdown.map((item) => (
-                  <div
-                    key={item.domain}
-                    className="py-2.5 border-b border-[#181818] flex items-center justify-between gap-3"
-                  >
-                    <span className="text-[#a3a3a3] truncate">{item.label}</span>
-                    <span className="text-white font-bold shrink-0">
-                      {item.count.toLocaleString()}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <p className="text-xs text-[#737373] leading-relaxed max-w-4xl">
-              Individual coordinates, detection stamps, and designations are published to the
-              official catalog below only after formal submission and acceptance by their
-              respective astronomical registries (IAU MPC, AAVSO VSX, IAU TNS, ExoFOP).
-            </p>
-          </section>
+        {/* All-Sky Hammer-Aitoff Atlas, Multi-Wavelength Spectrum & Discovery Velocity */}
+        {astronomyAtlas.domains.length > 0 && (
+          <AllSkyExplorer
+            selectedDomain={selectedDomain}
+            onSelectDomain={setSelectedDomain}
+            filedDiscoveries={filedDiscoveries}
+          />
         )}
 
-        {/* Interactive Orbital Explorer */}
+        {/* Interactive 15-Domain Portfolio with Subtype, Survey & Magnitude Drill-Down */}
+        {astronomyAtlas.domains.length > 0 && (
+          <DomainPortfolioExplorer
+            selectedDomain={selectedDomain}
+            onHighlightOnSkyMap={handleHighlightOnSkyMap}
+          />
+        )}
+
+        {/* Solar System Minor-Planet Orbital Explorer (Officially Filed MPC Catalog) */}
+        <div className="pt-4 pb-5 border-t border-[#222]">
+          <p className="font-aerospace-display text-[10px] uppercase tracking-[0.2em] text-[#c9a962]">
+            Solar System · Cerro Tololo DECam ({astronomySummary.observatoryCode})
+          </p>
+          <h2 className="font-wedding-display text-2xl sm:text-3xl text-white mt-1">
+            Officially Filed Minor Planets ({filedDiscoveries.length} MPC-Accepted)
+          </h2>
+        </div>
+
         <OrbitalExplorer
           discoveries={filtered}
           allDiscoveries={filedDiscoveries}
@@ -200,7 +190,7 @@ export default function AstronomyDashboard() {
           onSelectClass={setSelectedClass}
         />
 
-        {/* Discovery Catalog */}
+        {/* Filed Minor Planet Catalog */}
         <section aria-labelledby="catalog-heading" className="pt-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
             <h2
@@ -513,83 +503,8 @@ export default function AstronomyDashboard() {
           )}
         </section>
 
-        {/* Official IAU MPC Submission Ledger Table */}
-        <section aria-labelledby="ledger-heading" className="pt-16 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2
-              id="ledger-heading"
-              className="font-wedding-display text-3xl sm:text-4xl text-white"
-            >
-              IAU Minor Planet Center Submissions
-            </h2>
-            <span className="font-aerospace-display text-xs text-[#737373]">
-              ADES 2022 XML · All accepted with 0 faults
-            </span>
-          </div>
-
-          <div className="overflow-x-auto border-y border-[#222]">
-            <table className="w-full text-left border-collapse font-aerospace-display text-xs tabular-nums">
-              <thead>
-                <tr className="border-b border-[#222] text-[10px] uppercase tracking-wider text-[#737373]">
-                  <th className="py-3 pr-4">Batch</th>
-                  <th className="py-3 px-3">Campaign</th>
-                  <th className="py-3 px-3 text-right">Objects</th>
-                  <th className="py-3 px-3 text-right">Obs</th>
-                  <th className="py-3 px-3">MPC Submission ID</th>
-                  <th className="py-3 px-3">Filed</th>
-                  <th className="py-3 pl-3 text-right">SHA-256</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#181818]">
-                {mpcBatches.map((batch) => (
-                  <tr key={batch.batchKey} className="hover:bg-[#141414] transition-colors">
-                    <td className="py-3 pr-4 text-white font-bold whitespace-nowrap">
-                      {batch.tag}
-                    </td>
-                    <td className="py-3 px-3 text-[#a3a3a3] whitespace-nowrap">
-                      {batch.title} ({batch.proposal})
-                    </td>
-                    <td className="py-3 px-3 text-right text-white">{batch.nObjects}</td>
-                    <td className="py-3 px-3 text-right text-[#b5b5b5]">{batch.nObs}</td>
-                    <td className="py-3 px-3 text-[#c9a962] whitespace-nowrap">{batch.liveId}</td>
-                    <td className="py-3 px-3 text-[#8a8a8a] whitespace-nowrap">
-                      {formatUtcShort(batch.liveUtc)}
-                    </td>
-                    <td className="py-3 pl-3 text-right whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => copyText(batch.batchKey, batch.sha256)}
-                        className="inline-flex items-center gap-1.5 text-[#737373] hover:text-[#c9a962] transition-colors"
-                        title={`Copy full SHA-256: ${batch.sha256}`}
-                        aria-label={`Copy SHA-256 for ${batch.tag}`}
-                      >
-                        <span>{batch.sha256.slice(0, 12)}…</span>
-                        {copiedKey === batch.batchKey ? (
-                          <Check size={12} className="text-[#c9a962]" />
-                        ) : (
-                          <Copy size={12} />
-                        )}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Concise MPEC 2010-U20 footnote */}
-          <p className="text-xs text-[#737373] leading-relaxed max-w-4xl">
-            {MPEC_CREDIT_NOTE} Archival DECam InstCal frames are public NOIRLab Astro Data Archive
-            observations from CTIO (W84), with original survey PIs credited on each ADES 2022
-            record.{' '}
-            <Link
-              href="/projects"
-              className="text-[#a3a3a3] hover:text-[#c9a962] underline underline-offset-4 transition-colors"
-            >
-              Pipeline details
-            </Link>
-          </p>
-        </section>
+        {/* AstroOS Verification Methodology, Multi-Registry Status & MPC Ledger */}
+        <RegistryAndVerification />
       </div>
     </div>
   );
