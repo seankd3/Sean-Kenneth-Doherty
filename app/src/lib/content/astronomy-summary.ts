@@ -70,33 +70,33 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 75006,
+    "totalVerified": 82947,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 74767,
-    "rolling6hRatePerHr": 4104.2,
-    "rolling24hRatePerHr": 3088.2,
+    "multidomainVerified": 82708,
+    "rolling6hRatePerHr": 4956.5,
+    "rolling24hRatePerHr": 3416.8,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 36490
+        "count": 40130
       },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 9680
+        "count": 9885
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 7695
+        "count": 9760
       },
       {
         "domain": "jwst_frontier",
         "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
-        "count": 4973
+        "count": 6939
       },
       {
         "domain": "compact_remnant",
@@ -111,7 +111,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 2249
+        "count": 2297
       },
       {
         "domain": "technosignature",
@@ -126,7 +126,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 1578
+        "count": 1595
       },
       {
         "domain": "strong_lens",
