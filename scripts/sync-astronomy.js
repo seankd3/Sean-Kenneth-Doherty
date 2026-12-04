@@ -136,7 +136,7 @@ LABELS = {
     "exoplanet_transit": "Kepler & TESS Exoplanet Transits",
     "gamma_counterpart": "Fermi Gamma-Ray Counterparts",
     "outer_solar_system": "Outer Solar System TNOs & Sednoids",
-    "radio_universe": "VLASS 3 GHz, ASKAP & High-z Radio",
+    "radio_universe": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
     "dwarf_galaxy": "Extreme Dwarf & Green Pea Galaxies",
 }
 

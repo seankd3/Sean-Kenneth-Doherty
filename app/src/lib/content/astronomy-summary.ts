@@ -70,28 +70,28 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 60907,
+    "totalVerified": 65022,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 60668,
-    "rolling6hRatePerHr": 2554.7,
-    "rolling24hRatePerHr": 2511.3,
+    "multidomainVerified": 64783,
+    "rolling6hRatePerHr": 2564.3,
+    "rolling24hRatePerHr": 2673.2,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 29873
+        "count": 31602
       },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 9361
+        "count": 9680
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 5780
+        "count": 7627
       },
       {
         "domain": "exoplanet_transit",
@@ -115,8 +115,8 @@ export const astronomySummary: AstronomySummary = {
       },
       {
         "domain": "radio_universe",
-        "label": "VLASS 3 GHz, ASKAP & High-z Radio",
-        "count": 1645
+        "label": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
+        "count": 1865
       },
       {
         "domain": "variable_star",
