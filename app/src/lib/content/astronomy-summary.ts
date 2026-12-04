@@ -88,46 +88,46 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 752795,
+    "totalVerified": 1005684,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 752556,
-    "rolling6hRatePerHr": 64417.5,
-    "rolling24hRatePerHr": 29467.3,
-    "uniqueSubtypes": 480,
-    "uniqueRuns": 849,
+    "multidomainVerified": 1005445,
+    "rolling6hRatePerHr": 97849.3,
+    "rolling24hRatePerHr": 39835.3,
+    "uniqueSubtypes": 502,
+    "uniqueRuns": 860,
     "surveyCount": 18,
     "skyCoveragePct": 99.6,
-    "syncedUtc": "2026-12-04T19:09:35Z",
+    "syncedUtc": "2026-12-04T20:02:38Z",
     "wavelengthSummary": [
       {
         "id": "radio",
         "label": "Radio",
         "range": "144 MHz – 3 GHz",
         "color": "#fb923c",
-        "count": 59190
+        "count": 67023
       },
       {
         "id": "infrared",
         "label": "Infrared",
         "range": "0.9 – 22 µm",
         "color": "#f472b6",
-        "count": 161521
+        "count": 236392
       },
       {
         "id": "optical",
         "label": "Optical & Time-Domain",
         "range": "350 – 950 nm",
         "color": "#c9a962",
-        "count": 524691
+        "count": 694587
       },
       {
         "id": "xray",
         "label": "X-Ray",
         "range": "0.2 – 10 keV",
         "color": "#818cf8",
-        "count": 7260
+        "count": 7549
       },
       {
         "id": "gamma",
@@ -141,57 +141,57 @@ export const astronomySummary: AstronomySummary = {
       [
         0,
         0,
-        186
+        263
       ],
       [
         0,
         1,
-        166
+        201
       ],
       [
         0,
         2,
-        2197
+        4547
       ],
       [
         0,
         3,
-        3750
+        7108
       ],
       [
         0,
         4,
-        5835
+        8487
       ],
       [
         0,
         5,
-        5519
+        9131
       ],
       [
         0,
         6,
-        4001
+        6153
       ],
       [
         0,
         7,
-        4245
+        6937
       ],
       [
         0,
         8,
-        3431
+        3471
       ],
       [
         0,
         9,
-        3039
+        3144
       ],
       [
         0,
         10,
-        1419
+        1452
       ],
       [
         0,
@@ -216,57 +216,57 @@ export const astronomySummary: AstronomySummary = {
       [
         1,
         0,
-        209
+        300
       ],
       [
         1,
         1,
-        222
+        248
       ],
       [
         1,
         2,
-        2152
+        4483
       ],
       [
         1,
         3,
-        2644
+        5857
       ],
       [
         1,
         4,
-        5035
+        7398
       ],
       [
         1,
         5,
-        5764
+        9282
       ],
       [
         1,
         6,
-        4265
+        6494
       ],
       [
         1,
         7,
-        4832
+        7144
       ],
       [
         1,
         8,
-        3429
+        3476
       ],
       [
         1,
         9,
-        3373
+        3408
       ],
       [
         1,
         10,
-        1583
+        1601
       ],
       [
         1,
@@ -291,57 +291,57 @@ export const astronomySummary: AstronomySummary = {
       [
         2,
         0,
-        211
+        282
       ],
       [
         2,
         1,
-        594
+        684
       ],
       [
         2,
         2,
-        1961
+        4329
       ],
       [
         2,
         3,
-        2835
+        5915
       ],
       [
         2,
         4,
-        5583
+        7797
       ],
       [
         2,
         5,
-        5085
+        7950
       ],
       [
         2,
         6,
-        5635
+        11053
       ],
       [
         2,
         7,
-        5745
+        8532
       ],
       [
         2,
         8,
-        3975
+        3994
       ],
       [
         2,
         9,
-        3818
+        3923
       ],
       [
         2,
         10,
-        1549
+        1650
       ],
       [
         2,
@@ -366,57 +366,57 @@ export const astronomySummary: AstronomySummary = {
       [
         3,
         0,
-        198
+        228
       ],
       [
         3,
         1,
-        678
+        767
       ],
       [
         3,
         2,
-        1810
+        4270
       ],
       [
         3,
         3,
-        2920
+        6350
       ],
       [
         3,
         4,
-        4654
+        7344
       ],
       [
         3,
         5,
-        4296
+        7875
       ],
       [
         3,
         6,
-        5803
+        13630
       ],
       [
         3,
         7,
-        4759
+        6644
       ],
       [
         3,
         8,
-        2715
+        2752
       ],
       [
         3,
         9,
-        2242
+        2380
       ],
       [
         3,
         10,
-        666
+        678
       ],
       [
         3,
@@ -441,52 +441,52 @@ export const astronomySummary: AstronomySummary = {
       [
         4,
         0,
-        199
+        267
       ],
       [
         4,
         1,
-        306
+        319
       ],
       [
         4,
         2,
-        1700
+        3728
       ],
       [
         4,
         3,
-        2857
+        6382
       ],
       [
         4,
         4,
-        4255
+        9350
       ],
       [
         4,
         5,
-        6174
+        13015
       ],
       [
         4,
         6,
-        5446
+        11051
       ],
       [
         4,
         7,
-        3797
+        5306
       ],
       [
         4,
         8,
-        932
+        948
       ],
       [
         4,
         9,
-        873
+        878
       ],
       [
         4,
@@ -516,7 +516,7 @@ export const astronomySummary: AstronomySummary = {
       [
         5,
         0,
-        179
+        198
       ],
       [
         5,
@@ -526,42 +526,42 @@ export const astronomySummary: AstronomySummary = {
       [
         5,
         2,
-        1404
+        2893
       ],
       [
         5,
         3,
-        3128
+        6941
       ],
       [
         5,
         4,
-        3080
+        7711
       ],
       [
         5,
         5,
-        3304
+        10489
       ],
       [
         5,
         6,
-        5474
+        8641
       ],
       [
         5,
         7,
-        4637
+        5846
       ],
       [
         5,
         8,
-        981
+        1081
       ],
       [
         5,
         9,
-        261
+        264
       ],
       [
         5,
@@ -591,7 +591,7 @@ export const astronomySummary: AstronomySummary = {
       [
         6,
         0,
-        182
+        206
       ],
       [
         6,
@@ -601,37 +601,37 @@ export const astronomySummary: AstronomySummary = {
       [
         6,
         2,
-        1170
+        2253
       ],
       [
         6,
         3,
-        2789
+        6688
       ],
       [
         6,
         4,
-        2675
+        6671
       ],
       [
         6,
         5,
-        2833
+        9225
       ],
       [
         6,
         6,
-        2529
+        6283
       ],
       [
         6,
         7,
-        1880
+        3501
       ],
       [
         6,
         8,
-        180
+        200
       ],
       [
         6,
@@ -666,7 +666,7 @@ export const astronomySummary: AstronomySummary = {
       [
         7,
         0,
-        156
+        195
       ],
       [
         7,
@@ -676,27 +676,27 @@ export const astronomySummary: AstronomySummary = {
       [
         7,
         2,
-        809
+        1244
       ],
       [
         7,
         3,
-        1831
+        3441
       ],
       [
         7,
         4,
-        1798
+        4132
       ],
       [
         7,
         5,
-        1294
+        3080
       ],
       [
         7,
         6,
-        395
+        1027
       ],
       [
         7,
@@ -731,7 +731,7 @@ export const astronomySummary: AstronomySummary = {
       [
         7,
         13,
-        456
+        459
       ],
       [
         7,
@@ -741,7 +741,7 @@ export const astronomySummary: AstronomySummary = {
       [
         8,
         0,
-        191
+        261
       ],
       [
         8,
@@ -751,17 +751,17 @@ export const astronomySummary: AstronomySummary = {
       [
         8,
         2,
-        684
+        761
       ],
       [
         8,
         3,
-        489
+        592
       ],
       [
         8,
         4,
-        145
+        163
       ],
       [
         8,
@@ -796,12 +796,12 @@ export const astronomySummary: AstronomySummary = {
       [
         8,
         11,
-        790
+        797
       ],
       [
         8,
         12,
-        1567
+        1575
       ],
       [
         8,
@@ -816,17 +816,17 @@ export const astronomySummary: AstronomySummary = {
       [
         9,
         0,
-        172
+        245
       ],
       [
         9,
         1,
-        325
+        412
       ],
       [
         9,
         2,
-        143
+        183
       ],
       [
         9,
@@ -856,47 +856,47 @@ export const astronomySummary: AstronomySummary = {
       [
         9,
         8,
-        613
+        616
       ],
       [
         9,
         9,
-        2458
+        2574
       ],
       [
         9,
         10,
-        3814
+        3910
       ],
       [
         9,
         11,
-        2074
+        2078
       ],
       [
         9,
         12,
-        1271
+        1274
       ],
       [
         9,
         13,
-        745
+        749
       ],
       [
         9,
         14,
-        195
+        198
       ],
       [
         10,
         0,
-        107
+        224
       ],
       [
         10,
         1,
-        78
+        207
       ],
       [
         10,
@@ -921,57 +921,57 @@ export const astronomySummary: AstronomySummary = {
       [
         10,
         6,
-        272
+        307
       ],
       [
         10,
         7,
-        4520
+        4960
       ],
       [
         10,
         8,
-        4931
+        5586
       ],
       [
         10,
         9,
-        2924
+        3581
       ],
       [
         10,
         10,
-        2572
+        3110
       ],
       [
         10,
         11,
-        1553
+        2099
       ],
       [
         10,
         12,
-        1294
+        1729
       ],
       [
         10,
         13,
-        851
+        1147
       ],
       [
         10,
         14,
-        140
+        266
       ],
       [
         11,
         0,
-        88
+        289
       ],
       [
         11,
         1,
-        11
+        12
       ],
       [
         11,
@@ -991,57 +991,57 @@ export const astronomySummary: AstronomySummary = {
       [
         11,
         5,
-        276
+        512
       ],
       [
         11,
         6,
-        2531
+        3601
       ],
       [
         11,
         7,
-        9223
+        10125
       ],
       [
         11,
         8,
-        3013
+        3692
       ],
       [
         11,
         9,
-        1190
+        1878
       ],
       [
         11,
         10,
-        2130
+        2833
       ],
       [
         11,
         11,
-        1574
+        2078
       ],
       [
         11,
         12,
-        1337
+        1746
       ],
       [
         11,
         13,
-        947
+        1239
       ],
       [
         11,
         14,
-        238
+        361
       ],
       [
         12,
         0,
-        78
+        155
       ],
       [
         12,
@@ -1061,62 +1061,62 @@ export const astronomySummary: AstronomySummary = {
       [
         12,
         4,
-        168
+        230
       ],
       [
         12,
         5,
-        1743
+        2280
       ],
       [
         12,
         6,
-        3696
+        4222
       ],
       [
         12,
         7,
-        8192
+        9830
       ],
       [
         12,
         8,
-        3064
+        3456
       ],
       [
         12,
         9,
-        1551
+        1909
       ],
       [
         12,
         10,
-        2320
+        2584
       ],
       [
         12,
         11,
-        1557
+        1830
       ],
       [
         12,
         12,
-        1233
+        1494
       ],
       [
         12,
         13,
-        830
+        991
       ],
       [
         12,
         14,
-        225
+        281
       ],
       [
         13,
         0,
-        86
+        112
       ],
       [
         13,
@@ -1136,52 +1136,52 @@ export const astronomySummary: AstronomySummary = {
       [
         13,
         4,
-        898
+        1051
       ],
       [
         13,
         5,
-        3024
+        3172
       ],
       [
         13,
         6,
-        4685
+        4727
       ],
       [
         13,
         7,
-        11974
+        12003
       ],
       [
         13,
         8,
-        2475
+        2559
       ],
       [
         13,
         9,
-        1599
+        1840
       ],
       [
         13,
         10,
-        2259
+        2329
       ],
       [
         13,
         11,
-        1942
+        2011
       ],
       [
         13,
         12,
-        1108
+        1143
       ],
       [
         13,
         13,
-        755
+        759
       ],
       [
         13,
@@ -1191,7 +1191,7 @@ export const astronomySummary: AstronomySummary = {
       [
         14,
         0,
-        71
+        92
       ],
       [
         14,
@@ -1211,62 +1211,62 @@ export const astronomySummary: AstronomySummary = {
       [
         14,
         4,
-        1670
+        1977
       ],
       [
         14,
         5,
-        3050
+        3134
       ],
       [
         14,
         6,
-        4303
+        4355
       ],
       [
         14,
         7,
-        12999
+        13031
       ],
       [
         14,
         8,
-        2555
+        2588
       ],
       [
         14,
         9,
-        1995
+        2123
       ],
       [
         14,
         10,
-        2550
+        2619
       ],
       [
         14,
         11,
-        1894
+        1918
       ],
       [
         14,
         12,
-        1408
+        1708
       ],
       [
         14,
         13,
-        789
+        810
       ],
       [
         14,
         14,
-        235
+        236
       ],
       [
         15,
         0,
-        55
+        73
       ],
       [
         15,
@@ -1281,57 +1281,57 @@ export const astronomySummary: AstronomySummary = {
       [
         15,
         3,
-        102
+        109
       ],
       [
         15,
         4,
-        1961
+        2308
       ],
       [
         15,
         5,
-        2679
+        2766
       ],
       [
         15,
         6,
-        4221
+        4284
       ],
       [
         15,
         7,
-        13259
+        13326
       ],
       [
         15,
         8,
-        2233
+        2510
       ],
       [
         15,
         9,
-        1607
+        1910
       ],
       [
         15,
         10,
-        3478
+        3626
       ],
       [
         15,
         11,
-        1859
+        1887
       ],
       [
         15,
         12,
-        2042
+        2053
       ],
       [
         15,
         13,
-        774
+        777
       ],
       [
         15,
@@ -1341,7 +1341,7 @@ export const astronomySummary: AstronomySummary = {
       [
         16,
         0,
-        53
+        78
       ],
       [
         16,
@@ -1356,57 +1356,57 @@ export const astronomySummary: AstronomySummary = {
       [
         16,
         3,
-        88
+        109
       ],
       [
         16,
         4,
-        2241
+        2480
       ],
       [
         16,
         5,
-        2889
+        3059
       ],
       [
         16,
         6,
-        4475
+        4557
       ],
       [
         16,
         7,
-        13761
+        13823
       ],
       [
         16,
         8,
-        2465
+        2620
       ],
       [
         16,
         9,
-        3148
+        3387
       ],
       [
         16,
         10,
-        4004
+        4093
       ],
       [
         16,
         11,
-        2074
+        2083
       ],
       [
         16,
         12,
-        1422
+        1433
       ],
       [
         16,
         13,
-        601
+        625
       ],
       [
         16,
@@ -1416,7 +1416,7 @@ export const astronomySummary: AstronomySummary = {
       [
         17,
         0,
-        72
+        92
       ],
       [
         17,
@@ -1436,52 +1436,52 @@ export const astronomySummary: AstronomySummary = {
       [
         17,
         4,
-        1814
+        2137
       ],
       [
         17,
         5,
-        2999
+        3206
       ],
       [
         17,
         6,
-        3972
+        4078
       ],
       [
         17,
         7,
-        14683
+        14752
       ],
       [
         17,
         8,
-        2748
+        2841
       ],
       [
         17,
         9,
-        2117
+        2231
       ],
       [
         17,
         10,
-        4542
+        4578
       ],
       [
         17,
         11,
-        2477
+        2512
       ],
       [
         17,
         12,
-        1084
+        1109
       ],
       [
         17,
         13,
-        584
+        589
       ],
       [
         17,
@@ -1491,7 +1491,7 @@ export const astronomySummary: AstronomySummary = {
       [
         18,
         0,
-        92
+        118
       ],
       [
         18,
@@ -1511,52 +1511,52 @@ export const astronomySummary: AstronomySummary = {
       [
         18,
         4,
-        996
+        1207
       ],
       [
         18,
         5,
-        2487
+        2734
       ],
       [
         18,
         6,
-        3003
+        3347
       ],
       [
         18,
         7,
-        13270
+        13436
       ],
       [
         18,
         8,
-        3246
+        3323
       ],
       [
         18,
         9,
-        2480
+        2670
       ],
       [
         18,
         10,
-        5027
+        5112
       ],
       [
         18,
         11,
-        2206
+        2240
       ],
       [
         18,
         12,
-        1095
+        1116
       ],
       [
         18,
         13,
-        542
+        544
       ],
       [
         18,
@@ -1566,7 +1566,7 @@ export const astronomySummary: AstronomySummary = {
       [
         19,
         0,
-        102
+        126
       ],
       [
         19,
@@ -1586,47 +1586,47 @@ export const astronomySummary: AstronomySummary = {
       [
         19,
         4,
-        193
+        226
       ],
       [
         19,
         5,
-        1830
+        2475
       ],
       [
         19,
         6,
-        2844
+        3426
       ],
       [
         19,
         7,
-        8270
+        8359
       ],
       [
         19,
         8,
-        4786
+        4806
       ],
       [
         19,
         9,
-        3493
+        3506
       ],
       [
         19,
         10,
-        5144
+        5224
       ],
       [
         19,
         11,
-        2140
+        2161
       ],
       [
         19,
         12,
-        1193
+        1215
       ],
       [
         19,
@@ -1636,17 +1636,17 @@ export const astronomySummary: AstronomySummary = {
       [
         19,
         14,
-        153
+        169
       ],
       [
         20,
         0,
-        138
+        222
       ],
       [
         20,
         1,
-        26
+        29
       ],
       [
         20,
@@ -1666,62 +1666,62 @@ export const astronomySummary: AstronomySummary = {
       [
         20,
         5,
-        501
+        658
       ],
       [
         20,
         6,
-        1922
+        2229
       ],
       [
         20,
         7,
-        5627
+        5792
       ],
       [
         20,
         8,
-        5350
+        5459
       ],
       [
         20,
         9,
-        3821
+        3846
       ],
       [
         20,
         10,
-        4457
+        4539
       ],
       [
         20,
         11,
-        2980
+        3023
       ],
       [
         20,
         12,
-        1764
+        1805
       ],
       [
         20,
         13,
-        612
+        637
       ],
       [
         20,
         14,
-        158
+        160
       ],
       [
         21,
         0,
-        135
+        249
       ],
       [
         21,
         1,
-        158
+        213
       ],
       [
         21,
@@ -1746,62 +1746,62 @@ export const astronomySummary: AstronomySummary = {
       [
         21,
         6,
-        278
+        321
       ],
       [
         21,
         7,
-        2267
+        2519
       ],
       [
         21,
         8,
-        5719
+        6055
       ],
       [
         21,
         9,
-        4512
+        4659
       ],
       [
         21,
         10,
-        4466
+        4553
       ],
       [
         21,
         11,
-        2214
+        2228
       ],
       [
         21,
         12,
-        1551
+        1596
       ],
       [
         21,
         13,
-        655
+        660
       ],
       [
         21,
         14,
-        140
+        142
       ],
       [
         22,
         0,
-        185
+        256
       ],
       [
         22,
         1,
-        403
+        741
       ],
       [
         22,
         2,
-        95
+        170
       ],
       [
         22,
@@ -1831,62 +1831,62 @@ export const astronomySummary: AstronomySummary = {
       [
         22,
         8,
-        780
+        820
       ],
       [
         22,
         9,
-        3022
+        3183
       ],
       [
         22,
         10,
-        4333
+        4407
       ],
       [
         22,
         11,
-        2702
+        2704
       ],
       [
         22,
         12,
-        2607
+        2616
       ],
       [
         22,
         13,
-        1155
+        1215
       ],
       [
         22,
         14,
-        172
+        173
       ],
       [
         23,
         0,
-        214
+        277
       ],
       [
         23,
         1,
-        635
+        1043
       ],
       [
         23,
         2,
-        788
+        1205
       ],
       [
         23,
         3,
-        475
+        823
       ],
       [
         23,
         4,
-        51
+        78
       ],
       [
         23,
@@ -1916,62 +1916,62 @@ export const astronomySummary: AstronomySummary = {
       [
         23,
         10,
-        600
+        601
       ],
       [
         23,
         11,
-        1791
+        1796
       ],
       [
         23,
         12,
-        1472
+        1479
       ],
       [
         23,
         13,
-        691
+        694
       ],
       [
         23,
         14,
-        150
+        158
       ],
       [
         24,
         0,
-        200
+        247
       ],
       [
         24,
         1,
-        601
+        930
       ],
       [
         24,
         2,
-        1093
+        1545
       ],
       [
         24,
         3,
-        1453
+        2113
       ],
       [
         24,
         4,
-        1159
+        2140
       ],
       [
         24,
         5,
-        976
+        1407
       ],
       [
         24,
         6,
-        161
+        235
       ],
       [
         24,
@@ -2001,7 +2001,7 @@ export const astronomySummary: AstronomySummary = {
       [
         24,
         12,
-        417
+        419
       ],
       [
         24,
@@ -2011,47 +2011,47 @@ export const astronomySummary: AstronomySummary = {
       [
         24,
         14,
-        183
-      ],
-      [
-        25,
-        0,
         207
       ],
       [
         25,
+        0,
+        259
+      ],
+      [
+        25,
         1,
-        580
+        831
       ],
       [
         25,
         2,
-        2198
+        4146
       ],
       [
         25,
         3,
-        3136
+        5321
       ],
       [
         25,
         4,
-        2113
+        3099
       ],
       [
         25,
         5,
-        1943
+        3103
       ],
       [
         25,
         6,
-        2264
+        3120
       ],
       [
         25,
         7,
-        2178
+        2397
       ],
       [
         25,
@@ -2091,52 +2091,52 @@ export const astronomySummary: AstronomySummary = {
       [
         26,
         0,
-        245
+        297
       ],
       [
         26,
         1,
-        594
+        766
       ],
       [
         26,
         2,
-        2059
+        4516
       ],
       [
         26,
         3,
-        3111
+        6469
       ],
       [
         26,
         4,
-        2283
+        3272
       ],
       [
         26,
         5,
-        2277
+        6097
       ],
       [
         26,
         6,
-        2987
+        7040
       ],
       [
         26,
         7,
-        5551
+        7247
       ],
       [
         26,
         8,
-        2708
+        2712
       ],
       [
         26,
         9,
-        261
+        264
       ],
       [
         26,
@@ -2166,52 +2166,52 @@ export const astronomySummary: AstronomySummary = {
       [
         27,
         0,
-        228
+        288
       ],
       [
         27,
         1,
-        626
+        750
       ],
       [
         27,
         2,
-        2163
+        4180
       ],
       [
         27,
         3,
-        3102
+        6464
       ],
       [
         27,
         4,
-        4230
+        5588
       ],
       [
         27,
         5,
-        3822
+        7699
       ],
       [
         27,
         6,
-        4098
+        8027
       ],
       [
         27,
         7,
-        4807
+        7011
       ],
       [
         27,
         8,
-        3186
+        3235
       ],
       [
         27,
         9,
-        2527
+        2529
       ],
       [
         27,
@@ -2241,57 +2241,57 @@ export const astronomySummary: AstronomySummary = {
       [
         28,
         0,
-        213
+        248
       ],
       [
         28,
         1,
-        726
+        886
       ],
       [
         28,
         2,
-        2007
+        4258
       ],
       [
         28,
         3,
-        3198
+        6670
       ],
       [
         28,
         4,
-        6109
+        7278
       ],
       [
         28,
         5,
-        4732
+        7880
       ],
       [
         28,
         6,
-        3945
+        7886
       ],
       [
         28,
         7,
-        4618
+        6750
       ],
       [
         28,
         8,
-        3692
+        3751
       ],
       [
         28,
         9,
-        3856
+        3890
       ],
       [
         28,
         10,
-        1360
+        1366
       ],
       [
         28,
@@ -2316,57 +2316,57 @@ export const astronomySummary: AstronomySummary = {
       [
         29,
         0,
-        216
+        280
       ],
       [
         29,
         1,
-        624
+        741
       ],
       [
         29,
         2,
-        1980
+        4236
       ],
       [
         29,
         3,
-        3154
+        6449
       ],
       [
         29,
         4,
-        6261
+        7551
       ],
       [
         29,
         5,
-        5315
+        7820
       ],
       [
         29,
         6,
-        4639
+        8604
       ],
       [
         29,
         7,
-        4478
+        6717
       ],
       [
         29,
         8,
-        4127
+        4171
       ],
       [
         29,
         9,
-        3430
+        3511
       ],
       [
         29,
         10,
-        1556
+        1607
       ],
       [
         29,
@@ -2393,62 +2393,62 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 322059
+        "count": 456179
       },
       {
         "domain": "jwst_frontier",
         "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
-        "count": 151310
+        "count": 225310
       },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 112116
+        "count": 113894
       },
       {
         "domain": "radio_universe",
         "label": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
-        "count": 59190
+        "count": 67023
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 33709
-      },
-      {
-        "domain": "hypervelocity_star",
-        "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 18442
+        "count": 44126
       },
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 14694
+        "count": 28087
+      },
+      {
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 25981
       },
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 12296
+        "count": 14711
       },
       {
         "domain": "compact_remnant",
         "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 7771
-      },
-      {
-        "domain": "optical_transient",
-        "label": "Optical Transients & Supernovae",
-        "count": 7270
+        "count": 8642
       },
       {
         "domain": "xray_ulx",
         "label": "X-Ray ULXs & Multi-Mission Flares",
-        "count": 7260
+        "count": 7549
+      },
+      {
+        "domain": "optical_transient",
+        "label": "Optical Transients & Supernovae",
+        "count": 7443
       },
       {
         "domain": "exoplanet_transit",
         "label": "Kepler & TESS Exoplanet Transits",
-        "count": 3061
+        "count": 3122
       },
       {
         "domain": "technosignature",
