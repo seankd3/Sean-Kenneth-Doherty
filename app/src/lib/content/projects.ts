@@ -112,17 +112,17 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'PyTorch', 'Gaia DR3', 'JPL DE440s', 'DECam', 'DESI DR1', 'JWST', 'AstroOS'],
     highlights: [
-      `${astronomySummary.pipeline.totalVerified.toLocaleString()} total verified discoveries: ${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} minor planets (${astronomySummary.totalFiled} MPC-accepted AHT0007–AHT0037 with 0 faults, ${astronomySummary.pipeline.minorPlanetsQueued.toLocaleString()} queued) plus ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain candidates across ${astronomySummary.pipeline.multidomainBreakdown.length} domains.`,
-      '30+ zero-disk cloud discovery engines mining DECam, DESI DR1, SDSS DR17, APOGEE DR17, Kepler, TESS, Gaia DR3, SkyMapper DR4, CatWISE2020, VLASS 3 GHz, ASKAP RACS, Chandra, XMM-Newton, Swift, eROSITA, Fermi 4FGL-DR4, and JWST (JADES + UNCOVER Abell 2744).',
-      'Flagship breakthroughs include solar-neighborhood cold T/Y brown dwarfs (98.7% purity, recovering WISE 0855−0714), Southern Pop-III ultra-metal-poor giants (recovering SMSS J0313−6708), dual-redshift DESI strong lenses (100% purity), velocity-offset binary SMBHs, VLASS 3 GHz radio transients, and z~12 lensed JWST Cosmic Dawn galaxies.',
-      `Strict scientific verification: empirical 4-shift null-sky false-alarm gates (<=5% FAR), blind positive control recovery, fail-closed SIMBAD/MPChecker vetting, and ${astronomySummary.medianRmsArcsec.toFixed(3)}" median DE440s astrometric RMS.`,
+      `${astronomySummary.pipeline.totalVerified.toLocaleString()} total verified discoveries: ${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} minor planets (${astronomySummary.totalFiled} MPC-accepted AHT0007–AHT0037 with 0 faults, ${astronomySummary.pipeline.minorPlanetsQueued.toLocaleString()} queued) plus ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain candidates across ${astronomySummary.pipeline.multidomainBreakdown.length} domains and ${astronomySummary.pipeline.uniqueSubtypes.toLocaleString()} subtypes.`,
+      `${astronomySummary.pipeline.uniqueRuns.toLocaleString()} cloud survey runs spanning ${astronomySummary.pipeline.surveyCount} public archives (${astronomySummary.pipeline.skyCoveragePct}% all-sky coverage): DECam, DESI DR1, SDSS/APOGEE, KiDS DR5, Kepler, TESS, Gaia DR3, SkyMapper DR4, CatWISE/AllWISE, LOFAR LoTSS DR2, VLASS 3 GHz, ASKAP RACS, Chandra, XMM-Newton, Swift, eROSITA, Fermi 4FGL-DR4, ESA Euclid Q1, and JWST.`,
+      'Flagship breakthroughs include solar-neighborhood cold T/Y brown dwarfs (recovering WISE 0855−0714), Southern Pop-III ultra-metal-poor giants (recovering SMSS J0313−6708), dual-redshift DESI strong lenses, velocity-offset binary SMBHs, LOFAR/VLASS radio transients, and z~12 lensed JWST Cosmic Dawn galaxies.',
+      `Strict scientific verification: empirical 4-shift null-sky false-alarm gates (<=5% FAR), blind positive control recovery, |b| >= 20° extragalactic cut, fail-closed SIMBAD/MPChecker vetting, and ${astronomySummary.medianRmsArcsec.toFixed(3)}" median DE440s astrometric RMS.`,
     ],
     updates: [
       {
-        date: '2026-12-03',
-        title: `${astronomySummary.pipeline.totalVerified.toLocaleString()} verified discoveries across ${astronomySummary.pipeline.multidomainBreakdown.length} domains & 30+ AstroOS engines`,
+        date: astronomySummary.pipeline.syncedUtc.slice(0, 10),
+        title: `${astronomySummary.pipeline.totalVerified.toLocaleString()} verified discoveries across ${astronomySummary.pipeline.multidomainBreakdown.length} domains & ${astronomySummary.pipeline.surveyCount} archives`,
         summary:
-          `Crossed ${astronomySummary.pipeline.totalVerified.toLocaleString()} verified discoveries (${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain + ${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} minor planets, ${astronomySummary.totalFiled} MPC-filed) with 0 Local Group overlaps and 0 near-duplicate pairs.`,
+          `Crossed ${astronomySummary.pipeline.totalVerified.toLocaleString()} verified discoveries (${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain across ${astronomySummary.pipeline.uniqueSubtypes.toLocaleString()} subtypes + ${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} minor planets, ${astronomySummary.totalFiled} MPC-filed) covering ${astronomySummary.pipeline.skyCoveragePct}% of the celestial sphere.`,
       },
     ],
   },

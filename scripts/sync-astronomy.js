@@ -107,95 +107,623 @@ const OUT_IMG_DIR = path.join(PROJECT_ROOT, 'app/public/images/astronomy');
 const OUT_XML_DIR = path.join(PROJECT_ROOT, 'app/public/astronomy/ades');
 const OUT_TS_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-data.ts');
 const OUT_SUMMARY_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-summary.ts');
+const OUT_ATLAS_FILE = path.join(PROJECT_ROOT, 'app/src/lib/content/astronomy-atlas.ts');
 
 /**
- * Reads STRICTLY aggregate pipeline counts (integer totals & domain counts only;
- * NEVER individual unfiled IDs, coordinates, or stamps) from dashboard/state.py.
+ * Reads STRICTLY aggregate pipeline statistics & coarse anonymous sky-density bins
+ * (NEVER individual unfiled IDs, exact coordinates, draft JSONs, or unfiled stamps)
+ * from dashboard/state.py + multi-domain/catalog.csv + dossier counts.
  */
-function readAggregatePipelineStats(fallbackFiledCount) {
+function readAggregatePipelineStats(fallbackFiledCount, mpcBatchCount) {
   const pyScript = `
-import csv, fcntl, json, sys, time
-from collections import Counter
+import csv, fcntl, json, math, re, sys, time
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from pathlib import Path
 
 repo = sys.argv[1]
+mpc_filed_fallback = int(sys.argv[2])
+mpc_batch_count = int(sys.argv[3])
 sys.path.insert(0, repo)
 from dashboard import state
 
-LABELS = {
-    "xray_ulx": "X-Ray ULXs & Multi-Mission Flares",
-    "technosignature": "Optical SETI / Narrowband & Sync Signals",
-    "compact_remnant": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-    "lsb_galaxy": "Ultra-Diffuse & LSB Galaxies",
-    "jwst_frontier": "JWST & ESA Euclid Cosmic Dawn Frontier",
-    "hypervelocity_star": "Hypervelocity & Unbound Halo Stars",
-    "strong_lens": "Strong Gravitational Lenses",
-    "changing_look_agn": "Changing-Look, Coronal & Binary SMBH AGN",
-    "variable_star": "Variable Stars & Eclipsing Binaries",
-    "optical_transient": "Optical Transients & Supernovae",
-    "exoplanet_transit": "Kepler & TESS Exoplanet Transits",
-    "gamma_counterpart": "Fermi Gamma-Ray Counterparts",
-    "outer_solar_system": "Outer Solar System TNOs & Sednoids",
-    "radio_universe": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
-    "dwarf_galaxy": "Extreme Dwarf & Green Pea Galaxies",
+DOMAIN_META = {
+    "changing_look_agn": {
+        "label": "Changing-Look, Coronal & Binary SMBH AGN",
+        "shortLabel": "AGN & SMBHs",
+        "color": "#c9a962",
+        "band": "optical",
+        "targetRegistry": "DESI / ATel / RNAAS",
+        "description": "Hidden broad-line quasars, torus-obscured AGN, coronal [Ne V] emitters, HotDOGs, and velocity-offset binary supermassive black hole candidates across DESI DR1, Gaia DR3, and CatWISE.",
+    },
+    "jwst_frontier": {
+        "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
+        "shortLabel": "Cosmic Dawn",
+        "color": "#f472b6",
+        "band": "infrared",
+        "targetRegistry": "RNAAS / Zenodo",
+        "description": "High-redshift dropouts, Little Red Dots, Cosmic Noon [OII]/MgII starbursts, and quenched massive galaxies spanning JWST (JADES/UNCOVER), ESA Euclid Q1, KiDS DR5, and DESI DR1.",
+    },
+    "lsb_galaxy": {
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "shortLabel": "UDG & LSB",
+        "color": "#60a5fa",
+        "band": "optical",
+        "targetRegistry": "RNAAS / VizieR",
+        "description": "Low-surface-brightness galaxies, ultra-diffuse dwarf systems, ULIRG starbursts, and fossil galaxy groups detected in Legacy Survey DR10, KiDS DR5, and DESI morphology VACs.",
+    },
+    "dwarf_galaxy": {
+        "label": "Extreme Dwarf & Green Pea Galaxies",
+        "shortLabel": "Extreme Dwarfs",
+        "color": "#34d399",
+        "band": "optical",
+        "targetRegistry": "RNAAS / VizieR",
+        "description": "Compact extreme emission-line galaxies, Green Peas, high-specific-SFR starburst dwarfs, and candidate intermediate-mass black hole hosts from DESI DR1 and SDSS DR17 spectra.",
+    },
+    "radio_universe": {
+        "label": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
+        "shortLabel": "Radio Universe",
+        "color": "#fb923c",
+        "band": "radio",
+        "targetRegistry": "ATel / RNAAS",
+        "description": "Giant diffuse radio galaxies, inverted-spectrum GPS newborn jets, and multi-epoch radio transients across LOFAR LoTSS DR2 (144 MHz), ASKAP RACS, VLA FIRST/NVSS, and VLASS 3 GHz.",
+    },
+    "variable_star": {
+        "label": "Variable Stars & Eclipsing Binaries",
+        "shortLabel": "Variable Stars",
+        "color": "#fbbf24",
+        "band": "optical",
+        "targetRegistry": "AAVSO VSX",
+        "description": "Periodic eclipsing binaries, massive eruptive variables, chemically peculiar giants, and extreme multi-band variables vetted against VSX, Gaia DR3, and ASAS-SN.",
+    },
+    "strong_lens": {
+        "label": "Strong Gravitational Lenses",
+        "shortLabel": "Strong Lenses",
+        "color": "#a78bfa",
+        "band": "optical",
+        "targetRegistry": "RNAAS / VizieR",
+        "description": "Sub-arcsecond lensed quasar pairs, dual-redshift spectroscopic deflectors, and MgII ultra-strong lens sightlines across Gaia DR3, DESI DR1, Euclid Q1, and Legacy Survey imaging.",
+    },
+    "hypervelocity_star": {
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "shortLabel": "Hypervelocity Stars",
+        "color": "#38bdf8",
+        "band": "optical",
+        "targetRegistry": "RNAAS / VizieR",
+        "description": "Outer-halo hypervelocity stars, extreme retrograde halo movers, and ultra-metal-poor Pop-III relic candidates identified via 6D Gaia DR3 + DESI MWS + SkyMapper DR4 kinematics.",
+    },
+    "optical_transient": {
+        "label": "Optical Transients & Supernovae",
+        "shortLabel": "Optical Transients",
+        "color": "#f87171",
+        "band": "optical",
+        "targetRegistry": "IAU TNS / ATel",
+        "description": "Extragalactic nuclear flares, supernova candidates, burst/dipper variables, and rapid changing-look outbursts across ZTF, Gaia DR3 Alerts, and KiDS dual-epoch imaging.",
+    },
+    "compact_remnant": {
+        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
+        "shortLabel": "Compact & Cold",
+        "color": "#2dd4bf",
+        "band": "infrared",
+        "targetRegistry": "AAVSO VSX / RNAAS",
+        "description": "Dark compact companions in Gaia NSS astrometric binaries, cataclysmic variables, hot subdwarfs, cold solar-neighborhood T/Y brown dwarfs, and ultra-metal-poor halo giants.",
+    },
+    "xray_ulx": {
+        "label": "X-Ray ULXs & Multi-Mission Flares",
+        "shortLabel": "X-Ray ULXs",
+        "color": "#818cf8",
+        "band": "xray",
+        "targetRegistry": "ATel / IAU TNS",
+        "description": "Ultra-luminous X-ray sources, decade-scale Swift-to-eROSITA flux swings, supersoft/ultrahard spectral anomalies, and heavily obscured accretors across eRASS1, Chandra, XMM-Newton, and Swift.",
+    },
+    "exoplanet_transit": {
+        "label": "Kepler & TESS Exoplanet Transits",
+        "shortLabel": "Exoplanet Transits",
+        "color": "#4ade80",
+        "band": "optical",
+        "targetRegistry": "ExoFOP-TESS",
+        "description": "Asymmetric/ringed disintegrating planet candidates, TTV exomoon signals, shallow eclipses, and wide astrometric substellar companions across Kepler, TESS, and Gaia DR3.",
+    },
+    "technosignature": {
+        "label": "Optical SETI / Narrowband & Sync Signals",
+        "shortLabel": "Optical SETI / IR",
+        "color": "#e879f9",
+        "band": "infrared",
+        "targetRegistry": "RNAAS / Open Audit",
+        "description": "Multi-star synchronized light-curve coincidences, anomalous narrowband emission-line outliers, and 300K mid-IR thermal-excess waste-heat candidates vetted for astrophysical dust.",
+    },
+    "outer_solar_system": {
+        "label": "Outer Solar System TNOs & Sednoids",
+        "shortLabel": "Outer Solar System",
+        "color": "#94a3b8",
+        "band": "optical",
+        "targetRegistry": "IAU MPC",
+        "description": "Detached extreme trans-Neptunian objects, high-order Neptune resonant TNOs, and retrograde Damocloid/Centaur candidates mined from deep DECam and CFHT archival stacks.",
+    },
+    "gamma_counterpart": {
+        "label": "Fermi Gamma-Ray Counterparts",
+        "shortLabel": "Gamma Counterparts",
+        "color": "#f43f5e",
+        "band": "gamma",
+        "targetRegistry": "ATel / RNAAS",
+        "description": "Multi-messenger radio + X-ray + mid-IR blazar and pulsar counterparts matched inside unassociated NASA Fermi-LAT 4FGL-DR4 gamma-ray error ellipses.",
+    },
 }
 
-def parse_ts(raw):
-    s = (raw or "").strip()
+BAND_DEFS = [
+    {"id": "radio", "label": "Radio", "range": "144 MHz – 3 GHz", "color": "#fb923c", "surveys": "LOFAR LoTSS · ASKAP RACS · VLASS · FIRST/NVSS"},
+    {"id": "infrared", "label": "Infrared", "range": "0.9 – 22 µm", "color": "#f472b6", "surveys": "JWST · ESA Euclid · CatWISE2020 · AllWISE · NEOWISE"},
+    {"id": "optical", "label": "Optical & Time-Domain", "range": "350 – 950 nm", "color": "#c9a962", "surveys": "DECam · DESI DR1 · Gaia DR3 · KiDS DR5 · Legacy DR10 · ZTF · TESS · Kepler · SDSS"},
+    {"id": "xray", "label": "X-Ray", "range": "0.2 – 10 keV", "color": "#818cf8", "surveys": "eROSITA eRASS1 · Chandra · XMM-Newton · Swift-XRT"},
+    {"id": "gamma", "label": "Gamma-Ray", "range": "0.1 – 300 GeV", "color": "#f43f5e", "surveys": "NASA Fermi-LAT 4FGL-DR4"},
+]
+
+ARCHIVE_PATTERNS = [
+    ("desi_dr1", "DESI DR1", "optical", re.compile(r"DESI|FASTSPECFIT|AGNQSO_DESI|CIGALE|EMFIT|GFINDER|MWS-IRON|SPDIST", re.I)),
+    ("gaia_dr3", "ESA Gaia DR3", "optical", re.compile(r"GAIA", re.I)),
+    ("wise_catwise", "NASA CatWISE / AllWISE", "infrared", re.compile(r"CATWISE|ALLWISE|NEOWISE|WISE|W1-W4|W3W4|HOTDOG", re.I)),
+    ("legacy_decam", "NOIRLab DECam / Legacy DR10", "optical", re.compile(r"LEGACY SURVEY|DR10|DR9|DECAM|TRACTOR", re.I)),
+    ("kids_dr5", "ESO VLT/VST KiDS DR5", "optical", re.compile(r"KIDS", re.I)),
+    ("lofar", "ASTRON LOFAR LoTSS DR2", "radio", re.compile(r"LOFAR|LOTSS", re.I)),
+    ("sdss_apogee", "SDSS DR17 / APOGEE", "optical", re.compile(r"SDSS|APOGEE|MPA-JHU", re.I)),
+    ("askap_racs", "CSIRO ASKAP RACS", "radio", re.compile(r"ASKAP|RACS", re.I)),
+    ("vla_vlass", "NRAO VLA / VLASS 3 GHz", "radio", re.compile(r"VLASS|FIRST|NVSS|VLA", re.I)),
+    ("erosita", "SRG/eROSITA eRASS1", "xray", re.compile(r"EROSITA|ERASS1", re.I)),
+    ("kepler", "NASA Kepler", "optical", re.compile(r"KEPLER|\\bK9_|\\bK10_|\\bK11_", re.I)),
+    ("tess", "NASA TESS", "optical", re.compile(r"\\bTESS\\b", re.I)),
+    ("jwst", "NASA/ESA/CSA JWST", "infrared", re.compile(r"JWST|JADES|UNCOVER|DJA", re.I)),
+    ("euclid", "ESA Euclid Q1", "infrared", re.compile(r"EUCLID|NISP", re.I)),
+    ("swift_xmm_chandra", "Chandra · XMM-Newton · Swift", "xray", re.compile(r"CHANDRA|XMM|SWIFT|CSC2", re.I)),
+    ("fermi", "NASA Fermi 4FGL-DR4", "gamma", re.compile(r"FERMI|4FGL", re.I)),
+    ("ztf", "ZTF DR23 / Fink", "optical", re.compile(r"\\bZTF\\b|ALERCE|FINK", re.I)),
+    ("skymapper", "SkyMapper DR4", "optical", re.compile(r"SKYMAPPER|SMSS", re.I)),
+]
+
+TOKEN_MAP = {
+    "DESI": "DESI", "DR1": "DR1", "DR2": "DR2", "DR3": "DR3", "DR4": "DR4", "DR5": "DR5",
+    "DR10": "DR10", "DR17": "DR17", "AGN": "AGN", "AGNQSO": "AGN/QSO", "QSO": "QSO",
+    "BLR": "BLR", "CIGALE": "CIGALE", "CATWISE2020": "CatWISE2020", "ALLWISE": "AllWISE",
+    "NEOWISE": "NEOWISE", "WISE": "WISE", "GAIA": "Gaia", "KIDS": "KiDS", "9BAND": "9-Band",
+    "HIGHZ": "High-z", "MIDZ": "Mid-z", "LOWZ": "Low-z", "ULTRARED": "Ultra-Red",
+    "UV": "UV", "IR": "IR", "MIR": "Mid-IR", "OII": "[OII]", "MGII": "MgII", "NEV": "[Ne V]",
+    "UDG": "UDG", "LSB": "LSB", "ULIRG": "ULIRG", "W3W4": "W3/W4", "GFINDER": "Group-Finder",
+    "MORPH": "Morphology", "SPEC": "Spectroscopic", "SSFR": "sSFR", "EELG": "EELG",
+    "GREENPEA": "Green Pea", "SDSS": "SDSS", "APOGEE": "APOGEE", "LOFAR": "LOFAR",
+    "LOTSS": "LoTSS", "ASKAP": "ASKAP", "RACS": "RACS", "FIRST": "FIRST", "VLASS": "VLASS",
+    "GPS": "GPS", "3GHZ": "3 GHz", "MEX": "MEx", "HOTDOG": "HotDOG", "SMBH": "SMBH",
+    "MWS": "MWS", "PHOT": "Photometric", "CLS": "Classifier", "SPDIST": "SPDist",
+    "POP3": "Pop-III", "UMP": "Ultra-Metal-Poor", "EMP": "Extremely Metal-Poor",
+    "HVS": "HVS", "SKYMAPPER": "SkyMapper", "SMSS": "SkyMapper", "I1I2": "Dual-Epoch i1/i2",
+    "EXTRAGAL": "Extragalactic", "SN": "Supernova", "CLAGN": "CL-AGN", "CV": "Cataclysmic Variable",
+    "NSS": "NSS", "WD": "White Dwarf", "SUBMS": "Sub-MS", "LOWALPHA": "Low-Alpha",
+    "DUALPIPE": "Dual-Pipeline", "EROSITA": "eROSITA", "ERASS1": "eRASS1", "SWIFT": "Swift",
+    "XMM": "XMM-Newton", "XRAY": "X-Ray", "ULX": "ULX", "MULTIBAND": "Multi-Band",
+    "ULTRAHARD": "Ultra-Hard", "ULTRASOFT": "Ultra-Soft", "SUPERSOFT": "Supersoft",
+    "ASYM": "Asymmetric", "TTV": "TTV", "LONGP": "Long-Period", "EB": "Eclipsing Binary",
+    "SETI": "SETI", "SYNC": "Synchronized", "300K": "300K", "ETNO": "eTNO", "TNO": "TNO",
+    "FERMI": "Fermi", "4FGL": "4FGL", "UNID": "Unassociated", "MULTIMESSENGER": "Multi-Messenger",
+    "JWST": "JWST", "EUCLID": "Euclid", "NISP": "NISP", "LISA": "LISA", "IMBH": "IMBH",
+    "TDE": "TDE", "BHB": "BHB", "DLA": "DLA", "CHEM": "Chemically", "PEC": "Peculiar",
+    "VAR": "Variable", "ACCEL": "Astrometric-Accel", "COSMIC": "Cosmic", "NOON": "Noon",
+}
+PREFIX_RE = re.compile(r"^(?:[A-Z]{1,3}\\d+_|R\\d+_)")
+
+def prettify_subtype(raw):
+    s = PREFIX_RE.sub("", raw.strip())
+    if s.endswith("_ML"):
+        s = s[:-3]
+    parts = [p for p in re.split(r"[_\\s]+", s) if p]
+    out = []
+    for p in parts:
+        up = p.upper()
+        if up in TOKEN_MAP:
+            out.append(TOKEN_MAP[up])
+        else:
+            out.append(p.capitalize())
+    return " ".join(out) or raw
+
+_ts_cache = {}
+def parse_ts_fast(raw):
+    s = raw.strip()
     if not s:
         return None
+    cached = _ts_cache.get(s)
+    if cached is not None:
+        return cached
     try:
         dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        return dt.timestamp()
+        dt_utc = dt.astimezone(timezone.utc)
+        val = (dt_utc.timestamp(), dt_utc.strftime("%Y-%m-%dT%H:00Z"))
     except ValueError:
-        return None
+        val = (None, None)
+    if len(_ts_cache) < 200000:
+        _ts_cache[s] = val
+    return val
+
+_arch_cache = {}
+def match_archives_fast(reg, st):
+    key = (reg, st)
+    cached = _arch_cache.get(key)
+    if cached is not None:
+        return cached
+    prov = f"{reg} {st}"
+    hits = tuple((aid, aname) for aid, aname, _, pat in ARCHIVE_PATTERNS if pat.search(prov))
+    _arch_cache[key] = hits
+    return hits
+
+MAG_EDGES = [
+    ("<14", -1e9, 14.0),
+    ("14–16", 14.0, 16.0),
+    ("16–18", 16.0, 18.0),
+    ("18–20", 18.0, 20.0),
+    ("20–22", 20.0, 22.0),
+    ("22–24", 22.0, 24.0),
+    ("24+", 24.0, 1e9),
+]
+
+RA_BIN_DEG = 6
+DEC_BIN_DEG = 6
+N_RA = 360 // RA_BIN_DEG    # 60
+N_DEC = 180 // DEC_BIN_DEG  # 30
+
+MINI_RA_DEG = 12
+MINI_DEC_DEG = 12
+MINI_N_RA = 360 // MINI_RA_DEG   # 30
+MINI_N_DEC = 180 // MINI_DEC_DEG # 15
 
 lock_path = state.MD_CATALOG.parent / ".catalog_merge.lock"
 lock_fh = None
+
 counts = Counter()
+dom_subtypes = defaultdict(Counter)
+dom_archives = defaultdict(Counter)
+dom_mag_bins = defaultdict(Counter)
+archive_totals = Counter()
+sky_all = Counter()
+sky_by_dom = defaultdict(Counter)
+mini_sky = Counter()
+hourly_counts = Counter()
+unique_runs = set()
+unique_subtypes = set()
+
 md_total = 0
-timestamps = []
+mapped_total = 0
+max_epoch_t = 0.0
+now = time.time()
+cutoff_6h = now - 6 * 3600
+cutoff_24h = now - 24 * 3600
+c6 = 0
+c24 = 0
+
 try:
     if lock_path.parent.exists():
         lock_fh = open(lock_path, "a+")
         fcntl.flock(lock_fh.fileno(), fcntl.LOCK_SH)
     if state.MD_CATALOG.is_file():
-        with state.MD_CATALOG.open(newline="") as f:
-            for row in csv.DictReader(f):
-                dom = (row.get("domain") or "other").strip() or "other"
+        with state.MD_CATALOG.open(newline="", buffering=1024 * 1024) as f:
+            reader = csv.reader(f)
+            header = next(reader, None) or []
+            col = {name: i for i, name in enumerate(header)}
+            i_dom = col.get("domain", -1)
+            i_st = col.get("subtype", -1)
+            i_reg = col.get("registry", -1)
+            i_ra = col.get("ra", -1)
+            i_dec = col.get("dec", -1)
+            i_mag = col.get("mag", -1)
+            i_run = col.get("run", -1)
+            i_ts = col.get("timestamp", -1)
+            isfinite = math.isfinite
+
+            for row in reader:
+                n = len(row)
+                dom = (row[i_dom].strip() if 0 <= i_dom < n else "") or "other"
                 counts[dom] += 1
                 md_total += 1
-                ts = parse_ts(row.get("timestamp"))
-                if ts is not None:
-                    timestamps.append(ts)
+
+                st = row[i_st].strip() if 0 <= i_st < n else ""
+                if st:
+                    dom_subtypes[dom][st] += 1
+                    unique_subtypes.add((dom, st))
+
+                if 0 <= i_run < n:
+                    run_id = row[i_run].strip()
+                    if run_id:
+                        unique_runs.add(run_id)
+
+                if 0 <= i_ts < n:
+                    ts_raw = row[i_ts]
+                    if ts_raw:
+                        ts_val = parse_ts_fast(ts_raw)
+                        if ts_val and ts_val[0] is not None:
+                            epoch_t, hr_key = ts_val
+                            hourly_counts[hr_key] += 1
+                            if epoch_t > max_epoch_t:
+                                max_epoch_t = epoch_t
+                            if epoch_t >= cutoff_24h:
+                                c24 += 1
+                                if epoch_t >= cutoff_6h:
+                                    c6 += 1
+
+                # Coarse 6x6 deg & 12x12 deg sky density bins (strictly anonymous)
+                if 0 <= i_ra < n and 0 <= i_dec < n:
+                    ra_s = row[i_ra]
+                    dec_s = row[i_dec]
+                    if ra_s and dec_s:
+                        try:
+                            ra = float(ra_s)
+                            dec = float(dec_s)
+                            if isfinite(ra) and isfinite(dec) and -90.0 <= dec <= 90.0:
+                                ra_norm = ra % 360.0
+                                ri = int(ra_norm // RA_BIN_DEG)
+                                if ri >= N_RA: ri = N_RA - 1
+                                di = int((dec + 90.0) // DEC_BIN_DEG)
+                                if di < 0: di = 0
+                                elif di >= N_DEC: di = N_DEC - 1
+                                cell = (ri, di)
+                                sky_all[cell] += 1
+                                sky_by_dom[dom][cell] += 1
+                                mri = int(ra_norm // MINI_RA_DEG)
+                                if mri >= MINI_N_RA: mri = MINI_N_RA - 1
+                                mdi = int((dec + 90.0) // MINI_DEC_DEG)
+                                if mdi < 0: mdi = 0
+                                elif mdi >= MINI_N_DEC: mdi = MINI_N_DEC - 1
+                                mini_sky[(mri, mdi)] += 1
+                                mapped_total += 1
+                        except ValueError:
+                            pass
+
+                # Coarse magnitude histogram
+                if 0 <= i_mag < n:
+                    mag_s = row[i_mag]
+                    if mag_s:
+                        try:
+                            mag = float(mag_s)
+                            if 0.0 < mag < 35.0:
+                                if mag < 14.0:
+                                    dom_mag_bins[dom]["<14"] += 1
+                                elif mag < 16.0:
+                                    dom_mag_bins[dom]["14–16"] += 1
+                                elif mag < 18.0:
+                                    dom_mag_bins[dom]["16–18"] += 1
+                                elif mag < 20.0:
+                                    dom_mag_bins[dom]["18–20"] += 1
+                                elif mag < 22.0:
+                                    dom_mag_bins[dom]["20–22"] += 1
+                                elif mag < 24.0:
+                                    dom_mag_bins[dom]["22–24"] += 1
+                                else:
+                                    dom_mag_bins[dom]["24+"] += 1
+                        except ValueError:
+                            pass
+
+                # Memoized observatory / survey attribution
+                reg = row[i_reg].strip() if 0 <= i_reg < n else ""
+                for aid, aname in match_archives_fast(reg, st):
+                    archive_totals[aid] += 1
+                    dom_archives[dom][aname] += 1
 finally:
     if lock_fh is not None:
         fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
         lock_fh.close()
 
-now = time.time()
-c6 = sum(1 for t in timestamps if t >= now - 6 * 3600)
-c24 = sum(1 for t in timestamps if t >= now - 24 * 3600)
 rolling_6h = round(c6 / 6.0, 1)
 rolling_24h = round(c24 / 24.0, 1)
 
 folders = state.filed_folders()
 objs = state.objects(folders)
 status_counts = Counter(o["status"] for o in objs)
-
-breakdown = [
-    {"domain": dom, "label": LABELS.get(dom, dom.replace("_", " ").title()), "count": cnt}
-    for dom, cnt in counts.most_common()
-    if cnt > 0
-]
-
-filed = int(status_counts.get("filed", 0))
+filed = int(status_counts.get("filed", 0)) or mpc_filed_fallback
 ready = int(status_counts.get("ready", 0))
 mp_total = filed + ready
 
-print(json.dumps({
+# True cosine-weighted sky fraction covered by >=1 verified discovery
+covered_solid = 0.0
+for (ri, di), cnt in sky_all.items():
+    if cnt > 0:
+        d0 = math.radians(-90.0 + di * DEC_BIN_DEG)
+        d1 = math.radians(-90.0 + (di + 1) * DEC_BIN_DEG)
+        covered_solid += (math.sin(d1) - math.sin(d0))
+sky_coverage_pct = round((covered_solid / (N_RA * 2.0)) * 100.0, 1)
+
+breakdown = []
+atlas_domains = []
+band_counts = Counter()
+band_domains = defaultdict(list)
+
+for dom, cnt in counts.most_common():
+    if cnt <= 0:
+        continue
+    meta = DOMAIN_META.get(dom, {
+        "label": dom.replace("_", " ").title(),
+        "shortLabel": dom.replace("_", " ").title(),
+        "color": "#a3a3a3",
+        "band": "optical",
+        "targetRegistry": "RNAAS / VizieR",
+        "description": "Multi-archive verified astrophysical candidates.",
+    })
+    breakdown.append({"domain": dom, "label": meta["label"], "count": cnt})
+    band_counts[meta["band"]] += cnt
+    band_domains[meta["band"]].append(dom)
+
+    top_subtypes = [
+        {"code": code, "label": prettify_subtype(code), "count": scnt}
+        for code, scnt in dom_subtypes[dom].most_common(8)
+    ]
+    top_surveys = [
+        {"name": sname, "count": scnt}
+        for sname, scnt in dom_archives[dom].most_common(6)
+    ]
+    mag_bins = [
+        {"bin": lbl, "count": int(dom_mag_bins[dom].get(lbl, 0))}
+        for lbl, _, _ in MAG_EDGES
+    ]
+    has_mags = sum(b["count"] for b in mag_bins) > 0
+
+    atlas_domains.append({
+        "domain": dom,
+        "label": meta["label"],
+        "shortLabel": meta["shortLabel"],
+        "count": cnt,
+        "color": meta["color"],
+        "wavelengthBand": meta["band"],
+        "targetRegistry": meta["targetRegistry"],
+        "description": meta["description"],
+        "subtypeCount": len(dom_subtypes[dom]),
+        "topSubtypes": top_subtypes,
+        "surveys": top_surveys,
+        "magBins": mag_bins if has_mags else [],
+    })
+
+# Add minor planets into optical band tally
+band_counts["optical"] += mp_total
+
+wavelength_bands = []
+wavelength_summary = []
+for b in BAND_DEFS:
+    cnt = int(band_counts.get(b["id"], 0))
+    wavelength_bands.append({
+        "id": b["id"],
+        "label": b["label"],
+        "range": b["range"],
+        "color": b["color"],
+        "surveys": b["surveys"],
+        "count": cnt,
+        "domains": band_domains.get(b["id"], []),
+    })
+    wavelength_summary.append({
+        "id": b["id"],
+        "label": b["label"],
+        "range": b["range"],
+        "color": b["color"],
+        "count": cnt,
+    })
+
+archive_lookup = {aid: (aname, aband) for aid, aname, aband, _ in ARCHIVE_PATTERNS}
+archives = [
+    {
+        "id": aid,
+        "name": archive_lookup[aid][0],
+        "band": archive_lookup[aid][1],
+        "count": cnt,
+    }
+    for aid, cnt in archive_totals.most_common()
+    if cnt > 0
+]
+
+# Hourly growth curve
+timeline = []
+cum = 0
+for hour_utc in sorted(hourly_counts.keys()):
+    added = int(hourly_counts[hour_utc])
+    cum += added
+    timeline.append({"hourUtc": hour_utc, "added": added, "cumulative": cum})
+
+# Dossier package counts (STRICTLY aggregate counts only; never individual rows)
+sub_dir = state.MD_CATALOG.parent / "submissions"
+def count_csv_rows(path):
+    if not path.is_file():
+        return 0
+    with path.open(newline="") as fh:
+        return max(0, sum(1 for _ in csv.DictReader(fh)))
+
+def count_md_sections(path, prefix):
+    if not path.is_file():
+        return 0
+    with path.open(encoding="utf-8", errors="ignore") as fh:
+        return sum(1 for line in fh if line.startswith(prefix))
+
+vsx_packaged = count_csv_rows(sub_dir / "vsx_variable_and_lisa_binaries.csv")
+tns_packaged = count_csv_rows(sub_dir / "tns_optical_xray_transients.csv")
+exofop_packaged = count_csv_rows(sub_dir / "exofop_tess_toi_candidates.csv")
+atel_drafts = count_md_sections(sub_dir / "atel_top_transients_and_blazars.md", "## ATel draft:")
+paper_exists = (sub_dir / "ASTRO_OS_DISCOVERY_SUMMARY_PAPER.md").is_file()
+
+# Optional future formally-filed multi-domain receipts (strictly accepted only)
+filed_md_records = []
+filed_md_by_reg = Counter()
+receipts_md_path = sub_dir / "filed_multidomain_receipts.json"
+if receipts_md_path.is_file():
+    try:
+        raw_md = json.loads(receipts_md_path.read_text(encoding="utf-8"))
+        for rec in raw_md.get("records", []):
+            if rec.get("accepted") is True and rec.get("id") and rec.get("registry"):
+                filed_md_records.append(rec)
+                filed_md_by_reg[rec["registry"]] += 1
+    except Exception:
+        pass
+
+registry_ledger = [
+    {
+        "id": "mpc",
+        "name": "IAU Minor Planet Center",
+        "shortName": "IAU MPC",
+        "scope": "DECam (W84) moving minor planets — ADES 2022 XML",
+        "status": "filed",
+        "filedCount": filed,
+        "packagedCount": ready,
+        "detail": f"{filed} accepted (0 faults, {mpc_batch_count} batches) · {ready} queued",
+    },
+    {
+        "id": "vsx",
+        "name": "AAVSO Variable Star Index",
+        "shortName": "AAVSO VSX",
+        "scope": "Periodic variables, eclipsing & LISA-band compact binaries",
+        "status": "filed" if filed_md_by_reg.get("AAVSO VSX", 0) > 0 else "packaged",
+        "filedCount": int(filed_md_by_reg.get("AAVSO VSX", 0)),
+        "packagedCount": vsx_packaged,
+        "detail": f"{vsx_packaged} vetted candidates packaged in VSX upload table",
+    },
+    {
+        "id": "tns",
+        "name": "IAU Transient Name Server",
+        "shortName": "IAU TNS",
+        "scope": "Optical & X-ray extragalactic transients and nuclear flares",
+        "status": "filed" if filed_md_by_reg.get("IAU TNS", 0) > 0 else "packaged",
+        "filedCount": int(filed_md_by_reg.get("IAU TNS", 0)),
+        "packagedCount": tns_packaged,
+        "detail": f"{tns_packaged} vetted transient candidates packaged in TNS AT table",
+    },
+    {
+        "id": "exofop",
+        "name": "ExoFOP-TESS (CTOI)",
+        "shortName": "ExoFOP-TESS",
+        "scope": "Community TESS Objects of Interest & transit candidates",
+        "status": "filed" if filed_md_by_reg.get("ExoFOP-TESS", 0) > 0 else "packaged",
+        "filedCount": int(filed_md_by_reg.get("ExoFOP-TESS", 0)),
+        "packagedCount": exofop_packaged,
+        "detail": f"{exofop_packaged} vetted CTOI candidates packaged for ExoFOP",
+    },
+    {
+        "id": "atel",
+        "name": "The Astronomer's Telegram",
+        "shortName": "ATel",
+        "scope": "Decade-scale X-ray swings, Fermi×RACS×eRASS1, z>3 QSOs",
+        "status": "filed" if filed_md_by_reg.get("ATel", 0) > 0 else "packaged",
+        "filedCount": int(filed_md_by_reg.get("ATel", 0)),
+        "packagedCount": atel_drafts,
+        "detail": f"{atel_drafts} multi-messenger telegram drafts ready for review",
+    },
+    {
+        "id": "rnaas",
+        "name": "RNAAS / Zenodo Catalog",
+        "shortName": "RNAAS / Zenodo",
+        "scope": "Full 15-domain AstroOS methodology & vetted candidate catalog",
+        "status": "filed" if filed_md_by_reg.get("RNAAS", 0) > 0 else ("packaged" if paper_exists else "planned"),
+        "filedCount": int(filed_md_by_reg.get("RNAAS", 0)),
+        "packagedCount": 1 if paper_exists else 0,
+        "detail": "Draft manuscript & honesty-audited catalog tables assembled",
+    },
+]
+
+synced_utc = (
+    datetime.fromtimestamp(max_epoch_t, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if max_epoch_t > 0
+    else datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+)
+
+summary_pipeline = {
     "totalVerified": mp_total + md_total,
     "minorPlanetsTotal": mp_total,
     "minorPlanetsFiled": filed,
@@ -203,32 +731,114 @@ print(json.dumps({
     "multidomainVerified": md_total,
     "rolling6hRatePerHr": rolling_6h,
     "rolling24hRatePerHr": rolling_24h,
+    "uniqueSubtypes": len(unique_subtypes),
+    "uniqueRuns": len(unique_runs),
+    "surveyCount": len(archives),
+    "skyCoveragePct": sky_coverage_pct,
+    "syncedUtc": synced_utc,
+    "wavelengthSummary": wavelength_summary,
+    "miniSkyBins": [[ri, di, cnt] for (ri, di), cnt in sorted(mini_sky.items())],
     "multidomainBreakdown": breakdown,
-}))
+}
+
+atlas_payload = {
+    "syncedUtc": synced_utc,
+    "totalVerified": mp_total + md_total,
+    "multidomainVerified": md_total,
+    "uniqueSubtypes": len(unique_subtypes),
+    "uniqueRuns": len(unique_runs),
+    "surveyCount": len(archives),
+    "domains": atlas_domains,
+    "skyGrid": {
+        "raBinDeg": RA_BIN_DEG,
+        "decBinDeg": DEC_BIN_DEG,
+        "nRa": N_RA,
+        "nDec": N_DEC,
+        "totalMapped": mapped_total,
+        "skyCoveragePct": sky_coverage_pct,
+        "all": [[ri, di, cnt] for (ri, di), cnt in sorted(sky_all.items())],
+        "byDomain": {
+            dom: [[ri, di, cnt] for (ri, di), cnt in sorted(cells.items())]
+            for dom, cells in sky_by_dom.items()
+            if counts.get(dom, 0) > 0
+        },
+    },
+    "wavelengthBands": wavelength_bands,
+    "archives": archives,
+    "timeline": timeline,
+    "registryLedger": registry_ledger,
+    "filedMultiDomain": filed_md_records,
+}
+
+print(json.dumps({"pipeline": summary_pipeline, "atlas": atlas_payload}))
 `;
 
   try {
-    const out = execFileSync('python3', ['-c', pyScript, REPO_ROOT], {
-      encoding: 'utf8',
-      timeout: 60000,
-    });
+    const out = execFileSync(
+      'python3',
+      ['-c', pyScript, REPO_ROOT, String(fallbackFiledCount), String(mpcBatchCount)],
+      {
+        encoding: 'utf8',
+        timeout: 90000,
+        maxBuffer: 32 * 1024 * 1024,
+      }
+    );
     const parsed = JSON.parse(out.trim());
-    if (!parsed || typeof parsed.totalVerified !== 'number' || parsed.totalVerified < fallbackFiledCount) {
-      throw new Error(`Invalid aggregate stats payload: ${out.trim()}`);
+    if (
+      !parsed ||
+      !parsed.pipeline ||
+      typeof parsed.pipeline.totalVerified !== 'number' ||
+      parsed.pipeline.totalVerified < fallbackFiledCount
+    ) {
+      throw new Error(`Invalid aggregate stats payload`);
     }
     return parsed;
   } catch (err) {
     if (process.env.ASTRONOMY_ALLOW_FALLBACK === '1') {
       console.warn(`⚠️  Could not read aggregate pipeline stats (${err.message}); using filed-only fallback`);
+      const nowIso = new Date().toISOString();
       return {
-        totalVerified: fallbackFiledCount,
-        minorPlanetsTotal: fallbackFiledCount,
-        minorPlanetsFiled: fallbackFiledCount,
-        minorPlanetsQueued: 0,
-        multidomainVerified: 0,
-        rolling6hRatePerHr: 0,
-        rolling24hRatePerHr: 0,
-        multidomainBreakdown: [],
+        pipeline: {
+          totalVerified: fallbackFiledCount,
+          minorPlanetsTotal: fallbackFiledCount,
+          minorPlanetsFiled: fallbackFiledCount,
+          minorPlanetsQueued: 0,
+          multidomainVerified: 0,
+          rolling6hRatePerHr: 0,
+          rolling24hRatePerHr: 0,
+          uniqueSubtypes: 0,
+          uniqueRuns: 0,
+          surveyCount: 1,
+          skyCoveragePct: 0,
+          syncedUtc: nowIso,
+          wavelengthSummary: [],
+          miniSkyBins: [],
+          multidomainBreakdown: [],
+        },
+        atlas: {
+          syncedUtc: nowIso,
+          totalVerified: fallbackFiledCount,
+          multidomainVerified: 0,
+          uniqueSubtypes: 0,
+          uniqueRuns: 0,
+          surveyCount: 1,
+          domains: [],
+          skyGrid: {
+            raBinDeg: 6,
+            decBinDeg: 6,
+            nRa: 60,
+            nDec: 30,
+            totalMapped: 0,
+            skyCoveragePct: 0,
+            all: [],
+            byDomain: {},
+          },
+          wavelengthBands: [],
+          archives: [],
+          timeline: [],
+          registryLedger: [],
+          filedMultiDomain: [],
+        },
       };
     }
     throw new Error(`Failed to read aggregate pipeline stats (set ASTRONOMY_ALLOW_FALLBACK=1 to override): ${err.message}`);
@@ -638,16 +1248,29 @@ async function main() {
     classCounts,
   };
 
-  const pipelineStats = readAggregatePipelineStats(discoveries.length);
+  const { pipeline: pipelineStats, atlas: atlasData } = readAggregatePipelineStats(
+    discoveries.length,
+    batches.length
+  );
 
   const summaryOutput = `/**
  * AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.
  * Lightweight summary for homepage / metadata without pulling full epoch tables.
  */
 
+export type WavelengthBandId = 'radio' | 'infrared' | 'optical' | 'xray' | 'gamma';
+
 export interface DomainTally {
   domain: string;
   label: string;
+  count: number;
+}
+
+export interface WavelengthSummaryBand {
+  id: WavelengthBandId;
+  label: string;
+  range: string;
+  color: string;
   count: number;
 }
 
@@ -659,6 +1282,14 @@ export interface PipelineStats {
   multidomainVerified: number;
   rolling6hRatePerHr: number;
   rolling24hRatePerHr: number;
+  uniqueSubtypes: number;
+  uniqueRuns: number;
+  surveyCount: number;
+  skyCoveragePct: number;
+  syncedUtc: string;
+  wavelengthSummary: WavelengthSummaryBand[];
+  /** Coarse 12°×12° anonymous sky density cells: [raIdx(0..29), decIdx(0..14), count]. */
+  miniSkyBins: Array<[number, number, number]>;
   multidomainBreakdown: DomainTally[];
 }
 
@@ -720,6 +1351,124 @@ export const astronomySummary: AstronomySummary = ${JSON.stringify(
 `;
 
   fs.writeFileSync(OUT_SUMMARY_FILE, summaryOutput, 'utf8');
+
+  const atlasOutput = `/**
+ * AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.
+ * Strictly aggregate, anonymous multi-domain discovery atlas (coarse 6°×6° sky bins,
+ * subtype tallies, survey coverage, magnitude histograms, and registry pipeline status).
+ * NEVER contains individual unfiled IDs, exact coordinates, or unfiled detection stamps.
+ */
+
+import type { WavelengthBandId } from './astronomy-summary';
+
+export interface SubtypeTally {
+  code: string;
+  label: string;
+  count: number;
+}
+
+export interface SurveyTally {
+  name: string;
+  count: number;
+}
+
+export interface MagBin {
+  bin: string;
+  count: number;
+}
+
+export interface AtlasDomainDetail {
+  domain: string;
+  label: string;
+  shortLabel: string;
+  count: number;
+  color: string;
+  wavelengthBand: WavelengthBandId;
+  targetRegistry: string;
+  description: string;
+  subtypeCount: number;
+  topSubtypes: SubtypeTally[];
+  surveys: SurveyTally[];
+  magBins: MagBin[];
+}
+
+export interface SkyDensityGrid {
+  raBinDeg: number;
+  decBinDeg: number;
+  nRa: number;
+  nDec: number;
+  totalMapped: number;
+  skyCoveragePct: number;
+  /** Sparse [raIdx, decIdx, count] tuples across the entire celestial sphere. */
+  all: Array<[number, number, number]>;
+  byDomain: Record<string, Array<[number, number, number]>>;
+}
+
+export interface WavelengthBandDetail {
+  id: WavelengthBandId;
+  label: string;
+  range: string;
+  color: string;
+  surveys: string;
+  count: number;
+  domains: string[];
+}
+
+export interface ArchiveTally {
+  id: string;
+  name: string;
+  band: WavelengthBandId;
+  count: number;
+}
+
+export interface DiscoveryTimelinePoint {
+  hourUtc: string;
+  added: number;
+  cumulative: number;
+}
+
+export interface RegistryLedgerEntry {
+  id: string;
+  name: string;
+  shortName: string;
+  scope: string;
+  status: 'filed' | 'packaged' | 'planned';
+  filedCount: number;
+  packagedCount: number;
+  detail: string;
+}
+
+export interface FiledMultiDomainRecord {
+  id: string;
+  registry: string;
+  domain: string;
+  designation: string;
+  filedUtc: string;
+  url?: string;
+  proofSrc?: string;
+  summary?: string;
+}
+
+export interface AstronomyAtlas {
+  syncedUtc: string;
+  totalVerified: number;
+  multidomainVerified: number;
+  uniqueSubtypes: number;
+  uniqueRuns: number;
+  surveyCount: number;
+  domains: AtlasDomainDetail[];
+  skyGrid: SkyDensityGrid;
+  wavelengthBands: WavelengthBandDetail[];
+  archives: ArchiveTally[];
+  timeline: DiscoveryTimelinePoint[];
+  registryLedger: RegistryLedgerEntry[];
+  filedMultiDomain: FiledMultiDomainRecord[];
+}
+
+export const astronomyAtlas: AstronomyAtlas = ${JSON.stringify(atlasData)};
+`;
+
+  fs.writeFileSync(OUT_ATLAS_FILE, atlasOutput, 'utf8');
 
   const tsOutput = `/**
  * AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.

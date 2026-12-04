@@ -12,6 +12,8 @@ import {
 } from '@/lib/gallery-config';
 import { homePage, aerospacePage } from '@/lib/content';
 import { astronomySummary } from '@/lib/content/astronomy-summary';
+import MiniSkyMap from '@/components/astronomy/MiniSkyMap';
+import { formatCompactCount } from '@/lib/astronomy-atlas-utils';
 import { withBasePath } from '@/lib/site-paths';
 import { featuredTestimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
@@ -338,32 +340,55 @@ export default function HomePage() {
         const featuredSrc = featured
           ? withBasePath(reduceMotion ? featured.montageSrc : featured.blinkSrc)
           : null;
+        const bands = astronomySummary.pipeline.wavelengthSummary || [];
+        const skyBins = astronomySummary.pipeline.miniSkyBins || [];
         return (
           <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-20 bg-[#0a0a0a] border-t border-[#1a1a1a]">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8">
+              <div className="lg:col-span-7">
+                <p className="text-[#c9a962] text-xs tracking-[0.28em] uppercase mb-3">
+                  AstroOS · {astronomySummary.pipeline.multidomainBreakdown.length} Domains ·{' '}
+                  {astronomySummary.pipeline.surveyCount} Public Archives
+                </p>
                 <h2 className="font-wedding-display text-3xl sm:text-4xl md:text-5xl text-white">
                   {astronomySummary.pipeline.totalVerified.toLocaleString()} Verified Astronomical
                   Discoveries
                 </h2>
                 <p className="mt-4 text-[#a0a0a0] text-base leading-relaxed max-w-2xl">
                   Alongside commercial photography, I run AstroOS — an archival discovery pipeline
-                  spanning {astronomySummary.pipeline.multidomainBreakdown.length} astrophysical
-                  domains across DECam (W84), JWST, DESI, Kepler, Gaia, SkyMapper, CatWISE, VLASS,
-                  Chandra, XMM-Newton, Swift, eROSITA, and Fermi. Totals include{' '}
-                  {astronomySummary.totalFiled} minor planets accepted by the IAU MPC with 0 faults
-                  ({astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median RMS;{' '}
-                  {astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} minor planets
-                  verified) and{' '}
+                  spanning {astronomySummary.pipeline.uniqueSubtypes.toLocaleString()} classified
+                  subtypes across {astronomySummary.pipeline.skyCoveragePct}% of the celestial
+                  sphere, from LOFAR radio and JWST infrared to DECam optical, eROSITA X-ray, and
+                  Fermi gamma-ray archives. Totals include {astronomySummary.totalFiled} minor
+                  planets accepted by the IAU MPC with 0 faults (
+                  {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median RMS) and{' '}
                   {astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted
-                  multi-domain discoveries.
+                  multi-domain candidates.
                 </p>
+
+                {bands.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-aerospace-display text-xs tabular-nums border-t border-[#1c1c1c] pt-4">
+                    {bands.map((b) => (
+                      <span key={b.id} className="inline-flex items-center gap-1.5 text-[#a3a3a3]">
+                        <span
+                          className="w-1.5 h-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: b.color }}
+                        />
+                        <span>{b.label.split(' ')[0]}</span>
+                        <span className="text-white font-bold">
+                          {formatCompactCount(b.count)}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   <Link
                     href="/astronomy"
                     className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-6 py-3 text-xs tracking-[0.16em] uppercase font-medium hover:bg-white transition-colors"
                   >
-                    <span>Explore Astronomy Catalog</span>
+                    <span>Explore All-Sky Atlas</span>
                     <ArrowRight size={14} />
                   </Link>
                   {featured && (
@@ -378,14 +403,35 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {featured && featuredSrc && (
-                <div className="lg:col-span-4 flex lg:justify-end">
+              <div className="lg:col-span-5 flex flex-col gap-3">
+                {skyBins.length > 0 && (
+                  <Link
+                    href="/astronomy"
+                    className="group block border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-3"
+                    aria-label="Explore all-sky multi-domain discovery footprint"
+                  >
+                    <MiniSkyMap
+                      bins={skyBins}
+                      skyCoveragePct={astronomySummary.pipeline.skyCoveragePct}
+                    />
+                    <div className="mt-2 flex items-center justify-between font-aerospace-display text-[10px] tabular-nums">
+                      <span className="text-white group-hover:text-[#c9a962] transition-colors uppercase tracking-wider">
+                        All-Sky Density Footprint
+                      </span>
+                      <span className="text-[#8a8a8a]">
+                        {astronomySummary.pipeline.skyCoveragePct}% sky · 15 domains
+                      </span>
+                    </div>
+                  </Link>
+                )}
+
+                {featured && featuredSrc && (
                   <Link
                     href={`/astronomy/${featured.id}`}
-                    className="group block border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-3 w-full max-w-[260px]"
+                    className="group flex items-center gap-4 border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-3"
                     aria-label={`Inspect ${featured.id} ${featured.orbitalClass} discovery`}
                   >
-                    <div className="bg-black p-2 border border-[#1c1c1c]">
+                    <div className="bg-black p-1.5 border border-[#1c1c1c] w-20 shrink-0">
                       <img
                         src={featuredSrc}
                         alt={`${featured.id} ${featured.orbitalClass} DECam CCD detection blink timelapse`}
@@ -395,17 +441,20 @@ export default function HomePage() {
                         className="w-full h-auto block"
                       />
                     </div>
-                    <div className="mt-2.5 flex items-center justify-between font-aerospace-display text-[11px]">
-                      <span className="text-white font-bold group-hover:text-[#c9a962] transition-colors">
-                        {featured.id}
-                      </span>
-                      <span className="text-[#8a8a8a]">
-                        L4 Trojan · {featured.pixRms.toFixed(3)}&Prime;
-                      </span>
+                    <div className="min-w-0 flex-1 font-aerospace-display">
+                      <p className="text-[10px] uppercase tracking-wider text-[#c9a962]">
+                        Featured MPC-Filed Minor Planet
+                      </p>
+                      <p className="text-sm text-white font-bold group-hover:text-[#c9a962] transition-colors mt-0.5">
+                        {featured.id} · {featured.orbitalClass}
+                      </p>
+                      <p className="text-[11px] text-[#8a8a8a] tabular-nums mt-0.5">
+                        {featured.pixRms.toFixed(3)}&Prime; DE440s RMS · {astronomySummary.totalFiled} accepted · 0 faults
+                      </p>
                     </div>
                   </Link>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </section>
         );
