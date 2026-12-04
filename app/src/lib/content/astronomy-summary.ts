@@ -70,58 +70,68 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 262247,
+    "totalVerified": 304225,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 262008,
-    "rolling6hRatePerHr": 32870.8,
-    "rolling24hRatePerHr": 10509.4,
+    "multidomainVerified": 303986,
+    "rolling6hRatePerHr": 36879.7,
+    "rolling24hRatePerHr": 11612.8,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 168835
+        "count": 188185
       },
       {
         "domain": "jwst_frontier",
         "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
-        "count": 33791
+        "count": 42655
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 23152
+        "count": 23159
       },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 14964
+        "count": 20622
+      },
+      {
+        "domain": "radio_universe",
+        "label": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
+        "count": 5811
       },
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 3562
-      },
-      {
-        "domain": "compact_remnant",
-        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 3229
-      },
-      {
-        "domain": "exoplanet_transit",
-        "label": "Kepler & TESS Exoplanet Transits",
-        "count": 2631
+        "count": 4367
       },
       {
         "domain": "xray_ulx",
         "label": "X-Ray ULXs & Multi-Mission Flares",
-        "count": 2331
+        "count": 3869
+      },
+      {
+        "domain": "compact_remnant",
+        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
+        "count": 3409
+      },
+      {
+        "domain": "strong_lens",
+        "label": "Strong Gravitational Lenses",
+        "count": 2897
+      },
+      {
+        "domain": "exoplanet_transit",
+        "label": "Kepler & TESS Exoplanet Transits",
+        "count": 2730
       },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 2297
+        "count": 2511
       },
       {
         "domain": "technosignature",
@@ -129,19 +139,9 @@ export const astronomySummary: AstronomySummary = {
         "count": 1886
       },
       {
-        "domain": "radio_universe",
-        "label": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
-        "count": 1865
-      },
-      {
-        "domain": "strong_lens",
-        "label": "Strong Gravitational Lenses",
-        "count": 1594
-      },
-      {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 1512
+        "count": 1521
       },
       {
         "domain": "outer_solar_system",
@@ -151,7 +151,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "gamma_counterpart",
         "label": "Fermi Gamma-Ray Counterparts",
-        "count": 64
+        "count": 69
       }
     ]
   },
