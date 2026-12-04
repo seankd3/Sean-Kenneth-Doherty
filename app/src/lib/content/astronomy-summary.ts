@@ -70,48 +70,48 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 53208,
+    "totalVerified": 60907,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 52969,
-    "rolling6hRatePerHr": 1991.7,
-    "rolling24hRatePerHr": 2204.1,
+    "multidomainVerified": 60668,
+    "rolling6hRatePerHr": 2554.7,
+    "rolling24hRatePerHr": 2511.3,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 26499
+        "count": 29873
       },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 8284
+        "count": 9361
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 2997
+        "count": 5780
       },
       {
         "domain": "exoplanet_transit",
         "label": "Kepler & TESS Exoplanet Transits",
-        "count": 2471
+        "count": 2631
       },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 2248
+        "count": 2249
       },
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband & Sync Signals",
-        "count": 1797
+        "count": 1886
       },
       {
         "domain": "compact_remnant",
         "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 1749
+        "count": 1875
       },
       {
         "domain": "radio_universe",
@@ -121,17 +121,17 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 1556
+        "count": 1578
       },
       {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 1202
+        "count": 1220
       },
       {
         "domain": "jwst_frontier",
-        "label": "JWST Cosmic Dawn & Abell 2744 Frontier",
-        "count": 1158
+        "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
+        "count": 1207
       },
       {
         "domain": "xray_ulx",

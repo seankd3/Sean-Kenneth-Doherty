@@ -127,7 +127,7 @@ LABELS = {
     "technosignature": "Optical SETI / Narrowband & Sync Signals",
     "compact_remnant": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
     "lsb_galaxy": "Ultra-Diffuse & LSB Galaxies",
-    "jwst_frontier": "JWST Cosmic Dawn & Abell 2744 Frontier",
+    "jwst_frontier": "JWST & ESA Euclid Cosmic Dawn Frontier",
     "hypervelocity_star": "Hypervelocity & Unbound Halo Stars",
     "strong_lens": "Strong Gravitational Lenses",
     "changing_look_agn": "Changing-Look, Coronal & Binary SMBH AGN",

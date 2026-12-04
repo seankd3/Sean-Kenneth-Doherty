@@ -93,9 +93,9 @@ export default function AstronomyDashboard() {
           <p className="mt-3 text-base sm:text-lg text-[#a3a3a3] max-w-3xl leading-relaxed">
             {astronomySummary.pipeline.totalVerified.toLocaleString()} original discoveries
             verified across {astronomySummary.pipeline.multidomainBreakdown.length} astrophysical
-            domains — from Cerro Tololo DECam (W84) minor planets filed with the IAU Minor Planet
-            Center to JWST Cosmic Dawn galaxies, solar-neighborhood cold brown dwarfs,
-            dual-redshift strong lenses, and binary supermassive black holes.
+            domains — spanning Cerro Tololo DECam (W84) minor planets filed with the IAU Minor
+            Planet Center, JWST &amp; ESA Euclid Space Telescope Cosmic Dawn galaxies, DESI DR1
+            spectroscopic starbursts &amp; binary SMBHs, cold brown dwarfs, and strong lenses.
           </p>
 
           {/* Compact hairline-ruled summary bar — no boxed KPI bloat */}
