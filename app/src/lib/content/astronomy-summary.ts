@@ -70,48 +70,48 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 108163,
+    "totalVerified": 159883,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 107924,
-    "rolling6hRatePerHr": 9061.5,
-    "rolling24hRatePerHr": 4276,
+    "multidomainVerified": 159644,
+    "rolling6hRatePerHr": 16496,
+    "rolling24hRatePerHr": 6394.4,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 47511
+        "count": 81800
       },
       {
         "domain": "jwst_frontier",
         "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
-        "count": 21348
+        "count": 22709
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 11181
+        "count": 21451
       },
       {
         "domain": "lsb_galaxy",
         "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 10295
+        "count": 14897
+      },
+      {
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 3562
       },
       {
         "domain": "compact_remnant",
         "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 3136
+        "count": 3229
       },
       {
         "domain": "exoplanet_transit",
         "label": "Kepler & TESS Exoplanet Transits",
         "count": 2631
-      },
-      {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 2506
       },
       {
         "domain": "optical_transient",
@@ -136,7 +136,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 1099
+        "count": 1148
       },
       {
         "domain": "xray_ulx",
