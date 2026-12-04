@@ -70,43 +70,48 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 82947,
+    "totalVerified": 108163,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 82708,
-    "rolling6hRatePerHr": 4956.5,
-    "rolling24hRatePerHr": 3416.8,
+    "multidomainVerified": 107924,
+    "rolling6hRatePerHr": 9061.5,
+    "rolling24hRatePerHr": 4276,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 40130
-      },
-      {
-        "domain": "lsb_galaxy",
-        "label": "Ultra-Diffuse & LSB Galaxies",
-        "count": 9885
-      },
-      {
-        "domain": "dwarf_galaxy",
-        "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 9760
+        "count": 47511
       },
       {
         "domain": "jwst_frontier",
         "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
-        "count": 6939
+        "count": 21348
+      },
+      {
+        "domain": "dwarf_galaxy",
+        "label": "Extreme Dwarf & Green Pea Galaxies",
+        "count": 11181
+      },
+      {
+        "domain": "lsb_galaxy",
+        "label": "Ultra-Diffuse & LSB Galaxies",
+        "count": 10295
       },
       {
         "domain": "compact_remnant",
         "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 2887
+        "count": 3136
       },
       {
         "domain": "exoplanet_transit",
         "label": "Kepler & TESS Exoplanet Transits",
         "count": 2631
+      },
+      {
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 2506
       },
       {
         "domain": "optical_transient",
@@ -124,11 +129,6 @@ export const astronomySummary: AstronomySummary = {
         "count": 1865
       },
       {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 1595
-      },
-      {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
         "count": 1220
@@ -136,7 +136,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 664
+        "count": 1099
       },
       {
         "domain": "xray_ulx",
