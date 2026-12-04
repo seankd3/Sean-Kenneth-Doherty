@@ -70,28 +70,28 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 413458,
+    "totalVerified": 423252,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 413219,
-    "rolling6hRatePerHr": 32523.8,
-    "rolling24hRatePerHr": 15575.2,
+    "multidomainVerified": 423013,
+    "rolling6hRatePerHr": 24994.5,
+    "rolling24hRatePerHr": 15976.4,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 277436
+        "count": 278406
       },
       {
         "domain": "jwst_frontier",
         "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
-        "count": 50797
+        "count": 50920
       },
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 23213
+        "count": 23224
       },
       {
         "domain": "lsb_galaxy",
@@ -99,9 +99,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 21350
       },
       {
+        "domain": "variable_star",
+        "label": "Variable Stars & Eclipsing Binaries",
+        "count": 9808
+      },
+      {
         "domain": "strong_lens",
         "label": "Strong Gravitational Lenses",
-        "count": 8628
+        "count": 8651
       },
       {
         "domain": "radio_universe",
@@ -109,9 +114,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 7169
       },
       {
-        "domain": "variable_star",
-        "label": "Variable Stars & Eclipsing Binaries",
-        "count": 6574
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 5922
+      },
+      {
+        "domain": "compact_remnant",
+        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
+        "count": 4748
       },
       {
         "domain": "xray_ulx",
@@ -119,29 +129,19 @@ export const astronomySummary: AstronomySummary = {
         "count": 3876
       },
       {
-        "domain": "compact_remnant",
-        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 3780
-      },
-      {
         "domain": "exoplanet_transit",
         "label": "Kepler & TESS Exoplanet Transits",
-        "count": 2925
+        "count": 3031
       },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 2755
+        "count": 2929
       },
       {
         "domain": "technosignature",
         "label": "Optical SETI / Narrowband & Sync Signals",
-        "count": 1982
-      },
-      {
-        "domain": "hypervelocity_star",
-        "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 1856
+        "count": 2101
       },
       {
         "domain": "outer_solar_system",
