@@ -70,18 +70,18 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter L4 Trojan": 4
   },
   "pipeline": {
-    "totalVerified": 65022,
+    "totalVerified": 75006,
     "minorPlanetsTotal": 239,
     "minorPlanetsFiled": 31,
     "minorPlanetsQueued": 208,
-    "multidomainVerified": 64783,
-    "rolling6hRatePerHr": 2564.3,
-    "rolling24hRatePerHr": 2673.2,
+    "multidomainVerified": 74767,
+    "rolling6hRatePerHr": 4104.2,
+    "rolling24hRatePerHr": 3088.2,
     "multidomainBreakdown": [
       {
         "domain": "changing_look_agn",
         "label": "Changing-Look, Coronal & Binary SMBH AGN",
-        "count": 31602
+        "count": 36490
       },
       {
         "domain": "lsb_galaxy",
@@ -91,7 +91,17 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "dwarf_galaxy",
         "label": "Extreme Dwarf & Green Pea Galaxies",
-        "count": 7627
+        "count": 7695
+      },
+      {
+        "domain": "jwst_frontier",
+        "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
+        "count": 4973
+      },
+      {
+        "domain": "compact_remnant",
+        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
+        "count": 2887
       },
       {
         "domain": "exoplanet_transit",
@@ -109,11 +119,6 @@ export const astronomySummary: AstronomySummary = {
         "count": 1886
       },
       {
-        "domain": "compact_remnant",
-        "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 1875
-      },
-      {
         "domain": "radio_universe",
         "label": "LOFAR 144 MHz, VLASS 3 GHz & ASKAP Radio",
         "count": 1865
@@ -129,19 +134,14 @@ export const astronomySummary: AstronomySummary = {
         "count": 1220
       },
       {
-        "domain": "jwst_frontier",
-        "label": "JWST & ESA Euclid Cosmic Dawn Frontier",
-        "count": 1207
+        "domain": "hypervelocity_star",
+        "label": "Hypervelocity & Unbound Halo Stars",
+        "count": 664
       },
       {
         "domain": "xray_ulx",
         "label": "X-Ray ULXs & Multi-Mission Flares",
         "count": 590
-      },
-      {
-        "domain": "hypervelocity_star",
-        "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 414
       },
       {
         "domain": "outer_solar_system",
