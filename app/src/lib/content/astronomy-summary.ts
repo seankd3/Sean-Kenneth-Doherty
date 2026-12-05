@@ -89,18 +89,18 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter Trojan": 5
   },
   "pipeline": {
-    "totalVerified": 1258572,
+    "totalVerified": 1269227,
     "minorPlanetsTotal": 246,
     "minorPlanetsFiled": 124,
     "minorPlanetsQueued": 122,
-    "multidomainVerified": 1258326,
-    "rolling6hRatePerHr": 125490.2,
-    "rolling24hRatePerHr": 50215.7,
+    "multidomainVerified": 1268981,
+    "rolling6hRatePerHr": 0.7,
+    "rolling24hRatePerHr": 35248.7,
     "uniqueSubtypes": 544,
-    "uniqueRuns": 892,
+    "uniqueRuns": 905,
     "surveyCount": 18,
     "skyCoveragePct": 99.6,
-    "syncedUtc": "2026-12-04T22:33:08Z",
+    "syncedUtc": "2026-12-05T09:30:52Z",
     "wavelengthSummary": [
       {
         "id": "radio",
@@ -114,14 +114,14 @@ export const astronomySummary: AstronomySummary = {
         "label": "Infrared",
         "range": "0.9 – 22 µm",
         "color": "#f472b6",
-        "count": 304428
+        "count": 305407
       },
       {
         "id": "optical",
         "label": "Optical & Time-Domain",
         "range": "350 – 950 nm",
         "color": "#c9a962",
-        "count": 801342
+        "count": 811018
       },
       {
         "id": "xray",
@@ -1657,12 +1657,12 @@ export const astronomySummary: AstronomySummary = {
       [
         20,
         3,
-        2597
+        2621
       ],
       [
         20,
         4,
-        64
+        66
       ],
       [
         20,
@@ -1732,17 +1732,17 @@ export const astronomySummary: AstronomySummary = {
       [
         21,
         3,
-        318
+        930
       ],
       [
         21,
         4,
-        1417
+        4434
       ],
       [
         21,
         5,
-        699
+        825
       ],
       [
         21,
@@ -1807,22 +1807,22 @@ export const astronomySummary: AstronomySummary = {
       [
         22,
         3,
-        56
+        59
       ],
       [
         22,
         4,
-        939
+        2042
       ],
       [
         22,
         5,
-        1558
+        7268
       ],
       [
         22,
         6,
-        266
+        269
       ],
       [
         22,
@@ -1887,12 +1887,12 @@ export const astronomySummary: AstronomySummary = {
       [
         23,
         4,
-        103
+        104
       ],
       [
         23,
         5,
-        79
+        118
       ],
       [
         23,
@@ -2352,7 +2352,7 @@ export const astronomySummary: AstronomySummary = {
       [
         29,
         7,
-        7411
+        7426
       ],
       [
         29,
@@ -2419,12 +2419,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "variable_star",
         "label": "Variable Stars & Eclipsing Binaries",
-        "count": 41906
+        "count": 50269
       },
       {
         "domain": "hypervelocity_star",
         "label": "Hypervelocity & Unbound Halo Stars",
-        "count": 26497
+        "count": 27269
       },
       {
         "domain": "strong_lens",
@@ -2434,12 +2434,12 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "compact_remnant",
         "label": "Compact Remnants, Cold Brown Dwarfs & Pop-III",
-        "count": 21139
+        "count": 21404
       },
       {
         "domain": "optical_transient",
         "label": "Optical Transients & Supernovae",
-        "count": 10600
+        "count": 11126
       },
       {
         "domain": "xray_ulx",
@@ -2447,19 +2447,19 @@ export const astronomySummary: AstronomySummary = {
         "count": 9166
       },
       {
+        "domain": "technosignature",
+        "label": "Optical SETI / Narrowband & Sync Signals",
+        "count": 3368
+      },
+      {
         "domain": "exoplanet_transit",
         "label": "Kepler & TESS Exoplanet Transits",
         "count": 3170
       },
       {
-        "domain": "technosignature",
-        "label": "Optical SETI / Narrowband & Sync Signals",
-        "count": 2654
-      },
-      {
         "domain": "outer_solar_system",
         "label": "Outer Solar System TNOs & Sednoids",
-        "count": 805
+        "count": 820
       },
       {
         "domain": "gamma_counterpart",
