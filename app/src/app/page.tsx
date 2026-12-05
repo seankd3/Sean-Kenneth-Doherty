@@ -12,8 +12,6 @@ import {
 } from '@/lib/gallery-config';
 import { homePage, aerospacePage } from '@/lib/content';
 import { astronomySummary } from '@/lib/content/astronomy-summary';
-import MiniSkyMap from '@/components/astronomy/MiniSkyMap';
-import { formatCompactCount } from '@/lib/astronomy-atlas-utils';
 import { withBasePath } from '@/lib/site-paths';
 import { featuredTestimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
@@ -340,53 +338,55 @@ export default function HomePage() {
         const featuredSrc = featured
           ? withBasePath(reduceMotion ? featured.montageSrc : featured.blinkSrc)
           : null;
-        const bands = astronomySummary.pipeline.wavelengthSummary || [];
-        const skyBins = astronomySummary.pipeline.miniSkyBins || [];
         return (
           <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-20 bg-[#0a0a0a] border-t border-[#1a1a1a]">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
                 <p className="text-[#c9a962] text-xs tracking-[0.28em] uppercase mb-3">
-                  AstroOS · {astronomySummary.pipeline.multidomainBreakdown.length} Domains ·{' '}
-                  {astronomySummary.pipeline.surveyCount} Public Archives
+                  IAU Minor Planet Center · DECam W84 · CFHT T14 / 568
                 </p>
                 <h2 className="font-wedding-display text-3xl sm:text-4xl md:text-5xl text-white">
-                  {astronomySummary.totalFiled} MPC-Accepted Minor Planets &amp; All-Sky Atlas
+                  {astronomySummary.totalFiled} MPC-Accepted Minor Planet Submissions
                 </h2>
                 <p className="mt-4 text-[#a0a0a0] text-base leading-relaxed max-w-2xl">
-                  Alongside commercial photography, I run AstroOS — an archival astronomy pipeline
-                  with {astronomySummary.totalFiled} minor planets officially accepted by the IAU
-                  Minor Planet Center ({astronomySummary.totalObservations.toLocaleString()} Gaia
-                  DR3 observations across DECam W84 &amp; CFHT T14/568,{' '}
-                  {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median RMS, 0 faults) and{' '}
-                  {astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted
-                  archival candidates across {astronomySummary.pipeline.multidomainBreakdown.length}{' '}
-                  domains ({astronomySummary.pipeline.skyCoveragePct}% sky coverage).
+                  Alongside commercial photography, I mine archival NOIRLab DECam (W84) and CFHT
+                  MegaCam (T14 / 568) exposures for uncataloged moving objects.{' '}
+                  {astronomySummary.totalFiled} short-arc minor planet astrometry submissions (
+                  {astronomySummary.totalObservations.toLocaleString()} Gaia DR3 native-pixel
+                  observations, {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median DE440s
+                  RMS, 0 faults) have been accepted by the IAU Minor Planet Center and verified live
+                  in MPC WAMO while multi-opposition precovery linkages are underway toward
+                  provisional designations.
                 </p>
 
-                {bands.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-aerospace-display text-xs tabular-nums border-t border-[#1c1c1c] pt-4">
-                    {bands.map((b) => (
-                      <span key={b.id} className="inline-flex items-center gap-1.5 text-[#a3a3a3]">
-                        <span
-                          className="w-1.5 h-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: b.color }}
-                        />
-                        <span>{b.label.split(' ')[0]}</span>
-                        <span className="text-white font-bold">
-                          {formatCompactCount(b.count)}
-                        </span>
-                      </span>
-                    ))}
-                  </div>
-                )}
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-aerospace-display text-xs tabular-nums border-t border-[#1c1c1c] pt-4 text-[#a3a3a3]">
+                  <span>
+                    <strong className="text-[#c9a962]">{astronomySummary.totalFiled}</strong>{' '}
+                    MPC-accepted tracklets
+                  </span>
+                  <span>
+                    <strong className="text-white">
+                      {astronomySummary.totalObservations.toLocaleString()}
+                    </strong>{' '}
+                    Gaia DR3 obs
+                  </span>
+                  <span>
+                    <strong className="text-white">
+                      {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime;
+                    </strong>{' '}
+                    median DE440s RMS
+                  </span>
+                  <span>
+                    <strong className="text-white">0</strong> MPC faults
+                  </span>
+                </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   <Link
                     href="/astronomy"
                     className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-6 py-3 text-xs tracking-[0.16em] uppercase font-medium hover:bg-white transition-colors"
                   >
-                    <span>Explore All-Sky Atlas</span>
+                    <span>Explore MPC Catalog</span>
                     <ArrowRight size={14} />
                   </Link>
                   {featured && (
@@ -402,34 +402,13 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-5 flex flex-col gap-3">
-                {skyBins.length > 0 && (
-                  <Link
-                    href="/astronomy"
-                    className="group block border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-3"
-                    aria-label="Explore all-sky multi-domain discovery footprint"
-                  >
-                    <MiniSkyMap
-                      bins={skyBins}
-                      skyCoveragePct={astronomySummary.pipeline.skyCoveragePct}
-                    />
-                    <div className="mt-2 flex items-center justify-between font-aerospace-display text-[10px] tabular-nums">
-                      <span className="text-white group-hover:text-[#c9a962] transition-colors uppercase tracking-wider">
-                        All-Sky Density Footprint
-                      </span>
-                      <span className="text-[#8a8a8a]">
-                        {astronomySummary.pipeline.skyCoveragePct}% sky · 15 domains
-                      </span>
-                    </div>
-                  </Link>
-                )}
-
                 {featured && featuredSrc && (
                   <Link
                     href={`/astronomy/${featured.id}`}
-                    className="group flex items-center gap-4 border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-3"
-                    aria-label={`Inspect ${featured.id} ${featured.orbitalClass} discovery`}
+                    className="group flex items-center gap-4 border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-4"
+                    aria-label={`Inspect ${featured.id} ${featured.orbitalClass} MPC-accepted submission`}
                   >
-                    <div className="bg-black p-1.5 border border-[#1c1c1c] w-20 shrink-0">
+                    <div className="bg-black p-1.5 border border-[#1c1c1c] w-24 shrink-0">
                       <img
                         src={featuredSrc}
                         alt={`${featured.id} ${featured.orbitalClass} DECam CCD detection blink timelapse`}
@@ -441,13 +420,16 @@ export default function HomePage() {
                     </div>
                     <div className="min-w-0 flex-1 font-aerospace-display">
                       <p className="text-[10px] uppercase tracking-wider text-[#c9a962]">
-                        Featured MPC-Filed Minor Planet
+                        Featured MPC-Accepted Tracklet
                       </p>
                       <p className="text-sm text-white font-bold group-hover:text-[#c9a962] transition-colors mt-0.5">
                         {featured.id} · {featured.orbitalClass}
                       </p>
                       <p className="text-[11px] text-[#8a8a8a] tabular-nums mt-0.5">
                         {featured.pixRms.toFixed(3)}&Prime; DE440s RMS · {astronomySummary.totalFiled} accepted · 0 faults
+                      </p>
+                      <p className="text-[10px] text-[#666] mt-1">
+                        Live WAMO-confirmed · ADES 2022 XML &amp; blink cutouts
                       </p>
                     </div>
                   </Link>

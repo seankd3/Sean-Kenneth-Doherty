@@ -4,8 +4,8 @@ import { astronomySummary } from '@/lib/content/astronomy-data';
 const astronomyJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: `Sean Kenneth Doherty — ${astronomySummary.pipeline.totalVerified.toLocaleString()} Verified Astronomical Discoveries & MPC Minor Planet Catalog`,
-  description: `${astronomySummary.pipeline.totalVerified.toLocaleString()} verified astronomical discoveries across ${astronomySummary.pipeline.multidomainBreakdown.length || 15} astrophysical domains via AstroOS, including ${astronomySummary.totalFiled} IAU Minor Planet Center-accepted minor planets discovered in archival NOIRLab DECam (${astronomySummary.observatoryCode}) exposures with ${astronomySummary.totalObservations} Gaia DR3 native-pixel observations.`,
+  name: `Sean Kenneth Doherty — ${astronomySummary.totalFiled} MPC-Accepted Minor Planet Astrometry Submissions`,
+  description: `${astronomySummary.totalFiled} IAU Minor Planet Center–accepted minor planet astrometry submissions (${astronomySummary.totalObservations} Gaia DR3 native-pixel observations across DECam W84 and CFHT T14/568, ${astronomySummary.medianRmsArcsec.toFixed(3)}" median DE440s RMS, 0 faults, live WAMO-confirmed in MPC identification/ITF queues awaiting multi-opposition linkage).`,
   url: 'https://seankennethdoherty.com/astronomy',
   creator: {
     '@type': 'Person',
@@ -13,20 +13,17 @@ const astronomyJsonLd = {
     url: 'https://seankennethdoherty.com',
   },
   keywords: [
-    'AstroOS',
     'Minor Planet Center',
     'DECam',
-    'JWST',
-    'DESI DR1',
+    'CFHT',
     'Gaia DR3',
-    'VLASS',
-    'Kepler',
-    'TESS',
-    'asteroid discovery',
-    'strong gravitational lens',
-    'brown dwarf',
+    'minor planet astrometry',
+    'archival precovery',
     'W84',
+    'T14',
+    '568',
     'ADES 2022',
+    'DE440s',
   ],
 };
 
