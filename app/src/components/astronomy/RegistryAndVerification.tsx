@@ -10,27 +10,27 @@ import { MPEC_CREDIT_NOTE, formatUtcShort } from '@/lib/astronomy';
 const PIPELINE_STAGES = [
   {
     step: '01',
-    title: 'Sky Lake Ingestion',
+    title: 'Archival Exposure Mining',
     detail:
-      'Public catalogs from 18+ space and ground archives indexed into HEALPix-keyed Parquet tables alongside an in-RAM SIMBAD known-sky veto index.',
+      'Multi-night NOIRLab DECam (W84) and Maunakea CFHT MegaCam (T14 / 568) calibrated FITS exposures are linked across 2–5 nights to recover uncataloged moving objects.',
   },
   {
     step: '02',
-    title: 'Hypothesis & ML Engines',
+    title: 'Gaia DR3 Native-Pixel Astrometry',
     detail:
-      'Declarative cross-match hypotheses, PyTorch masked autoencoders, and self-supervised Cosmic-JEPA embeddings flag physical outliers across 15 domains.',
+      'Local Gaia DR3 affine plate solutions and 2D PSF centroiding deliver ~0.14" median astrometric RMS directly on native CCD cutouts, paired with blink-comparator verification.',
   },
   {
     step: '03',
-    title: 'Null-Sky FAR & Audit Gates',
+    title: 'DE440s Orbit & MPChecker Vetting',
     detail:
-      'Coordinate-shuffle null tests (≤5% FAR gate), blind positive-control recovery (WISE 0855−0714, SMSS J0313−6708), |b| ≥ 20° extragalactic cut, and fail-closed SIMBAD / MPChecker vetting.',
+      'Every tracklet undergoes full JPL DE440s n-body orbit fitting and blind MPChecker / SkyBoT checks against known numbered and provisional minor planets before submission.',
   },
   {
     step: '04',
-    title: 'Registry Dossier & Filing',
+    title: 'ADES 2022 Filing & Precovery',
     detail:
-      'Every candidate stays private until packaged for hand-reviewed submission to its target registry (IAU MPC, AAVSO VSX, IAU TNS, ExoFOP-TESS, ATel, or RNAAS).',
+      'Accepted ADES 2022 XML submissions are tracked live via MPC WAMO. Short-arc tracklets enter MPC identification / ITF queues until multi-opposition archival precovery yields provisional designations and numbering.',
   },
 ];
 
@@ -88,21 +88,21 @@ export default function RegistryAndVerification() {
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#0e0e0e] border border-[#1f1f1f] p-4 font-aerospace-display text-xs tabular-nums">
           <div>
             <dt className="text-[10px] uppercase tracking-wider text-[#666]">
-              Extragalactic Cut
+              Observatories
             </dt>
-            <dd className="text-white mt-0.5">|b| ≥ 20° · 0 Local Group</dd>
+            <dd className="text-white mt-0.5">DECam W84 · CFHT T14 / 568</dd>
           </div>
           <div>
             <dt className="text-[10px] uppercase tracking-wider text-[#666]">
-              False-Alarm Gate
+              Astrometric Reference
             </dt>
-            <dd className="text-white mt-0.5">4-Shift Null Sky ≤ 5% FAR</dd>
+            <dd className="text-white mt-0.5">Gaia DR3 · JPL DE440s</dd>
           </div>
           <div>
             <dt className="text-[10px] uppercase tracking-wider text-[#666]">
-              Blind Control Recoveries
+              MPC Status Distinction
             </dt>
-            <dd className="text-white mt-0.5">WISE 0855−0714 · SMSS J0313</dd>
+            <dd className="text-white mt-0.5">Filed short-arc ITF ≠ numbered</dd>
           </div>
           <div>
             <dt className="text-[10px] uppercase tracking-wider text-[#666]">
@@ -115,64 +115,97 @@ export default function RegistryAndVerification() {
         </dl>
       </section>
 
-      {/* Multi-Registry Filing Status Grid */}
+      {/* External Registry Status (Only Real Filed & In-Progress Submissions) */}
       <section aria-labelledby="registries-heading" className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
           <div>
             <p className="font-aerospace-display text-[10px] uppercase tracking-[0.2em] text-[#c9a962]">
-              Multi-Registry Submission Pipeline
+              External Registry Tracking
             </p>
             <h2
               id="registries-heading"
               className="font-wedding-display text-2xl sm:text-3xl text-white mt-1"
             >
-              Astronomical Registry Status
+              Submission &amp; Designation Status
             </h2>
           </div>
           <span className="font-aerospace-display text-xs text-[#737373]">
-            Hand-reviewed dossiers · Zero auto-submissions
+            Hand-reviewed astrometry &amp; photometry · Zero auto-submissions
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {astronomyAtlas.registryLedger.map((reg) => {
-            const isFiled = reg.status === 'filed';
-            return (
-              <div
-                key={reg.id}
-                className={`p-4 border bg-[#0e0e0e] flex flex-col justify-between gap-3 ${
-                  isFiled ? 'border-[#c9a962]/50' : 'border-[#1f1f1f]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-aerospace-display text-xs font-bold uppercase tracking-wider text-white">
-                      {reg.name}
-                    </h3>
-                    <span
-                      className={`font-aerospace-display text-[10px] uppercase tracking-wider px-2 py-0.5 border shrink-0 ${
-                        isFiled
-                          ? 'border-[#c9a962]/60 bg-[#c9a962]/15 text-[#c9a962]'
-                          : 'border-[#2c2c2c] bg-[#161616] text-[#8a8a8a]'
-                      }`}
-                    >
-                      {isFiled ? 'Filed' : 'Dossier Ready'}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs text-[#8a8a8a] leading-relaxed">{reg.scope}</p>
-                </div>
-
-                <div className="pt-2.5 border-t border-[#1b1b1b] flex items-baseline justify-between gap-2 font-aerospace-display text-[11px] tabular-nums">
-                  <span className={isFiled ? 'text-[#c9a962] font-bold' : 'text-white'}>
-                    {isFiled
-                      ? `${reg.filedCount.toLocaleString()} accepted`
-                      : `${reg.packagedCount.toLocaleString()} packaged`}
-                  </span>
-                  <span className="text-[#666] text-[10px] truncate">{reg.detail}</span>
-                </div>
+          <div className="p-4 border border-[#c9a962]/50 bg-[#0e0e0e] flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-aerospace-display text-xs font-bold uppercase tracking-wider text-white">
+                  IAU Minor Planet Center
+                </h3>
+                <span className="font-aerospace-display text-[10px] uppercase tracking-wider px-2 py-0.5 border shrink-0 border-[#c9a962]/60 bg-[#c9a962]/15 text-[#c9a962]">
+                  Accepted · WAMO Live
+                </span>
               </div>
-            );
-          })}
+              <p className="mt-1.5 text-xs text-[#8a8a8a] leading-relaxed">
+                ADES 2022 XML short-arc astrometry from DECam (W84) and CFHT (T14 / 568). Currently
+                in MPC identification / ITF queues; multi-opposition precovery underway toward
+                provisional designations.
+              </p>
+            </div>
+            <div className="pt-2.5 border-t border-[#1b1b1b] flex items-baseline justify-between gap-2 font-aerospace-display text-[11px] tabular-nums">
+              <span className="text-[#c9a962] font-bold">
+                {astronomySummary.totalFiled} tracklets accepted
+              </span>
+              <span className="text-[#666] text-[10px]">
+                0 faults · {astronomySummary.totalBatches} batches
+              </span>
+            </div>
+          </div>
+
+          <div className="p-4 border border-[#1f1f1f] bg-[#0e0e0e] flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-aerospace-display text-xs font-bold uppercase tracking-wider text-white">
+                  Multi-Opposition Precovery
+                </h3>
+                <span className="font-aerospace-display text-[10px] uppercase tracking-wider px-2 py-0.5 border shrink-0 border-[#2c2c2c] bg-[#161616] text-[#8a8a8a]">
+                  In Progress
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs text-[#8a8a8a] leading-relaxed">
+                Cross-epoch archival search across DECam, CFHT, Pan-STARRS, ZTF, and SkyMapper to
+                link our filed minor planet tracklets across multiple oppositions for provisional
+                designations and numbering.
+              </p>
+            </div>
+            <div className="pt-2.5 border-t border-[#1b1b1b] flex items-baseline justify-between gap-2 font-aerospace-display text-[11px] tabular-nums">
+              <span className="text-white">
+                {astronomySummary.totalFiled} filed · +{astronomySummary.pipeline.minorPlanetsQueued} drafts
+              </span>
+              <span className="text-[#666] text-[10px]">DE440s LOV search</span>
+            </div>
+          </div>
+
+          <div className="p-4 border border-[#1f1f1f] bg-[#0e0e0e] flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-aerospace-display text-xs font-bold uppercase tracking-wider text-white">
+                  ExoFOP · VSX · TNS Follow-Up
+                </h3>
+                <span className="font-aerospace-display text-[10px] uppercase tracking-wider px-2 py-0.5 border shrink-0 border-[#2c2c2c] bg-[#161616] text-[#8a8a8a]">
+                  Selective Vetting
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs text-[#8a8a8a] leading-relaxed">
+                Only individually pixel- and light-curve-verified TESS transit and optical
+                transient/variable candidates are vetted for external registry submission; unvetted
+                catalog matches are excluded from published counts.
+              </p>
+            </div>
+            <div className="pt-2.5 border-t border-[#1b1b1b] flex items-baseline justify-between gap-2 font-aerospace-display text-[11px] tabular-nums">
+              <span className="text-white">Hand-vetted gold samples</span>
+              <span className="text-[#666] text-[10px]">Open Science v1.0.0</span>
+            </div>
+          </div>
         </div>
       </section>
 

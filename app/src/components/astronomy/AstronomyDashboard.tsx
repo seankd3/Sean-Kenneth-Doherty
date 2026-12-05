@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Search } from 'lucide-react';
@@ -9,14 +9,11 @@ import {
   filedDiscoveries,
   type OrbitalClass,
 } from '@/lib/content/astronomy-data';
-import { astronomyAtlas } from '@/lib/content/astronomy-atlas';
 import {
   ORBITAL_CLASS_ORDER,
   ORBITAL_CLASS_STYLES,
 } from '@/lib/astronomy';
 import { withBasePath } from '@/lib/site-paths';
-import AllSkyExplorer from './AllSkyExplorer';
-import DomainPortfolioExplorer from './DomainPortfolioExplorer';
 import OrbitalExplorer from './OrbitalExplorer';
 import RegistryAndVerification from './RegistryAndVerification';
 
@@ -25,7 +22,6 @@ type CatalogView = 'blink' | 'sheet' | 'table';
 
 export default function AstronomyDashboard() {
   const reduceMotion = useReducedMotion();
-  const [selectedDomain, setSelectedDomain] = useState<string | 'ALL'>('ALL');
   const [selectedClass, setSelectedClass] = useState<OrbitalClass | 'ALL'>('ALL');
   const [selectedObs, setSelectedObs] = useState<string | 'ALL'>('ALL');
   const [query, setQuery] = useState('');
@@ -42,14 +38,6 @@ export default function AstronomyDashboard() {
 
   useEffect(() => {
     if (reduceMotion) setCatalogView('sheet');
-  }, [reduceMotion]);
-
-  const handleHighlightOnSkyMap = useCallback((domain: string) => {
-    setSelectedDomain(domain);
-    const el = document.getElementById('all-sky-atlas');
-    if (el) {
-      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    }
   }, [reduceMotion]);
 
   const filtered = useMemo(() => {
@@ -98,27 +86,28 @@ export default function AstronomyDashboard() {
         {/* Editorial Hero + Hairline Telemetry Strip */}
         <header className="pt-8 pb-8 sm:pt-12 sm:pb-10">
           <h1 className="font-wedding-display text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.06]">
-            Astronomical Discoveries
+            Minor Planet Astrometry
           </h1>
           <p className="mt-3 text-base sm:text-lg text-[#a3a3a3] max-w-3xl leading-relaxed">
             <strong className="text-white font-normal">
-              {astronomySummary.totalFiled} officially IAU Minor Planet Center–accepted minor
-              planets
+              {astronomySummary.totalFiled} IAU Minor Planet Center–accepted minor planet
+              submissions
             </strong>{' '}
             ({astronomySummary.totalObservations.toLocaleString()} Gaia DR3 native-pixel
             observations across Cerro Tololo DECam <code className="text-[#c9a962]">W84</code> and
-            Maunakea CFHT <code className="text-[#c9a962]">T14</code>/<code className="text-[#c9a962]">568</code>,
-            0 faults, 100% live WAMO-confirmed) alongside{' '}
-            {astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted archival
-            candidates across {astronomyAtlas.domains.length} astrophysical domains and{' '}
-            {astronomyAtlas.surveyCount} public observatories.
+            Maunakea CFHT <code className="text-[#c9a962]">T14</code>/
+            <code className="text-[#c9a962]">568</code>, 0 submission faults, live MPC
+            WAMO-confirmed). These are filed short-arc archival tracklets currently in MPC
+            identification and Isolated Tracklet File (ITF) queues—not yet provisionally designated
+            or numbered; multi-opposition archival precovery linkages are underway to advance
+            eligible orbits toward designation and numbering.
           </p>
 
           {/* Compact hairline-ruled summary bar */}
           <dl className="mt-7 pt-5 border-t border-[#222] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-6 font-aerospace-display tabular-nums">
             <div>
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                MPC Accepted
+                MPC-Accepted Tracklets
               </dt>
               <dd className="text-xl sm:text-2xl text-[#c9a962] mt-0.5">
                 {astronomySummary.totalFiled}
@@ -129,75 +118,58 @@ export default function AstronomyDashboard() {
             </div>
             <div>
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                Vetted Candidates
+                Live WAMO Status
               </dt>
               <dd className="text-xl sm:text-2xl text-white mt-0.5">
-                {astronomySummary.pipeline.multidomainVerified.toLocaleString()}
+                {astronomySummary.wamoConfirmedObjects}/{astronomySummary.totalFiled}
                 <span className="text-xs text-[#737373] ml-1.5">
-                  {astronomyAtlas.uniqueSubtypes} classes
+                  MPC queue / ITF
                 </span>
               </dd>
             </div>
             <div>
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                All-Sky Footprint
-              </dt>
-              <dd className="text-xl sm:text-2xl text-white mt-0.5">
-                {astronomyAtlas.skyGrid.skyCoveragePct}%
-                <span className="text-xs text-[#737373] ml-1.5">
-                  {astronomyAtlas.surveyCount} archives
-                </span>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                MPC Observations
+                Gaia DR3 Observations
               </dt>
               <dd className="text-xl sm:text-2xl text-white mt-0.5">
                 {astronomySummary.totalObservations.toLocaleString()}
                 <span className="text-xs text-[#737373] ml-1.5">
-                  +{astronomySummary.pipeline.minorPlanetsQueued} queued
+                  native-pixel PSF
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
+                Median DE440s RMS
+              </dt>
+              <dd className="text-xl sm:text-2xl text-white mt-0.5">
+                {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime;
+                <span className="text-xs text-[#737373] ml-1.5">
+                  W84 · T14 · 568
                 </span>
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
               <dt className="text-[10px] uppercase tracking-[0.14em] text-[#737373]">
-                Median RMS
+                Drafts Under Audit
               </dt>
               <dd className="text-xl sm:text-2xl text-white mt-0.5">
-                {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime;
+                +{astronomySummary.pipeline.minorPlanetsQueued}
                 <span className="text-xs text-[#737373] ml-1.5">
-                  {astronomySummary.observatoryCode}
+                  precovery review
                 </span>
               </dd>
             </div>
           </dl>
         </header>
 
-        {/* All-Sky Hammer-Aitoff Atlas, Multi-Wavelength Spectrum & Discovery Velocity */}
-        {astronomyAtlas.domains.length > 0 && (
-          <AllSkyExplorer
-            selectedDomain={selectedDomain}
-            onSelectDomain={setSelectedDomain}
-            filedDiscoveries={filedDiscoveries}
-          />
-        )}
-
-        {/* Interactive 15-Domain Portfolio with Subtype, Survey & Magnitude Drill-Down */}
-        {astronomyAtlas.domains.length > 0 && (
-          <DomainPortfolioExplorer
-            selectedDomain={selectedDomain}
-            onHighlightOnSkyMap={handleHighlightOnSkyMap}
-          />
-        )}
-
-        {/* Solar System Minor-Planet Orbital Explorer (Officially Filed MPC Catalog) */}
+        {/* Solar System Minor-Planet Orbital Explorer (MPC-Accepted Submissions) */}
         <div className="pt-4 pb-5 border-t border-[#222]">
           <p className="font-aerospace-display text-[10px] uppercase tracking-[0.2em] text-[#c9a962]">
             Solar System · Cerro Tololo DECam (W84) &amp; Maunakea CFHT (T14 / 568)
           </p>
           <h2 className="font-wedding-display text-2xl sm:text-3xl text-white mt-1">
-            Officially Filed Minor Planets ({astronomySummary.totalFiled} MPC-Accepted · {filedDiscoveries.length} DE440s Cataloged)
+            MPC-Accepted Minor Planet Submissions ({astronomySummary.totalFiled} Filed · {filedDiscoveries.length} DE440s Orbit Fits)
           </h2>
         </div>
 
