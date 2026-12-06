@@ -89,18 +89,18 @@ export const astronomySummary: AstronomySummary = {
     "Jupiter Trojan": 5
   },
   "pipeline": {
-    "totalVerified": 1269227,
+    "totalVerified": 1269234,
     "minorPlanetsTotal": 246,
     "minorPlanetsFiled": 124,
     "minorPlanetsQueued": 122,
-    "multidomainVerified": 1268981,
-    "rolling6hRatePerHr": 0.7,
-    "rolling24hRatePerHr": 35248.7,
+    "multidomainVerified": 1268988,
+    "rolling6hRatePerHr": 0,
+    "rolling24hRatePerHr": 0.3,
     "uniqueSubtypes": 544,
-    "uniqueRuns": 905,
+    "uniqueRuns": 911,
     "surveyCount": 18,
     "skyCoveragePct": 99.6,
-    "syncedUtc": "2026-12-05T09:30:52Z",
+    "syncedUtc": "2026-12-05T17:07:36Z",
     "wavelengthSummary": [
       {
         "id": "radio",
@@ -121,7 +121,7 @@ export const astronomySummary: AstronomySummary = {
         "label": "Optical & Time-Domain",
         "range": "350 – 950 nm",
         "color": "#c9a962",
-        "count": 811018
+        "count": 811025
       },
       {
         "id": "xray",
@@ -2352,7 +2352,7 @@ export const astronomySummary: AstronomySummary = {
       [
         29,
         7,
-        7426
+        7433
       ],
       [
         29,
@@ -2459,7 +2459,7 @@ export const astronomySummary: AstronomySummary = {
       {
         "domain": "outer_solar_system",
         "label": "Outer Solar System TNOs & Sednoids",
-        "count": 820
+        "count": 827
       },
       {
         "domain": "gamma_counterpart",
