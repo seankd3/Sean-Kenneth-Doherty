@@ -16,9 +16,12 @@ export {
   contactCta,
   inquireStrip,
   workNavigationLinks,
+  resumeNavigationLinks,
+  resumePdfCta,
   footerNavGroups,
   footerNavigationLinks,
 } from './site';
+export type { NavItem } from './site';
 
 export {
   weddingAlbums,

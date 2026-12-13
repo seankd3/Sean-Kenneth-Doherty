@@ -2,14 +2,18 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   primaryNavigationLinks,
   contactCta,
   workNavigationLinks,
+  resumeNavigationLinks,
+  resumePdfCta,
+  type NavItem,
 } from '@/lib/content';
 import type { Theme } from '@/lib/route-sections';
+import { withBasePath } from '@/lib/site-paths';
 
 /**
  * `currentPath` comes from the server (RouteShell), not usePathname(), so the
@@ -21,6 +25,7 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
   const pathname = currentPath;
 
   const isAerospace = theme === 'aerospace';
+  const isResume = pathname === '/resume/' || Boolean(pathname?.startsWith('/resume/'));
 
   // Lock body when mobile menu open
   useEffect(() => {
@@ -46,10 +51,57 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
     ? 'focus-visible:ring-[#c41e3a] focus-visible:ring-offset-[#e8e6e1]'
     : 'focus-visible:ring-[#c9a962] focus-visible:ring-offset-[#0a0a0a]';
 
-  const isActive = (path: string) =>
-    path === '/'
+  const isActive = (path: string) => {
+    const normalized = path.replace(/\/$/, '') || '/';
+    return normalized === '/'
       ? pathname === '/'
-      : pathname === path || pathname?.startsWith(`${path}/`);
+      : pathname === normalized || pathname?.startsWith(`${normalized}/`);
+  };
+
+  const navLinks: NavItem[] = isResume ? resumeNavigationLinks : primaryNavigationLinks;
+  const ctaHref = isResume ? withBasePath(resumePdfCta.path) : contactCta.path;
+  const ctaLabel = isResume ? resumePdfCta.label : contactCta.label;
+
+  const renderNavLink = (link: NavItem, className: string, onSelect?: () => void) => {
+    if (link.external) {
+      return (
+        <a
+          key={link.path}
+          href={link.path}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onSelect}
+          className={`${className} ${textClass} ${hoverClass}`}
+        >
+          {link.label}
+        </a>
+      );
+    }
+    const active = isActive(link.path);
+    return (
+      <Link
+        key={link.path}
+        href={link.path}
+        onClick={onSelect}
+        aria-current={active ? 'page' : undefined}
+        className={`${className} ${active ? accentClass : `${textClass} ${hoverClass}`}`}
+      >
+        {link.label}
+      </Link>
+    );
+  };
+
+  const renderCta = (className: string, iconSize: number, onSelect?: () => void) =>
+    isResume ? (
+      <a href={ctaHref} download onClick={onSelect} className={className}>
+        <Download aria-hidden size={iconSize} />
+        {ctaLabel}
+      </a>
+    ) : (
+      <Link href={ctaHref} onClick={onSelect} className={className}>
+        {ctaLabel}
+      </Link>
+    );
 
   return (
     <>
@@ -76,32 +128,21 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
               </span>
             </Link>
 
-            {/* Desktop — short primary + CTA */}
+            {/* Desktop — focused engineering nav on /resume/, main nav elsewhere */}
             <nav
               className="hidden lg:flex items-center gap-5 xl:gap-7"
               aria-label="Main navigation"
             >
-              {primaryNavigationLinks.map((link) => {
-                const active = isActive(link.path);
-                return (
-                  <Link
-                    key={link.path}
-                    href={link.path}
-                    aria-current={active ? 'page' : undefined}
-                    className={`link-underline text-sm tracking-[0.14em] uppercase transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${ringClass} ${
-                      active ? accentClass : `${textClass} ${hoverClass}`
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-              <Link
-                href={contactCta.path}
-                className={`ml-1 px-5 py-2.5 text-xs tracking-[0.16em] uppercase font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${ringClass} ${ctaClass}`}
-              >
-                {contactCta.label}
-              </Link>
+              {navLinks.map((link) =>
+                renderNavLink(
+                  link,
+                  `link-underline text-sm tracking-[0.14em] uppercase transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${ringClass}`,
+                ),
+              )}
+              {renderCta(
+                `ml-1 inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-[0.16em] uppercase font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${ringClass} ${ctaClass}`,
+                14,
+              )}
             </nav>
 
             {/* Mobile toggle */}
@@ -135,54 +176,48 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
           >
             <div className="max-w-lg mx-auto px-6 pb-16">
               <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-                {primaryNavigationLinks.map((link) => {
-                  const active = isActive(link.path);
-                  return (
-                    <Link
-                      key={link.path}
-                      href={link.path}
-                      aria-current={active ? 'page' : undefined}
-                      className={`font-wedding-display text-3xl py-3 tracking-wide transition-colors ${
-                        active ? accentClass : `${textClass} ${hoverClass}`
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
+                {navLinks.map((link) =>
+                  renderNavLink(
+                    link,
+                    'font-wedding-display text-3xl py-3 tracking-wide transition-colors',
+                    () => setIsMobileMenuOpen(false),
+                  ),
+                )}
               </nav>
 
-              <div className={`mt-8 pt-8 border-t ${isAerospace ? 'border-[#1a1a1a]/25' : 'border-[#2a2a2a]'}`}>
-                <p
-                  className={`text-xs tracking-[0.25em] uppercase mb-4 ${
-                    isAerospace ? 'text-[#4a4a4a]' : 'text-[#666]'
-                  }`}
-                >
-                  All work
-                </p>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-                  {workNavigationLinks
-                    .filter((l) => l.path !== '/galleries')
-                    .map((link) => (
-                      <Link
-                        key={link.path}
-                        href={link.path}
-                        className={`text-sm tracking-wider uppercase ${
-                          isActive(link.path) ? accentClass : `${textClass} opacity-80 ${hoverClass}`
-                        }`}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
+              {!isResume && (
+                <div className={`mt-8 pt-8 border-t ${isAerospace ? 'border-[#1a1a1a]/25' : 'border-[#2a2a2a]'}`}>
+                  <p
+                    className={`text-xs tracking-[0.25em] uppercase mb-4 ${
+                      isAerospace ? 'text-[#4a4a4a]' : 'text-[#666]'
+                    }`}
+                  >
+                    All work
+                  </p>
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+                    {workNavigationLinks
+                      .filter((l) => l.path !== '/galleries')
+                      .map((link) => (
+                        <Link
+                          key={link.path}
+                          href={link.path}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className={`text-sm tracking-wider uppercase ${
+                            isActive(link.path) ? accentClass : `${textClass} opacity-80 ${hoverClass}`
+                          }`}
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <Link
-                href={contactCta.path}
-                className={`mt-10 flex items-center justify-center w-full py-4 text-sm tracking-[0.18em] uppercase font-medium transition-colors ${ctaClass}`}
-              >
-                {contactCta.label}
-              </Link>
+              {renderCta(
+                `mt-10 flex items-center justify-center gap-2 w-full py-4 text-sm tracking-[0.18em] uppercase font-medium transition-colors ${ctaClass}`,
+                16,
+                () => setIsMobileMenuOpen(false),
+              )}
             </div>
           </motion.div>
         )}

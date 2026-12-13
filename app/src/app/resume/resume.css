@@ -1,0 +1,77 @@
+/*
+ * Scoped rules for /resume/ and its PDF (scripts/build-resume-pdf.mjs prints this page).
+ * Every selector is scoped to #resume (and a named @page) so these rules never leak
+ * onto other routes after client-side navigation keeps this stylesheet loaded.
+ */
+#resume [id] {
+  scroll-margin-top: 7rem;
+}
+
+@page resume {
+  size: Letter;
+  margin: 0.42in 0.5in;
+}
+
+@media print {
+  #resume {
+    page: resume;
+  }
+
+  html:has(#resume),
+  body:has(#resume) {
+    background: #fff !important;
+  }
+
+  /* Print the résumé alone: no header, banners, footer or dev overlays. */
+  body:has(#resume) > :not([data-theme]),
+  [data-theme]:has(#resume) > :not(main) {
+    display: none !important;
+  }
+
+  [data-theme]:has(#resume) {
+    min-height: auto !important;
+    background: #fff !important;
+  }
+
+  body:has(#resume) main > * {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  #resume,
+  #resume * {
+    color: #141414 !important;
+    background: transparent !important;
+    border-color: #d6d6d6 !important;
+    box-shadow: none !important;
+  }
+
+  #resume .resume-muted,
+  #resume .resume-muted * {
+    color: #525252 !important;
+  }
+
+  #resume .resume-accent,
+  #resume .resume-accent * {
+    color: #7a5f1f !important;
+  }
+
+  #resume a {
+    text-decoration: none !important;
+  }
+
+  #resume h2,
+  #resume h3 {
+    break-after: avoid;
+  }
+
+  #resume li {
+    break-inside: avoid;
+  }
+
+  /* Page 2 starts cleanly at Projects: no top border needed at the top of a fresh page. */
+  #resume #projects {
+    border-top: none !important;
+    padding-top: 0 !important;
+  }
+}
