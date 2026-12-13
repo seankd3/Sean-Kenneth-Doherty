@@ -77,7 +77,7 @@ const weddingImage = getFirstLandscapeImage('weddings/lauren-elphin') || homeHer
 const aerospaceImage = getFirstLandscapeImage('aerospace/starbase') || homeHeroImage;
 const eventsImage = getFirstLandscapeImage('events/beach-house-concert') || homeHeroImage;
 const astronomyImage = astronomySummary.featured?.montageSrc ?? filedDiscoveries[0]?.montage.src ?? defaultCard;
-const photoArchiveImage = '/images/photoarchive/library-grid.jpg';
+const projectsImage = '/images/projects/azimuth-photo.jpg';
 
 const lastFiled = [astronomySummary.lastFiledUtc, astronomySummary.pipeline.syncedUtc]
   .map((d) => new Date(d).toISOString())
@@ -292,44 +292,7 @@ const staticRoutes: Route[] = [
     title: 'Software & Projects',
     name: 'Projects',
     description: projectsPage.description,
-    image: photoArchiveImage,
-  },
-  {
-    path: '/projects/photoarchive/',
-    section: 'engineering',
-    title: 'photoArchive: Local-First Photos',
-    name: 'photoArchive',
-    description:
-      'photoArchive is open-source, self-hosted photo software for finding, choosing, developing, and sharing a local-first photography archive.',
-    image: photoArchiveImage,
-  },
-  {
-    path: '/projects/photoarchive/devlog/',
-    section: 'engineering',
-    title: 'photoArchive Development Log',
-    name: 'Development Log',
-    description:
-      'A newest-first development log for photoArchive, from the original PhotoRanker through the current local-first product.',
-    image: '/images/photoarchive/refine-mosaic.jpg',
-  },
-  {
-    path: '/photoarchive/',
-    section: 'engineering',
-    title: 'photoArchive Has Moved',
-    name: 'photoArchive',
-    description: 'The photoArchive product page now lives at /projects/photoarchive/.',
-    image: photoArchiveImage,
-    robots: { index: false, follow: true },
-    canonicalPath: '/projects/photoarchive/',
-  },
-  {
-    path: '/openreviews/',
-    section: 'engineering',
-    title: 'OpenReviews: Open Source Reviews',
-    name: 'OpenReviews',
-    description:
-      'OpenReviews is a free, open source review platform for collecting customer feedback without locking your reviews behind expensive SaaS pricing.',
-    image: defaultCard,
+    image: projectsImage,
   },
 ];
 

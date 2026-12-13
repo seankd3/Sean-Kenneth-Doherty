@@ -3,6 +3,7 @@ import marshlightSanctuaryBuild from './project-updates/marshlight-sanctuary.jso
 import orbitalMechanicsBuild from './project-updates/orbital-mechanics.json';
 import tenfoldBuild from './project-updates/tenfold.json';
 import { astronomySummary } from './astronomy-summary';
+import { siteConfig } from './site';
 
 export type ProjectUpdate = {
   date: string;
@@ -26,6 +27,8 @@ export type Project = {
   title: string;
   status: string;
   summary: string;
+  /** Search description (160 chars max) when the summary's first sentence is longer. */
+  metaDescription?: string;
   image?: string;
   imageAlt?: string;
   /** Short typographic callouts shown in the card preview when no screenshot is attached. */
@@ -47,11 +50,9 @@ export type Project = {
   detailLabel?: string;
 };
 
-/** Every public repo link on the project pages is built from this owner. */
-const githubOwnerUrl = 'https://github.com/seankd3';
-
+/** Every public repo link on the project pages is built from the site's one GitHub owner. */
 function githubRepo(name: string) {
-  return `${githubOwnerUrl}/${name}`;
+  return `${siteConfig.social.github}/${name}`;
 }
 
 export function commitUrl(project: Project, commit: string) {
