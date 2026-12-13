@@ -33,6 +33,23 @@ export const pricingConfig: PricingConfig = {
   retainerPercent: 25,
 };
 
+export const weddingAddOns: WeddingAddOn[] = [
+  { id: 'additional-hour', name: 'Additional hour of coverage', price: 300, hasQuantity: true, maxQuantity: 4 },
+  { id: 'engagement-session', name: 'Engagement session', price: 400 },
+  { id: 'rehearsal-dinner', name: 'Rehearsal dinner coverage (3 hrs)', price: 650 },
+  { id: 'premium-album', name: 'Premium photo album (40 pages)', price: 750 },
+  { id: 'parent-albums', name: 'Parent albums (set of 2)', price: 450 },
+  { id: 'highlight-film', name: 'Highlight film (3-5 min)', price: 1600 },
+  { id: 'full-ceremony-film', name: 'Full ceremony film', price: 1200 },
+  { id: 'rush-editing', name: 'Rush editing (2-week delivery)', price: 350 },
+];
+
+export function getAddOn(id: string): WeddingAddOn {
+  const addOn = weddingAddOns.find((a) => a.id === id);
+  if (!addOn) throw new Error(`Unknown wedding add-on: ${id}`);
+  return addOn;
+}
+
 export const weddingPackages: WeddingPackage[] = [
   {
     id: 'elopement',
@@ -107,7 +124,7 @@ export const weddingPackages: WeddingPackage[] = [
       '3-5 min highlight film',
       'Premium album (40 pages)',
       'Sneak peeks within 48 hours',
-      'Rush editing available',
+      `${getAddOn('rush-editing').name} included`,
       'Print release included',
     ],
     includedAddOns: [
@@ -120,20 +137,12 @@ export const weddingPackages: WeddingPackage[] = [
   },
 ];
 
-export const weddingAddOns: WeddingAddOn[] = [
-  { id: 'additional-hour', name: 'Additional hour of coverage', price: 300, hasQuantity: true, maxQuantity: 4 },
-  { id: 'engagement-session', name: 'Engagement session', price: 400 },
-  { id: 'rehearsal-dinner', name: 'Rehearsal dinner coverage (3 hrs)', price: 650 },
-  { id: 'premium-album', name: 'Premium photo album (40 pages)', price: 750 },
-  { id: 'parent-albums', name: 'Parent albums (set of 2)', price: 450 },
-  { id: 'highlight-film', name: 'Highlight film (3-5 min)', price: 1600 },
-  { id: 'full-ceremony-film', name: 'Full ceremony film', price: 1200 },
-  { id: 'rush-editing', name: 'Rush editing (2-week delivery)', price: 350 },
-];
-
 export function formatPrice(cents: number): string {
   return `$${cents.toLocaleString('en-US')}`;
 }
 
+const packagePrices = weddingPackages.map((p) => p.price);
+/** Lowest and highest collection prices: the one source for every price range. */
+export const weddingPriceRange = { min: Math.min(...packagePrices), max: Math.max(...packagePrices) };
 /** The lowest package price, formatted: the one source for "from $X" copy. */
-export const startingPrice = formatPrice(Math.min(...weddingPackages.map((p) => p.price)));
+export const startingPrice = formatPrice(weddingPriceRange.min);

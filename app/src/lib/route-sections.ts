@@ -10,8 +10,10 @@
 
 export type Section = 'photography' | 'engineering' | 'astronomy' | 'utility';
 export type Theme = 'wedding' | 'aerospace';
-/** What the mobile inquire strip offers; its copy lives in lib/content/site.ts. */
-export type InquiryIntent = 'general' | 'wedding' | 'events' | 'aerospace';
+import type { InquiryTypeId } from '@/lib/content/inquiry';
+
+/** What the mobile inquire strip offers: an inquiry type (lib/content/inquiry.ts), or general. */
+export type InquiryIntent = InquiryTypeId | 'general';
 
 /** The one fixed bar a page may have at the bottom of a phone screen. */
 export type BottomBar =

@@ -60,68 +60,42 @@ export const aerospaceAlbums = [
   {
     id: 'starbase',
     galleryId: 'aerospace/starbase',
-    designation: 'TX-STARBASE',
     title: 'STARBASE',
     description:
-      'Full-time documentation of SpaceX Starship program development and launches at Starbase, Texas.',
-    status: 'ACTIVE',
-    statusColor: 'bg-[#c41e3a]',
+      'SpaceX Starship development and launches at Starbase, Texas.',
     specs: ['4K VIDEO', 'REMOTE CAMERAS', 'LAUNCH COVERAGE'],
   },
   {
     id: 'starbase-film',
     galleryId: 'aerospace-starbase-film',
-    designation: 'TX-FILM',
     title: 'STARBASE FILM',
     description:
-      '35mm and 120mm film photography documenting the Starship program through analog photography.',
-    status: 'DOCUMENTING',
-    statusColor: 'bg-[#1a3a5c]',
-    specs: ['35MM FILM', '120MM FILM', 'KODAK', 'PORTRA'],
+      'The Starship program on 35mm and 120 film.',
+    specs: ['35MM FILM', '120 FILM', 'KODAK', 'PORTRA'],
   },
   {
     id: 'astro',
     galleryId: 'aerospace/astro',
-    designation: 'ASTRO-OBS',
     title: 'ASTRO',
     description:
       'Deep sky and planetary astrophotography from dark sky locations across the American Southwest.',
-    status: 'ACTIVE',
-    statusColor: 'bg-[#c41e3a]',
     specs: ['DEEP SKY', 'PLANETARY', 'TRACKING MOUNT'],
   },
   {
     id: 'charlie-duke',
     galleryId: 'aerospace/astronauts-charlie-duke',
-    designation: 'NASA-APOLLO-16',
     title: 'CHARLIE DUKE',
     description:
       'Portrait session with Apollo 16 astronaut Charlie Duke, the tenth person to walk on the Moon.',
-    status: 'ARCHIVE',
-    statusColor: 'bg-[#1a3a5c]',
     specs: ['PORTRAIT', 'HISTORICAL', 'APOLLO 16'],
   },
   {
     id: 'fred-haise',
     galleryId: 'aerospace/astronauts-fred-haise',
-    designation: 'NASA-APOLLO-13',
     title: 'FRED HAISE',
     description:
-      'Portrait session with Apollo 13 astronaut Fred Haise, lunar module pilot of the legendary rescue mission.',
-    status: 'ARCHIVE',
-    statusColor: 'bg-[#1a3a5c]',
+      'Portrait session with Apollo 13 astronaut Fred Haise, lunar module pilot on Apollo 13.',
     specs: ['PORTRAIT', 'HISTORICAL', 'APOLLO 13'],
-  },
-  {
-    id: 'lone-star-rallycross',
-    galleryId: 'aerospace/lone-star-rallycross',
-    designation: 'RACE-TX',
-    title: 'LONE STAR RALLYCROSS',
-    description:
-      'High-speed motorsport photography at rallycross events across Texas.',
-    status: 'DOCUMENTING',
-    statusColor: 'bg-[#1a3a5c]',
-    specs: ['MOTORSPORT', 'PANNING SHOTS', 'RALLY'],
   },
 ];
 
@@ -146,6 +120,14 @@ export const eventAlbums = [
     location: 'South Padre Island, TX',
     date: '2022',
   },
+  {
+    id: 'lone-star-rallycross',
+    galleryId: 'aerospace/lone-star-rallycross',
+    title: 'Lone Star Rallycross',
+    description: 'Rallycross racing in Texas.',
+    location: 'Texas',
+    date: 'December 2025',
+  },
 ];
 
 // ─── LANDSCAPE ALBUMS ──────────────────────────────────────────────────────────
@@ -156,7 +138,7 @@ export const landscapeAlbums = [
     galleryId: 'landscapes-american-landscapes',
     title: 'American Landscapes',
     description:
-      'The vast beauty of the American West -- from desert mesas to mountain passes, captured in golden light.',
+      'Desert mesas and mountain passes across the American West.',
     location: 'American West',
   },
   {
@@ -203,7 +185,7 @@ export const portraitAlbums = [
     legacyId: 'portraits-blackbeltbbj',
     title: 'Blackbelt BBJ',
     description:
-      'Martial arts photography showcasing discipline, intensity, and focus -- dynamic portraits of practitioners in action.',
+      'Martial arts portraits of practitioners in training.',
     category: 'Martial Arts',
   },
 ];
