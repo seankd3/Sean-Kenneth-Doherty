@@ -49,3 +49,7 @@ app/public/images/SKD-West-*.jpg
 *.mp4
 *.mov
 *.avi
+
+# Astronomy sync: machine-local source paths and staging output
+scripts/astronomy-sources.local.json
+.astronomy-sync-staging/

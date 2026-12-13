@@ -1,0 +1,11 @@
+{
+  "releaseDir": "/path/to/astro-discoveries-release",
+  "submissionDirs": [
+    "/path/to/wave-2/submissions",
+    "/path/to/wave-3/submissions"
+  ],
+  "extraBatchFiles": [
+    "/path/to/a/submitted/batch.xml"
+  ],
+  "candidateCatalog": "/path/to/multi-domain/catalog.csv"
+}
