@@ -1,54 +1,57 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for coding agents working in this repository. `AGENTS.md` points here; this is the one source.
 
 ## Project Overview
 
-Photography portfolio website for Sean Kenneth Doherty (Austin, TX). Built with Next.js 15 App Router, statically exported to HTML/CSS/JS. Hosted on Netlify.
+Photography portfolio website for Sean Kenneth Doherty (Austin, TX). Next.js 15 App Router, statically exported to HTML/CSS/JS in `app/out/`, hosted on Cloudflare Pages at seankennethdoherty.com.
 
-**All source code lives in the `/app` subdirectory.** Run all commands from there.
-
-> Note: `AGENTS.md` and `app/README.md` are outdated — they reference a prior Vite/react-router-dom setup. The project now uses **Next.js 15 with App Router**.
+**All site source lives in `/app`.** Run npm commands from there. Build, sync and deploy scripts live in `/scripts`.
 
 ## Commands
 
 ```bash
 cd app
 
-npm run dev            # Dev server at localhost:3000
-npm run build          # Static export to app/out/, then npm run check:seo
-npm run check:seo      # SEO properties of app/out/ (scripts/check-seo.mjs)
-npm run start          # Preview production build
-npm run lint           # ESLint (Next.js + TypeScript rules)
-npm run sync-play      # Rebuild /play/* from the commits pinned in scripts/play-builds.json
-npm run check:links    # Check every link on the built project and /play pages
-npm run build-gallery  # Process Photos/ → public/images/galleries/ + generate gallery-config-auto.ts
+npm run dev             # Dev server at localhost:3000
+npm run build           # Static export to app/out/, then npm run check:seo
+                        # (prebuild checks the resume PDF; postbuild runs check:astronomy)
+npm run check:seo       # SEO properties of app/out/ (scripts/check-seo.mjs)
+npm run check:links     # Check every link on the built project and /play pages
+npm run check:astronomy # scripts/check-astronomy.js
+npm run start           # Serve app/out locally (scripts/preview-static-export.mjs)
+npm run lint            # ESLint (Next.js + TypeScript rules)
+npx tsc --noEmit        # Type check
+npm run build-gallery   # Photos/ -> public/images/galleries/ + gallery-config-auto.ts
+npm run build-thumbs    # Regenerate gallery thumbnails only
+npm run sync-play       # Rebuild /play/* from the commits pinned in scripts/play-builds.json
+npm run resume-pdf      # scripts/build-resume-pdf.mjs
+npm run sync-astronomy  # scripts/sync-astronomy.js
 ```
 
-No test framework is configured. Verification is manual/visual.
+No test framework is configured. Verify changes with `npx tsc --noEmit`, `npm run lint` and `NEXT_PUBLIC_SITE_BASE_PATH="" npm run build`, then check the affected pages.
 
 ## Architecture
 
 ### Tech Stack
-- **Next.js 15.3** (App Router, `output: 'export'` for static HTML)
-- **React 19.2** with TypeScript 5.9
-- **Tailwind CSS 3.4** with CSS variables (HSL) for theming
-- **Framer Motion** for page transitions and scroll animations
-- **shadcn/ui** (Radix UI primitives) — add components with `npx shadcn add <name>` from `app/`
-- **Netlify Forms** for contact form submission (hidden form in `layout.tsx`)
+- **Next.js 15.5** (App Router, `output: 'export'`, `trailingSlash: true`, `images.unoptimized`)
+- **React 19.2** with TypeScript 5.9 (strict)
+- **Tailwind CSS 3.4** with HSL CSS variables for theming
+- **Framer Motion 12** for page transitions and scroll animations, with `prefers-reduced-motion` support
+- **Radix UI** primitives in `src/components/ui/` (shadcn style; add with `npx shadcn add <name>` from `app/`)
+- **lucide-react** icons; **sharp** for the gallery build step and the `/og/` share cards
+- Fonts come from `next/font/google`, which self-hosts them at build time
 
 ### Dual Theme System
-The site has two visual themes, set per route by its `section` and `chrome` fields in `src/lib/seo/routes.ts`, turned into chrome by `chromeFor()` (`src/lib/route-sections.ts`) and applied on the server by `RouteShell`:
-- **Wedding theme** (default): Dark background `#0a0a0a`, gold accent `#c9a962`, Cormorant Garamond serif
-- **Aerospace theme** (`/aerospace`): Light background `#e8e6e1`, red accent `#c41e3a`, Space Mono monospace
+- **Dark/gold editorial theme** (default): background `#0a0a0a`, accent `#c9a962`, Cormorant Garamond serif
+- **Light/technical Aerospace theme** on `/aerospace` and `/starbase-aerospace-photographer`: background `#e8e6e1`, accent `#c41e3a`, Space Mono monospace
 
-Theme colors are CSS variables defined in `src/app/globals.css`. Font classes: `font-wedding-display`, `font-aerospace-display`.
+Each route's theme comes from its `section` and `chrome` fields in `src/lib/seo/routes.ts`, turned into chrome by `chromeFor()` (`src/lib/route-sections.ts`) and applied on the server by `RouteShell`. Theme colors are CSS variables in `src/app/globals.css`. Font classes: `font-wedding-display`, `font-aerospace-display`.
 
 ### Content System
-All text/copy is centralized in `src/lib/content/`:
-- `site.ts` — Contact info, social links, SEO defaults
-- `pages.ts` — Per-page hero text, CTAs, descriptions
-- `albums.ts` — Album metadata (titles, descriptions, locations, dates)
+Copy lives in `src/lib/content/` (`site.ts`, `pages.ts`, `albums.ts`, `wedding-pricing.ts`, `projects.ts`, `photoarchive.ts`, astronomy data). Keep copy, pricing and album metadata there rather than in pages.
+
+Never fabricate testimonials or review structured data. `src/lib/testimonials.ts` suppresses review sections and `aggregateRating` while it is empty.
 
 ### SEO, Routes and Page Chrome
 - `src/lib/seo/routes.ts` is the route registry: each page's path (with trailing slash), title, description, share-card source, robots and content date. Every page gets its metadata from `routeMetadata(path)` and its JSON-LD from `<RouteJsonLd path>` (or `routeLayout(path)` for a client page). Don't hand-write `metadata`, `openGraph`, canonicals or `<script type="application/ld+json">`.
@@ -57,44 +60,55 @@ All text/copy is centralized in `src/lib/content/`:
 - `src/lib/seo/entities.ts` holds the entity graph (`#person`, `#website`, `#business`). Astronomy search copy lives in `src/lib/content/astronomy-pages.ts`.
 - `npm run build` runs `npm run check:seo` (`scripts/check-seo.mjs`) on `out/`: titles ≤ 60 chars, descriptions ≤ 160, one trailing-slash canonical, og/twitter agree, 1200x630 JPEG cards, JSON-LD parses and its `@id` references resolve, and the sitemap lists exactly the indexable pages.
 
-### Gallery Pipeline
-1. Source photos go in `/Photos/<Category>/<Album>/`
-2. `npm run build-gallery` (runs `scripts/build-gallery.js`) processes them:
-   - Resizes to 1920px max width, converts to WebP (quality 85) via Sharp
-   - Copies to `app/public/images/galleries/`
-   - **Auto-generates** `src/lib/gallery-config-auto.ts` with all image metadata
-3. `src/lib/gallery-config.ts` wraps the auto-generated config with helper functions and legacy ID mappings
+### Contact Form
+The contact form posts client-side from `src/lib/submit-inquiry.ts` to FormSubmit (`https://formsubmit.co/ajax/<email>`). If `NEXT_PUBLIC_WEB3FORMS_KEY` is set at build time it uses Web3Forms instead (that also needs `https://api.web3forms.com` added to `connect-src` in `app/public/_headers`). FormSubmit needs a one-time activation: submit a test inquiry from the live site and click the confirmation email.
 
-**`gallery-config-auto.ts` is generated — do not edit it directly.**
+### Gallery Pipeline
+1. Source photos go in `/Photos/<Category>/<Album>/` (gitignored). Categories: Abstract, Aerospace, Events, Landscapes, Portraits, Weddings.
+2. `npm run build-gallery` (`scripts/build-gallery.js`):
+   - resizes to 1920px max width and converts to WebP (quality 85) with sharp
+   - writes 720px WebP thumbnails (quality 78) to each album's `thumbs/`
+   - writes to `app/public/images/galleries/` (`--clean` wipes it first)
+   - **generates** `src/lib/gallery-config-auto.ts`
+3. `src/lib/gallery-config.ts` wraps the generated config with lookup helpers, hero/card selections and legacy ID mappings.
+
+**`gallery-config-auto.ts` is generated. Do not edit it by hand.**
+
+Client gallery deliveries no longer live on this site; they moved to the Azimuth Gallery Worker.
 
 ### Page Structure
-Pages live in `src/app/<route>/page.tsx` with optional `layout.tsx` for metadata. Categories: weddings, aerospace, events, landscapes, portraits, abstract, contact, projects.
+Pages live in `src/app/<route>/page.tsx` with an optional `layout.tsx` for metadata. Routes include the six categories (weddings, aerospace, events, landscapes, portraits, abstract), hire, pricing, contact, galleries, astronomy, openreviews, the SEO landing pages (`austin-wedding-photographer`, `texas-wedding-photographer`, `austin-event-concert-photographer`, `live-music-photographer-austin`, `starbase-aerospace-photographer`) and a `noindex` `/projects` lab. Static playable builds live in `app/public/play/`, built by `npm run sync-play` from the commits pinned in `scripts/play-builds.json`.
 
 ### Key Conventions
-- Path alias: `@/*` → `src/*`
+- Path alias: `@/*` -> `src/*`
 - Use `cn()` from `@/lib/utils` for conditional Tailwind classes
-- `'use client'` directive on components with interactivity (lightboxes, forms, animations)
+- `'use client'` on components with interactivity (lightboxes, forms, animations)
 - Framer Motion `whileInView` with `viewport={{ once: true }}` for scroll animations
 - Page fade-in on navigation is the `animate-fadeIn` wrapper inside `RouteShell` (keyed by path), below the header
 - JSON-LD comes from `RouteShell`/`RouteJsonLd` and the `<JsonLd>` component (`src/lib/seo/`), never hand-written script tags
-- Images are unoptimized in Next.js config (Sharp handles optimization in the gallery build step)
+- Images are unoptimized in Next.js; sharp optimizes them in the gallery build step
 
-### Deployment — CLOUDFLARE PAGES (not Netlify, not GitHub Pages)
-The live site (seankennethdoherty.com) is hosted on **Cloudflare Pages**, project `seankennethdoherty`,
-deployed by **direct wrangler upload from this machine** (no git integration — pushing does NOT deploy).
+### Response Headers
+`app/public/_headers` sets the security headers (HSTS, CSP, COOP, Permissions-Policy and others) and cache rules that Cloudflare Pages applies. The CSP allows only same-origin scripts, styles, images and fonts, plus `connect-src https://formsubmit.co`. Inline scripts and styles are allowed because the static export inlines them. Adding a third-party script, font, image host, embed or API means updating the CSP, then loading every route with the headers applied to check for violations.
+
+### Deployment: Cloudflare Pages
+The live site is hosted on **Cloudflare Pages**, project `seankennethdoherty`, deployed by **direct wrangler upload** (no git integration; pushing does NOT deploy). Get explicit approval from Sean before every deploy: it publishes everything in `app/out`.
 
 ```bash
-cd app
-npm run build                                  # static export to app/out/ (dist/ is a stale Jan-2026 artifact)
-npm run check:links                            # every project and /play link must answer (fails on a 404)
+bash scripts/deploy.sh --confirm-production
+```
+
+The script builds with `NEXT_PUBLIC_SITE_BASE_PATH=""`, smoke-checks key routes, runs `npm run check:links` (fails on a 404), refuses to deploy if any file is over Cloudflare's 25 MiB limit (keep large media out of `app/public`), then runs:
+
+```bash
 npx wrangler pages deploy out --project-name seankennethdoherty --branch master
 ```
 
-- Netlify: dead (account suspended 2026-05). `DEPLOY.md` Netlify instructions are legacy.
+It never commits or pushes.
+
+- `--branch master` is Cloudflare's production-branch label, not the git branch. Without it wrangler labels the upload with the current git branch (`main`) and Cloudflare publishes it as a preview, not the live site.
 - Git branch: `main` is the site's branch (it replaced `legacy/master` on 2026-09-27).
-- `--branch master` is Cloudflare's production-branch label, not the git branch: without it wrangler labels the upload with the current git branch (`main`) and Cloudflare publishes it as a preview, not the live site.
-- The old GitHub Pages workflow was removed; it never served the domain.
-- Deploying publishes everything in `out` — get explicit approval from Sean before deploying.
+- Netlify (suspended 2026-05) and the old GitHub Pages workflow are gone. `next.config.ts` and `src/lib/site-paths.ts` (`withBasePath`) still carry GitHub Pages `basePath` support, which is slated for removal.
 
 <!-- REVIEW_CHARTER_START 2026-10-21 -->
 ## When you review (Sean, 2026-10-21)
