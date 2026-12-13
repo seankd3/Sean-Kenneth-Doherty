@@ -10,8 +10,3 @@
 # The OpenReviews landing page was retired; its card on /projects/ links to the repo.
 /openreviews                 /projects/ 301
 /openreviews/*               /projects/ 301
-
-# Obscura has no public code or demo yet, so its card is hidden (see projects.ts).
-# 302 so the page can come back without fighting cached permanent redirects.
-/projects/obscura            /projects/ 302
-/projects/obscura/*          /projects/ 302
