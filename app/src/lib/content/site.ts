@@ -11,7 +11,7 @@ export type NavItem = {
  * Edit this file to update contact info, social links, and global copy.
  */
 
-import { oneLiner } from './facts';
+import { career, oneLiner } from './facts';
 
 export const siteConfig = {
   name: 'Sean Kenneth Doherty',
@@ -31,8 +31,7 @@ export const siteConfig = {
   about: {
     shortBio: oneLiner,
     /** Who Sean is, for search engines and AI agents (llms.txt, Person JSON-LD). */
-    identity:
-      'Photographer and cinematographer in Austin, TX. Software and systems engineer. Amateur astronomer with MPC-accepted minor planet submissions. Former SpaceX and Firefly avionics technician.',
+    identity: `Photographer and cinematographer in Austin, TX. Software and systems engineer. Amateur astronomer with MPC-accepted minor planet submissions. Former ${career.avionics}.`,
   },
 };
 

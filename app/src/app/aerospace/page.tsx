@@ -301,7 +301,7 @@ export default function AerospacePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <PressLogos theme="light" />
           <p className="mt-12 text-center font-aerospace-body text-sm text-[#4a4a4a]">
-            {career.avionics}.
+            Former {career.avionics}.
           </p>
         </div>
       </section>

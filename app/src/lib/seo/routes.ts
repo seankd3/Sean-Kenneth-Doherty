@@ -9,7 +9,7 @@
  * Server-only: it pulls in the full astronomy dataset.
  */
 import { siteConfig } from '@/lib/content/site';
-import { bookingLine, career, nsfYears } from '@/lib/content/facts';
+import { bookingLine, career } from '@/lib/content/facts';
 import { projects, projectsPage } from '@/lib/content/projects';
 import { formatPrice, startingPrice, weddingPriceRange } from '@/lib/content/wedding-pricing';
 import { astronomyObjects } from '@/lib/content/astronomy-data';
@@ -105,7 +105,7 @@ const staticRoutes: Route[] = [
     title: 'Aerospace & Launch Photography',
     name: 'Aerospace',
     description:
-      `Launch photography from Starbase, Texas, by a ${career.avionics.toLowerCase()} who photographed Starship for ${career.nsf.org} from ${nsfYears.replace('–', ' to ')}. Plus astrophotography.`,
+      `Launch photography from Starbase, Texas, by a former ${career.avionics} who photographed Starship for ${career.nsf.org} from ${career.nsf.start} to ${career.nsf.end}. Plus astrophotography.`,
     image: aerospaceImage,
   },
   {
@@ -236,7 +236,7 @@ const staticRoutes: Route[] = [
     title: 'Starbase & Aerospace Photographer',
     name: 'Starbase Aerospace Photographer',
     description:
-      `Launch and aerospace photographer in Texas: Starbase coverage, remote cameras, press and commercial work. ${career.avionics}.`,
+      `Launch and aerospace photographer in Texas: Starbase coverage, remote cameras, press and commercial work. Former ${career.avionics}.`,
     image: aerospaceImage,
     service: {
       name: 'Aerospace and launch photography',

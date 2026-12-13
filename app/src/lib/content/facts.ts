@@ -11,14 +11,18 @@ import {
 
 // ─── Career ──────────────────────────────────────────────────────────────────
 
+/**
+ * Past role as a noun phrase; callers write "former" in their own sentence.
+ * Former employers, not photo clients, so they never appear in the press row.
+ */
+const avionics = 'SpaceX and Firefly avionics technician';
+
 export const career = {
-  /** Former employers. Not photo clients, so they never appear in the press row. */
-  avionics: 'Former SpaceX and Firefly avionics technician',
+  avionics,
   avionicsForPhotoClients:
     'I worked on avionics at SpaceX and Firefly, so I know what engineers need to see.',
   nsf: { org: 'NASASpaceFlight', role: 'photographer and cinematographer', start: 2023, end: 2025 },
-  engineeringBand:
-    'Also an engineer: former SpaceX and Firefly avionics technician. I build software for factories, media and astronomy.',
+  engineeringBand: `Also an engineer: former ${avionics}. I build software for factories, media and astronomy.`,
   astronomy:
     'I built a pipeline that finds moving objects in archival telescope images. The IAU Minor Planet Center accepted 124 of its submissions for processing.',
 };
