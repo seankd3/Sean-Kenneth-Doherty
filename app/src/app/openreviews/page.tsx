@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 import { Star, Check, X, Github, Heart, Zap, Shield, Code, Server, ArrowRight, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { siteConfig } from '@/lib/content';
 
 // Animated star rating component
 function AnimatedStars({ rating, size = 20, delay = 0 }: { rating: number; size?: number; delay?: number }) {
@@ -348,7 +349,7 @@ export default function OpenReviewsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <GlowButton href="https://github.com/Sean-Kenneth-Doherty/openreviews" variant="primary">
+                <GlowButton href={`${siteConfig.social.github}/open-reviews`} variant="primary">
                   <Github className="w-5 h-5" />
                   Star on GitHub
                 </GlowButton>
@@ -647,7 +648,7 @@ export default function OpenReviewsPage() {
                 ))}
               </div>
 
-              <GlowButton href="https://github.com/sponsors/Sean-Kenneth-Doherty" variant="primary">
+              <GlowButton href="https://github.com/sponsors/seankd3" variant="primary">
                 <Heart className="w-5 h-5" />
                 Support on GitHub
               </GlowButton>
@@ -681,11 +682,11 @@ export default function OpenReviewsPage() {
           </motion.h2>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <GlowButton href="https://github.com/Sean-Kenneth-Doherty/openreviews" variant="white">
+            <GlowButton href={`${siteConfig.social.github}/open-reviews`} variant="white">
               <Github className="w-5 h-5" />
               View on GitHub
             </GlowButton>
-            <GlowButton href="https://github.com/Sean-Kenneth-Doherty/openreviews#quick-start" variant="primary">
+            <GlowButton href={`${siteConfig.social.github}/open-reviews#quick-start`} variant="primary">
               Get Started
               <ArrowRight className="w-5 h-5" />
             </GlowButton>
