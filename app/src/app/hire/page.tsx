@@ -99,7 +99,7 @@ const faqs = [
   },
   {
     q: 'Do you travel?',
-    a: `Yes. I'm based in Austin. ${serviceArea.travel} ${serviceArea.weddingTravel}`,
+    a: `Yes. ${serviceArea.summary} ${serviceArea.travel} ${serviceArea.weddingTravel}`,
   },
   {
     q: 'What about wedding pricing?',

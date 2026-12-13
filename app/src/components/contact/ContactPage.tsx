@@ -265,7 +265,7 @@ export default function ContactPage() {
     {
       icon: MapPin,
       label: 'Location',
-      value: siteConfig.location,
+      value: serviceArea.cities,
       href: undefined,
     },
   ];
@@ -628,7 +628,7 @@ export default function ContactPage() {
           <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
             Based in <span className="text-[#c9a962]">{serviceArea.base}</span>
           </h2>
-          <p className="text-[#a0a0a0]">{serviceArea.travel} {serviceArea.weddingTravel}</p>
+          <p className="text-[#a0a0a0]">{serviceArea.summary} {serviceArea.travel} {serviceArea.weddingTravel}</p>
         </div>
       </section>
     </div>

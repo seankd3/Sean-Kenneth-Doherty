@@ -96,7 +96,7 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
               </li>
               <li className="flex items-start space-x-3">
                 <MapPin size={16} className={`${accentClass} mt-0.5 shrink-0`} />
-                <span className={`${textSecondaryClass} text-sm`}>{siteConfig.location}</span>
+                <span className={`${textSecondaryClass} text-sm`}>{serviceArea.cities}</span>
               </li>
             </ul>
             <Link
@@ -112,7 +112,7 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
           <p className={`${textSecondaryClass} text-xs`}>
             &copy; {new Date().getFullYear()} Sean Kenneth Doherty. All rights reserved.
           </p>
-          <p className={`${textSecondaryClass} text-xs`}>{serviceArea.base}</p>
+          <p className={`${textSecondaryClass} text-xs`}>{serviceArea.summary}</p>
         </div>
       </div>
     </footer>

@@ -44,13 +44,16 @@ export const responseTimeDetail =
   'I reply within one business day with availability and next steps.';
 
 // ─── Service area ────────────────────────────────────────────────────────────
-// The pricing builder includes travel within Texas; nothing else is priced.
+// Austin is home; Sean flies between Austin and Los Angeles often. The pricing
+// builder includes travel within Texas; nothing else is priced.
 
 export const serviceArea = {
   base: 'Austin, Texas',
-  travel: 'I travel for weddings, events and launches.',
+  cities: 'Austin, TX and Los Angeles, CA',
+  summary: "I'm based in Austin, Texas, and often in Los Angeles.",
+  travel: 'I travel for weddings, events and launches worldwide.',
   weddingTravel:
-    'Travel within Texas is included in every wedding collection. Travel outside Texas is quoted with your date.',
+    'Travel within Texas is included in every wedding collection. Los Angeles and other travel is quoted with your date.',
 };
 
 // ─── Wedding prices (derived) ────────────────────────────────────────────────

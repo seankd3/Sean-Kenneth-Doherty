@@ -183,7 +183,7 @@ export const portraitAlbums = [
     id: 'blackbeltbbj',
     galleryId: 'portraits/blackbeltbbj',
     legacyId: 'portraits-blackbeltbbj',
-    title: 'Blackbelt BBJ',
+    title: 'Blackbelt BJJ',
     description:
       'Martial arts portraits of practitioners in training.',
     category: 'Martial Arts',

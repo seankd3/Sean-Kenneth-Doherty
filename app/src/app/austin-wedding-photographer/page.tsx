@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ArrowRight, Camera, Heart, MapPin } from 'lucide-react';
 import {
   weddingsPage,
-  siteConfig,
   bookingLine,
   contactHref,
   getInquiryType,
@@ -109,8 +108,8 @@ export default function AustinWeddingPhotographerPage() {
             },
             {
               icon: MapPin,
-              title: 'Austin & travel',
-              body: `Based in ${siteConfig.location}. ${serviceArea.weddingTravel}`,
+              title: 'Austin, Los Angeles & travel',
+              body: `${serviceArea.summary} ${serviceArea.weddingTravel}`,
             },
           ].map((item) => (
             <div key={item.title} className="border border-[#2a2a2a] bg-[#141414] p-6">

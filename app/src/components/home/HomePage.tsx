@@ -299,7 +299,7 @@ export default function HomePage() {
                 />
               </div>
               <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-[#c9a962] text-[#0a0a0a] p-4 sm:p-6">
-                <p className="font-wedding-display text-xl sm:text-2xl">{serviceArea.base}</p>
+                <p className="font-wedding-display text-xl sm:text-2xl">{serviceArea.cities}</p>
               </div>
             </div>
           </div>

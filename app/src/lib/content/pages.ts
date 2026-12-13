@@ -207,7 +207,7 @@ export const contactPage = {
     },
     {
       question: 'Do you travel for weddings?',
-      answer: `Yes. I'm based in Austin. ${serviceArea.weddingTravel}`,
+      answer: `Yes. ${serviceArea.summary} ${serviceArea.weddingTravel}`,
     },
     {
       question: "What's included in your collections?",

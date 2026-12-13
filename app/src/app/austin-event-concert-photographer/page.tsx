@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Sparkles, Users, Zap } from 'lucide-react';
-import { siteConfig, contactHref, getInquiryType, serviceArea, turnaround } from '@/lib/content';
+import { contactHref, getInquiryType, serviceArea, turnaround } from '@/lib/content';
 import { getFirstImage, getFirstLandscapeImage, getGalleryImages } from '@/lib/gallery-config';
 
 export default function AustinEventConcertPhotographerPage() {
@@ -123,7 +123,7 @@ export default function AustinEventConcertPhotographerPage() {
           </h2>
           <p className="text-[#a0a0a0] mb-8 leading-relaxed">
             Share the date, the room and what you need delivered: promo stills, full night coverage
-            or a tight set for social. {turnaround.event} Based in {siteConfig.location}.{' '}
+            or a tight set for social. {turnaround.event} {serviceArea.summary}{' '}
             {serviceArea.travel}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
