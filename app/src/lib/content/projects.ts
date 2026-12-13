@@ -1,5 +1,6 @@
 import orbitalMechanicsUpdates from './project-updates/orbital-mechanics.json';
 import { astronomySummary } from './astronomy-summary';
+import { siteConfig } from './site';
 
 export type ProjectUpdate = {
   date: string;
@@ -20,6 +21,8 @@ export type Project = {
   eyebrow: string;
   status: string;
   summary: string;
+  /** Search description (160 chars max) when the summary's first sentence is longer. */
+  metaDescription?: string;
   image?: string;
   imageAlt?: string;
   /** Short typographic callouts shown in the card preview when no screenshot is attached. */
@@ -55,7 +58,7 @@ export const projects: Project[] = [
       'Formerly photoArchive — now unified as One Azimuth: a local-first media system for stills, camera footage, astrophotography, and mobile sync. Keeps every original authoritative, records every decision in an oplog, and computes everything else from those two.',
     image: '/images/photoarchive/library-grid.jpg',
     imageAlt: 'Azimuth (photoArchive) library grid showing curated landscapes with folder tree and ranking panels.',
-    sourceUrl: 'https://github.com/seankd3/Azimuth',
+    sourceUrl: `${siteConfig.social.github}/Azimuth`,
     detailHref: '/projects/photoarchive',
     detailLabel: 'photoArchive Tour',
     tags: ['Native Desktop', 'Python', 'SQLite', 'RAW Darkroom', 'Kotlin / Compose', 'Astrophotography'],
@@ -85,7 +88,7 @@ export const projects: Project[] = [
       },
       {
         label: 'Source',
-        href: 'https://github.com/seankd3/Azimuth',
+        href: `${siteConfig.social.github}/Azimuth`,
       },
     ],
   },
@@ -191,11 +194,13 @@ export const projects: Project[] = [
     title: 'Orbital Mechanics',
     eyebrow: 'Simulation / Game',
     status: 'Active prototype',
+    metaDescription:
+      'A retro vector-display orbital mechanics simulator: fly the full Apollo stack from Earth orbit to lunar landing, ascent, and docking.',
     summary:
       'A retro CRT vector-display orbital mechanics simulator: full Apollo stack (S-IVB, CSM, and LM) on patched-conic physics with maneuver nodes, trans-lunar flights, powered lunar touchdown, ascent, rendezvous, and hard-docking on a green-phosphor mission-control console.',
     image: '/images/projects/orbital-mechanics.png',
     imageAlt: 'Orbital Mechanics showing a vector Earth map, spacecraft, maneuver node editor, and navball.',
-    sourceUrl: 'https://github.com/Sean-Kenneth-Doherty/orbital-mechanics',
+    sourceUrl: `${siteConfig.social.github}/orbital-mechanics`,
     tags: ['Three.js', 'Orbital Mechanics', 'Apollo CSM + LM', 'Vector UI', 'TypeScript'],
     highlights: [
       'Full Apollo stack: S-IVB trans-lunar injection, LM undocking, powered lunar descent and touchdown, ascent, rendezvous, and hard-docking with the CSM.',
@@ -207,11 +212,11 @@ export const projects: Project[] = [
     links: [
       {
         label: 'Source',
-        href: 'https://github.com/Sean-Kenneth-Doherty/orbital-mechanics',
+        href: `${siteConfig.social.github}/orbital-mechanics`,
       },
       {
         label: 'Commit History',
-        href: 'https://github.com/Sean-Kenneth-Doherty/orbital-mechanics/commits/main',
+        href: `${siteConfig.social.github}/orbital-mechanics/commits/main`,
       },
     ],
   },
@@ -223,6 +228,8 @@ export const projects: Project[] = [
     title: 'Marshlight Sanctuary',
     eyebrow: 'Game / Cozy Simulation',
     status: 'Playable build',
+    metaDescription:
+      'A cozy wetland restoration game where capybara caretakers turn an overgrown riverside into a sanctuary for small animals.',
     summary:
       'A cozy wetland restoration game where capybara caretakers turn an overgrown riverside into a safe sanctuary for guinea pigs, chinchillas, degus, and other small residents.',
     image: '/images/projects/marshlight-sanctuary.png',
@@ -306,7 +313,7 @@ export const projects: Project[] = [
       'A preliminary machine-frame engineering workbench for comparing aluminum extrusion, rail, and fill stacks against explicit design limits. It solves static and modal beam response, checks spindle and tooth-pass resonance, and exports a traceable analysis record.',
     image: '/images/projects/machine-frame-lab.png',
     imageAlt: 'Machine Frame Lab engineering workstation showing extrusion inputs, finite-element mode shapes, design criteria, and resonance analysis.',
-    sourceUrl: 'https://github.com/Sean-Kenneth-Doherty/machine-frame-lab',
+    sourceUrl: `${siteConfig.social.github}/machine-frame-lab`,
     tags: ['Finite Elements', 'Modal Analysis', 'Machine Design', 'TypeScript', 'React'],
     highlights: [
       'Assembled Euler-Bernoulli stiffness and consistent mass matrices with a point carriage mass and numerically solved mode shapes.',
@@ -326,7 +333,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'Source',
-        href: 'https://github.com/Sean-Kenneth-Doherty/machine-frame-lab',
+        href: `${siteConfig.social.github}/machine-frame-lab`,
       },
     ],
   },
@@ -339,7 +346,7 @@ export const projects: Project[] = [
       'An open-source, self-hosted alternative to paywalled customer-review widgets — own your verified review data, embed lightweight cards, and skip recurring SaaS fees.',
     detailHref: '/openreviews',
     detailLabel: 'View Showcase',
-    sourceUrl: 'https://github.com/Sean-Kenneth-Doherty/openreviews',
+    sourceUrl: `${siteConfig.social.github}/open-reviews`,
     cardStats: [
       { value: 'MIT', label: 'Open source' },
       { value: 'Self-hosted', label: 'Zero SaaS lock-in' },
@@ -355,7 +362,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'Source',
-        href: 'https://github.com/Sean-Kenneth-Doherty/openreviews',
+        href: `${siteConfig.social.github}/open-reviews`,
       },
     ],
   },

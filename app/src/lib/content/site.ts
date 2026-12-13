@@ -12,14 +12,17 @@ export const siteConfig = {
   phone: '(856) 803-6982',
   phoneHref: 'tel:+18568036982',
   url: 'https://seankennethdoherty.com',
-  availability: 'Available weekdays 4pm-11pm\nWeekends anytime',
   social: {
     instagram: 'https://instagram.com/Seankd_photos',
     twitter: 'https://x.com/SeanKD_Photos',
+    github: 'https://github.com/seankd3',
   },
   about: {
     shortBio:
       'Photographer & Cinematographer based in Austin, TX. Capturing everything from weddings to rocket launches.',
+    /** Who Sean is, for search engines and AI agents (llms.txt, Person JSON-LD). */
+    identity:
+      'Photographer and cinematographer in Austin, TX. Software and systems engineer. Amateur astronomer with MPC-accepted minor planet submissions. Former SpaceX and Firefly avionics technician.',
   },
 };
 
@@ -38,6 +41,17 @@ export const primaryNavigationLinks = [
 
 /** Prominent inquire action in the header */
 export const contactCta = { path: '/contact', label: 'Inquire' };
+
+/** Mobile sticky inquire strip. Which intent a page uses is set in lib/route-sections.ts. */
+export const inquireStrip = {
+  tagline: 'Austin, TX · available worldwide',
+  intents: {
+    general: { label: 'Start an inquiry', href: '/contact' },
+    wedding: { label: 'Check wedding availability', href: '/contact?type=Wedding' },
+    events: { label: 'Book event coverage', href: '/contact?type=Concert%2FFestival' },
+    aerospace: { label: 'Book launch coverage', href: '/contact?type=Aerospace%2FCommercial' },
+  },
+} as const;
 
 /** Full work catalog — mobile “All work” + footer Work column */
 export const workNavigationLinks = [
@@ -80,20 +94,3 @@ export const footerNavigationLinks = [
   { path: '/projects', label: 'Projects' },
   { path: '/contact', label: 'Contact' },
 ];
-
-export const seoDefaults = {
-  title: 'Sean Kenneth Doherty Photography | Austin, TX',
-  description:
-    'Professional photographer and cinematographer specializing in weddings, aerospace documentation, events, landscapes, and portraits. Based in Austin, TX.',
-  keywords: [
-    'photography',
-    'wedding photographer',
-    'aerospace photographer',
-    'Austin TX photographer',
-    'portrait photographer',
-    'event photographer',
-    'landscape photography',
-    'SpaceX photographer',
-    'cinematographer',
-  ],
-};

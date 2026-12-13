@@ -1,40 +1,41 @@
 import AstronomyDashboard from '@/components/astronomy/AstronomyDashboard';
-import { astronomySummary } from '@/lib/content/astronomy-data';
+import { astronomyHubCopy } from '@/lib/content/astronomy-pages';
+import { filedDiscoveries } from '@/lib/content/astronomy-data';
+import { siteConfig } from '@/lib/content/site';
+import { entityId, ref } from '@/lib/seo/entities';
+import RouteShell from '@/components/RouteShell';
+import { routeMetadata } from '@/lib/seo/metadata';
+import { getRoute } from '@/lib/seo/routes';
+import { absoluteUrl } from '@/lib/seo/url';
 
-const astronomyJsonLd = {
-  '@context': 'https://schema.org',
+const path = '/astronomy/';
+export const metadata = routeMetadata(path);
+
+const { dataset } = astronomyHubCopy;
+const datasetNode = {
   '@type': 'Dataset',
-  name: `Sean Kenneth Doherty — ${astronomySummary.totalFiled} MPC-Accepted Minor Planet Astrometry Submissions`,
-  description: `${astronomySummary.totalFiled} IAU Minor Planet Center–accepted minor planet astrometry submissions (${astronomySummary.totalObservations} Gaia DR3 native-pixel observations across DECam W84 and CFHT T14/568, ${astronomySummary.medianRmsArcsec.toFixed(3)}" median DE440s RMS, 0 faults, live WAMO-confirmed in MPC identification/ITF queues awaiting multi-opposition linkage).`,
-  url: 'https://seankennethdoherty.com/astronomy',
-  creator: {
-    '@type': 'Person',
-    name: 'Sean Kenneth Doherty',
-    url: 'https://seankennethdoherty.com',
-  },
-  keywords: [
-    'Minor Planet Center',
-    'DECam',
-    'CFHT',
-    'Gaia DR3',
-    'minor planet astrometry',
-    'archival precovery',
-    'W84',
-    'T14',
-    '568',
-    'ADES 2022',
-    'DE440s',
-  ],
+  '@id': absoluteUrl('/astronomy/#dataset'),
+  name: dataset.name,
+  description: dataset.description,
+  url: absoluteUrl(path),
+  creator: ref(entityId.person),
+  license: dataset.license,
+  isAccessibleForFree: true,
+  keywords: dataset.keywords,
+  dateModified: getRoute(path).updated,
+  sameAs: `${siteConfig.social.github}/astro-discoveries`,
+  distribution: filedDiscoveries.map((d) => ({
+    '@type': 'DataDownload',
+    name: `${d.id} ADES XML`,
+    encodingFormat: 'application/xml',
+    contentUrl: absoluteUrl(d.adesXmlHref),
+  })),
 };
 
 export default function AstronomyPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(astronomyJsonLd) }}
-      />
+    <RouteShell path={path} nodes={[datasetNode]}>
       <AstronomyDashboard />
-    </>
+    </RouteShell>
   );
 }

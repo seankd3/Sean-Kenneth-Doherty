@@ -14,10 +14,10 @@ export {
   siteConfig,
   primaryNavigationLinks,
   contactCta,
+  inquireStrip,
   workNavigationLinks,
   footerNavGroups,
   footerNavigationLinks,
-  seoDefaults,
 } from './site';
 
 export {
@@ -49,5 +49,6 @@ export {
   weddingAddOns,
   pricingConfig,
   formatPrice,
+  startingPrice,
 } from './wedding-pricing';
 export type { WeddingPackage, WeddingAddOn, PricingConfig } from './wedding-pricing';

@@ -1,3 +1,5 @@
+import { siteConfig } from './site';
+
 export type PhotoArchiveImage = {
   src: string;
   alt: string;
@@ -32,8 +34,7 @@ export type PhotoArchiveMetric = {
   detail: string;
 };
 
-export const photoArchiveGithubUrl =
-  'https://github.com/Sean-Kenneth-Doherty/photo-archive';
+export const photoArchiveGithubUrl = `${siteConfig.social.github}/Azimuth`;
 
 export const photoArchiveRoutes = {
   product: '/projects/photoarchive',

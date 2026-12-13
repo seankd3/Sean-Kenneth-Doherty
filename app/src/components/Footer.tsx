@@ -1,15 +1,18 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Twitter, Mail, MapPin } from 'lucide-react';
 import { footerNavGroups, siteConfig, contactCta } from '@/lib/content';
-import { isAerospaceRoute, showsMobileInquireStrip } from '@/lib/site-paths';
+import type { BottomBar, Theme } from '@/lib/route-sections';
 
-const Footer = () => {
-  const pathname = usePathname();
-  const isAerospace = isAerospaceRoute(pathname);
-  const hasMobileStickyBar = showsMobileInquireStrip(pathname);
+/** Room under the footer for the fixed bar at the bottom of a phone screen. */
+const bottomBarPadding: Record<BottomBar['kind'], string> = {
+  none: '',
+  inquire: 'pb-20 lg:pb-0',
+  pricing: 'pb-24 lg:pb-0',
+};
+
+/** A server component: the copyright year is the build's, not the visitor's clock. */
+const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) => {
+  const isAerospace = theme === 'aerospace';
 
   const bgClass = isAerospace
     ? 'bg-[#d4d0c8] border-[#1a1a1a]'
@@ -30,7 +33,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className={`${bgClass} border-t ${hasMobileStickyBar ? 'pb-20 lg:pb-0' : ''}`}>
+    <footer className={`${bgClass} border-t ${bottomBarPadding[bottomBar.kind]}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand */}
@@ -62,7 +65,7 @@ const Footer = () => {
           {/* Nav groups */}
           {footerNavGroups.map((group) => (
             <div key={group.title}>
-              <h3 className={`font-wedding-display text-lg ${textClass} mb-5`}>{group.title}</h3>
+              <h2 className={`font-wedding-display text-lg ${textClass} mb-5`}>{group.title}</h2>
               <ul className="space-y-2.5">
                 {group.links.map((link) => (
                   <li key={link.path + link.label}>
@@ -80,7 +83,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className={`font-wedding-display text-lg ${textClass} mb-5`}>Get in touch</h3>
+            <h2 className={`font-wedding-display text-lg ${textClass} mb-5`}>Get in touch</h2>
             <ul className="space-y-3.5 mb-6">
               <li className="flex items-center space-x-3">
                 <Mail size={16} className={`${accentClass} shrink-0`} />
@@ -89,15 +92,6 @@ const Footer = () => {
                   className={`${textSecondaryClass} ${hoverClass} transition-colors duration-300 text-sm break-all`}
                 >
                   {siteConfig.email}
-                </a>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Phone size={16} className={`${accentClass} shrink-0`} />
-                <a
-                  href={siteConfig.phoneHref}
-                  className={`${textSecondaryClass} ${hoverClass} transition-colors duration-300 text-sm`}
-                >
-                  {siteConfig.phone}
                 </a>
               </li>
               <li className="flex items-start space-x-3">
@@ -111,9 +105,6 @@ const Footer = () => {
             >
               {contactCta.label}
             </Link>
-            <p className={`${textSecondaryClass} text-xs mt-5 whitespace-pre-line`}>
-              {siteConfig.availability}
-            </p>
           </div>
         </div>
 

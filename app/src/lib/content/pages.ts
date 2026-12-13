@@ -3,6 +3,8 @@
  * Edit this file to update any text that appears on specific pages.
  */
 
+import { startingPrice } from './wedding-pricing';
+
 // ─── HOME PAGE ─────────────────────────────────────────────────────────────────
 
 export const homePage = {
@@ -17,7 +19,7 @@ export const homePage = {
   hirePaths: {
     weddings: {
       label: 'Weddings',
-      description: 'Documentary days. Packages from $1,400.',
+      description: `Documentary days. Packages from ${startingPrice}.`,
       href: '/contact?type=Wedding',
       explore: '/weddings',
     },
@@ -292,7 +294,7 @@ export const contactPage = {
     {
       question: "What's included in your collections?",
       answer:
-        'Every collection includes professional editing, an online gallery with full-resolution downloads, and a print release. Collections range from intimate elopement coverage starting at $1,400 to full photo + cinema packages. Flexible payment plans are available on all collections — only 25% is due at booking.',
+        `Every collection includes professional editing, an online gallery with full-resolution downloads, and a print release. Collections range from intimate elopement coverage starting at ${startingPrice} to full photo + cinema packages. Flexible payment plans are available on all collections — only 25% is due at booking.`,
     },
     {
       question: 'How do I book?',

@@ -1,45 +1,12 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import { isAerospaceRoute, showsMobileInquireStrip } from '@/lib/site-paths';
+import { inquireStrip } from '@/lib/content';
+import type { InquiryIntent, Theme } from '@/lib/route-sections';
 
-/**
- * Sticky mobile inquire bar — always one tap from booking.
- * Hidden on desktop (header CTA covers it), on /contact, on /pricing & /weddings
- * (which have WeddingPricingBuilder's own mobile sticky bar), and on project/research pages.
- */
-export default function InquireStrip() {
-  const pathname = usePathname();
-  if (!pathname || !showsMobileInquireStrip(pathname)) {
-    return null;
-  }
-
-  const isAerospace = isAerospaceRoute(pathname);
-  const isEvents =
-    pathname.startsWith('/events') || pathname.startsWith('/austin-event-concert');
-  const isWedding =
-    pathname.startsWith('/weddings') ||
-    pathname.startsWith('/pricing') ||
-    pathname.startsWith('/austin-wedding');
-
-  const href = isAerospace
-    ? '/contact?type=Aerospace%2FCommercial'
-    : isEvents
-      ? '/contact?type=Concert%2FFestival'
-      : isWedding
-        ? '/contact?type=Wedding'
-        : '/contact';
-
-  const label = isAerospace
-    ? 'Book launch coverage'
-    : isEvents
-      ? 'Book event coverage'
-      : isWedding
-        ? 'Check wedding availability'
-        : 'Start an inquiry';
-
+/** Sticky mobile inquire bar: one tap from booking. Hidden on desktop, where the header CTA covers it. */
+export default function InquireStrip({ intent, theme }: { intent: InquiryIntent; theme: Theme }) {
+  const { label, href } = inquireStrip.intents[intent];
+  const isAerospace = theme === 'aerospace';
   const bar = isAerospace
     ? 'bg-[#1a1a1a] border-[#c41e3a] text-[#e8e6e1]'
     : 'bg-[#0a0a0a]/95 border-[#c9a962] text-white';
@@ -53,9 +20,7 @@ export default function InquireStrip() {
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
       <div className="max-w-lg mx-auto flex items-center justify-between gap-3">
-        <p className="text-xs tracking-wider uppercase opacity-80 leading-snug">
-          Austin, TX · available worldwide
-        </p>
+        <p className="text-xs tracking-wider uppercase opacity-80 leading-snug">{inquireStrip.tagline}</p>
         <Link
           href={href}
           className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 text-xs tracking-[0.14em] uppercase font-medium ${btn}`}
