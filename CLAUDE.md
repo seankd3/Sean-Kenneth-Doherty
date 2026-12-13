@@ -77,7 +77,7 @@ The contact form posts client-side from `src/lib/submit-inquiry.ts` to FormSubmi
 Client gallery deliveries no longer live on this site; they moved to the Azimuth Gallery Worker.
 
 ### Page Structure
-Pages live in `src/app/<route>/page.tsx` with an optional `layout.tsx` for metadata. Routes include the six categories (weddings, aerospace, events, landscapes, portraits, abstract), hire, pricing, contact, galleries, astronomy, openreviews, the SEO landing pages (`austin-wedding-photographer`, `texas-wedding-photographer`, `austin-event-concert-photographer`, `live-music-photographer-austin`, `starbase-aerospace-photographer`) and a `noindex` `/projects` lab. Static playable builds live in `app/public/play/`, built by `npm run sync-play` from the commits pinned in `scripts/play-builds.json`.
+Pages live in `src/app/<route>/page.tsx`. The route registry in `src/lib/seo/routes.ts` is the list of pages; each one needs an entry there. Static playable builds live in `app/public/play/`, built by `npm run sync-play` from the commits pinned in `scripts/play-builds.json`.
 
 ### Key Conventions
 - Path alias: `@/*` -> `src/*`
