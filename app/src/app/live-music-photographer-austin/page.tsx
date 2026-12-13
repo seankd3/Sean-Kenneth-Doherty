@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, Music } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { contactHref, getInquiryType, turnaround } from '@/lib/content';
 import { getFirstLandscapeImage, getGalleryImages } from '@/lib/gallery-config';
 
 export default function LiveMusicPhotographerAustinPage() {
@@ -17,9 +18,6 @@ export default function LiveMusicPhotographerAustinPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 to-transparent" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
-          <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
-            <Music size={14} /> Austin · Live music
-          </p>
           <h1 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
             Live music photographer
             <br />
@@ -27,14 +25,14 @@ export default function LiveMusicPhotographerAustinPage() {
           </h1>
           <p className="text-[#cfcfcf] text-lg max-w-2xl mb-8">
             Club shows, festivals, and tour stops. I shoot the stage, the pit, and the faces that
-            make a night unforgettable — clean files for promo, press, and social the same week.
+            make a night. {turnaround.event}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
-              href="/contact?type=Concert%2FFestival"
+              href={contactHref('event')}
               className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
             >
-              Book a show
+              {getInquiryType('event').verb}
               <ArrowRight size={16} className="ml-2" />
             </Link>
             <Link
@@ -69,13 +67,13 @@ export default function LiveMusicPhotographerAustinPage() {
 
       <section className="px-4 py-16 text-center border-t border-[#2a2a2a]">
         <p className="text-[#a0a0a0] max-w-xl mx-auto mb-8">
-          Artists, venues, promoters, and brands — tell me the room and the deliverable list.
+          Artists, venues, promoters and brands: tell me the room and the deliverable list.
         </p>
         <Link
-          href="/contact?type=Concert%2FFestival"
+          href={contactHref('event')}
           className="inline-flex items-center bg-[#c9a962] text-[#0a0a0a] px-10 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
         >
-          Inquire now
+          {getInquiryType('event').verb}
         </Link>
       </section>
     </div>

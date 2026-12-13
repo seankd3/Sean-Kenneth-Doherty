@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Target, Camera, Radio } from 'lucide-react';
-import { aerospacePage, siteConfig } from '@/lib/content';
+import { aerospacePage, career, contactHref, getInquiryType } from '@/lib/content';
+import PressLogos from '@/components/PressLogos';
 import { getFirstImage } from '@/lib/gallery-config';
 
 export default function StarbaseAerospacePhotographerPage() {
@@ -20,34 +21,28 @@ export default function StarbaseAerospacePhotographerPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/40 to-transparent" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-20 md:pt-24 w-full">
-          <div className="inline-flex items-center space-x-2 mb-6 border-2 border-[#1a1a1a] bg-[#e8e6e1]/90 px-3 py-1.5">
-            <div className="w-2 h-2 bg-[#c41e3a] animate-pulse" />
-            <span className="font-aerospace-display text-xs tracking-[0.25em] text-[#1a1a1a]">
-              STARBASE, TX · COMMERCIAL & PRESS
-            </span>
-          </div>
           <h1 className="font-aerospace-display text-4xl md:text-6xl text-[#1a1a1a] mb-5">
             Aerospace photographer
             <br />
             <span className="text-[#c41e3a]">for launches & programs</span>
           </h1>
           <p className="font-aerospace-body text-[#2a2a2a] text-lg max-w-2xl mb-8 leading-relaxed">
-            Documentation from the pad, the dunes, and the dark sky. Former SpaceX and Firefly
-            avionics technician — I speak the vehicle, not just the spectacle.
+            Documentation from the pad, the dunes and the dark sky.{' '}
+            {career.avionicsForPhotoClients}
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
-              href="/contact?type=Aerospace%2FCommercial"
-              className="inline-flex items-center justify-center bg-[#c41e3a] text-white px-8 py-4 font-aerospace-display text-sm tracking-wider hover:bg-[#1a1a1a] transition-colors"
+              href={contactHref('aerospace')}
+              className="inline-flex items-center justify-center bg-[#c41e3a] text-white px-8 py-4 font-aerospace-display text-sm tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors"
             >
-              REQUEST COVERAGE
+              {getInquiryType('aerospace').verb}
               <ArrowRight size={16} className="ml-2" />
             </Link>
             <Link
               href="/aerospace"
               className="inline-flex items-center justify-center border-2 border-[#1a1a1a] text-[#1a1a1a] px-8 py-4 font-aerospace-display text-sm tracking-wider hover:bg-[#1a1a1a] hover:text-[#e8e6e1] transition-colors"
             >
-              VIEW AEROSPACE ARCHIVE
+              VIEW AEROSPACE GALLERIES
             </Link>
           </div>
         </div>
@@ -59,7 +54,7 @@ export default function StarbaseAerospacePhotographerPage() {
             {
               icon: Target,
               title: 'Program documentation',
-              body: 'Starbase day-to-day, static fires, flight milestones — stills that brief engineers and tell the public story.',
+              body: 'Starbase day to day, static fires and flight milestones. Stills that brief engineers and tell the public story.',
             },
             {
               icon: Radio,
@@ -85,26 +80,7 @@ export default function StarbaseAerospacePhotographerPage() {
 
       <section className="px-4 sm:px-6 lg:px-8 py-12 border-y-2 border-[#1a1a1a] bg-[#d4d0c8]">
         <div className="max-w-6xl mx-auto">
-          <p className="font-aerospace-display text-xs tracking-[0.3em] text-[#4a4a4a] mb-6">
-            WORKED WITH
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-px bg-[#1a1a1a]/20 border-2 border-[#1a1a1a]">
-            {aerospacePage.experience.companies.map((c) => (
-              <div
-                key={c.name}
-                className="bg-[#d4d0c8] flex flex-col items-center justify-center p-5 min-h-[100px]"
-              >
-                <img
-                  src={c.logo}
-                  alt={c.name}
-                  className={`max-h-10 w-auto object-contain opacity-90 ${c.invert ? 'invert' : ''}`}
-                />
-                <span className="font-aerospace-display text-[9px] text-[#4a4a4a] mt-3 tracking-wider text-center">
-                  {c.role.toUpperCase()}
-                </span>
-              </div>
-            ))}
-          </div>
+          <PressLogos theme="light" />
         </div>
       </section>
 
@@ -114,14 +90,13 @@ export default function StarbaseAerospacePhotographerPage() {
           <span className="text-[#c41e3a]"> {aerospacePage.cta.titleAccent}</span>
         </h2>
         <p className="font-aerospace-body text-[#4a4a4a] max-w-xl mx-auto mb-8">
-          {aerospacePage.cta.description} Based near Austin · available at Starbase and worldwide (
-          {siteConfig.email}).
+          {aerospacePage.cta.description}
         </p>
         <Link
-          href="/contact?type=Aerospace%2FCommercial"
-          className="inline-flex items-center bg-[#c41e3a] text-white px-10 py-4 font-aerospace-display text-sm tracking-wider hover:bg-[#1a1a1a] transition-colors"
+          href={contactHref(aerospacePage.cta.type)}
+          className="inline-flex items-center bg-[#c41e3a] text-white px-10 py-4 font-aerospace-display text-sm tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors"
         >
-          INITIATE CONTACT
+          {getInquiryType(aerospacePage.cta.type).cta}
           <ArrowRight size={16} className="ml-2" />
         </Link>
       </section>

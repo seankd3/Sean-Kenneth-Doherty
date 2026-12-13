@@ -1,10 +1,35 @@
 import Link from 'next/link';
 import { ArrowRight, Camera, Heart, MapPin } from 'lucide-react';
-import { weddingsPage, siteConfig, startingPrice } from '@/lib/content';
-import { homeHeroImage } from '@/lib/gallery-config';
+import {
+  weddingsPage,
+  siteConfig,
+  bookingLine,
+  contactHref,
+  getInquiryType,
+  serviceArea,
+  startingPrice,
+} from '@/lib/content';
+import { homeHeroImage, getGalleryImages } from '@/lib/gallery-config';
+
+/** Frames shown inline, picked from the existing wedding galleries. */
+const featuredFrames: Array<[album: string, filename: string]> = [
+  ['weddings/catskills-wedding', 'Wedding-1.webp'],
+  ['weddings/hudson-valley-wedding', '_MG_0117.webp'],
+  ['weddings/lauren-elphin', 'Lauren_Elphin-0024.webp'],
+  ['weddings/catskills-wedding', 'Wedding-15.webp'],
+  ['weddings/nicole-kawame', 'Nicole_Kawame-.webp'],
+  ['weddings/hudson-valley-wedding', '_MG_0145.webp'],
+  ['weddings/rachel-andrew', 'Rachel _ Andrew-12.webp'],
+  ['weddings/lauren-elphin', 'Lauren_Elphin--2.webp'],
+  ['weddings/nicole-kawame', 'Nicole_Kawame-9085.webp'],
+];
+
+const frames = featuredFrames.flatMap(([album, filename]) =>
+  getGalleryImages(album).filter((img) => img.filename === filename)
+);
 
 export default function AustinWeddingPhotographerPage() {
-  const season = weddingsPage.cta.bookingSeason;
+  const wedding = getInquiryType('wedding');
 
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
@@ -17,9 +42,6 @@ export default function AustinWeddingPhotographerPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 to-[#0a0a0a]/30" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
-          <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
-            <MapPin size={14} /> Austin, TX · Wedding photography
-          </p>
           <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-white mb-6">
             Austin wedding photographer
             <br />
@@ -27,26 +49,50 @@ export default function AustinWeddingPhotographerPage() {
           </h1>
           <p className="text-[#cfcfcf] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
             Documentary-style wedding photography and cinematography based in Austin.
-            I photograph the glances, vows, and chaos that make your day yours — not a
-            stiff pose session.
+            I photograph the glances, vows and chaos that make your day yours, not a stiff
+            pose session.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
-              href="/contact?type=Wedding"
+              href={contactHref('wedding')}
               className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
             >
-              Check {season} availability
+              {wedding.verb}
               <ArrowRight size={16} className="ml-2" />
             </Link>
             <Link
               href="/pricing"
               className="inline-flex items-center justify-center border border-white/30 text-white px-8 py-4 text-sm tracking-wider uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
             >
-              View packages from {startingPrice}
+              Collections from {startingPrice}
             </Link>
           </div>
+          <p className="mt-6 text-[#a0a0a0] text-sm">{bookingLine}.</p>
         </div>
       </section>
+
+      {frames.length > 0 && (
+        <section className="px-4 sm:px-6 lg:px-8 pt-16 md:pt-24" aria-label="Wedding photographs">
+          <div className="max-w-6xl mx-auto columns-2 md:columns-3 gap-3 [&>*]:mb-3">
+            {frames.map((img) => (
+              <img
+                key={img.src}
+                src={img.thumbSrc ?? img.src}
+                alt="Wedding photograph by Sean Kenneth Doherty"
+                width={img.width}
+                height={img.height}
+                className="w-full h-auto block break-inside-avoid bg-[#141414]"
+                loading="lazy"
+              />
+            ))}
+          </div>
+          <p className="max-w-6xl mx-auto mt-4 text-right">
+            <Link href="/weddings" className="text-xs tracking-wider uppercase text-[#a0a0a0] hover:text-[#c9a962] transition-colors">
+              See full wedding galleries →
+            </Link>
+          </p>
+        </section>
+      )}
 
       <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
@@ -54,7 +100,7 @@ export default function AustinWeddingPhotographerPage() {
             {
               icon: Heart,
               title: 'Emotion first',
-              body: 'I shoot like a guest who happens to have a camera — present, quiet when it matters, and ready for the real laugh.',
+              body: 'I shoot like a guest who happens to have a camera: present, quiet when it matters, and ready for the real laugh.',
             },
             {
               icon: Camera,
@@ -64,7 +110,7 @@ export default function AustinWeddingPhotographerPage() {
             {
               icon: MapPin,
               title: 'Austin & travel',
-              body: `Based in ${siteConfig.location}. Happy to travel across Texas and for destination weddings nationwide.`,
+              body: `Based in ${siteConfig.location}. ${serviceArea.weddingTravel}`,
             },
           ].map((item) => (
             <div key={item.title} className="border border-[#2a2a2a] bg-[#141414] p-6">
@@ -78,7 +124,6 @@ export default function AustinWeddingPhotographerPage() {
 
       <section className="px-4 sm:px-6 lg:px-8 py-16 bg-[#141414] border-y border-[#2a2a2a]">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-4">How it works</p>
           <h2 className="font-wedding-display text-3xl md:text-5xl text-white mb-6">
             Transparent wedding collections
           </h2>
@@ -109,10 +154,10 @@ export default function AustinWeddingPhotographerPage() {
         </h2>
         <p className="text-[#a0a0a0] max-w-xl mx-auto mb-8">{weddingsPage.cta.description}</p>
         <Link
-          href="/contact?type=Wedding"
+          href={contactHref(weddingsPage.cta.type)}
           className="inline-flex items-center bg-[#c9a962] text-[#0a0a0a] px-10 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
         >
-          {weddingsPage.cta.buttonText}
+          {wedding.verb}
           <ArrowRight size={16} className="ml-2" />
         </Link>
       </section>

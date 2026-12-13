@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight, Mountain, ChevronDown } from 'lucide-react';
 import { getGalleryImages, getFirstGalleryImage, type GalleryImage } from '@/lib/gallery-config';
-import { landscapeAlbums as landscapeAlbumContent, landscapesPage } from '@/lib/content';
+import { landscapeAlbums as landscapeAlbumContent, landscapesPage, contactHref, getInquiryType } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 
@@ -68,17 +68,6 @@ export default function LandscapesPage() {
         </div>
 
         <div className="relative z-10 text-center px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center space-x-2 mb-6"
-          >
-            <Mountain size={16} className="text-[#c9a962] drop-shadow-lg" />
-            <span className="text-[#c9a962] text-sm tracking-[0.3em] uppercase drop-shadow-lg">{landscapesPage.hero.subtitle}</span>
-            <Mountain size={16} className="text-[#c9a962] drop-shadow-lg" />
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -122,7 +111,6 @@ export default function LandscapesPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">Collections</p>
             <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
               Landscape Galleries
             </h2>
@@ -248,10 +236,10 @@ export default function LandscapesPage() {
               {landscapesPage.cta.description}
             </p>
             <Link
-              href="/contact"
+              href={contactHref(landscapesPage.cta.type)}
               className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
             >
-              <span>{landscapesPage.cta.buttonText}</span>
+              <span>{getInquiryType(landscapesPage.cta.type).cta}</span>
               <ArrowRight size={16} />
             </Link>
           </motion.div>

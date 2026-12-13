@@ -4,20 +4,13 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import WeddingPricingBuilder from '@/components/WeddingPricingBuilder';
+import { bookingLine, contactHref, getInquiryType } from '@/lib/content';
 
 export default function PricingPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       <section className="pt-10 pb-10 md:pt-14 md:pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4"
-          >
-            Wedding collections
-          </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -33,7 +26,7 @@ export default function PricingPage() {
             className="text-[#a0a0a0] text-lg max-w-2xl mx-auto mb-8"
           >
             Build a collection that fits your day, then send an inquiry with your selection
-            already filled in. No guessing games.
+            already filled in. {bookingLine}.
           </motion.p>
           <Link
             href="/weddings"
@@ -53,13 +46,13 @@ export default function PricingPage() {
             Prefer to talk first?
           </h2>
           <p className="text-[#a0a0a0] mb-8">
-            Skip the builder and reach out directly — happy to recommend a fit for your day.
+            Skip the builder and write to me. I&apos;ll recommend a collection for your day.
           </p>
           <Link
-            href="/contact"
+            href={contactHref('wedding')}
             className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
           >
-            <span>Contact</span>
+            <span>{getInquiryType('wedding').verb}</span>
             <ArrowRight size={16} />
           </Link>
         </div>

@@ -9,7 +9,7 @@ import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 import { categories, type GalleryImage } from '@/lib/gallery-config-auto';
 import { weddingHeroImage as configuredWeddingHero } from '@/lib/gallery-config';
-import { weddingAlbums as weddingAlbumContent, weddingsPage } from '@/lib/content';
+import { weddingAlbums as weddingAlbumContent, weddingsPage, contactHref, getInquiryType } from '@/lib/content';
 import { testimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
 import { safeImageSrc } from '@/lib/utils';
@@ -108,17 +108,6 @@ export default function WeddingsPage() {
         </div>
 
         <div className="relative z-10 text-center px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center space-x-2 mb-6"
-          >
-            <Heart size={16} className="text-[#c9a962] drop-shadow-lg" />
-            <span className="text-[#c9a962] text-sm tracking-[0.3em] uppercase drop-shadow-lg">{weddingsPage.hero.subtitle}</span>
-            <Heart size={16} className="text-[#c9a962] drop-shadow-lg" />
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -174,7 +163,6 @@ export default function WeddingsPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">Collections</p>
             <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
               Wedding Stories
             </h2>
@@ -294,8 +282,7 @@ export default function WeddingsPage() {
       <div className="border-t border-[#2a2a2a]">
         <Testimonials
           testimonials={testimonials}
-          title="Love Letters"
-          subtitle="From Our Couples"
+          title="Kind words from couples"
         />
       </div>
 
@@ -316,17 +303,17 @@ export default function WeddingsPage() {
               {weddingsPage.cta.description}
             </p>
             <Link
-              href="/contact"
+              href={contactHref(weddingsPage.cta.type)}
               className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
             >
-              <span>{weddingsPage.cta.buttonText}</span>
+              <span>{getInquiryType(weddingsPage.cta.type).cta}</span>
               <ArrowRight size={16} />
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* Floating Book Now CTA — desktop only (mobile uses WeddingPricingBuilder sticky bar) */}
+      {/* Floating CTA, desktop only (mobile uses the WeddingPricingBuilder sticky bar) */}
       <AnimatePresence>
         {showFloatingCta && !lightboxState && (
           <motion.div
@@ -337,10 +324,10 @@ export default function WeddingsPage() {
             className="hidden lg:block fixed bottom-6 right-6 z-40"
           >
             <Link
-              href="/contact"
+              href={contactHref('wedding')}
               className="flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-6 py-3 shadow-lg shadow-black/30 hover:bg-white transition-colors duration-300 font-medium tracking-wider uppercase text-sm"
             >
-              <span>Book Now</span>
+              <span>{getInquiryType('wedding').verb}</span>
               <ArrowRight size={16} />
             </Link>
           </motion.div>
