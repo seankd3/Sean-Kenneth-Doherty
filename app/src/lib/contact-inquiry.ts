@@ -1,8 +1,8 @@
 export interface ContactInquiry {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   phone: string;
+  /** Inquiry type label, e.g. "Wedding or elopement". Empty when not chosen. */
   eventType: string;
   date: string;
   referralSource: string;
@@ -11,16 +11,16 @@ export interface ContactInquiry {
 
 export function buildInquirySubject(inquiry: ContactInquiry): string {
   const inquiryType = inquiry.eventType || 'General';
-  const name = `${inquiry.firstName} ${inquiry.lastName}`.trim();
-  return `Photography inquiry - ${inquiryType}${name ? ` - ${name}` : ''}`;
+  const name = inquiry.name.trim();
+  return `Inquiry - ${inquiryType}${name ? ` - ${name}` : ''}`;
 }
 
 export function buildInquiryBody(inquiry: ContactInquiry): string {
   return [
-    `Name: ${inquiry.firstName} ${inquiry.lastName}`.trim(),
+    `Name: ${inquiry.name.trim()}`,
     `Email: ${inquiry.email}`,
     inquiry.phone ? `Phone: ${inquiry.phone}` : null,
-    inquiry.eventType ? `Event type: ${inquiry.eventType}` : null,
+    inquiry.eventType ? `Inquiry type: ${inquiry.eventType}` : null,
     inquiry.date ? `Date: ${inquiry.date}` : null,
     inquiry.referralSource ? `Heard about me via: ${inquiry.referralSource}` : null,
     '',
@@ -28,10 +28,4 @@ export function buildInquiryBody(inquiry: ContactInquiry): string {
   ]
     .filter((line): line is string => line !== null)
     .join('\n');
-}
-
-export function buildMailtoUrl(email: string, inquiry: ContactInquiry): string {
-  const subject = buildInquirySubject(inquiry);
-  const body = buildInquiryBody(inquiry);
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
