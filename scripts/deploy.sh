@@ -31,6 +31,9 @@ if [[ ! -d out ]]; then
   exit 1
 fi
 
+echo "==> Checking project and /play links…"
+npm run check:links
+
 # Smoke: contact form markup must be present (not CSR bailout empty)
 if ! grep -q 'name="firstName"' out/contact/index.html 2>/dev/null; then
   echo "SMOKE FAIL: contact form fields missing from static HTML" >&2

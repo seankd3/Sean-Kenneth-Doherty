@@ -20,6 +20,8 @@ npm run build          # Static export to app/out/, then npm run check:seo
 npm run check:seo      # SEO properties of app/out/ (scripts/check-seo.mjs)
 npm run start          # Preview production build
 npm run lint           # ESLint (Next.js + TypeScript rules)
+npm run sync-play      # Rebuild /play/* from the commits pinned in scripts/play-builds.json
+npm run check:links    # Check every link on the built project and /play pages
 npm run build-gallery  # Process Photos/ → public/images/galleries/ + generate gallery-config-auto.ts
 ```
 
@@ -66,7 +68,7 @@ All text/copy is centralized in `src/lib/content/`:
 **`gallery-config-auto.ts` is generated — do not edit it directly.**
 
 ### Page Structure
-Pages live in `src/app/<route>/page.tsx` with optional `layout.tsx` for metadata. Categories: weddings, aerospace, events, landscapes, portraits, abstract, contact, openreviews.
+Pages live in `src/app/<route>/page.tsx` with optional `layout.tsx` for metadata. Categories: weddings, aerospace, events, landscapes, portraits, abstract, contact, projects.
 
 ### Key Conventions
 - Path alias: `@/*` → `src/*`
@@ -84,6 +86,7 @@ deployed by **direct wrangler upload from this machine** (no git integration —
 ```bash
 cd app
 npm run build                                  # static export to app/out/ (dist/ is a stale Jan-2026 artifact)
+npm run check:links                            # every project and /play link must answer (fails on a 404)
 npx wrangler pages deploy out --project-name seankennethdoherty --branch master
 ```
 
