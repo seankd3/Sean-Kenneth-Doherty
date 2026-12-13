@@ -36,7 +36,7 @@ No test framework is configured. Verification is manual/visual.
 - **Netlify Forms** for contact form submission (hidden form in `layout.tsx`)
 
 ### Dual Theme System
-The site has two visual themes, chosen per route on the server by `chromeFor()` in `src/lib/route-sections.ts` and applied by `RouteShell`:
+The site has two visual themes, set per route by its `section` and `chrome` fields in `src/lib/seo/routes.ts`, turned into chrome by `chromeFor()` (`src/lib/route-sections.ts`) and applied on the server by `RouteShell`:
 - **Wedding theme** (default): Dark background `#0a0a0a`, gold accent `#c9a962`, Cormorant Garamond serif
 - **Aerospace theme** (`/aerospace`): Light background `#e8e6e1`, red accent `#c41e3a`, Space Mono monospace
 
@@ -51,7 +51,7 @@ All text/copy is centralized in `src/lib/content/`:
 ### SEO, Routes and Page Chrome
 - `src/lib/seo/routes.ts` is the route registry: each page's path (with trailing slash), title, description, share-card source, robots and content date. Every page gets its metadata from `routeMetadata(path)` and its JSON-LD from `<RouteJsonLd path>` (or `routeLayout(path)` for a client page). Don't hand-write `metadata`, `openGraph`, canonicals or `<script type="application/ld+json">`.
 - The sitemap, `/og/<card>.jpg` share cards (1200x630, cut by sharp at build), `llms.txt` and breadcrumbs are all generated from the registry. Build URLs with `absoluteUrl()` from `src/lib/seo/url.ts`.
-- `src/lib/route-sections.ts` decides each path's section (photography, engineering, astronomy, utility) and its chrome: theme, booking banner, mobile inquire strip, and whether the business entity is in the JSON-LD. A new photography page must be listed there.
+- Each registry entry has a `section` (photography, engineering, astronomy, utility) and, for photography, optional `chrome` overrides. `chromeFor()` in `src/lib/route-sections.ts` derives the theme, booking banner, bottom bar (none, inquire strip or pricing bar) and whether the business entity is in the JSON-LD. Pages render inside `RouteShell`, which applies it on the server. A new page needs a registry entry; a utility page must be noindex (the type enforces it).
 - `src/lib/seo/entities.ts` holds the entity graph (`#person`, `#website`, `#business`). Astronomy search copy lives in `src/lib/content/astronomy-pages.ts`.
 - `npm run build` runs `npm run check:seo` (`scripts/check-seo.mjs`) on `out/`: titles ≤ 60 chars, descriptions ≤ 160, one trailing-slash canonical, og/twitter agree, 1200x630 JPEG cards, JSON-LD parses and its `@id` references resolve, and the sitemap lists exactly the indexable pages.
 

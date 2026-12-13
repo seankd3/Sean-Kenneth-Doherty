@@ -10,8 +10,7 @@ const bottomBarPadding: Record<BottomBar['kind'], string> = {
   pricing: 'pb-24 lg:pb-0',
 };
 
-/** Rendered on the server at build time, so the year is the build's. */
-
+/** A server component: the copyright year is the build's, not the visitor's clock. */
 const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) => {
   const isAerospace = theme === 'aerospace';
 

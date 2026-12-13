@@ -33,6 +33,6 @@ export const astronomyHubCopy = {
 export function trackletCopy(d: FiledDiscovery) {
   return {
     title: `${d.id}: ${d.orbitalClass} Tracklet`,
-    description: `Minor planet tracklet ${d.id} submitted to the MPC: ${d.orbitalClass}, ${d.nObs} observations over ${d.nNights} nights from the ${d.telescope} (${d.observatoryCode}), ${d.pixRms.toFixed(3)}" RMS.`,
+    description: `${d.id}: ${d.orbitalClass} tracklet submitted to the MPC. ${d.nObs} observations over ${d.nNights} nights from the ${d.telescope} (${d.observatoryCode}), ${d.pixRms.toFixed(3)}" RMS.`,
   };
 }

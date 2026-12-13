@@ -11,11 +11,17 @@
 import { siteConfig } from '@/lib/content/site';
 import { weddingsPage } from '@/lib/content/pages';
 import { projects, projectsPage } from '@/lib/content/projects';
-import { weddingPackages, formatPrice } from '@/lib/content/wedding-pricing';
+import { weddingPackages, formatPrice, startingPrice } from '@/lib/content/wedding-pricing';
 import { astronomySummary, filedDiscoveries } from '@/lib/content/astronomy-data';
 import { astronomyHubCopy, trackletCopy } from '@/lib/content/astronomy-pages';
 import { getFirstLandscapeImage, homeHeroImage } from '@/lib/gallery-config';
-import { sectionOf } from '@/lib/route-sections';
+import {
+  aerospaceChrome,
+  chromeFor,
+  inquire,
+  pricingChrome,
+  type ChromeOverrides,
+} from '@/lib/route-sections';
 
 export type PlaceName = 'Austin' | 'Texas' | 'Starbase' | 'Hill Country' | 'Dallas' | 'Houston' | 'San Antonio';
 
@@ -27,7 +33,7 @@ export interface RouteService {
   weddingPricing?: boolean;
 }
 
-export interface Route {
+interface RouteFacts {
   /** Site path with its trailing slash. Also the key metadata and JSON-LD look up. */
   path: `/${string}`;
   /** Title without the brand; the helper adds " | Sean Kenneth Doherty". */
@@ -48,11 +54,23 @@ export interface Route {
   service?: RouteService;
 }
 
+/**
+ * A route's section decides its chrome (lib/route-sections.ts). Only
+ * photography routes take chrome overrides, and a utility page (thank-you)
+ * must be noindex.
+ */
+export type Route = RouteFacts &
+  (
+    | { section: 'photography'; chrome?: ChromeOverrides }
+    | { section: 'engineering' | 'astronomy' }
+    | { section: 'utility'; robots: { index: false; follow: boolean } }
+  );
+
 const brandSuffix = ` | ${siteConfig.name}`;
 
 const prices = weddingPackages.map((p) => p.price);
 export const weddingPriceRange = { min: Math.min(...prices), max: Math.max(...prices) };
-const fromPrice = `from ${formatPrice(weddingPriceRange.min)}`;
+const fromPrice = `from ${startingPrice}`;
 
 const defaultCard = '/og-image.jpg';
 const weddingImage = getFirstLandscapeImage('weddings/lauren-elphin') || homeHeroImage;
@@ -72,6 +90,7 @@ const lede = (text: string) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
 const staticRoutes: Route[] = [
   {
     path: '/',
+    section: 'photography',
     title: `${siteConfig.title} | ${siteConfig.location}`,
     name: 'Home',
     description: `Austin, TX photographer and cinematographer for weddings, concerts, events, and rocket launches. Wedding collections ${fromPrice}.`,
@@ -79,6 +98,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/weddings/',
+    section: 'photography',
+    chrome: pricingChrome,
     title: 'Wedding Photography in Austin, TX',
     name: 'Weddings',
     description: `Wedding photography and cinematography in Austin, TX. Full galleries from real weddings. Collections ${fromPrice}. Destination weddings welcome.`,
@@ -86,6 +107,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/aerospace/',
+    section: 'photography',
+    chrome: aerospaceChrome,
     title: 'Aerospace & Launch Photography',
     name: 'Aerospace',
     description:
@@ -94,6 +117,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/events/',
+    section: 'photography',
+    chrome: { bottomBar: inquire('events') },
     title: 'Event Photography in Austin, TX',
     name: 'Events',
     description:
@@ -102,6 +127,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/landscapes/',
+    section: 'photography',
     title: 'Landscape Photography & Prints',
     name: 'Landscapes',
     description:
@@ -110,6 +136,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/portraits/',
+    section: 'photography',
     title: 'Portrait Photography in Austin, TX',
     name: 'Portraits',
     description:
@@ -118,6 +145,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/abstract/',
+    section: 'photography',
     title: 'Abstract Photography',
     name: 'Abstract',
     description:
@@ -126,6 +154,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/galleries/',
+    section: 'photography',
     title: 'Photo Galleries & Client Collections',
     name: 'Galleries',
     description:
@@ -134,6 +163,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/pricing/',
+    section: 'photography',
+    chrome: pricingChrome,
     title: 'Wedding Photography Pricing',
     name: 'Pricing',
     description: `Wedding photography and cinematography collections ${fromPrice} to ${formatPrice(weddingPriceRange.max)}. Build a package and inquire with the price filled in. Austin, TX.`,
@@ -147,6 +178,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/hire/',
+    section: 'photography',
     title: 'Hire a Photographer in Austin, TX',
     name: 'Hire',
     description: `Book weddings (${fromPrice}), concerts and events, or Starbase launch coverage with Austin photographer Sean Kenneth Doherty. Clear process, fast reply.`,
@@ -154,6 +186,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/contact/',
+    section: 'photography',
+    chrome: { bottomBar: { kind: 'none' } },
     title: 'Contact & Booking',
     name: 'Contact',
     description:
@@ -162,6 +196,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/contact/thanks/',
+    section: 'utility',
     title: 'Inquiry Received',
     name: 'Inquiry received',
     description: `Your inquiry reached ${siteConfig.name}. Expect a reply within one business day.`,
@@ -170,6 +205,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/austin-wedding-photographer/',
+    section: 'photography',
+    chrome: { bottomBar: inquire('wedding') },
     title: 'Austin Wedding Photographer',
     name: 'Austin Wedding Photographer',
     description: `Documentary wedding photography and film in Austin, TX. Collections ${fromPrice}. Now booking ${weddingsPage.cta.bookingSeason}, with destination weddings across Texas.`,
@@ -183,6 +220,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/texas-wedding-photographer/',
+    section: 'photography',
     title: 'Texas Wedding Photographer',
     name: 'Texas Wedding Photographer',
     description: `Texas wedding photographer and cinematographer based in Austin. Hill Country, Dallas, Houston, San Antonio, and destination weddings. Collections ${fromPrice}.`,
@@ -196,6 +234,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/starbase-aerospace-photographer/',
+    section: 'photography',
+    chrome: aerospaceChrome,
     title: 'Starbase & Aerospace Photographer',
     name: 'Starbase Aerospace Photographer',
     description:
@@ -209,6 +249,8 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/austin-event-concert-photographer/',
+    section: 'photography',
+    chrome: { bottomBar: inquire('events') },
     title: 'Austin Event & Concert Photographer',
     name: 'Austin Event & Concert Photographer',
     description:
@@ -222,6 +264,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/live-music-photographer-austin/',
+    section: 'photography',
     title: 'Live Music Photographer in Austin',
     name: 'Live Music Photographer Austin',
     description:
@@ -235,6 +278,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/astronomy/',
+    section: 'astronomy',
     title: astronomyHubCopy.title,
     name: 'Astronomy',
     description: astronomyHubCopy.description,
@@ -244,6 +288,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/projects/',
+    section: 'engineering',
     title: 'Software & Projects',
     name: 'Projects',
     description: projectsPage.description,
@@ -251,6 +296,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/projects/photoarchive/',
+    section: 'engineering',
     title: 'photoArchive: Local-First Photos',
     name: 'photoArchive',
     description:
@@ -259,6 +305,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/projects/photoarchive/devlog/',
+    section: 'engineering',
     title: 'photoArchive Development Log',
     name: 'Development Log',
     description:
@@ -267,6 +314,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/photoarchive/',
+    section: 'engineering',
     title: 'photoArchive Has Moved',
     name: 'photoArchive',
     description: 'The photoArchive product page now lives at /projects/photoarchive/.',
@@ -276,6 +324,7 @@ const staticRoutes: Route[] = [
   },
   {
     path: '/openreviews/',
+    section: 'engineering',
     title: 'OpenReviews: Open Source Reviews',
     name: 'OpenReviews',
     description:
@@ -286,6 +335,7 @@ const staticRoutes: Route[] = [
 
 const astronomyRoutes: Route[] = filedDiscoveries.map((d) => ({
   path: `/astronomy/${d.id}/`,
+  section: 'astronomy',
   ...trackletCopy(d),
   name: d.id,
   image: d.montage.src,
@@ -297,9 +347,10 @@ const projectRoutes: Route[] = projects
   .filter((p) => !p.detailHref)
   .map((p) => ({
     path: `/projects/${p.slug}/`,
+    section: 'engineering',
     title: p.title,
     name: p.title,
-    description: lede(p.summary),
+    description: p.metaDescription ?? lede(p.summary),
     image: p.image ?? defaultCard,
   }));
 
@@ -317,14 +368,8 @@ export const fullTitle = (route: Route) => (route.path === '/' ? route.title : `
 
 export const isIndexable = (route: Route) => !route.robots;
 
-export const routeSection = (route: Route) => sectionOf(route.path);
-
-// A path the section table doesn't know is utility (404, thank-you); those must never be indexed.
-for (const route of routes) {
-  if (routeSection(route) === 'utility' && isIndexable(route)) {
-    throw new Error(`${route.path} is indexable but has no section; add it to lib/route-sections.ts`);
-  }
-}
+export const routeChrome = (route: Route) =>
+  chromeFor(route.section, route.section === 'photography' ? route.chrome : undefined);
 
 /** Home, then each existing ancestor, then the page. */
 export function breadcrumbTrail(route: Route): Route[] {

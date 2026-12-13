@@ -14,16 +14,13 @@ import type { Theme } from '@/lib/route-sections';
 /**
  * `currentPath` comes from the server (RouteShell), not usePathname(), so the
  * prerendered HTML and hydration agree, including on the shared 404 page.
+ * Each route renders its own Navigation, so menu state resets on navigation.
  */
 const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string | null }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = currentPath;
 
   const isAerospace = theme === 'aerospace';
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
 
   // Lock body when mobile menu open
   useEffect(() => {

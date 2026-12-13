@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Camera, Music, Rocket, Check, Clock, MessageSquare, Calendar } from 'lucide-react';
-import { siteConfig, weddingsPage, aerospacePage } from '@/lib/content';
+import { siteConfig, weddingsPage, aerospacePage, startingPrice } from '@/lib/content';
 import { homeHeroImage, getFirstImage, getFirstLandscapeImage } from '@/lib/gallery-config';
 import { absoluteUrl } from '@/lib/seo/url';
 import RouteShell from '@/components/RouteShell';
@@ -22,7 +22,7 @@ const lanes = [
     imageAlt: 'Wedding photography',
     bullets: [
       `Now booking ${season}`,
-      'Collections from $1,400',
+      `Collections from ${startingPrice}`,
       'Austin, Texas & destination',
     ],
     primary: { href: '/contact?type=Wedding', label: 'Check availability' },
@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     q: 'What about wedding pricing?',
-    a: 'Collections start at $1,400. Build a package online, then inquire with your selection already filled in.',
+    a: `Collections start at ${startingPrice}. Build a package online, then inquire with your selection already filled in.`,
   },
   {
     q: 'Commercial / aerospace rates?',

@@ -21,6 +21,8 @@ export type Project = {
   eyebrow: string;
   status: string;
   summary: string;
+  /** Search description (160 chars max) when the summary's first sentence is longer. */
+  metaDescription?: string;
   image?: string;
   imageAlt?: string;
   /** Short typographic callouts shown in the card preview when no screenshot is attached. */
@@ -192,6 +194,8 @@ export const projects: Project[] = [
     title: 'Orbital Mechanics',
     eyebrow: 'Simulation / Game',
     status: 'Active prototype',
+    metaDescription:
+      'A retro vector-display orbital mechanics simulator: fly the full Apollo stack from Earth orbit to lunar landing, ascent, and docking.',
     summary:
       'A retro CRT vector-display orbital mechanics simulator: full Apollo stack (S-IVB, CSM, and LM) on patched-conic physics with maneuver nodes, trans-lunar flights, powered lunar touchdown, ascent, rendezvous, and hard-docking on a green-phosphor mission-control console.',
     image: '/images/projects/orbital-mechanics.png',
@@ -224,6 +228,8 @@ export const projects: Project[] = [
     title: 'Marshlight Sanctuary',
     eyebrow: 'Game / Cozy Simulation',
     status: 'Playable build',
+    metaDescription:
+      'A cozy wetland restoration game where capybara caretakers turn an overgrown riverside into a sanctuary for small animals.',
     summary:
       'A cozy wetland restoration game where capybara caretakers turn an overgrown riverside into a safe sanctuary for guinea pigs, chinchillas, degus, and other small residents.',
     image: '/images/projects/marshlight-sanctuary.png',

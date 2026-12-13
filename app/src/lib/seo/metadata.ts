@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/lib/content/site';
 import { absoluteUrl } from './url';
-import { cardFile, fullTitle, getRoute, routeSection, type Route } from './routes';
+import { cardFile, fullTitle, getRoute, type Route } from './routes';
 
 export const siteName = (route: Route) =>
-  routeSection(route) === 'photography' ? siteConfig.title : siteConfig.name;
+  route.section === 'photography' ? siteConfig.title : siteConfig.name;
 
 export const cardUrl = (route: Route) => absoluteUrl(`/og/${cardFile(route)}`);
 

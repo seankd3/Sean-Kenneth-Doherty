@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { weddingsPage, siteConfig } from '@/lib/content';
+import { weddingsPage, siteConfig, startingPrice } from '@/lib/content';
 import { homeHeroImage } from '@/lib/gallery-config';
 
 export default function TexasWeddingPhotographerPage() {
@@ -25,7 +25,7 @@ export default function TexasWeddingPhotographerPage() {
           </h1>
           <p className="text-[#cfcfcf] text-lg max-w-2xl mb-8">
             Austin-based documentary wedding photography for couples across Texas — hill country
-            venues, city halls, ranches, and destination weekends. Collections from $1,400.
+            venues, city halls, ranches, and destination weekends. Collections from {startingPrice}.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link

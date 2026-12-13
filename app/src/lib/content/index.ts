@@ -49,5 +49,6 @@ export {
   weddingAddOns,
   pricingConfig,
   formatPrice,
+  startingPrice,
 } from './wedding-pricing';
 export type { WeddingPackage, WeddingAddOn, PricingConfig } from './wedding-pricing';

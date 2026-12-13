@@ -1,8 +1,7 @@
 import { absoluteUrl } from './url';
-import { chromeFor } from '@/lib/route-sections';
 import { business, entityId, place, ref, weddingPriceSpecification } from './entities';
 import { cardUrl } from './metadata';
-import { breadcrumbTrail, fullTitle, getRoute, type Route } from './routes';
+import { breadcrumbTrail, fullTitle, getRoute, routeChrome, type Route } from './routes';
 
 type Node = Record<string, unknown>;
 
@@ -45,7 +44,7 @@ export function RouteJsonLd({ path, nodes = [] }: { path: string; nodes?: Node[]
   const url = pageUrl(route);
   const trail = breadcrumbTrail(route);
   const service = serviceNode(route);
-  const hasBusiness = chromeFor(route.path).business;
+  const hasBusiness = routeChrome(route).business;
   const webPage: Node = {
     '@type': 'WebPage',
     '@id': `${url}#webpage`,

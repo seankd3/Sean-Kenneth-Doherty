@@ -3,8 +3,9 @@ import BookingBanner from '@/components/BookingBanner';
 import Footer from '@/components/Footer';
 import InquireStrip from '@/components/InquireStrip';
 import Navigation from '@/components/Navigation';
-import { chromeFor, utilityChrome } from '@/lib/route-sections';
+import { utilityChrome } from '@/lib/route-sections';
 import { RouteJsonLd } from '@/lib/seo/jsonld';
+import { getRoute, routeChrome } from '@/lib/seo/routes';
 
 const themeSurface = {
   wedding: 'bg-[#0a0a0a]',
@@ -25,7 +26,7 @@ export default function RouteShell({
   nodes?: Record<string, unknown>[];
   children: ReactNode;
 }) {
-  const chrome = path ? chromeFor(path) : utilityChrome;
+  const chrome = path ? routeChrome(getRoute(path)) : utilityChrome;
   const { theme, bottomBar } = chrome;
 
   return (

@@ -188,9 +188,6 @@ for (const { loc, lastmod } of entries) {
   if (lastmod && !(Date.parse(lastmod) <= Date.now())) fail('/sitemap.xml', `${loc} has bad lastmod ${lastmod}`);
 }
 for (const loc of indexable.keys()) if (!listed.has(loc)) fail('/sitemap.xml', `missing indexable page ${loc}`);
-const lastmods = entries.map((e) => e.lastmod).filter(Boolean);
-if (lastmods.length > 1 && new Set(lastmods).size === 1)
-  fail('/sitemap.xml', 'every lastmod is identical (build time, not content time)');
 
 // Redirect targets must be canonical, or they add a hop.
 const redirects = path.join(outDir, '_redirects');

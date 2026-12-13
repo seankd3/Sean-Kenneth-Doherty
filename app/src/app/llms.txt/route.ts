@@ -1,7 +1,7 @@
 import { siteConfig } from '@/lib/content/site';
 import { absoluteUrl } from '@/lib/seo/url';
 import type { Section } from '@/lib/route-sections';
-import { fullTitle, isIndexable, routes, routeSection } from '@/lib/seo/routes';
+import { fullTitle, isIndexable, routes } from '@/lib/seo/routes';
 
 export const dynamic = 'force-static';
 
@@ -24,7 +24,6 @@ export function GET() {
     '',
     '## About',
     '',
-    `- [Résumé](${absoluteUrl('/resume/')}): work history, engineering, and photography`,
     `- [GitHub](${siteConfig.social.github}): source code`,
     `- [Instagram](${siteConfig.social.instagram}): recent photography`,
     `- [X](${siteConfig.social.twitter})`,
@@ -34,7 +33,7 @@ export function GET() {
       `## ${heading}`,
       '',
       ...keyPages
-        .filter((r) => routeSection(r) === section)
+        .filter((r) => r.section === section)
         .map((r) => `- [${fullTitle(r)}](${absoluteUrl(r.path)}): ${r.description}`),
       '',
     ]),

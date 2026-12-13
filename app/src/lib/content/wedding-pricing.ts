@@ -134,3 +134,6 @@ export const weddingAddOns: WeddingAddOn[] = [
 export function formatPrice(cents: number): string {
   return `$${cents.toLocaleString('en-US')}`;
 }
+
+/** The lowest package price, formatted: the one source for "from $X" copy. */
+export const startingPrice = formatPrice(Math.min(...weddingPackages.map((p) => p.price)));

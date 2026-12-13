@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Camera, Heart, MapPin } from 'lucide-react';
-import { weddingsPage, siteConfig } from '@/lib/content';
+import { weddingsPage, siteConfig, startingPrice } from '@/lib/content';
 import { homeHeroImage } from '@/lib/gallery-config';
 
 export default function AustinWeddingPhotographerPage() {
@@ -42,7 +42,7 @@ export default function AustinWeddingPhotographerPage() {
               href="/pricing"
               className="inline-flex items-center justify-center border border-white/30 text-white px-8 py-4 text-sm tracking-wider uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
             >
-              View packages from $1,400
+              View packages from {startingPrice}
             </Link>
           </div>
         </div>

@@ -15,7 +15,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ car
   if (!route) return new Response('Not found', { status: 404 });
 
   const contain = route.imageFit === 'contain';
-  const card = await sharp(path.join(process.cwd(), 'public', route.image))
+  const card = await sharp(path.join(process.cwd(), 'public', decodeURIComponent(route.image)))
     .resize(1200, 630, {
       fit: contain ? 'contain' : 'cover',
       position: contain ? 'centre' : sharp.strategy.attention,

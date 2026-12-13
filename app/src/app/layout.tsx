@@ -50,7 +50,7 @@ const ibmPlexMono = IBM_Plex_Mono({
  */
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  applicationName: siteConfig.title,
+  applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   icons: {
     icon: [
