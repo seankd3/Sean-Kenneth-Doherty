@@ -1,101 +1,99 @@
-import orbitalMechanicsUpdates from './project-updates/orbital-mechanics.json';
+import machineFrameLabBuild from './project-updates/machine-frame-lab.json';
+import marshlightSanctuaryBuild from './project-updates/marshlight-sanctuary.json';
+import orbitalMechanicsBuild from './project-updates/orbital-mechanics.json';
+import tenfoldBuild from './project-updates/tenfold.json';
 import { astronomySummary } from './astronomy-summary';
-import { siteConfig } from './site';
 
 export type ProjectUpdate = {
   date: string;
   title: string;
-  summary: string;
+  summary?: string;
   commit?: string;
-  commits?: string[];
 };
 
-export type ProjectLink = {
-  label: string;
-  href: string;
+/** What scripts/sync-play-builds.mjs records for a /play build. */
+export type PlayBuild = {
+  /** Full hash of the source commit the hosted build was made from. */
+  commit: string;
+  needsDesktop: boolean;
+  /** Recent app commits up to and including `commit`, newest first. */
+  updates: ProjectUpdate[];
 };
 
 export type Project = {
   slug: string;
   title: string;
-  eyebrow: string;
   status: string;
   summary: string;
-  /** Search description (160 chars max) when the summary's first sentence is longer. */
-  metaDescription?: string;
   image?: string;
   imageAlt?: string;
   /** Short typographic callouts shown in the card preview when no screenshot is attached. */
   cardStats?: Array<{ value: string; label: string }>;
+  /** Public source repository. Leave unset for private code; commits then show as plain hashes. */
   sourceUrl?: string;
+  /** The product's own public site. */
+  liveUrl?: string;
   tags: string[];
   highlights: string[];
   updates: ProjectUpdate[];
-  links?: ProjectLink[];
-  /** In-browser playable/interactive build, hosted under /play/. */
+  /** In-browser build hosted under /play/, made by scripts/sync-play-builds.mjs. */
   playUrl?: string;
   playLabel?: string;
   playNote?: string;
-  /** Dedicated route outside /projects/[slug] (e.g. /projects/photoarchive or /openreviews). */
+  build?: PlayBuild;
+  /** Dedicated page outside /projects/[slug] (the astronomy dashboard). */
   detailHref?: string;
   detailLabel?: string;
 };
 
+/** Every public repo link on the project pages is built from this owner. */
+const githubOwnerUrl = 'https://github.com/seankd3';
+
+function githubRepo(name: string) {
+  return `${githubOwnerUrl}/${name}`;
+}
+
+export function commitUrl(project: Project, commit: string) {
+  return project.sourceUrl ? `${project.sourceUrl}/commit/${commit}` : undefined;
+}
+
+/** A card is listed only when a reader can check it: public code, a demo, a live site or a page of results. */
+export function hasPublicArtifact(project: Project) {
+  return Boolean(project.sourceUrl || project.playUrl || project.liveUrl || project.detailHref);
+}
+
+function playProject(build: PlayBuild, slug: string) {
+  return { build, updates: build.updates, playUrl: `/play/${slug}/` };
+}
+
 export const projectsPage = {
   title: 'Projects',
-  subtitle: 'Working Projects',
   description:
-    'Software, astronomy pipelines, camera engineering, and interactive simulations built alongside my photography work.',
+    'Software, simulations and tools I build alongside my photography. Each one links to its code, a working build, or both.',
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
-    slug: 'photoarchive',
-    title: 'Azimuth',
-    eyebrow: 'Media System · Photo / Video / Astro / Android',
-    status: 'In active use',
+    slug: 'azimuth-photo',
+    title: 'Azimuth Photo',
+    status: 'In daily use',
     summary:
-      'Formerly photoArchive — now unified as One Azimuth: a local-first media system for stills, camera footage, astrophotography, and mobile sync. Keeps every original authoritative, records every decision in an oplog, and computes everything else from those two.',
-    image: '/images/photoarchive/library-grid.jpg',
-    imageAlt: 'Azimuth (photoArchive) library grid showing curated landscapes with folder tree and ranking panels.',
-    sourceUrl: `${siteConfig.social.github}/Azimuth`,
-    detailHref: '/projects/photoarchive',
-    detailLabel: 'photoArchive Tour',
-    tags: ['Native Desktop', 'Python', 'SQLite', 'RAW Darkroom', 'Kotlin / Compose', 'Astrophotography'],
+      'A photo library that runs on your own computer. It browses, culls, ranks and searches a large archive without uploading it anywhere. One Python program, one native window, no server.',
+    image: '/images/projects/azimuth-photo.jpg',
+    imageAlt: 'Azimuth Photo library grid with a folder tree and ranking panel.',
+    liveUrl: 'https://azimuthphoto.com',
+    tags: ['Python', 'SQLite', 'Desktop app', 'Search', 'Elo ranking'],
     highlights: [
-      '151,000+ active stills in the author’s working catalog with Elo taste ranking and three-engine search.',
-      'Unified monorepo spanning photo/ (Darkroom RAW engine, Meridian tone curves & color wheels, tethered Capture), video/, astro/, android/, design/, and site/.',
-      'Native Kotlin + Jetpack Compose Android companion with offline library browsing, decision oplog sync, and GPX tracks.',
-      'Dedicated live data-driven product showcase at azimuthphoto.com built directly from real catalog exports.',
+      'Ranks photos by head-to-head picks with an Elo rating instead of star ratings.',
+      'Combines text search, albums and labels, and meaning-based search into one ranked list, all on the local machine.',
+      'Keyboard culling with undo for every change.',
+      'azimuthphoto.com runs the library, loupe, ranking and search as live demos on real catalog data.',
     ],
-    updates: [
-      {
-        date: '2026-12-02',
-        title: 'One Azimuth: native Meridian curves, color wheels & Android parity',
-        summary:
-          'Consolidated photo, video, astro, tethered Capture, design system, and Kotlin Android companion into the One Azimuth monorepo with native Meridian tone-curve and color-grading wheels.',
-        commit: '3d5666ae',
-      },
-    ],
-    links: [
-      {
-        label: 'azimuthphoto.com',
-        href: 'https://azimuthphoto.com',
-      },
-      {
-        label: 'Development Log',
-        href: '/projects/photoarchive/devlog',
-      },
-      {
-        label: 'Source',
-        href: `${siteConfig.social.github}/Azimuth`,
-      },
-    ],
+    updates: [],
   },
   {
     slug: 'decam-asteroid-discovery',
     title: 'DECam Asteroid Discovery Engine & AstroOS',
-    eyebrow: 'Astronomy / Multi-Domain Discovery Pipeline',
     status: `${astronomySummary.totalFiled} MPC Filed · ${astronomySummary.pipeline.totalVerified.toLocaleString()} Verified`,
     detailHref: '/astronomy',
     detailLabel: 'Open Astronomy Dashboard',
@@ -132,238 +130,119 @@ export const projects: Project[] = [
   {
     slug: 'tenfold',
     title: 'Tenfold',
-    playUrl: '/play/tenfold/',
-    playLabel: 'Open App',
-    playNote: 'Interactive essay — scroll, swipe, or use arrow keys to glide rung by rung.',
-    eyebrow: 'Interactive / History of Computing',
+    ...playProject(tenfoldBuild, 'tenfold'),
+    playLabel: 'Open',
+    playNote: 'Scroll, swipe or use the arrow keys to move one rung at a time.',
     status: 'Live',
     summary:
-      'Computing power, one factor of ten at a time. Each page is one rung on the frontier: the machine that first reached that speed, what it made possible, and how long it took to get there, from three astronomers computing by hand in 1758 to the AI clusters of 2025.',
+      'An interactive history of computing speed, one factor of ten per page. Each rung names the first machine to reach that speed, what it made possible, and how long it took, from three astronomers computing by hand in 1758 to the AI clusters of 2025.',
     image: '/images/projects/tenfold.png',
     imageAlt: 'Tenfold at the 10³ rung: ENIAC in 1945, with a field of base-ten blocks and the acceleration curve on punch-card paper.',
-    tags: ['React', 'TypeScript', 'Canvas', 'Data Story', 'History of Computing'],
+    tags: ['React', 'TypeScript', 'Canvas', 'History of computing'],
     highlights: [
-      '23 rungs, from 10⁻¹ to 10²¹ operations per second, plus four projected rungs bracketed by two paces.',
-      'Every figure is sourced: 28 record-holding machines, 33 unlocks, and 56 sources, each one a tap away.',
-      'Ten era themes — from ledger paper to green phosphor to near-black glow — arriving faster toward the present.',
-      'Magnetic paging: one wheel notch, swipe, or key glides to the next rung on the ladder, flying past skipped rungs mid-glide.',
-    ],
-    updates: [
-      {
-        date: '2026-10-12',
-        title: 'Frontier-only edition & magnetic paging',
-        summary:
-          'Focused Tenfold exclusively on frontier computing machines with desktop hero cards, relative asset paths for standalone hosting, and magnetic paging that glides cleanly past skipped rungs.',
-        commit: 'ee08f69',
-      },
+      '23 rungs, from 10⁻¹ to 10²¹ operations per second, plus four projected rungs.',
+      '28 record-holding machines and 56 sources, each one tap away from the figure it supports.',
+      'Ten visual eras, from ledger paper to green phosphor, that change faster as the dates approach the present.',
+      'One wheel notch, swipe or key press moves exactly one rung.',
     ],
   },
   {
     slug: 'obscura',
     title: 'Obscura',
-    eyebrow: 'Hardware / Film Camera CAD',
     status: 'Working tool',
     summary:
-      'Spec-driven design-engineering toolkit for custom 35mm and 120 medium-format film cameras. Describe a camera body, lens, shutter, and film gate in one TOML file; Obscura validates optics and clearances, then emits machine-shop STEP, DXF, and drawings.',
+      'A design tool for custom 35mm and 120 film cameras. One TOML file describes the body, lens, shutter and film gate. Obscura checks the optics and clearances, then writes STEP and DXF files for a machine shop.',
     cardStats: [
       { value: '135 / 120', label: 'Film formats' },
-      { value: '6×9', label: 'Universal spec' },
       { value: 'STEP + DXF', label: 'CAD outputs' },
       { value: 'TOML', label: 'Single-file spec' },
     ],
-    tags: ['Python', 'CAD', 'Optics', 'Film Cameras', 'STEP / DXF', 'Engineering'],
+    tags: ['Python', 'CAD', 'Optics', 'Film cameras'],
     highlights: [
-      'Single-file TOML camera specs covering 135 (full, half, pano) and 120 (645 through 6×17), plus dual-film checks behind the same gate.',
-      'Automated optical and mechanical verification: focus travel, lens image circle, shutter geometry, and finder coverage across every lens.',
-      'CI-style `obscura check` gate that fails on clearance or optical violations before `obscura build` emits shop-ready CAD files.',
+      'Covers 135 (full frame, half frame, panoramic) and 120 (645 to 6×17) in one spec format.',
+      'Checks focus travel, lens image circle, shutter geometry and finder coverage for every lens.',
+      '`obscura check` fails on a clearance or optical violation before `obscura build` writes any CAD.',
     ],
     updates: [
       {
         date: '2026-11-15',
-        title: 'Universal 6×9 spec, dual-film gates & focus-travel checks',
-        summary:
-          'Added the Universal 6×9 camera specification, multi-format alt-film checks behind a shared gate, and per-lens focus travel and finder coverage validation.',
+        title: 'Universal 6×9 spec, dual-film gates and focus-travel checks',
         commit: '8ef772a',
       },
     ],
   },
   {
     slug: 'orbital-mechanics',
-    playUrl: '/play/orbital-mechanics/',
-    playLabel: 'Play',
     title: 'Orbital Mechanics',
-    eyebrow: 'Simulation / Game',
-    status: 'Active prototype',
-    metaDescription:
-      'A retro vector-display orbital mechanics simulator: fly the full Apollo stack from Earth orbit to lunar landing, ascent, and docking.',
+    ...playProject(orbitalMechanicsBuild, 'orbital-mechanics'),
+    playLabel: 'Play',
+    status: 'Playable',
     summary:
-      'A retro CRT vector-display orbital mechanics simulator: full Apollo stack (S-IVB, CSM, and LM) on patched-conic physics with maneuver nodes, trans-lunar flights, powered lunar touchdown, ascent, rendezvous, and hard-docking on a green-phosphor mission-control console.',
+      'An Apollo 11 flight game on a green vector display, from trans-lunar injection to splashdown. Nine graded chapters, each with flight-director cues and real targeting and guidance.',
     image: '/images/projects/orbital-mechanics.png',
     imageAlt: 'Orbital Mechanics showing a vector Earth map, spacecraft, maneuver node editor, and navball.',
-    sourceUrl: `${siteConfig.social.github}/orbital-mechanics`,
-    tags: ['Three.js', 'Orbital Mechanics', 'Apollo CSM + LM', 'Vector UI', 'TypeScript'],
+    sourceUrl: githubRepo('orbital-mechanics'),
+    tags: ['TypeScript', 'Three.js', 'Orbital mechanics', 'Vite'],
     highlights: [
-      'Full Apollo stack: S-IVB trans-lunar injection, LM undocking, powered lunar descent and touchdown, ascent, rendezvous, and hard-docking with the CSM.',
-      'Patched-conic physics: SI-unit RK4 + exact Kepler on-rails time warp to 100,000× and SOI handoff to a kinematic Moon.',
-      'Maneuver node editor with TIG/prograde/normal/radial planning, predicted orbit, and finite auto-aligned burns.',
-      'Real HYG star catalog and Natural Earth coastlines on a green-phosphor vector globe.',
-    ],
-    updates: orbitalMechanicsUpdates,
-    links: [
-      {
-        label: 'Source',
-        href: `${siteConfig.social.github}/orbital-mechanics`,
-      },
-      {
-        label: 'Commit History',
-        href: `${siteConfig.social.github}/orbital-mechanics/commits/main`,
-      },
+      'Patched-conic physics: RK4 integration in SI units, exact Kepler propagation under time warp, and a handoff between Earth and Moon spheres of influence.',
+      'Flies the full Apollo stack: S-IVB, command and service module, and lunar module, with descent, ascent, rendezvous and docking.',
+      'Powered descent with program alarms, a boulder field and landing-point redesignation.',
+      'Real Apollo 11 air-to-ground audio at the key moments, with captions.',
     ],
   },
   {
     slug: 'marshlight-sanctuary',
-    playUrl: '/play/marshlight-sanctuary/',
-    playLabel: 'Play',
-    playNote: 'Two-thumb controls on phone; keyboard, click-to-walk, tile building, town schedules, fishing, and garden loop on desktop.',
     title: 'Marshlight Sanctuary',
-    eyebrow: 'Game / Cozy Simulation',
-    status: 'Playable build',
-    metaDescription:
-      'A cozy wetland restoration game where capybara caretakers turn an overgrown riverside into a sanctuary for small animals.',
+    ...playProject(marshlightSanctuaryBuild, 'marshlight-sanctuary'),
+    playLabel: 'Play',
+    playNote: 'Two-thumb controls on a phone. Keyboard or click-to-walk on a desktop.',
+    status: 'Playable',
     summary:
-      'A cozy wetland restoration game where capybara caretakers turn an overgrown riverside into a safe sanctuary for guinea pigs, chinchillas, degus, and other small residents.',
+      'A small farming and building game. You play a capybara restoring an overgrown riverside into a home for rescued guinea pigs, chinchillas and degus.',
     image: '/images/projects/marshlight-sanctuary.png',
     imageAlt: 'Marshlight Sanctuary pixel-art scene with capybara caretakers, a guinea pig, cottages, flowers, and a river.',
-    tags: ['Cozy Game', 'Pixel Art', 'Canvas', 'TypeScript', 'Mobile'],
+    tags: ['TypeScript', 'Canvas', 'Pixel art', 'Mobile'],
     highlights: [
-      'Multi-resident sanctuary arcs: clear habitats, build paths/fences/beds/shelters, and welcome Pip, Mochi, and Bean home.',
-      'Four-season calendar with deterministic weather, rainy-day auto-watering, three crop economies, and riverbank fishing.',
-      'Weather-aware NPC schedules, daily gifts, ten-heart neighbor ledger, and a seven-day playable town-event rhythm with Web Audio cues.',
-      'Purpose-built phone controls with an analog thumb stick, context-aware action button, safe-area layout, and tap-to-walk.',
+      'Clear habitats, build paths, fences and shelters, and move three residents in.',
+      'Four seasons with deterministic weather, crops that grow over several days, and river fishing.',
+      'Villagers keep daily schedules that change with the weather, plus a weekly event calendar.',
+      'Phone controls with a thumb stick, a context action button and tap-to-walk.',
     ],
-    updates: [
-      {
-        date: '2026-07-25',
-        title: 'River fishing activity',
-        summary:
-          'Added a fifth Rod tool and a riverbank fishing loop with deterministic weather/time catches, energy cost, coin value, daily earnings, touch labels, and regression coverage.',
-        commit: '27646ea',
-      },
-      {
-        date: '2026-07-25',
-        title: 'Events become playable',
-        summary:
-          'Connected every calendar moment to a world location and once-per-day participation reward, with themed resources or reputation, completion feedback, and save-safe daily reset behavior.',
-        commit: '265630e',
-      },
-      {
-        date: '2026-07-25',
-        title: 'Town events and richer sound',
-        summary:
-          'Added a repeating event calendar with lantern walks, clinic rain days, river picnics, garden swaps, workshop open houses, and the Marshlight Gathering, plus distinct audio cues for gifts, welcomes, and celebrations.',
-        commit: 'c036221',
-      },
-      {
-        date: '2026-07-25',
-        title: 'More residents, more reasons to build',
-        summary:
-          'Extended the sanctuary beyond Pip: Chinchilla Lookout and Degu Burrow now support clear, build, care, and welcome arcs for Mochi and Bean, with resident dialogue, reputation, ledger status, and save-safe progression.',
-        commit: 'f9a3385',
-      },
-      {
-        date: '2026-07-25',
-        title: 'Living town life and richer pixel art',
-        summary:
-          'Added weather-aware NPC routines, contextual dialogue, daily gifts, a ten-heart neighbor ledger, direction-aware movement, and a denser handmade pixel-art environment with flowers, lanterns, river life, gardens, and roof details.',
-        commit: 'df7601e',
-      },
-      {
-        date: '2026-07-25',
-        title: 'Gardens, weather, and a real daily rhythm',
-        summary:
-          'Connected the tile builder to a multi-day farming loop with three crops, watering and pixel growth stages, harvest income, a seed market, four 28-day seasons, deterministic weather, rainy-day watering, and nightly earnings.',
-        commit: 'ebc7693',
-      },
-      {
-        date: '2026-07-25',
-        title: 'Pixel world and sanctuary building',
-        summary:
-          'Converted the marsh to a deterministic tile-rendered landscape, locked the camera to Clover, and added a persistent building mode with four placeable sanctuary pieces across keyboard, mouse, and touch.',
-        commit: '83fd2fe',
-      },
-      {
-        date: '2026-07-25',
-        title: 'Mobile controls and cozy pixel-art world',
-        summary:
-          'Rebuilt the game around two-thumb phone play, split the renderer into focused scene modules, and upgraded the sanctuary with expressive characters, layered scenery, animated water, charming buildings, and readable construction states.',
-        commit: '9de5d3e',
-      },
-    ],
-    links: [],
   },
   {
     slug: 'machine-frame-lab',
     title: 'Machine Frame Lab',
-    playUrl: '/play/machine-frame-lab/',
-    playLabel: 'Open App',
-    playNote: 'Runs in your browser — compare extrusion stacks, modal shapes, and safer-RPM bands.',
-    eyebrow: 'Engineering / Simulation',
+    ...playProject(machineFrameLabBuild, 'machine-frame-lab'),
+    playLabel: 'Open',
+    playNote: 'Compare extrusion stacks, mode shapes and safe spindle speeds.',
     status: 'Working tool',
     summary:
-      'A preliminary machine-frame engineering workbench for comparing aluminum extrusion, rail, and fill stacks against explicit design limits. It solves static and modal beam response, checks spindle and tooth-pass resonance, and exports a traceable analysis record.',
+      'A browser tool for sizing the frame of a CNC machine. It compares aluminum extrusion, rail and fill choices against deflection and vibration limits you set, and exports the analysis as JSON.',
     image: '/images/projects/machine-frame-lab.png',
-    imageAlt: 'Machine Frame Lab engineering workstation showing extrusion inputs, finite-element mode shapes, design criteria, and resonance analysis.',
-    sourceUrl: `${siteConfig.social.github}/machine-frame-lab`,
-    tags: ['Finite Elements', 'Modal Analysis', 'Machine Design', 'TypeScript', 'React'],
+    imageAlt: 'Machine Frame Lab showing extrusion inputs, finite-element mode shapes, design criteria, and resonance analysis.',
+    sourceUrl: githubRepo('machine-frame-lab'),
+    tags: ['TypeScript', 'React', 'Finite elements', 'Modal analysis'],
     highlights: [
-      'Assembled Euler-Bernoulli stiffness and consistent mass matrices with a point carriage mass and numerically solved mode shapes.',
-      'Focused verification against closed-form simply supported, fixed-fixed, and cantilever beam solutions.',
-      'Editable deflection, first-mode, and modal-separation limits with a controlling-criterion verdict and safer-RPM guidance.',
-      'Twenty-five seeded extrusion profiles, custom section-property intake, shareable configurations, and exportable JSON analysis reports.',
-    ],
-    updates: [
-      {
-        date: '2026-07-10',
-        title: 'Finite-element modal solver and design qualification',
-        summary:
-          'Replaced analytical modal shortcuts with a generalized finite-element eigenproblem, added explicit acceptance criteria and model-confidence guidance, rebuilt the resonance view around operating decisions, and verified the workflow at desktop and phone widths.',
-        commit: 'b065804',
-      },
-    ],
-    links: [
-      {
-        label: 'Source',
-        href: `${siteConfig.social.github}/machine-frame-lab`,
-      },
+      'Euler-Bernoulli beam elements with consistent mass matrices and a point mass for the carriage.',
+      'Tested against closed-form solutions for simply supported, fixed-fixed and cantilever beams.',
+      'Checks spindle and tooth-pass frequencies against the first modes and suggests safer RPM bands.',
+      '25 extrusion profiles, custom section properties, and shareable configurations.',
     ],
   },
   {
     slug: 'openreviews',
     title: 'OpenReviews',
-    eyebrow: 'Software / Open Source',
-    status: 'Live showcase',
-    summary:
-      'An open-source, self-hosted alternative to paywalled customer-review widgets — own your verified review data, embed lightweight cards, and skip recurring SaaS fees.',
-    detailHref: '/openreviews',
-    detailLabel: 'View Showcase',
-    sourceUrl: `${siteConfig.social.github}/open-reviews`,
-    cardStats: [
-      { value: 'MIT', label: 'Open source' },
-      { value: 'Self-hosted', label: 'Zero SaaS lock-in' },
-      { value: 'Embed', label: 'Drop-in widget' },
-      { value: 'JSON-LD', label: 'Schema ready' },
-    ],
-    tags: ['Open Source', 'Self-Hosted', 'Review Widget', 'Web'],
+    status: 'Prototype',
+    summary: 'Self-hosted review widget. You keep the data. Docker Compose setup.',
+    sourceUrl: githubRepo('open-reviews'),
+    tags: ['Self-hosted', 'Docker Compose', 'Web'],
     highlights: [
-      'Own your customer reviews without monthly seat or impression tiers.',
-      'Embeddable review widget preview and side-by-side comparison live at /openreviews.',
+      'Stores reviews in a SQLite database on your own server and shows them on your site with an embeddable widget.',
     ],
     updates: [],
-    links: [
-      {
-        label: 'Source',
-        href: `${siteConfig.social.github}/open-reviews`,
-      },
-    ],
   },
 ];
+
+/** Projects with something a reader can check. The rest stay in the data until they have one. */
+export const projects = allProjects.filter(hasPublicArtifact);
+export const unpublishedProjects = allProjects.filter((project) => !hasPublicArtifact(project));

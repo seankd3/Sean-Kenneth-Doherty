@@ -1,0 +1,47 @@
+{
+  "commit": "ee08f69d31900bb7e415ef90143b004ea7f3ffc1",
+  "needsDesktop": false,
+  "updates": [
+    {
+      "date": "2026-10-12",
+      "title": "Relative asset paths so the same build serves at / and under /play/tenfold/",
+      "commit": "ee08f69"
+    },
+    {
+      "date": "2026-10-11",
+      "title": "Make the machine photo the card's hero on desktop; smaller hero and two unlocks on short screens",
+      "commit": "182aff5"
+    },
+    {
+      "date": "2026-10-11",
+      "title": "Make Tenfold exclusively about frontier computing and give its card the freed space",
+      "commit": "5625385"
+    },
+    {
+      "date": "2026-10-11",
+      "title": "Glides never overwrite the reader's place; only instant arrivals do",
+      "commit": "d33ede0"
+    },
+    {
+      "date": "2026-10-11",
+      "title": "Own held keys, measure release velocity to the lift, rebase glides only when geometry moves",
+      "commit": "482ced9"
+    },
+    {
+      "date": "2026-10-11",
+      "title": "Re-aim glides on resize, keep explicit destinations, ignore key repeat, honest touch velocity, cancel commits nothing",
+      "commit": "bd9aac1"
+    },
+    {
+      "date": "2026-10-11",
+      "title": "Magnetic paging: one gesture glides exactly one rung",
+      "summary": "Native scroll snap snapped trackpad flicks back and skipped stops on big ones, so a small pager turns wheel bursts, swipes and keys into one eased glide per gesture. Text swaps mid-glide; the zoom draws half a rung ahead so its restructure lands at the same moment.",
+      "commit": "c5fb92f"
+    },
+    {
+      "date": "2026-10-11",
+      "title": "Restore the place on resize only when offsets moved; record jump destinations",
+      "commit": "c337ff7"
+    }
+  ]
+}
