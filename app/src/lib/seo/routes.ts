@@ -287,6 +287,16 @@ const staticRoutes: Route[] = [
     updated: lastFiled,
   },
   {
+    path: '/resume/',
+    section: 'engineering',
+    title: 'Résumé | Forward Deployed Engineer',
+    name: 'Résumé',
+    description:
+      'Forward Deployed Engineer in Austin, TX. Built a factory and ERP after SpaceX and Firefly, plus Azimuth (Rust/AI) and 124 IAU MPC submissions.',
+    image: '/resume/og.png',
+    imageFit: 'contain',
+  },
+  {
     path: '/projects/',
     section: 'engineering',
     title: 'Software & Projects',

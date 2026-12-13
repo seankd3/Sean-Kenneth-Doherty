@@ -1,3 +1,11 @@
+import { resume } from './resume';
+
+export type NavItem = {
+  path: string;
+  label: string;
+  external?: boolean;
+};
+
 /**
  * Site-wide content configuration.
  * Edit this file to update contact info, social links, and global copy.
@@ -42,6 +50,20 @@ export const primaryNavigationLinks = [
 /** Prominent inquire action in the header */
 export const contactCta = { path: '/contact', label: 'Inquire' };
 
+/** Focused engineering nav on /resume/ */
+export const resumeNavigationLinks: NavItem[] = [
+  { path: '/resume/', label: 'Résumé' },
+  { path: '/projects/', label: 'Projects' },
+  { path: '/astronomy/', label: 'Astronomy' },
+  { path: '/aerospace/', label: 'Aerospace' },
+  { path: resume.person.github, label: 'GitHub', external: true },
+];
+
+export const resumePdfCta = {
+  path: resume.person.pdfFile,
+  label: 'Download PDF',
+};
+
 /** Mobile sticky inquire strip. Which intent a page uses is set in lib/route-sections.ts. */
 export const inquireStrip = {
   tagline: 'Austin, TX · available worldwide',
@@ -76,6 +98,7 @@ export const footerNavGroups = [
       { path: '/pricing', label: 'Wedding pricing' },
       { path: '/astronomy', label: 'Astronomy discoveries' },
       { path: '/projects', label: 'Software & projects' },
+      { path: '/resume', label: 'Résumé' },
       { path: '/austin-wedding-photographer', label: 'Austin weddings' },
       { path: '/starbase-aerospace-photographer', label: 'Aerospace / Starbase' },
       { path: '/austin-event-concert-photographer', label: 'Events & concerts' },
