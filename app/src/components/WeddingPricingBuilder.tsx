@@ -12,6 +12,7 @@ import {
   type WeddingPackage,
   type WeddingAddOn,
 } from '@/lib/content/wedding-pricing';
+import { contactHref, getInquiryType, retainer as retainerPercent, serviceArea } from '@/lib/content';
 
 function buildContactUrl(
   packageId: string,
@@ -20,6 +21,7 @@ function buildContactUrl(
   payInFull: boolean,
 ): string {
   const params = new URLSearchParams();
+  params.set('type', 'wedding');
   params.set('package', packageId);
   if (addOnIds.size > 0) {
     params.set('addons', Array.from(addOnIds).join(','));
@@ -32,7 +34,7 @@ function buildContactUrl(
   if (payInFull) {
     params.set('payInFull', '1');
   }
-  return `/contact?${params.toString()}`;
+  return `/contact/?${params.toString()}`;
 }
 
 export default function WeddingPricingBuilder() {
@@ -113,7 +115,7 @@ export default function WeddingPricingBuilder() {
   const discount = payInFull ? pricingConfig.payInFullDiscount : 0;
   const total = subtotal - discount;
 
-  // Payment plan: 25% retainer, remainder spread over months until wedding
+  // Payment plan: retainer up front, remainder spread over months until the wedding
   const retainer = Math.round(total * pricingConfig.retainerPercent / 100);
   const remainder = total - retainer;
   const monthlyPayments = remainder > 0 ? Math.max(1, Math.min(12, Math.round(remainder / 400))) : 0;
@@ -135,7 +137,6 @@ export default function WeddingPricingBuilder() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">Investment</p>
           <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
             Build Your Collection
           </h2>
@@ -212,13 +213,13 @@ export default function WeddingPricingBuilder() {
               </h3>
               <p className="text-[#666] max-w-xl mx-auto mb-8 text-sm">
                 Multi-day celebrations, destination weddings, or need something entirely bespoke?
-                I&apos;ll build a custom collection around your timeline and vision. Travel within Texas is always included.
+                I&apos;ll build a custom collection around your timeline. {serviceArea.weddingTravel}
               </p>
               <Link
-                href="/contact"
+                href={contactHref('wedding')}
                 className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-4 font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
               >
-                <span>Let&apos;s Talk</span>
+                <span>{getInquiryType('wedding').verb}</span>
                 <ArrowRight size={16} />
               </Link>
             </motion.div>
@@ -298,7 +299,7 @@ export default function WeddingPricingBuilder() {
           </button>
           <Link
             href={contactUrl}
-            className="bg-[#c9a962] text-[#0a0a0a] px-5 py-2.5 font-medium tracking-wider uppercase text-xs hover:bg-white transition-colors duration-300"
+            className="shrink-0 whitespace-nowrap bg-[#c9a962] text-[#0a0a0a] px-4 py-2.5 font-medium tracking-wider uppercase text-xs hover:bg-white transition-colors duration-300"
           >
             Check Availability
           </Link>
@@ -613,7 +614,7 @@ function SummaryBreakdown({
       <p className="text-[#666] text-[10px] text-center mt-3 leading-relaxed">
         Flexible payment plans on all collections.
         <br />
-        25% retainer to book, remainder before your date.
+        {retainerPercent} retainer to book, remainder before your date.
       </p>
     </div>
   );

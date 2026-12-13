@@ -6,8 +6,8 @@ import { Download, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   primaryNavigationLinks,
+  mobileExtraNavigationLinks,
   contactCta,
-  workNavigationLinks,
   resumeNavigationLinks,
   resumePdfCta,
   type NavItem,
@@ -114,7 +114,7 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
             <Link
               href="/"
               className="flex items-center min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-sm"
-              aria-label="Sean Kenneth Doherty — Home"
+              aria-label="Sean Kenneth Doherty, home"
             >
               <span
                 className={`font-wedding-display text-lg sm:text-xl md:text-2xl font-semibold tracking-wide ${textClass}`}
@@ -186,31 +186,18 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
               </nav>
 
               {!isResume && (
-                <div className={`mt-8 pt-8 border-t ${isAerospace ? 'border-[#1a1a1a]/25' : 'border-[#2a2a2a]'}`}>
-                  <p
-                    className={`text-xs tracking-[0.25em] uppercase mb-4 ${
-                      isAerospace ? 'text-[#4a4a4a]' : 'text-[#666]'
-                    }`}
-                  >
-                    All work
-                  </p>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-                    {workNavigationLinks
-                      .filter((l) => l.path !== '/galleries')
-                      .map((link) => (
-                        <Link
-                          key={link.path}
-                          href={link.path}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className={`text-sm tracking-wider uppercase ${
-                            isActive(link.path) ? accentClass : `${textClass} opacity-80 ${hoverClass}`
-                          }`}
-                        >
-                          {link.label}
-                        </Link>
-                      ))}
-                  </div>
-                </div>
+                <nav
+                  className={`mt-6 pt-6 border-t flex flex-col gap-1 ${isAerospace ? 'border-[#1a1a1a]/25' : 'border-[#2a2a2a]'}`}
+                  aria-label="More photography"
+                >
+                  {mobileExtraNavigationLinks.map((link) =>
+                    renderNavLink(
+                      link,
+                      'font-wedding-display text-2xl py-2 tracking-wide transition-colors opacity-80',
+                      () => setIsMobileMenuOpen(false),
+                    ),
+                  )}
+                </nav>
               )}
 
               {renderCta(
