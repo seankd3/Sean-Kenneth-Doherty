@@ -3,6 +3,7 @@ import marshlightSanctuaryBuild from './project-updates/marshlight-sanctuary.jso
 import orbitalMechanicsBuild from './project-updates/orbital-mechanics.json';
 import tenfoldBuild from './project-updates/tenfold.json';
 import { astronomySummary } from './astronomy-summary';
+import { designationSentence } from '@/lib/astronomy';
 import { siteConfig } from './site';
 
 export type ProjectUpdate = {
@@ -95,37 +96,30 @@ const allProjects: Project[] = [
   },
   {
     slug: 'decam-asteroid-discovery',
-    title: 'DECam Asteroid Discovery Engine & AstroOS',
-    status: `${astronomySummary.totalFiled} MPC Filed · ${astronomySummary.pipeline.totalVerified.toLocaleString()} Verified`,
+    title: 'Archival minor-planet astrometry pipeline',
+    status: `${astronomySummary.totalObjects} tracklets submitted to the MPC · ${astronomySummary.totalFaults} errors`,
     detailHref: '/astronomy',
-    detailLabel: 'Open Astronomy Dashboard',
+    detailLabel: 'See the tracklets',
     summary:
-      `End-to-end archival astronomy discovery platform: Gaia DR3 native-pixel minor-planet astrometry, JPL DE440s topocentric RK4 orbit fitting, live MPChecker vetting, ADES 2022 MPC filing, and AstroOS cloud engines spanning ${astronomySummary.pipeline.multidomainBreakdown.length} astrophysical domains.`,
+      `A pipeline that finds moving objects in archival DECam and CFHT images, measures their positions against Gaia, and reports them to the IAU Minor Planet Center in ADES format. ${astronomySummary.totalObjects} tracklets (${astronomySummary.idRange}) were submitted in ${astronomySummary.totalBatches} files and accepted for processing with ${astronomySummary.totalFaults} errors, with an open CC BY 4.0 data release.`,
     cardStats: [
-      {
-        value: astronomySummary.pipeline.totalVerified.toLocaleString(),
-        label: 'Verified discoveries',
-      },
-      {
-        value: String(astronomySummary.pipeline.multidomainBreakdown.length),
-        label: 'Astrophysical domains',
-      },
-      { value: String(astronomySummary.totalFiled), label: 'MPC-accepted minor planets' },
-      { value: `${astronomySummary.medianRmsArcsec.toFixed(3)}"`, label: 'Median radial RMS' },
+      { value: String(astronomySummary.totalObjects), label: 'Tracklets submitted to the MPC' },
+      { value: astronomySummary.totalObservations.toLocaleString('en-US'), label: 'Positions measured' },
+      { value: `${astronomySummary.medianRmsArcsec.toFixed(3)}"`, label: 'Median residual (O−C RMS)' },
+      { value: String(astronomySummary.totalFaults), label: 'MPC submission errors' },
     ],
-    tags: ['Python', 'PyTorch', 'Gaia DR3', 'JPL DE440s', 'DECam', 'DESI DR1', 'JWST', 'AstroOS'],
+    tags: ['Python', 'Gaia DR3', 'ADES', 'DECam', 'CFHT', 'Astrometry'],
     highlights: [
-      `${astronomySummary.pipeline.totalVerified.toLocaleString()} total verified discoveries: ${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} minor planets (${astronomySummary.totalFiled} MPC-accepted AHT0007–AHT0037 with 0 faults, ${astronomySummary.pipeline.minorPlanetsQueued.toLocaleString()} queued) plus ${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain candidates across ${astronomySummary.pipeline.multidomainBreakdown.length} domains and ${astronomySummary.pipeline.uniqueSubtypes.toLocaleString()} subtypes.`,
-      `${astronomySummary.pipeline.uniqueRuns.toLocaleString()} cloud survey runs spanning ${astronomySummary.pipeline.surveyCount} public archives (${astronomySummary.pipeline.skyCoveragePct}% all-sky coverage): DECam, DESI DR1, SDSS/APOGEE, KiDS DR5, Kepler, TESS, Gaia DR3, SkyMapper DR4, CatWISE/AllWISE, LOFAR LoTSS DR2, VLASS 3 GHz, ASKAP RACS, Chandra, XMM-Newton, Swift, eROSITA, Fermi 4FGL-DR4, ESA Euclid Q1, and JWST.`,
-      'Flagship breakthroughs include solar-neighborhood cold T/Y brown dwarfs (recovering WISE 0855−0714), Southern Pop-III ultra-metal-poor giants (recovering SMSS J0313−6708), dual-redshift DESI strong lenses, velocity-offset binary SMBHs, LOFAR/VLASS radio transients, and z~12 lensed JWST Cosmic Dawn galaxies.',
-      `Strict scientific verification: empirical 4-shift null-sky false-alarm gates (<=5% FAR), blind positive control recovery, |b| >= 20° extragalactic cut, fail-closed SIMBAD/MPChecker vetting, and ${astronomySummary.medianRmsArcsec.toFixed(3)}" median DE440s astrometric RMS.`,
+      `${astronomySummary.totalObjects} moving-object tracklets (${astronomySummary.totalObservations.toLocaleString('en-US')} positions) submitted to the IAU Minor Planet Center in ${astronomySummary.totalBatches} ADES files, all accepted for processing with ${astronomySummary.totalFaults} errors. MPC status as of ${astronomySummary.status.checkedUtc.slice(0, 10)}: ${astronomySummary.status.line}. ${designationSentence()}`,
+      `Positions measured on native CCD pixels with 2D PSF fits and per-CCD astrometric solutions tied to Gaia; median residual ${astronomySummary.medianRmsArcsec.toFixed(3)}" against short-arc orbit fits.`,
+      'Every submitted ADES file, the MPC receipts and a machine-readable table are published in a CC BY 4.0 data release with SHA-256 checksums.',
+      `The same pipeline cross-matches public survey catalogs across other kinds of objects: ${(astronomySummary.candidates.count / 1e6).toFixed(2)} million automated catalog cross-match candidates, not individually vetted.`,
     ],
     updates: [
       {
-        date: astronomySummary.pipeline.syncedUtc.slice(0, 10),
-        title: `${astronomySummary.pipeline.totalVerified.toLocaleString()} verified discoveries across ${astronomySummary.pipeline.multidomainBreakdown.length} domains & ${astronomySummary.pipeline.surveyCount} archives`,
-        summary:
-          `Crossed ${astronomySummary.pipeline.totalVerified.toLocaleString()} verified discoveries (${astronomySummary.pipeline.multidomainVerified.toLocaleString()} SIMBAD-vetted multi-domain across ${astronomySummary.pipeline.uniqueSubtypes.toLocaleString()} subtypes + ${astronomySummary.pipeline.minorPlanetsTotal.toLocaleString()} minor planets, ${astronomySummary.totalFiled} MPC-filed) covering ${astronomySummary.pipeline.skyCoveragePct}% of the celestial sphere.`,
+        date: astronomySummary.status.checkedUtc.slice(0, 10),
+        title: `MPC status check: ${astronomySummary.status.line}`,
+        summary: `All ${astronomySummary.totalObjects} tracklets were accepted for processing by the MPC with ${astronomySummary.totalFaults} errors. ${designationSentence()}`,
       },
     ],
   },

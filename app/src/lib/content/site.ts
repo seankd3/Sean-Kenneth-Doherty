@@ -96,7 +96,7 @@ export const footerNavGroups = [
     links: [
       { path: '/hire', label: 'Hire / book' },
       { path: '/pricing', label: 'Wedding pricing' },
-      { path: '/astronomy', label: 'Astronomy discoveries' },
+      { path: '/astronomy', label: 'Astronomy' },
       { path: '/projects', label: 'Software & projects' },
       { path: '/resume', label: 'Résumé' },
       { path: '/austin-wedding-photographer', label: 'Austin weddings' },

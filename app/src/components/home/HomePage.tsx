@@ -12,6 +12,7 @@ import {
 } from '@/lib/gallery-config';
 import { homePage, aerospacePage } from '@/lib/content';
 import { astronomySummary } from '@/lib/content/astronomy-summary';
+import { designationSentence } from '@/lib/astronomy';
 import { withBasePath } from '@/lib/site-paths';
 import { featuredTestimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
@@ -335,101 +336,60 @@ export default function HomePage() {
       {/* Astronomy Research Highlight */}
       {(() => {
         const featured = astronomySummary.featured;
-        const featuredSrc = featured
-          ? withBasePath(reduceMotion ? featured.montageSrc : featured.blinkSrc)
-          : null;
+        const featuredImg = featured ? (reduceMotion ? featured.poster : featured.blink) : null;
         return (
           <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-20 bg-[#0a0a0a] border-t border-[#1a1a1a]">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
                 <p className="text-[#c9a962] text-xs tracking-[0.28em] uppercase mb-3">
-                  IAU Minor Planet Center · DECam W84 · CFHT T14 / 568
+                  Astronomy · IAU Minor Planet Center
                 </p>
                 <h2 className="font-wedding-display text-3xl sm:text-4xl md:text-5xl text-white">
-                  {astronomySummary.totalFiled} MPC-Accepted Minor Planet Submissions
+                  {astronomySummary.totalObjects} minor-planet tracklets submitted to the MPC
                 </h2>
                 <p className="mt-4 text-[#a0a0a0] text-base leading-relaxed max-w-2xl">
-                  Alongside commercial photography, I mine archival NOIRLab DECam (W84) and CFHT
-                  MegaCam (T14 / 568) exposures for uncataloged moving objects.{' '}
-                  {astronomySummary.totalFiled} short-arc minor planet astrometry submissions (
-                  {astronomySummary.totalObservations.toLocaleString()} Gaia DR3 native-pixel
-                  observations, {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime; median DE440s
-                  RMS, 0 faults) have been accepted by the IAU Minor Planet Center and verified live
-                  in MPC WAMO while multi-opposition precovery linkages are underway toward
-                  provisional designations.
+                  Alongside photography, I search archival DECam and CFHT telescope images for moving
+                  objects. I measured {astronomySummary.totalObservations.toLocaleString('en-US')} positions
+                  for {astronomySummary.totalObjects} of them against the Gaia star catalog and submitted
+                  them to the IAU Minor Planet Center, which accepted every file for processing with{' '}
+                  {astronomySummary.totalFaults} errors. {designationSentence()} Designations are
+                  assigned by the MPC.
                 </p>
-
-                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-aerospace-display text-xs tabular-nums border-t border-[#1c1c1c] pt-4 text-[#a3a3a3]">
-                  <span>
-                    <strong className="text-[#c9a962]">{astronomySummary.totalFiled}</strong>{' '}
-                    MPC-accepted tracklets
-                  </span>
-                  <span>
-                    <strong className="text-white">
-                      {astronomySummary.totalObservations.toLocaleString()}
-                    </strong>{' '}
-                    Gaia DR3 obs
-                  </span>
-                  <span>
-                    <strong className="text-white">
-                      {astronomySummary.medianRmsArcsec.toFixed(3)}&Prime;
-                    </strong>{' '}
-                    median DE440s RMS
-                  </span>
-                  <span>
-                    <strong className="text-white">0</strong> MPC faults
-                  </span>
-                </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   <Link
                     href="/astronomy"
                     className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-6 py-3 text-xs tracking-[0.16em] uppercase font-medium hover:bg-white transition-colors"
                   >
-                    <span>Explore MPC Catalog</span>
+                    <span>See the tracklets</span>
                     <ArrowRight size={14} />
                   </Link>
-                  {featured && (
-                    <Link
-                      href={`/astronomy/${featured.id}`}
-                      className="inline-flex items-center space-x-2 text-xs tracking-[0.16em] uppercase text-white/70 hover:text-[#c9a962] transition-colors"
-                    >
-                      <span>Inspect {featured.id}</span>
-                      <ArrowRight size={14} />
-                    </Link>
-                  )}
                 </div>
               </div>
 
               <div className="lg:col-span-5 flex flex-col gap-3">
-                {featured && featuredSrc && (
+                {featured && featuredImg && (
                   <Link
                     href={`/astronomy/${featured.id}`}
                     className="group flex items-center gap-4 border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-4"
-                    aria-label={`Inspect ${featured.id} ${featured.orbitalClass} MPC-accepted submission`}
                   >
-                    <div className="bg-black p-1.5 border border-[#1c1c1c] w-24 shrink-0">
+                    <div className="bg-black border border-[#1c1c1c] w-24 shrink-0">
                       <img
-                        src={featuredSrc}
-                        alt={`${featured.id} ${featured.orbitalClass} DECam CCD detection blink timelapse`}
-                        width={reduceMotion ? featured.montageWidth : featured.blinkWidth}
-                        height={reduceMotion ? featured.montageHeight : featured.blinkHeight}
+                        src={withBasePath(featuredImg.src)}
+                        alt={`${featured.id} moving across ${featured.instrument} image cutouts`}
+                        width={featuredImg.width}
+                        height={featuredImg.height}
                         loading="lazy"
-                        className="w-full h-auto block"
+                        className="w-full h-auto block [image-rendering:pixelated]"
                       />
                     </div>
                     <div className="min-w-0 flex-1 font-aerospace-display">
-                      <p className="text-[10px] uppercase tracking-wider text-[#c9a962]">
-                        Featured MPC-Accepted Tracklet
-                      </p>
+                      <p className="text-[10px] uppercase tracking-wider text-[#c9a962]">Example tracklet</p>
                       <p className="text-sm text-white font-bold group-hover:text-[#c9a962] transition-colors mt-0.5">
-                        {featured.id} · {featured.orbitalClass}
+                        {featured.id} · {featured.instrument}
                       </p>
                       <p className="text-[11px] text-[#8a8a8a] tabular-nums mt-0.5">
-                        {featured.pixRms.toFixed(3)}&Prime; DE440s RMS · {astronomySummary.totalFiled} accepted · 0 faults
-                      </p>
-                      <p className="text-[10px] text-[#666] mt-1">
-                        Live WAMO-confirmed · ADES 2022 XML &amp; blink cutouts
+                        {featured.rmsArcsec.toFixed(3)}&Prime; O&minus;C RMS · MPC status: {astronomySummary.status.line}
                       </p>
                     </div>
                   </Link>
