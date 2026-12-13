@@ -16,7 +16,8 @@ Photography portfolio website for Sean Kenneth Doherty (Austin, TX). Built with 
 cd app
 
 npm run dev            # Dev server at localhost:3000
-npm run build          # Static export to app/dist/
+npm run build          # Static export to app/out/, then npm run check:seo
+npm run check:seo      # SEO properties of app/out/ (scripts/check-seo.mjs)
 npm run start          # Preview production build
 npm run lint           # ESLint (Next.js + TypeScript rules)
 npm run build-gallery  # Process Photos/ → public/images/galleries/ + generate gallery-config-auto.ts
@@ -35,7 +36,7 @@ No test framework is configured. Verification is manual/visual.
 - **Netlify Forms** for contact form submission (hidden form in `layout.tsx`)
 
 ### Dual Theme System
-The site has two visual themes, switched based on the current route (`usePathname()`):
+The site has two visual themes, chosen per route on the server by `chromeFor()` in `src/lib/route-sections.ts` and applied by `RouteShell`:
 - **Wedding theme** (default): Dark background `#0a0a0a`, gold accent `#c9a962`, Cormorant Garamond serif
 - **Aerospace theme** (`/aerospace`): Light background `#e8e6e1`, red accent `#c41e3a`, Space Mono monospace
 
@@ -46,6 +47,13 @@ All text/copy is centralized in `src/lib/content/`:
 - `site.ts` — Contact info, social links, SEO defaults
 - `pages.ts` — Per-page hero text, CTAs, descriptions
 - `albums.ts` — Album metadata (titles, descriptions, locations, dates)
+
+### SEO, Routes and Page Chrome
+- `src/lib/seo/routes.ts` is the route registry: each page's path (with trailing slash), title, description, share-card source, robots and content date. Every page gets its metadata from `routeMetadata(path)` and its JSON-LD from `<RouteJsonLd path>` (or `routeLayout(path)` for a client page). Don't hand-write `metadata`, `openGraph`, canonicals or `<script type="application/ld+json">`.
+- The sitemap, `/og/<card>.jpg` share cards (1200x630, cut by sharp at build), `llms.txt` and breadcrumbs are all generated from the registry. Build URLs with `absoluteUrl()` from `src/lib/seo/url.ts`.
+- `src/lib/route-sections.ts` decides each path's section (photography, engineering, astronomy, utility) and its chrome: theme, booking banner, mobile inquire strip, and whether the business entity is in the JSON-LD. A new photography page must be listed there.
+- `src/lib/seo/entities.ts` holds the entity graph (`#person`, `#website`, `#business`). Astronomy search copy lives in `src/lib/content/astronomy-pages.ts`.
+- `npm run build` runs `npm run check:seo` (`scripts/check-seo.mjs`) on `out/`: titles ≤ 60 chars, descriptions ≤ 160, one trailing-slash canonical, og/twitter agree, 1200x630 JPEG cards, JSON-LD parses and its `@id` references resolve, and the sitemap lists exactly the indexable pages.
 
 ### Gallery Pipeline
 1. Source photos go in `/Photos/<Category>/<Album>/`
@@ -65,8 +73,8 @@ Pages live in `src/app/<route>/page.tsx` with optional `layout.tsx` for metadata
 - Use `cn()` from `@/lib/utils` for conditional Tailwind classes
 - `'use client'` directive on components with interactivity (lightboxes, forms, animations)
 - Framer Motion `whileInView` with `viewport={{ once: true }}` for scroll animations
-- `AnimatePresence` for page transitions (configured in `src/app/template.tsx`)
-- JSON-LD structured data for SEO in layout files
+- Page fade-in on navigation is the `animate-fadeIn` wrapper inside `RouteShell` (keyed by path), below the header
+- JSON-LD comes from `RouteShell`/`RouteJsonLd` and the `<JsonLd>` component (`src/lib/seo/`), never hand-written script tags
 - Images are unoptimized in Next.js config (Sharp handles optimization in the gallery build step)
 
 ### Deployment — CLOUDFLARE PAGES (not Netlify, not GitHub Pages)

@@ -12,3 +12,6 @@
 
 /astronomy/ades/*
   Cache-Control: public, max-age=86400
+
+/g/*
+  X-Robots-Tag: noindex, nofollow

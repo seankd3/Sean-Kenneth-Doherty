@@ -304,9 +304,6 @@ export default function WeddingPricingBuilder() {
           </Link>
         </div>
       </div>
-
-      {/* Spacer for mobile fixed bar */}
-      <div className="h-16 lg:hidden" />
     </section>
   );
 }

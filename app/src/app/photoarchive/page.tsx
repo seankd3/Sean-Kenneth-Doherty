@@ -1,19 +1,14 @@
-import type { Metadata } from 'next';
+import RouteShell from '@/components/RouteShell';
+import { routeMetadata } from '@/lib/seo/metadata';
 import PhotoArchiveLegacyRedirect from '@/components/photoarchive/PhotoArchiveLegacyRedirect';
 
-export const metadata: Metadata = {
-  title: 'photoArchive moved',
-  description:
-    'The canonical photoArchive product page now lives at /projects/photoarchive.',
-  alternates: {
-    canonical: 'https://seankennethdoherty.com/projects/photoarchive',
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
-};
+const path = '/photoarchive/';
+export const metadata = routeMetadata(path);
 
 export default function PhotoArchivePage() {
-  return <PhotoArchiveLegacyRedirect />;
+  return (
+    <RouteShell path={path}>
+      <PhotoArchiveLegacyRedirect />
+    </RouteShell>
+  );
 }

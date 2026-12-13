@@ -14,10 +14,10 @@ export {
   siteConfig,
   primaryNavigationLinks,
   contactCta,
+  inquireStrip,
   workNavigationLinks,
   footerNavGroups,
   footerNavigationLinks,
-  seoDefaults,
 } from './site';
 
 export {

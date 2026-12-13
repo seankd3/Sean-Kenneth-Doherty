@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
-export default function NotFound() {
+export default function NotFoundContent() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen flex items-center justify-center px-4">
       <div className="text-center max-w-xl">

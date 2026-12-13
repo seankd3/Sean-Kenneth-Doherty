@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -10,21 +9,17 @@ import {
   contactCta,
   workNavigationLinks,
 } from '@/lib/content';
-import { isAerospaceRoute } from '@/lib/site-paths';
+import type { Theme } from '@/lib/route-sections';
 
-const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+/**
+ * `currentPath` comes from the server (RouteShell), not usePathname(), so the
+ * prerendered HTML and hydration agree, including on the shared 404 page.
+ */
+const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string | null }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = currentPath;
 
-  const isAerospace = isAerospaceRoute(pathname);
-  const isAerospaceHome = pathname === '/aerospace' || pathname?.startsWith('/aerospace/');
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const isAerospace = theme === 'aerospace';
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -42,10 +37,7 @@ const Navigation = () => {
     ? 'bg-[#e8e6e1]/95 border-[#1a1a1a]'
     : 'bg-[#0a0a0a] border-[#2a2a2a]';
 
-  const headerSurfaceClass =
-    isAerospaceHome && !isScrolled && !isMobileMenuOpen
-      ? 'bg-transparent'
-      : `${bgClass} border-b backdrop-blur-md`;
+  const headerSurfaceClass = `${bgClass} border-b backdrop-blur-md`;
 
   const textClass = isAerospace ? 'text-[#1a1a1a]' : 'text-white';
   const accentClass = isAerospace ? 'text-[#c41e3a]' : 'text-[#c9a962]';

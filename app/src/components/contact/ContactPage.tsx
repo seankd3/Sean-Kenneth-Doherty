@@ -390,16 +390,6 @@ export default function ContactPage() {
                 })}
               </div>
 
-              <div className="mb-10">
-                <h3 className="text-white font-medium mb-4">Availability</h3>
-                <p className="text-[#a0a0a0] text-sm mb-2">
-                  Weekdays: 4pm - 11pm
-                </p>
-                <p className="text-[#a0a0a0] text-sm">
-                  Weekends: Anytime
-                </p>
-              </div>
-
               <div>
                 <h3 className="text-white font-medium mb-4">Follow Me</h3>
                 <div className="flex space-x-4">
