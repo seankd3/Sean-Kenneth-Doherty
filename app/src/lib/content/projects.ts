@@ -15,7 +15,8 @@ export type ProjectUpdate = {
 export type PlayBuild = {
   /** Full hash of the source commit the hosted build was made from. */
   commit: string;
-  needsDesktop: boolean;
+  /** Shown in the /play bar on phones and next to the Play button: what the build needs. */
+  note?: string;
   /** Recent app commits up to and including `commit`, newest first. */
   updates: ProjectUpdate[];
 };
@@ -245,4 +246,3 @@ const allProjects: Project[] = [
 
 /** Projects with something a reader can check. The rest stay in the data until they have one. */
 export const projects = allProjects.filter(hasPublicArtifact);
-export const unpublishedProjects = allProjects.filter((project) => !hasPublicArtifact(project));

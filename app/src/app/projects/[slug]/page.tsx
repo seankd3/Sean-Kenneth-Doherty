@@ -35,7 +35,7 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
 
   const playNote = [
-    project.build?.needsDesktop && 'Needs a desktop browser with a keyboard.',
+    project.build?.note,
     project.playNote,
   ]
     .filter(Boolean)

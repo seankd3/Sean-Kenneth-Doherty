@@ -41,7 +41,7 @@ export {
   contactPage,
 } from './pages';
 
-export { projectsPage, projects, unpublishedProjects, commitUrl } from './projects';
+export { projectsPage, projects, commitUrl } from './projects';
 export type { Project, ProjectUpdate, PlayBuild } from './projects';
 
 export {

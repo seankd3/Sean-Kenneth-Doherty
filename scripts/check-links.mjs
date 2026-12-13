@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Checks every link on the built project pages and /play builds, the way a
 // visitor would reach them: external links with an anonymous request (so a
-// private or renamed GitHub repo fails), internal links against the export
-// and _redirects. Exits 1 on any dead link.
+// private or renamed GitHub repo fails), internal links against the files in
+// the export (a link that only reaches a redirect fails too). Exits 1 on any
+// dead link.
 //
 //   cd app && npm run build && npm run check:links
 
@@ -19,14 +20,14 @@ const pages = [
   ...htmlFiles(join(outDir, 'projects')),
   ...readdirSync(join(outDir, 'play')).map((slug) => join(outDir, 'play', slug, 'index.html')),
 ];
-const redirects = parseRedirects(join(outDir, '_redirects'));
 
 /** href -> pages that use it */
 const links = new Map();
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
-  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"#]+)/g)) {
-    const url = new URL(href.replaceAll('&amp;', '&'), 'https://site.invalid/');
+  const pageUrl = `https://site.invalid${page.slice(outDir.length).replace(/index\.html$/, '')}`;
+  for (const [, href] of html.matchAll(/<(?:a|iframe)\b[^>]*\b(?:href|src)="([^"#]+)/g)) {
+    const url = new URL(href.replaceAll('&amp;', '&'), pageUrl);
     const key = url.host === 'site.invalid' ? url.pathname : url.href;
     if (!links.has(key)) links.set(key, new Set());
     links.get(key).add(page.slice(outDir.length));
@@ -70,9 +71,8 @@ async function check(href) {
   return 'no answer after 3 tries';
 }
 
+/** A link on our own pages must reach a page in the export, not a redirect or a 404. */
 function checkInternal(pathname) {
-  const rule = redirects.find((r) => r.matches(pathname));
-  if (rule) return rule.to.startsWith('/') && !servedFile(rule.to) ? `redirects to missing ${rule.to}` : null;
   return servedFile(pathname) ? null : 'not in the export';
 }
 
@@ -80,21 +80,6 @@ function servedFile(pathname) {
   const path = join(outDir, decodeURIComponent(pathname));
   if (existsSync(path) && statSync(path).isFile()) return true;
   return existsSync(join(path, 'index.html')) || existsSync(`${path}.html`);
-}
-
-function parseRedirects(file) {
-  if (!existsSync(file)) return [];
-  return readFileSync(file, 'utf8')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith('#'))
-    .map((line) => {
-      const [from, to] = line.split(/\s+/);
-      const matches = from.endsWith('/*')
-        ? (path) => path.startsWith(from.slice(0, -1))
-        : (path) => path === from;
-      return { from, to, matches };
-    });
 }
 
 function htmlFiles(dir) {

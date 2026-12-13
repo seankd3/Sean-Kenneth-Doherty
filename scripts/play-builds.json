@@ -2,9 +2,9 @@
   {
     "slug": "orbital-mechanics",
     "repo": "https://github.com/seankd3/orbital-mechanics.git",
-    "ref": "main",
+    "ref": "1f9ee57f1b9530c40ad105d92caf7dffa9e46192",
     "build": "npm run build",
-    "needsDesktop": true,
+    "note": "Needs a desktop browser with a keyboard.",
     "needsWebGL": true
   },
   {

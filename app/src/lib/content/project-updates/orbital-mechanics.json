@@ -1,6 +1,6 @@
 {
   "commit": "1f9ee57f1b9530c40ad105d92caf7dffa9e46192",
-  "needsDesktop": true,
+  "note": "Needs a desktop browser with a keyboard.",
   "updates": [
     {
       "date": "2026-09-23",
