@@ -35,14 +35,14 @@ export default function ProgressiveGalleryGrid({
   const isAero = theme === 'aerospace';
 
   const primaryBtn = isAero
-    ? 'border-2 border-[#1a1a1a] bg-[#1a1a1a] text-[#e8e6e1] font-aerospace-display hover:bg-[#c41e3a] hover:border-[#c41e3a]'
+    ? 'border border-[#1a1a1a] bg-[#1a1a1a] text-[#e8e6e1] font-aerospace-display hover:bg-[#c41e3a] hover:border-[#c41e3a]'
     : 'border border-[#c9a962]/50 text-[#c9a962] font-medium hover:bg-[#c9a962] hover:text-[#0a0a0a]';
   const secondaryBtn = isAero
-    ? 'border-2 border-[#1a1a1a] text-[#1a1a1a] font-aerospace-display hover:border-[#c41e3a] hover:text-[#a51830]'
-    : 'border border-[#2a2a2a] text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962]';
+    ? 'border border-[#1a1a1a]/60 text-[#1a1a1a] font-aerospace-display hover:border-[#c41e3a] hover:text-[#a51830]'
+    : 'border border-white/15 text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962]';
   const cellBorder = isAero
-    ? 'border-2 border-[#1a1a1a] bg-[#c4c0b8]'
-    : 'border border-[#2a2a2a] group-hover:border-[#c9a962]/50 bg-[#1a1a1a]';
+    ? 'border border-[#1a1a1a]/15 group-hover:border-[#1a1a1a]/45 bg-[#d4d0c8]'
+    : 'border border-white/[0.08] group-hover:border-[#c9a962]/40 bg-[#141414]';
 
   const loadMore = () => {
     setBatchEnds((prev) => {
@@ -107,12 +107,7 @@ export default function ProgressiveGalleryGrid({
                         fetchPriority={index < 2 ? 'high' : undefined}
                         onLoad={onImgLoad}
                       />
-                      {isAero && (
-                        <div className="absolute top-1 left-1 bg-[#1a1a1a] text-[#e8e6e1] text-[10px] px-1.5 py-0.5 font-aerospace-display opacity-90 group-hover:bg-[#c41e3a] transition-colors duration-300">
-                          {String(index + 1).padStart(3, '0')}
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>
                   </button>
                 );

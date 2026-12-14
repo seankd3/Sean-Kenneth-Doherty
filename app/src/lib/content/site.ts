@@ -1,5 +1,3 @@
-import { resume } from './resume';
-
 export type NavItem = {
   path: string;
   label: string;
@@ -13,12 +11,15 @@ export type NavItem = {
 
 import { career, oneLiner } from './facts';
 
+/** Relative site path for the downloadable résumé PDF (shared by nav and resume.ts). */
+export const resumePdfPath = '/resume/Sean-Kenneth-Doherty-Resume.pdf';
+
 export const siteConfig = {
   name: 'Sean Kenneth Doherty',
   title: 'Sean Kenneth Doherty Photography',
   tagline: 'Photographer & Cinematographer',
   location: 'Austin, TX',
-  email: 'SeanDohertyPhotos@gmail.com',
+  email: 'seandohertyphotos@gmail.com',
   /** Shown only on /contact. */
   phone: '(856) 803-6982',
   phoneHref: 'tel:+18568036982',
@@ -61,11 +62,11 @@ export const resumeNavigationLinks: NavItem[] = [
   { path: '/projects/', label: 'Projects' },
   { path: '/astronomy/', label: 'Astronomy' },
   { path: '/aerospace/', label: 'Aerospace' },
-  { path: resume.person.github, label: 'GitHub', external: true },
+  { path: siteConfig.social.github, label: 'GitHub', external: true },
 ];
 
 export const resumePdfCta = {
-  path: resume.person.pdfFile,
+  path: resumePdfPath,
   label: 'Download PDF',
 };
 

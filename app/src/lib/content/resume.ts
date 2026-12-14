@@ -8,6 +8,8 @@
  * production data or private links.
  */
 
+import { resumePdfPath } from './site';
+
 /** Links are absolute so they work the same on the page and in the PDF. */
 export type ResumeHref = `https://${string}` | `mailto:${string}`;
 export type ResumeLink = { label: string; href: ResumeHref };
@@ -96,7 +98,7 @@ export const resume = {
     azimuthSite: azimuthSite as ResumeHref,
     url: `${site}/resume/` as ResumeHref,
     /** A site asset, not a link: relative so preview builds serve their own copy. */
-    pdfFile: '/resume/Sean-Kenneth-Doherty-Resume.pdf',
+    pdfFile: resumePdfPath,
   },
 
   intro: [
