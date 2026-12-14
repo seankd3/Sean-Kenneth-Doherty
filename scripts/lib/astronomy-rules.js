@@ -95,10 +95,12 @@ function orbitClass(a, e, q) {
   if (q < 1.666) return { key: 'mars-crosser', label: 'Mars-crosser' };
   if (a < 2.0) return { key: 'inner', label: 'Inner solar system' };
   if (a < 3.3) return { key: 'main-belt', label: 'Main belt' };
-  if (q < 5.2 && Q > 5.2) return { key: 'jupiter-crosser', label: 'Jupiter-crossing' };
-  if (a < 3.7) return { key: 'cybele', label: 'Cybele region' };
-  if (a < 4.2) return { key: 'hilda', label: 'Hilda region' };
+  // Regions defined by a come before the Jupiter-crossing test, which almost
+  // every orbit near a = 5.2 AU would otherwise meet.
+  if (a < 3.7 && Q < 5.2) return { key: 'cybele', label: 'Cybele region' };
+  if (a >= 3.7 && a < 4.2 && e < 0.3) return { key: 'hilda', label: 'Hilda region' };
   if (a >= 5.05 && a <= 5.35) return { key: 'trojan', label: 'Jupiter Trojan region' };
+  if (q < 5.2 && Q > 5.2) return { key: 'jupiter-crosser', label: 'Jupiter-crossing' };
   return { key: 'outer', label: 'Outer solar system' };
 }
 

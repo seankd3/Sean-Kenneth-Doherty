@@ -82,7 +82,12 @@
     {
       "key": "jupiter-crosser",
       "label": "Jupiter-crossing",
-      "count": 10
+      "count": 7
+    },
+    {
+      "key": "trojan",
+      "label": "Jupiter Trojan region",
+      "count": 3
     },
     {
       "key": "no-orbit",

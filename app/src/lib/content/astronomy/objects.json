@@ -15177,8 +15177,8 @@
       "q": 3.968,
       "Q": 6.596,
       "arcDays": 2.18,
-      "classKey": "jupiter-crosser",
-      "classLabel": "Jupiter-crossing"
+      "classKey": "trojan",
+      "classLabel": "Jupiter Trojan region"
     },
     "submissionId": "2026-12-04T22:24:48.540_0000CNim",
     "submittedUtc": "2026-12-04T22:24:47.850190+00:00",
@@ -21093,8 +21093,8 @@
       "q": 4.895,
       "Q": 5.794,
       "arcDays": 1.97,
-      "classKey": "jupiter-crosser",
-      "classLabel": "Jupiter-crossing"
+      "classKey": "trojan",
+      "classLabel": "Jupiter Trojan region"
     },
     "submissionId": "2026-12-04T22:21:36.824_0000CNig",
     "submittedUtc": "2026-12-04T22:21:36.100578+00:00",
@@ -31962,8 +31962,8 @@
       "q": 4.613,
       "Q": 5.592,
       "arcDays": 2.13,
-      "classKey": "jupiter-crosser",
-      "classLabel": "Jupiter-crossing"
+      "classKey": "trojan",
+      "classLabel": "Jupiter Trojan region"
     },
     "submissionId": "2026-12-04T22:22:16.200_0000CNil",
     "submittedUtc": "2026-12-04T22:22:15.481981+00:00",

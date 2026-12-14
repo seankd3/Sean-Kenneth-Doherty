@@ -7,6 +7,7 @@ import { catalogRows } from '@/lib/content/astronomy-catalog';
 import { trackletDatasetNode } from '@/lib/content/astronomy-pages';
 import { astronomySummary } from '@/lib/content/astronomy-summary';
 import { toFilterRow } from '@/lib/astronomy-filter';
+import { entityId, ref } from '@/lib/seo/entities';
 import { routeMetadata } from '@/lib/seo/metadata';
 
 type Params = { params: Promise<{ id: string }> };
@@ -28,7 +29,7 @@ export default async function AstronomyObjectPage({ params }: Params) {
   const o = getAstronomyObject((await params).id);
   if (!o) notFound();
   return (
-    <RouteShell path={`/astronomy/${o.id}/`} nodes={[trackletDatasetNode(o)]}>
+    <RouteShell path={`/astronomy/${o.id}/`} nodes={[{ ...trackletDatasetNode(o), creator: ref(entityId.person) }]}>
       <ObjectDetail o={o} navRows={navRows} classLabels={classLabels} />
     </RouteShell>
   );

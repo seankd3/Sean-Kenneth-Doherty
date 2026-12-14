@@ -4,10 +4,12 @@
  * (lib/seo/routes.ts) builds titles and cards from it. Titles get
  * " | Sean Kenneth Doherty" appended, so keep them to 37 characters; keep
  * descriptions to 160. `npm run check:seo` enforces both.
+ *
+ * The Dataset nodes leave out `creator`: lib/seo imports this file, so the
+ * page adds the Person reference to avoid an import cycle.
  */
 import { RELEASE, formatDate, sitesPhrase } from '@/lib/astronomy';
 import { absoluteUrl } from '@/lib/seo/url';
-import { entityId, ref } from '@/lib/seo/entities';
 import { astronomySummary as S } from './astronomy-summary';
 import type { AstronomyObject } from './astronomy-types';
 
@@ -15,7 +17,6 @@ const n = (v: number) => v.toLocaleString('en-US');
 
 const datasetBase = {
   '@type': 'Dataset',
-  creator: ref(entityId.person),
   license: RELEASE.license,
   isAccessibleForFree: true,
   measurementTechnique:
@@ -75,7 +76,7 @@ export function trackletDatasetNode(o: AstronomyObject) {
     url: absoluteUrl(path),
     identifier: [o.id, o.submissionId],
     temporalCoverage: `${o.observations[0].obsTime}/${o.observations[o.observations.length - 1].obsTime}`,
-    isPartOf: ref(absoluteUrl('/astronomy/#dataset')),
+    isPartOf: { '@type': 'Dataset', name: 'Archival astrometry of unidentified moving objects', url: absoluteUrl('/astronomy/') },
     distribution: o.ades.href
       ? [
           {

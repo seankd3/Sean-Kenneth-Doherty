@@ -98,6 +98,38 @@ if (objects) {
     return p;
   });
 
+  check('Published positions equal the served ADES files', () => {
+    const p = [];
+    const tag = (block, name) => {
+      const m = block.match(new RegExp(`<${name}>([^<]*)</${name}>`));
+      return m ? m[1].trim() : null;
+    };
+    const numOrNull = (v) => (v === null ? null : Number(v));
+    for (const o of objects) {
+      if (!o.ades.href) continue;
+      const xml = fs.readFileSync(path.join(PUBLIC, o.ades.href), 'utf8');
+      const served = (xml.match(/<optical>[\s\S]*?<\/optical>/g) || [])
+        .map((b) => ({
+          obsTime: tag(b, 'obsTime'),
+          ra: numOrNull(tag(b, 'ra')),
+          dec: numOrNull(tag(b, 'dec')),
+          mag: numOrNull(tag(b, 'mag')),
+          band: tag(b, 'band'),
+          astCat: tag(b, 'astCat'),
+        }))
+        .sort((x, y) => Date.parse(x.obsTime) - Date.parse(y.obsTime));
+      const shown = o.observations.map(({ obsTime, ra, dec, mag, band, astCat }) => ({ obsTime, ra, dec, mag, band, astCat }));
+      if (served.length !== shown.length) {
+        p.push(`${o.id}: ${shown.length} positions shown, ${served.length} in ${o.ades.href}`);
+        continue;
+      }
+      served.forEach((sv, i) => {
+        if (!isDeepStrictEqual(sv, shown[i])) p.push(`${o.id} position ${i + 1} differs from ${o.ades.href}`);
+      });
+    }
+    return p;
+  });
+
   check('Every MPC status has a label and a check date', () => {
     const p = [];
     for (const o of objects) {
@@ -172,19 +204,22 @@ if (!dataOnly) {
         .map((id) => `/astronomy/${id}/ has no page`);
     });
 
-    const htmlFiles = fs
-      .readdirSync(astroDir, { recursive: true })
-      .filter((f) => String(f).endsWith('.html'))
-      .map((f) => path.join(astroDir, String(f)));
+    // Every page that talks about the astronomy work: the section, home, /projects.
+    const htmlUnder = (dir) =>
+      fs.existsSync(dir)
+        ? fs.readdirSync(dir, { recursive: true }).filter((f) => String(f).endsWith('.html')).map((f) => path.join(dir, String(f)))
+        : [];
+    const htmlFiles = [...htmlUnder(astroDir), path.join(OUT, 'index.html'), ...htmlUnder(path.join(OUT, 'projects'))];
 
-    check('No "discover" wording in served astronomy pages (head and main, URLs excluded)', () => {
+    check('No "discover" wording on astronomy, home or /projects pages (whole page, URLs excluded)', () => {
       const p = [];
       for (const f of htmlFiles) {
-        const html = fs.readFileSync(f, 'utf8');
-        const head = (html.match(/<head>[\s\S]*?<\/head>/) || [''])[0];
-        const main = (html.match(/<main[\s\S]*?<\/main>/) || [html])[0];
         // URLs are external names (the release repo is "astro-discoveries"), not copy.
-        const text = `${head}\n${main}`.replace(/https?:\/\/[^\s"'<>\\]+/g, '');
+        const text = fs
+          .readFileSync(f, 'utf8')
+          .replace(/https?:\/\/[^\s"'<>\\]+/g, '')
+          // The /projects slug is a stable ID, not copy.
+          .replace(/decam-asteroid-discovery/g, '');
         const hit = text.match(/.{0,40}discover.{0,40}/i);
         if (hit) p.push(`${path.relative(OUT, f)}: "${hit[0]}"`);
       }
