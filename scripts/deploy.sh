@@ -35,15 +35,15 @@ for route in pricing astronomy astronomy/AHT0027; do
   [[ -f "out/${route}/index.html" ]] || fail "/${route} not exported"
 done
 
-echo "==> Checking project and /play links"
-npm run check:links
-
 oversized="$(find out -type f -size +"${MAX_PAGES_FILE_BYTES}"c -printf '%s\t%p\n')"
 if [[ -n "$oversized" ]]; then
   echo "Refusing to deploy: Cloudflare Pages rejects files over 25 MiB. Move these out of app/public:" >&2
   echo "$oversized" >&2
   exit 1
 fi
+
+echo "==> Checking project and /play links"
+npm run check:links
 
 echo "==> Deploying to Cloudflare Pages (${PROJECT_NAME}, branch=${CF_BRANCH})"
 npx wrangler pages deploy out --project-name "$PROJECT_NAME" --branch "$CF_BRANCH"

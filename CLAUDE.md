@@ -98,7 +98,7 @@ The live site is hosted on **Cloudflare Pages**, project `seankennethdoherty`, d
 bash scripts/deploy.sh --confirm-production
 ```
 
-The script builds with `NEXT_PUBLIC_SITE_BASE_PATH=""`, smoke-checks key routes, runs `npm run check:links` (fails on a 404), refuses to deploy if any file is over Cloudflare's 25 MiB limit (keep large media out of `app/public`), then runs:
+The script builds with `NEXT_PUBLIC_SITE_BASE_PATH=""`, smoke-checks key routes, refuses to deploy if any file is over Cloudflare's 25 MiB limit (keep large media out of `app/public`), runs `npm run check:links` (fails on any broken link), then runs:
 
 ```bash
 npx wrangler pages deploy out --project-name seankennethdoherty --branch master
