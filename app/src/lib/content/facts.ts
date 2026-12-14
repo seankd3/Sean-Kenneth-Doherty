@@ -23,8 +23,6 @@ export const career = {
     'I worked on avionics at SpaceX and Firefly, so I know what engineers need to see.',
   nsf: { org: 'NASASpaceFlight', role: 'photographer and cinematographer', start: 2023, end: 2025 },
   engineeringBand: `Also an engineer: former ${avionics}. I build software for factories, media and astronomy.`,
-  astronomy:
-    'I built a pipeline that finds moving objects in archival telescope images. The IAU Minor Planet Center accepted 124 of its submissions for processing.',
 };
 
 export const nsfYears = `${career.nsf.start}–${career.nsf.end}`;
