@@ -19,7 +19,7 @@ export default function ContactThanksPage() {
           <ThanksDetails />
           <Link
             href="/"
-            className="inline-flex items-center text-xs tracking-wider uppercase text-[#666] hover:text-[#c9a962]"
+            className="inline-flex items-center text-xs tracking-wider uppercase text-[var(--ink-muted)] hover:text-[#c9a962]"
           >
             Back to home
           </Link>

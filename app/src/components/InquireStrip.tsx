@@ -4,9 +4,10 @@ import { contactCta, contactHref, getInquiryType } from '@/lib/content';
 import type { InquiryIntent, Theme } from '@/lib/route-sections';
 
 /**
- * Sticky mobile inquire bar, one tap from the contact form. Hidden on desktop,
- * where the header CTA covers it. The page's intent (lib/seo/routes.ts) picks
- * the inquiry type; general falls back to the plain Inquire link.
+ * Sticky mobile inquire bar, one tap from the contact form. Hidden on desktop
+ * (where the header CTA covers it) and on short landscape viewports. The page's
+ * intent (lib/seo/routes.ts) picks the inquiry type; general falls back to the
+ * plain Inquire link.
  */
 export default function InquireStrip({ intent, theme }: { intent: InquiryIntent; theme: Theme }) {
   const type = intent === 'general' ? undefined : intent;
@@ -21,12 +22,13 @@ export default function InquireStrip({ intent, theme }: { intent: InquiryIntent;
 
   return (
     <div
-      className={`lg:hidden fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md px-4 py-3 safe-bottom ${bar}`}
+      data-fixed-chrome=""
+      className={`lg:hidden hide-short-viewport fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md px-4 pt-3 ${bar}`}
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
       <Link
         href={contactHref(type)}
-        className={`max-w-lg mx-auto flex items-center justify-center gap-2 px-4 py-3 text-xs tracking-[0.14em] uppercase font-medium whitespace-nowrap ${btn}`}
+        className={`max-w-lg mx-auto flex items-center justify-center min-h-[44px] gap-2 px-4 py-3 text-xs tracking-[0.14em] uppercase font-medium whitespace-nowrap ${btn}`}
       >
         {label}
         <ArrowRight size={14} aria-hidden="true" />

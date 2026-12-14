@@ -293,7 +293,7 @@ export default function ContactPage() {
       <span className="sr-only"> (required)</span>
     </>
   );
-  const optional = <span className="text-[#666] text-xs"> (optional)</span>;
+  const optional = <span className="text-[var(--ink-muted)] text-xs"> (optional)</span>;
 
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
@@ -476,7 +476,7 @@ export default function ContactPage() {
                       placeholder="The date, the place and what you need."
                     />
                     {fieldError('message') ?? (
-                      <p id="message-hint" className="mt-1 text-[#666] text-xs">
+                      <p id="message-hint" className="mt-1 text-[var(--ink-muted)] text-xs">
                         Include the date, location and any questions you have.
                       </p>
                     )}

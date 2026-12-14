@@ -33,7 +33,7 @@ interface Props {
 const fix = (v: number | null, d: number) => (v === null ? '—' : v.toFixed(d));
 
 const control =
-  'bg-[#111] border border-[#262626] px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#c9a962]';
+  'bg-[#111] border border-[#262626] px-2.5 py-1.5 text-base text-white focus:outline-none focus:border-[#c9a962]';
 
 export default function CatalogBrowser({ rows, classes, sites, statuses, classColors }: Props) {
   const [state, setState] = useState<FilterState>(DEFAULT_FILTER);
@@ -82,7 +82,7 @@ export default function CatalogBrowser({ rows, classes, sites, statuses, classCo
             value={state.q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder="ID, proposal, class…"
-            className={`${control} placeholder:text-[#666]`}
+            className={`${control} placeholder:text-[var(--ink-muted)]`}
           />
         </label>
         {select('Orbit (indicative)', state.cls, 'cls', classes)}
@@ -173,7 +173,7 @@ export default function CatalogBrowser({ rows, classes, sites, statuses, classCo
                 {r.poster ? (
                   <img src={withBasePath(posterSrc(r.id))} alt="" width={96} height={96} loading="lazy" decoding="async" className={css.thumb} />
                 ) : (
-                  <span className={`${css.thumb} grid place-items-center text-[9px] text-[#666] text-center`}>no cutout</span>
+                  <span className={`${css.thumb} grid place-items-center text-[9px] text-[var(--ink-muted)] text-center`}>no cutout</span>
                 )}
                 <span className={css.body}>
                   <span className={css.head}>

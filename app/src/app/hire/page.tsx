@@ -126,14 +126,14 @@ export default function HirePage() {
     <RouteShell path={path} nodes={[faqSchema]}>
       <div className="bg-[#0a0a0a] min-h-screen">
         {/* Hero */}
-        <section className="relative min-h-[72vh] flex items-end overflow-hidden border-b border-[#2a2a2a]">
+        <section className="relative min-h-[70svh] flex items-end overflow-hidden border-b border-[#2a2a2a]">
           <img
             src={homeHeroImage}
             alt=""
             className="absolute inset-0 w-full h-full object-cover object-center"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/70 to-[#0a0a0a]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/45" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
             <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-white mb-5">
               Weddings, live events and aerospace.
@@ -222,7 +222,7 @@ export default function HirePage() {
                   </div>
                   <Link
                     href={lane.tertiary.href}
-                    className="mt-4 text-xs tracking-wider uppercase text-[#666] hover:text-[#c9a962] transition-colors w-fit"
+                    className="mt-4 text-xs tracking-wider uppercase text-[var(--ink-muted)] hover:text-[#c9a962] transition-colors w-fit"
                   >
                     {lane.tertiary.label} →
                   </Link>

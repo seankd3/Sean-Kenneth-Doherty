@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import WeddingPricingBuilder from '@/components/WeddingPricingBuilder';
 import { bookingLine, contactHref, getInquiryType } from '@/lib/content';
@@ -11,26 +8,16 @@ export default function PricingPage() {
     <div className="bg-[#0a0a0a] min-h-screen">
       <section className="pt-10 pb-10 md:pt-14 md:pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="font-wedding-display text-4xl md:text-6xl text-white mb-6"
-          >
+          <h1 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
             Transparent <span className="text-[#c9a962]">pricing</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            className="text-[#a0a0a0] text-lg max-w-2xl mx-auto mb-8"
-          >
+          </h1>
+          <p className="text-[var(--ink-secondary)] text-lg max-w-2xl mx-auto mb-8">
             Build a collection that fits your day, then send an inquiry with your selection
             already filled in. {bookingLine}.
-          </motion.p>
+          </p>
           <Link
             href="/weddings"
-            className="inline-flex items-center text-sm tracking-wider uppercase text-white/80 hover:text-[#c9a962] transition-colors"
+            className="inline-flex items-center text-sm tracking-wider uppercase text-white/85 hover:text-[#c9a962] transition-colors"
           >
             <span>View wedding galleries</span>
             <ArrowRight size={14} className="ml-2" />
@@ -45,7 +32,7 @@ export default function PricingPage() {
           <h2 className="font-wedding-display text-3xl text-white mb-4">
             Prefer to talk first?
           </h2>
-          <p className="text-[#a0a0a0] mb-8">
+          <p className="text-[var(--ink-secondary)] mb-8">
             Skip the builder and write to me. I&apos;ll recommend a collection for your day.
           </p>
           <Link
