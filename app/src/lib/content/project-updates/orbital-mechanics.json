@@ -1,7 +1,13 @@
 {
-  "commit": "1f9ee57f1b9530c40ad105d92caf7dffa9e46192",
+  "commit": "720650c113adbae39a712fb700322a3e7f9906a9",
   "note": "Needs a desktop browser with a keyboard.",
   "updates": [
+    {
+      "date": "2026-12-14",
+      "title": "Fix Apollo flight, restart, audio and vector display edge cases",
+      "summary": "* Keep Apollo flight, controls, captions and vector display consistent across transitions",
+      "commit": "720650c"
+    },
     {
       "date": "2026-09-23",
       "title": "Real Apollo 11 mission audio at the big moments",
@@ -41,11 +47,6 @@
       "date": "2026-04-24",
       "title": "Simplify Apollo orbit operations panel",
       "commit": "06443f6"
-    },
-    {
-      "date": "2026-04-24",
-      "title": "Add Apollo orbit guard checks",
-      "commit": "121dfe9"
     }
   ]
 }
