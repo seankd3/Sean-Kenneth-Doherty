@@ -12,7 +12,7 @@ import { siteConfig } from '@/lib/content/site';
 import { weddingsPage } from '@/lib/content/pages';
 import { projects, projectsPage } from '@/lib/content/projects';
 import { weddingPackages, formatPrice, startingPrice } from '@/lib/content/wedding-pricing';
-import { astronomySummary, filedDiscoveries } from '@/lib/content/astronomy-data';
+import { astronomyObjects } from '@/lib/content/astronomy-data';
 import { astronomyHubCopy, trackletCopy } from '@/lib/content/astronomy-pages';
 import { getFirstLandscapeImage, homeHeroImage } from '@/lib/gallery-config';
 import {
@@ -76,13 +76,8 @@ const defaultCard = '/og-image.jpg';
 const weddingImage = getFirstLandscapeImage('weddings/lauren-elphin') || homeHeroImage;
 const aerospaceImage = getFirstLandscapeImage('aerospace/starbase') || homeHeroImage;
 const eventsImage = getFirstLandscapeImage('events/beach-house-concert') || homeHeroImage;
-const astronomyImage = astronomySummary.featured?.montageSrc ?? filedDiscoveries[0]?.montage.src ?? defaultCard;
 const projectsImage = '/images/projects/azimuth-photo.jpg';
 
-const lastFiled = [astronomySummary.lastFiledUtc, astronomySummary.pipeline.syncedUtc]
-  .map((d) => new Date(d).toISOString())
-  .sort()
-  .at(-1);
 
 /** The lede sentence of longer copy, for a meta description. */
 const lede = (text: string) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
@@ -282,9 +277,9 @@ const staticRoutes: Route[] = [
     title: astronomyHubCopy.title,
     name: 'Astronomy',
     description: astronomyHubCopy.description,
-    image: astronomyImage,
+    image: astronomyHubCopy.image ?? defaultCard,
     imageFit: 'contain',
-    updated: lastFiled,
+    updated: new Date(astronomyHubCopy.updated).toISOString(),
   },
   {
     path: '/resume/',
@@ -306,15 +301,19 @@ const staticRoutes: Route[] = [
   },
 ];
 
-const astronomyRoutes: Route[] = filedDiscoveries.map((d) => ({
-  path: `/astronomy/${d.id}/`,
-  section: 'astronomy',
-  ...trackletCopy(d),
-  name: d.id,
-  image: d.montage.src,
-  imageFit: 'contain',
-  updated: new Date(d.submittedUtc).toISOString(),
-}));
+const astronomyRoutes: Route[] = astronomyObjects.map((o) => {
+  const copy = trackletCopy(o);
+  return {
+    path: `/astronomy/${o.id}/`,
+    section: 'astronomy',
+    title: copy.title,
+    description: copy.description,
+    name: o.id,
+    image: copy.image ?? astronomyHubCopy.image ?? defaultCard,
+    imageFit: 'contain',
+    updated: new Date(copy.updated).toISOString(),
+  };
+});
 
 const projectRoutes: Route[] = projects
   .filter((p) => !p.detailHref)

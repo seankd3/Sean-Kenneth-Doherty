@@ -1,50 +1,36 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { filedDiscoveries } from '@/lib/content/astronomy-data';
 import RouteShell from '@/components/RouteShell';
+import ObjectDetail from '@/components/astronomy/ObjectDetail';
+import { astronomyObjects, getAstronomyObject } from '@/lib/content/astronomy-data';
+import { catalogRows } from '@/lib/content/astronomy-catalog';
+import { trackletDatasetNode } from '@/lib/content/astronomy-pages';
+import { astronomySummary } from '@/lib/content/astronomy-summary';
+import { toFilterRow } from '@/lib/astronomy-filter';
+import { entityId, ref } from '@/lib/seo/entities';
 import { routeMetadata } from '@/lib/seo/metadata';
-import DiscoveryDetailClient from '@/components/astronomy/DiscoveryDetailClient';
+
+type Params = { params: Promise<{ id: string }> };
+
+const navRows = catalogRows.map(toFilterRow);
+const classLabels = Object.fromEntries(astronomySummary.classes.map((c) => [c.key, c.label]));
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return filedDiscoveries.map((d) => ({ id: d.id }));
+  return astronomyObjects.map((o) => ({ id: o.id }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return routeMetadata(`/astronomy/${(await params).id}/`);
 }
 
-export default async function DiscoveryDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const index = filedDiscoveries.findIndex(
-    (d) => d.id.toUpperCase() === id.toUpperCase()
-  );
-
-  if (index < 0) {
-    notFound();
-  }
-
-  const discovery = filedDiscoveries[index];
-  const prevId = index > 0 ? filedDiscoveries[index - 1].id : null;
-  const nextId =
-    index < filedDiscoveries.length - 1 ? filedDiscoveries[index + 1].id : null;
-
+export default async function AstronomyObjectPage({ params }: Params) {
+  const o = getAstronomyObject((await params).id);
+  if (!o) notFound();
   return (
-    <RouteShell path={`/astronomy/${discovery.id}/`}>
-      <DiscoveryDetailClient
-        discovery={discovery}
-        index={index}
-        total={filedDiscoveries.length}
-        prevId={prevId}
-        nextId={nextId}
-      />
+    <RouteShell path={`/astronomy/${o.id}/`} nodes={[{ ...trackletDatasetNode(o), creator: ref(entityId.person) }]}>
+      <ObjectDetail o={o} navRows={navRows} classLabels={classLabels} />
     </RouteShell>
   );
 }

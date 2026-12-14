@@ -1,0 +1,149 @@
+{
+  "totalObjects": 124,
+  "totalObservations": 1417,
+  "totalBatches": 19,
+  "totalFaults": 0,
+  "acceptedBatches": 19,
+  "idRange": "AHT0001–AHT0123",
+  "firstObservation": "2013-10-07",
+  "lastObservation": "2025-05-05",
+  "firstSubmittedUtc": "2026-12-01T03:02:34Z",
+  "lastSubmittedUtc": "2026-12-04T22:25:03.556339+00:00",
+  "medianRmsArcsec": 0.112,
+  "minRmsArcsec": 0.043,
+  "maxRmsArcsec": 0.215,
+  "orbitFits": 117,
+  "arcDaysRange": [
+    1.9,
+    7.1
+  ],
+  "sites": [
+    {
+      "code": "568",
+      "instrument": "CFHT MegaCam",
+      "telescope": "Canada-France-Hawaii Telescope",
+      "site": "Maunakea, Hawaii",
+      "archive": "CADC CFHT archive",
+      "count": 1
+    },
+    {
+      "code": "T14",
+      "instrument": "CFHT MegaCam",
+      "telescope": "Canada-France-Hawaii Telescope",
+      "site": "Maunakea, Hawaii",
+      "archive": "CADC CFHT archive",
+      "count": 40
+    },
+    {
+      "code": "W84",
+      "instrument": "DECam",
+      "telescope": "Blanco 4-m telescope",
+      "site": "Cerro Tololo, Chile",
+      "archive": "NOIRLab Astro Data Archive",
+      "count": 83
+    }
+  ],
+  "catalogs": [
+    {
+      "name": "Gaia3",
+      "count": 1402
+    },
+    {
+      "name": "Gaia2",
+      "count": 15
+    }
+  ],
+  "classes": [
+    {
+      "key": "main-belt",
+      "label": "Main belt",
+      "count": 100
+    },
+    {
+      "key": "hilda",
+      "label": "Hilda region",
+      "count": 1
+    },
+    {
+      "key": "cybele",
+      "label": "Cybele region",
+      "count": 1
+    },
+    {
+      "key": "mars-crosser",
+      "label": "Mars-crosser",
+      "count": 4
+    },
+    {
+      "key": "neo",
+      "label": "Near-Earth orbit",
+      "count": 1
+    },
+    {
+      "key": "jupiter-crosser",
+      "label": "Jupiter-crossing",
+      "count": 7
+    },
+    {
+      "key": "trojan",
+      "label": "Jupiter Trojan region",
+      "count": 3
+    },
+    {
+      "key": "no-orbit",
+      "label": "No orbit fit",
+      "count": 7
+    }
+  ],
+  "status": {
+    "checkedUtc": "2026-12-13T20:48:26Z",
+    "line": "123 awaiting identification · 1 near-duplicate",
+    "designated": 0,
+    "groups": [
+      {
+        "code": "W",
+        "label": "Awaiting identification",
+        "tone": "queue",
+        "meaning": "In the MPC's identification ('whatcode') queue, where new observations are matched against known objects.",
+        "count": 123,
+        "ids": []
+      },
+      {
+        "code": "M",
+        "label": "Near-duplicate",
+        "tone": "flag",
+        "meaning": "Flagged by the MPC as a near-duplicate of observations already on file.",
+        "count": 1,
+        "ids": [
+          "AHT0120"
+        ]
+      }
+    ]
+  },
+  "candidates": {
+    "count": 1268988,
+    "asOf": "2026-12-05"
+  },
+  "featured": {
+    "id": "AHT0091",
+    "classLabel": "Main belt",
+    "arcDays": 7.05,
+    "rmsArcsec": 0.043,
+    "instrument": "DECam",
+    "poster": {
+      "src": "/images/astronomy/AHT0091-poster.webp",
+      "width": 96,
+      "height": 96
+    },
+    "sheet": {
+      "src": "/images/astronomy/AHT0091-sheet.webp",
+      "width": 1104,
+      "height": 366
+    },
+    "blink": {
+      "src": "/images/astronomy/AHT0091-blink.webp",
+      "width": 179,
+      "height": 180
+    }
+  }
+}
