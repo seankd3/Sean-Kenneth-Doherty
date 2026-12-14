@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, Music, Sparkles, Users, Zap } from 'lucide-react';
-import { siteConfig } from '@/lib/content';
+import { ArrowRight, Sparkles, Users, Zap } from 'lucide-react';
+import { contactHref, getInquiryType, serviceArea, turnaround } from '@/lib/content';
 import { getFirstImage, getFirstLandscapeImage, getGalleryImages } from '@/lib/gallery-config';
 
 export default function AustinEventConcertPhotographerPage() {
@@ -25,9 +25,6 @@ export default function AustinEventConcertPhotographerPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-[#0a0a0a]/35" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
-          <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
-            <Music size={14} /> Austin, TX · Events & live music
-          </p>
           <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-white mb-6">
             Event & concert photographer
             <br />
@@ -35,14 +32,14 @@ export default function AustinEventConcertPhotographerPage() {
           </h1>
           <p className="text-[#cfcfcf] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
             Live music, festivals, private parties, and brand events. I chase stage light, crowd
-            energy, and the quiet beats between songs — so the night still feels loud the next morning.
+            energy and the quiet beats between songs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
-              href="/contact?type=Concert%2FFestival"
+              href={contactHref('event')}
               className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
             >
-              Book event coverage
+              {getInquiryType('event').verb}
               <ArrowRight size={16} className="ml-2" />
             </Link>
             <Link
@@ -66,7 +63,7 @@ export default function AustinEventConcertPhotographerPage() {
             {
               icon: Users,
               title: 'Private & brand events',
-              body: 'Corporate nights, launches, and celebrations — candid coverage without killing the vibe.',
+              body: 'Corporate nights, launches and celebrations. Candid coverage that stays out of the way.',
             },
             {
               icon: Sparkles,
@@ -88,7 +85,6 @@ export default function AustinEventConcertPhotographerPage() {
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
-                <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-2">Selected frames</p>
                 <h2 className="font-wedding-display text-3xl md:text-4xl text-white">
                   Energy, light, atmosphere
                 </h2>
@@ -122,27 +118,20 @@ export default function AustinEventConcertPhotographerPage() {
 
       <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-4">How it works</p>
           <h2 className="font-wedding-display text-3xl md:text-5xl text-white mb-6">
             Tell me the venue. I&apos;ll bring the light.
           </h2>
           <p className="text-[#a0a0a0] mb-8 leading-relaxed">
-            Share the date, room, and what you need delivered — promo stills, full night coverage,
-            or a tight set of heroes for social. Based in {siteConfig.location}; available across
-            Texas and for travel.
+            Share the date, the room and what you need delivered: promo stills, full night coverage
+            or a tight set for social. {turnaround.event} {serviceArea.summary}{' '}
+            {serviceArea.travel}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/contact?type=Concert%2FFestival"
+              href={contactHref('event')}
               className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
             >
-              Inquire about a show
-            </Link>
-            <Link
-              href="/contact?type=Corporate%20Event"
-              className="inline-flex items-center justify-center border border-white/25 text-white px-8 py-4 text-sm tracking-wider uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-            >
-              Corporate / private event
+              {getInquiryType('event').verb}
             </Link>
           </div>
         </div>

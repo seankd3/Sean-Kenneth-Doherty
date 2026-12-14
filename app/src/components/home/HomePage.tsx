@@ -7,15 +7,23 @@ import {
   homeCategoryCards,
   homeHeroImage,
   homeAboutImage,
-  getFirstImage,
   getFirstLandscapeImage,
 } from '@/lib/gallery-config';
-import { homePage, aerospacePage } from '@/lib/content';
+import {
+  homePage,
+  career,
+  contactCta,
+  contactHref,
+  getInquiryType,
+  serviceArea,
+} from '@/lib/content';
 import { astronomySummary } from '@/lib/content/astronomy-summary';
 import { designationSentence } from '@/lib/astronomy';
 import { withBasePath } from '@/lib/site-paths';
 import { featuredTestimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
+import PressLogos from '@/components/PressLogos';
+import ClosingCta from '@/components/ClosingCta';
 
 export default function HomePage() {
   const reduceMotion = useReducedMotion();
@@ -71,7 +79,7 @@ export default function HomePage() {
         <div className="absolute inset-0">
           <img
             src={homeHeroImage}
-            alt="Bride and groom by the water — wedding photography by Sean Kenneth Doherty"
+            alt="Bride and groom by the water, photographed by Sean Kenneth Doherty"
             className="w-full h-full object-cover object-center"
             fetchPriority="high"
           />
@@ -80,10 +88,6 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 text-center px-4">
-          <motion.p {...fadeUp(0.15)} className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-6">
-            {homePage.hero.subtitle}
-          </motion.p>
-
           <motion.h1
             {...fadeUp(0.25)}
             className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-white mb-6"
@@ -105,7 +109,7 @@ export default function HomePage() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link
-              href="/hire"
+              href={contactCta.path}
               className="group flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
             >
               <span>{homePage.hero.cta}</span>
@@ -139,79 +143,74 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Three hire paths — visual, conversion-first */}
-      <section className="px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+      {/* Engineering band */}
+      <section className="px-4 sm:px-6 lg:px-8 py-5 border-b border-[#1a1a1a]">
+        <p className="max-w-4xl mx-auto text-center text-sm text-[#a0a0a0] leading-relaxed">
+          {career.engineeringBand}{' '}
+          <Link href="/resume" className="text-[#c9a962] hover:text-white transition-colors whitespace-nowrap">
+            See my engineering work →
+          </Link>
+        </p>
+      </section>
+
+      {/* Three ways to book */}
+      <section className="px-4 sm:px-6 lg:px-8 pt-10 md:pt-14">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
-          {[
-            {
-              ...homePage.hirePaths.weddings,
-              img: homeHeroImage,
-              kicker: '01',
-              extraLink: { href: '/pricing', label: 'Pricing' },
-            },
-            {
-              ...homePage.hirePaths.events,
-              img:
-                getFirstLandscapeImage('events/beach-house-concert') ||
-                getFirstImage('events/fire-dancer') ||
-                homeHeroImage,
-              kicker: '02',
-              extraLink: null,
-            },
-            {
-              ...homePage.hirePaths.aerospace,
-              img: getFirstLandscapeImage('aerospace/starbase') || homeHeroImage,
-              kicker: '03',
-              extraLink: null,
-            },
-          ].map((card) => (
-            <div
-              key={card.label}
-              className="group relative overflow-hidden border border-[#2a2a2a] bg-[#141414] min-h-[220px] flex flex-col"
-            >
-              <div className="relative aspect-[3/2] overflow-hidden bg-[#111]">
-                <img
-                  src={card.img}
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <p className="text-[#c9a962] text-[10px] tracking-[0.25em] uppercase mb-1">{card.kicker}</p>
-                <h2 className="font-wedding-display text-2xl text-white mb-2">{card.label}</h2>
-                <p className="text-[#a0a0a0] text-sm mb-4 flex-1">{card.description}</p>
-                <div className="flex flex-wrap gap-3 items-center">
-                  <Link
-                    href={card.href}
-                    className="inline-flex items-center text-xs tracking-wider uppercase bg-[#c9a962] text-[#0a0a0a] px-4 py-2 font-medium hover:bg-white transition-colors"
-                  >
-                    Inquire
-                    <ArrowRight size={12} className="ml-1.5" />
-                  </Link>
-                  <Link
-                    href={card.explore}
-                    className="text-xs tracking-wider uppercase text-white/70 hover:text-[#c9a962] transition-colors"
-                  >
-                    Gallery
-                  </Link>
-                  {card.extraLink && (
+          {homePage.hirePaths.map((path) => {
+            const img =
+              path.type === 'wedding'
+                ? homeHeroImage
+                : path.type === 'event'
+                  ? getFirstLandscapeImage('events/beach-house-concert') || homeHeroImage
+                  : getFirstLandscapeImage('aerospace/starbase') || homeHeroImage;
+            return (
+              <div
+                key={path.type}
+                className="group relative overflow-hidden border border-[#2a2a2a] bg-[#141414] min-h-[220px] flex flex-col"
+              >
+                <div className="relative aspect-[3/2] overflow-hidden bg-[#111]">
+                  <img
+                    src={img}
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h2 className="font-wedding-display text-2xl text-white mb-2">{path.label}</h2>
+                  <p className="text-[#a0a0a0] text-sm mb-4 flex-1">{path.description}</p>
+                  <div className="flex flex-wrap gap-3 items-center">
                     <Link
-                      href={card.extraLink.href}
-                      className="text-xs tracking-wider uppercase text-[#c9a962]/80 hover:text-white transition-colors"
+                      href={contactHref(path.type)}
+                      className="inline-flex items-center text-xs tracking-wider uppercase bg-[#c9a962] text-[#0a0a0a] px-4 py-2 font-medium hover:bg-white transition-colors"
                     >
-                      {card.extraLink.label}
+                      {getInquiryType(path.type).verb}
+                      <ArrowRight size={12} className="ml-1.5" />
                     </Link>
-                  )}
+                    <Link
+                      href={path.explore}
+                      className="text-xs tracking-wider uppercase text-white/70 hover:text-[#c9a962] transition-colors"
+                    >
+                      Gallery
+                    </Link>
+                    {path.type === 'wedding' && (
+                      <Link
+                        href="/pricing"
+                        className="text-xs tracking-wider uppercase text-[#c9a962]/80 hover:text-white transition-colors"
+                      >
+                        Pricing
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <p className="text-center mt-5">
           <Link href="/hire" className="text-xs tracking-[0.2em] uppercase text-[#666] hover:text-[#c9a962] transition-colors">
-            Full hire guide →
+            How booking works →
           </Link>
         </p>
       </section>
@@ -220,13 +219,9 @@ export default function HomePage() {
       <section className="py-12 md:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
-            <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">Portfolio</p>
-            <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
+            <h2 className="font-wedding-display text-4xl md:text-5xl text-white">
               Explore My Work
             </h2>
-            <p className="text-[#a0a0a0] max-w-2xl mx-auto">
-              Every category is a full gallery — not a teaser. Pick the work that matches what you need.
-            </p>
           </div>
 
           <motion.div
@@ -250,12 +245,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="absolute bottom-0 left-0 right-0 p-6 md:p-7">
-                    <div className="flex items-center space-x-3 mb-3">
-                      {card.icon ? <card.icon size={18} className="text-[#c9a962]" /> : null}
-                      <span className="text-[#c9a962] text-xs tracking-[0.2em] uppercase">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                    </div>
+                    {card.icon ? <card.icon size={18} className="text-[#c9a962] mb-3" /> : null}
                     <h3 className="font-wedding-display text-2xl md:text-3xl text-white mb-2 group-hover:text-[#c9a962] transition-colors">
                       {card.title}
                     </h3>
@@ -277,7 +267,6 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">About</p>
               <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
                 {homePage.about.title}
               </h2>
@@ -289,25 +278,10 @@ export default function HomePage() {
                   {paragraph}
                 </p>
               ))}
-              <div className="flex flex-wrap gap-6 mb-8">
-                {homePage.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <p className="text-[#c9a962] font-wedding-display text-3xl">{stat.value}</p>
-                    <p className="text-[#a0a0a0] text-sm">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
               <div className="flex flex-wrap gap-6">
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center space-x-2 text-[#c9a962] hover:text-white transition-colors duration-300"
-                >
-                  <span className="tracking-wider uppercase text-sm">Get In Touch</span>
-                  <ArrowRight size={16} />
-                </Link>
-                <Link
                   href="/pricing"
-                  className="inline-flex items-center space-x-2 text-white/70 hover:text-[#c9a962] transition-colors duration-300"
+                  className="inline-flex items-center space-x-2 text-[#c9a962] hover:text-white transition-colors duration-300"
                 >
                   <span className="tracking-wider uppercase text-sm">Wedding pricing</span>
                   <ArrowRight size={16} />
@@ -319,14 +293,13 @@ export default function HomePage() {
               <div className="overflow-hidden aspect-[3/2] bg-[#0a0a0a]">
                 <img
                   src={homeAboutImage}
-                  alt="Portrait work by Sean Kenneth Doherty, photographer based in Austin, Texas"
+                  alt="Starbase launch tower at sunset, photographed by Sean Kenneth Doherty"
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
                 />
               </div>
               <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-[#c9a962] text-[#0a0a0a] p-4 sm:p-6">
-                <p className="font-wedding-display text-xl sm:text-2xl">Austin, TX</p>
-                <p className="text-xs sm:text-sm">Available for travel worldwide</p>
+                <p className="font-wedding-display text-xl sm:text-2xl">{serviceArea.cities}</p>
               </div>
             </div>
           </div>
@@ -400,73 +373,15 @@ export default function HomePage() {
         );
       })()}
 
-
-      {/* Trust logos — already proven on aerospace; surface for wedding + commercial visitors */}
       <section className="px-4 sm:px-6 lg:px-8 py-14 border-y border-[#1a1a1a]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-center text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-8">
-            Worked with
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6 items-center justify-items-center opacity-80">
-            {aerospacePage.experience.companies.map((c) => (
-              <div key={c.name} className="flex items-center justify-center h-12 w-full px-2" title={c.name}>
-                <img
-                  src={c.logo}
-                  alt={c.name}
-                  className={`max-h-10 max-w-[110px] object-contain ${c.invert ? 'invert' : ''}`}
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs tracking-wider uppercase">
-            <Link href="/austin-wedding-photographer" className="text-[#a0a0a0] hover:text-[#c9a962] transition-colors">
-              Austin wedding photographer
-            </Link>
-            <span className="text-[#333]">·</span>
-            <Link href="/starbase-aerospace-photographer" className="text-[#a0a0a0] hover:text-[#c9a962] transition-colors">
-              Starbase aerospace photographer
-            </Link>
-            <span className="text-[#333]">·</span>
-            <Link href="/austin-event-concert-photographer" className="text-[#a0a0a0] hover:text-[#c9a962] transition-colors">
-              Event & concert photographer
-            </Link>
-          </div>
+          <PressLogos theme="dark" />
         </div>
       </section>
 
       <Testimonials testimonials={featuredTestimonials} />
 
-      {/* CTA Section */}
-      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
-            Let&apos;s Create Something
-            <br />
-            <span className="text-[#c9a962]">Extraordinary</span>
-          </h2>
-          <p className="text-[#a0a0a0] mb-10 max-w-xl mx-auto">
-            Whether you&apos;re planning a wedding, live event, or aerospace documentation,
-            I&apos;d love to hear about your project.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/hire"
-              className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
-            >
-              <span>See how to hire me</span>
-              <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact?type=Aerospace%2FCommercial"
-              className="inline-flex items-center space-x-3 border border-white/25 text-white px-10 py-5 text-sm tracking-wider uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-            >
-              <span>Aerospace inquiry</span>
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCta />
     </div>
   );
 }

@@ -8,7 +8,8 @@ import { siteConfig } from '@/lib/content/site';
 import { formatPrice } from '@/lib/content/wedding-pricing';
 import { testimonials } from '@/lib/testimonials';
 import { absoluteUrl } from './url';
-import { weddingPriceRange, type PlaceName } from './routes';
+import { weddingPriceRange } from '@/lib/content/wedding-pricing';
+import type { PlaceName } from './routes';
 
 export const entityId = {
   person: absoluteUrl('/#person'),

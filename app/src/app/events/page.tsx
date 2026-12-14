@@ -10,7 +10,7 @@ import {
   getFirstLandscapeImage,
   type GalleryImage,
 } from '@/lib/gallery-config';
-import { eventAlbums as eventAlbumContent, eventsPage } from '@/lib/content';
+import { eventAlbums as eventAlbumContent, eventsPage, contactHref, getInquiryType } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 
@@ -82,17 +82,6 @@ export default function EventsPage() {
         </div>
 
         <div className="relative z-10 text-center px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center space-x-2 mb-6"
-          >
-            <Music size={16} className="text-[#c9a962] drop-shadow-lg" />
-            <span className="text-[#c9a962] text-sm tracking-[0.3em] uppercase drop-shadow-lg">{eventsPage.hero.subtitle}</span>
-            <Music size={16} className="text-[#c9a962] drop-shadow-lg" />
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -136,7 +125,6 @@ export default function EventsPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">Collections</p>
             <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
               Event Galleries
             </h2>
@@ -268,10 +256,10 @@ export default function EventsPage() {
               {eventsPage.cta.description}
             </p>
             <Link
-              href="/contact?type=Concert%2FFestival"
+              href={contactHref(eventsPage.cta.type)}
               className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
             >
-              <span>{eventsPage.cta.buttonText}</span>
+              <span>{getInquiryType(eventsPage.cta.type).cta}</span>
               <ArrowRight size={16} />
             </Link>
           </motion.div>

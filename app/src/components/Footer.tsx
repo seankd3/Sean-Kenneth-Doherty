@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Instagram, Twitter, Mail, MapPin } from 'lucide-react';
-import { footerNavGroups, siteConfig, contactCta } from '@/lib/content';
+import { footerNavGroups, siteConfig, contactCta, serviceArea } from '@/lib/content';
 import type { BottomBar, Theme } from '@/lib/route-sections';
 
 /** Room under the footer for the fixed bar at the bottom of a phone screen. */
@@ -35,7 +35,7 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
   return (
     <footer className={`${bgClass} border-t ${bottomBarPadding[bottomBar.kind]}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block mb-5">
@@ -96,7 +96,7 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
               </li>
               <li className="flex items-start space-x-3">
                 <MapPin size={16} className={`${accentClass} mt-0.5 shrink-0`} />
-                <span className={`${textSecondaryClass} text-sm`}>{siteConfig.location}</span>
+                <span className={`${textSecondaryClass} text-sm`}>{serviceArea.cities}</span>
               </li>
             </ul>
             <Link
@@ -112,9 +112,7 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
           <p className={`${textSecondaryClass} text-xs`}>
             &copy; {new Date().getFullYear()} Sean Kenneth Doherty. All rights reserved.
           </p>
-          <p className={`${textSecondaryClass} text-xs tracking-wider uppercase`}>
-            Austin, TX · Worldwide
-          </p>
+          <p className={`${textSecondaryClass} text-xs`}>{serviceArea.summary}</p>
         </div>
       </div>
     </footer>

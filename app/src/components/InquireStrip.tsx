@@ -1,11 +1,16 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { inquireStrip } from '@/lib/content';
+import { contactCta, contactHref, getInquiryType } from '@/lib/content';
 import type { InquiryIntent, Theme } from '@/lib/route-sections';
 
-/** Sticky mobile inquire bar: one tap from booking. Hidden on desktop, where the header CTA covers it. */
+/**
+ * Sticky mobile inquire bar, one tap from the contact form. Hidden on desktop,
+ * where the header CTA covers it. The page's intent (lib/seo/routes.ts) picks
+ * the inquiry type; general falls back to the plain Inquire link.
+ */
 export default function InquireStrip({ intent, theme }: { intent: InquiryIntent; theme: Theme }) {
-  const { label, href } = inquireStrip.intents[intent];
+  const type = intent === 'general' ? undefined : intent;
+  const label = type ? getInquiryType(type).verb : contactCta.label;
   const isAerospace = theme === 'aerospace';
   const bar = isAerospace
     ? 'bg-[#1a1a1a] border-[#c41e3a] text-[#e8e6e1]'
@@ -19,16 +24,13 @@ export default function InquireStrip({ intent, theme }: { intent: InquiryIntent;
       className={`lg:hidden fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md px-4 py-3 safe-bottom ${bar}`}
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
-      <div className="max-w-lg mx-auto flex items-center justify-between gap-3">
-        <p className="text-xs tracking-wider uppercase opacity-80 leading-snug">{inquireStrip.tagline}</p>
-        <Link
-          href={href}
-          className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 text-xs tracking-[0.14em] uppercase font-medium ${btn}`}
-        >
-          {label}
-          <ArrowRight size={14} />
-        </Link>
-      </div>
+      <Link
+        href={contactHref(type)}
+        className={`max-w-lg mx-auto flex items-center justify-center gap-2 px-4 py-3 text-xs tracking-[0.14em] uppercase font-medium whitespace-nowrap ${btn}`}
+      >
+        {label}
+        <ArrowRight size={14} aria-hidden="true" />
+      </Link>
     </div>
   );
 }

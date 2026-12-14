@@ -7,13 +7,11 @@ import type { Testimonial } from '@/lib/testimonials';
 interface TestimonialsProps {
   testimonials: Testimonial[];
   title?: string;
-  subtitle?: string;
 }
 
 export default function Testimonials({
   testimonials,
-  title = 'Kind Words',
-  subtitle = 'What Clients Say',
+  title = 'Kind words',
 }: TestimonialsProps) {
   if (testimonials.length === 0) {
     return null;
@@ -29,9 +27,6 @@ export default function Testimonials({
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">
-            {subtitle}
-          </p>
           <h2 className="font-wedding-display text-4xl md:text-5xl text-white">
             {title}
           </h2>

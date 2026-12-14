@@ -9,9 +9,9 @@
  * Server-only: it pulls in the full astronomy dataset.
  */
 import { siteConfig } from '@/lib/content/site';
-import { weddingsPage } from '@/lib/content/pages';
+import { bookingLine, career } from '@/lib/content/facts';
 import { projects, projectsPage } from '@/lib/content/projects';
-import { weddingPackages, formatPrice, startingPrice } from '@/lib/content/wedding-pricing';
+import { formatPrice, startingPrice, weddingPriceRange } from '@/lib/content/wedding-pricing';
 import { astronomyObjects } from '@/lib/content/astronomy-data';
 import { astronomyHubCopy, trackletCopy } from '@/lib/content/astronomy-pages';
 import { getFirstLandscapeImage, homeHeroImage } from '@/lib/gallery-config';
@@ -68,8 +68,6 @@ export type Route = RouteFacts &
 
 const brandSuffix = ` | ${siteConfig.name}`;
 
-const prices = weddingPackages.map((p) => p.price);
-export const weddingPriceRange = { min: Math.min(...prices), max: Math.max(...prices) };
 const fromPrice = `from ${startingPrice}`;
 
 const defaultCard = '/og-image.jpg';
@@ -107,13 +105,13 @@ const staticRoutes: Route[] = [
     title: 'Aerospace & Launch Photography',
     name: 'Aerospace',
     description:
-      'Launch photography from Starbase, Texas, by a former SpaceX Starship avionics technician and NASASpaceFlight press photographer. Plus astrophotography.',
+      `Starbase launch photography by a former ${career.avionics} who shot Starship for ${career.nsf.org} from ${career.nsf.start} to ${career.nsf.end}.`,
     image: aerospaceImage,
   },
   {
     path: '/events/',
     section: 'photography',
-    chrome: { bottomBar: inquire('events') },
+    chrome: { bottomBar: inquire('event') },
     title: 'Event Photography in Austin, TX',
     name: 'Events',
     description:
@@ -123,6 +121,7 @@ const staticRoutes: Route[] = [
   {
     path: '/landscapes/',
     section: 'photography',
+    chrome: { bottomBar: inquire('other') },
     title: 'Landscape Photography & Prints',
     name: 'Landscapes',
     description:
@@ -132,6 +131,7 @@ const staticRoutes: Route[] = [
   {
     path: '/portraits/',
     section: 'photography',
+    chrome: { bottomBar: inquire('portrait') },
     title: 'Portrait Photography in Austin, TX',
     name: 'Portraits',
     description:
@@ -141,6 +141,7 @@ const staticRoutes: Route[] = [
   {
     path: '/abstract/',
     section: 'photography',
+    chrome: { bottomBar: inquire('other') },
     title: 'Abstract Photography',
     name: 'Abstract',
     description:
@@ -150,10 +151,10 @@ const staticRoutes: Route[] = [
   {
     path: '/galleries/',
     section: 'photography',
-    title: 'Photo Galleries & Client Collections',
+    title: 'Photo Galleries',
     name: 'Galleries',
     description:
-      'Photography galleries by Sean Kenneth Doherty: weddings, aerospace, events, landscapes, portraits, and published client collections.',
+      'Photography galleries by Sean Kenneth Doherty: weddings, aerospace, events, landscapes, portraits and abstract work.',
     image: homeHeroImage,
   },
   {
@@ -204,7 +205,7 @@ const staticRoutes: Route[] = [
     chrome: { bottomBar: inquire('wedding') },
     title: 'Austin Wedding Photographer',
     name: 'Austin Wedding Photographer',
-    description: `Documentary wedding photography and film in Austin, TX. Collections ${fromPrice}. Now booking ${weddingsPage.cta.bookingSeason}, with destination weddings across Texas.`,
+    description: `Documentary wedding photography and film in Austin, TX. Collections ${fromPrice}. ${bookingLine}, with destination weddings across Texas.`,
     image: homeHeroImage,
     service: {
       name: 'Austin wedding photography',
@@ -216,6 +217,7 @@ const staticRoutes: Route[] = [
   {
     path: '/texas-wedding-photographer/',
     section: 'photography',
+    chrome: { bottomBar: inquire('wedding') },
     title: 'Texas Wedding Photographer',
     name: 'Texas Wedding Photographer',
     description: `Texas wedding photographer and cinematographer based in Austin. Hill Country, Dallas, Houston, San Antonio, and destination weddings. Collections ${fromPrice}.`,
@@ -234,7 +236,7 @@ const staticRoutes: Route[] = [
     title: 'Starbase & Aerospace Photographer',
     name: 'Starbase Aerospace Photographer',
     description:
-      'Launch and aerospace photographer in Texas: Starbase coverage, remote cameras, press and commercial work. Former SpaceX and Firefly avionics technician.',
+      `Launch and aerospace photographer in Texas: Starbase coverage, remote cameras, press and commercial work. Former ${career.avionics}.`,
     image: aerospaceImage,
     service: {
       name: 'Aerospace and launch photography',
@@ -245,7 +247,7 @@ const staticRoutes: Route[] = [
   {
     path: '/austin-event-concert-photographer/',
     section: 'photography',
-    chrome: { bottomBar: inquire('events') },
+    chrome: { bottomBar: inquire('event') },
     title: 'Austin Event & Concert Photographer',
     name: 'Austin Event & Concert Photographer',
     description:
@@ -260,6 +262,7 @@ const staticRoutes: Route[] = [
   {
     path: '/live-music-photographer-austin/',
     section: 'photography',
+    chrome: { bottomBar: inquire('event') },
     title: 'Live Music Photographer in Austin',
     name: 'Live Music Photographer Austin',
     description:

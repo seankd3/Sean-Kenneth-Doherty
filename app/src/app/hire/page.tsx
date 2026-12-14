@@ -1,72 +1,75 @@
 import Link from 'next/link';
 import { ArrowRight, Camera, Music, Rocket, Check, Clock, MessageSquare, Calendar } from 'lucide-react';
-import { siteConfig, weddingsPage, aerospacePage, startingPrice } from '@/lib/content';
-import { homeHeroImage, getFirstImage, getFirstLandscapeImage } from '@/lib/gallery-config';
-import { absoluteUrl } from '@/lib/seo/url';
+import {
+  bookingLine,
+  career,
+  contactCta,
+  contactHref,
+  getInquiryType,
+  responseTime,
+  serviceArea,
+  turnaround,
+  startingPrice,
+  type InquiryTypeId,
+} from '@/lib/content';
+import PressLogos from '@/components/PressLogos';
+import ClosingCta from '@/components/ClosingCta';
 import RouteShell from '@/components/RouteShell';
 import { routeMetadata } from '@/lib/seo/metadata';
+import { absoluteUrl } from '@/lib/seo/url';
+import { homeHeroImage, getFirstImage, getFirstLandscapeImage } from '@/lib/gallery-config';
 
 const path = '/hire/';
 export const metadata = routeMetadata(path);
 
-const season = weddingsPage.cta.bookingSeason;
-
-const lanes = [
+const lanes: Array<{
+  type: InquiryTypeId;
+  icon: typeof Camera;
+  title: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+  bullets: string[];
+  secondary: { href: string; label: string };
+  tertiary: { href: string; label: string };
+}> = [
   {
-    key: 'weddings',
+    type: 'wedding',
     icon: Camera,
-    kicker: '01 — Weddings',
-    title: 'Your day, told honestly',
-    body: 'Documentary wedding photography & film. Transparent collections you build online — no mystery quotes.',
+    title: 'Weddings',
+    body: 'Documentary wedding photography and film. Build your collection online and see the price before you write.',
     image: homeHeroImage,
     imageAlt: 'Wedding photography',
-    bullets: [
-      `Now booking ${season}`,
-      `Collections from ${startingPrice}`,
-      'Austin, Texas & destination',
-    ],
-    primary: { href: '/contact?type=Wedding', label: 'Check availability' },
-    secondary: { href: '/pricing', label: 'Build a package' },
+    bullets: [bookingLine, `Collections from ${startingPrice}`, serviceArea.weddingTravel],
+    secondary: { href: '/pricing', label: 'Build a collection' },
     tertiary: { href: '/austin-wedding-photographer', label: 'Austin wedding photographer' },
   },
   {
-    key: 'events',
+    type: 'event',
     icon: Music,
-    kicker: '02 — Events & concerts',
-    title: 'Nights that still feel loud',
-    body: 'Live music, festivals, brand nights, private parties. Stage light, crowd heat, promo-ready stills.',
+    title: 'Events and concerts',
+    body: 'Live music, festivals, brand nights and private parties.',
     image:
       getFirstLandscapeImage('events/beach-house-concert') ||
       getFirstImage('events/fire-dancer') ||
       homeHeroImage,
     imageAlt: 'Concert and event photography',
-    bullets: [
-      'Concerts & festivals',
-      'Corporate & private events',
-      'Same-week social deliverables available',
-    ],
-    primary: { href: '/contact?type=Concert%2FFestival', label: 'Book event coverage' },
+    bullets: ['Concerts and festivals', 'Corporate and private events', turnaround.event],
     secondary: { href: '/events', label: 'Event galleries' },
-    tertiary: { href: '/austin-event-concert-photographer', label: 'Event & concert photographer' },
+    tertiary: { href: '/austin-event-concert-photographer', label: 'Event and concert photographer' },
   },
   {
-    key: 'aerospace',
+    type: 'aerospace',
     icon: Rocket,
-    kicker: '03 — Aerospace & press',
-    title: 'Launches, programs, proof',
-    body: 'Starbase documentation from a former SpaceX & Firefly avionics tech. Remote cams, long glass, commercial files.',
+    title: 'Aerospace and press',
+    body: career.avionicsForPhotoClients,
     image:
       getFirstImage('aerospace/starbase') ||
       getFirstImage('aerospace/starbase-film') ||
       homeHeroImage,
     imageAlt: 'Aerospace and launch photography',
-    bullets: [
-      'Starbase / Texas programs',
-      'Press & commercial clients',
-      'Hardware fluency, not just spectacle',
-    ],
-    primary: { href: '/contact?type=Aerospace%2FCommercial', label: 'Request coverage' },
-    secondary: { href: '/aerospace', label: 'Aerospace archive' },
+    bullets: ['Starbase and Texas launch programs', 'Press and commercial clients', 'Remote cameras and long lenses'],
+    secondary: { href: '/aerospace', label: 'Aerospace galleries' },
     tertiary: { href: '/starbase-aerospace-photographer', label: 'Starbase photographer' },
   },
 ];
@@ -74,40 +77,37 @@ const lanes = [
 const steps = [
   {
     icon: MessageSquare,
-    n: '01',
     title: 'Tell me the job',
-    body: 'Date, place, and what you need delivered. Use the form — it lands in my inbox.',
+    body: 'Date, place and what you need delivered. The form comes straight to my inbox.',
   },
   {
     icon: Calendar,
-    n: '02',
     title: 'Lock the date',
-    body: 'I reply with availability, scope, and next steps. Weddings can start from a built package.',
+    body: `${responseTime} You get availability, scope and next steps. Weddings can start from a built collection.`,
   },
   {
     icon: Clock,
-    n: '03',
     title: 'Shoot & deliver',
-    body: 'I show up prepared. You get a clean set that holds up in albums, decks, and press.',
+    body: 'I show up prepared and deliver edited files for albums, decks and press.',
   },
 ];
 
 const faqs = [
   {
     q: 'How fast do you reply?',
-    a: 'Usually within one business day. For time-sensitive launches or same-week events, say so in your inquiry.',
+    a: responseTime,
   },
   {
     q: 'Do you travel?',
-    a: `Yes. Based in ${siteConfig.location}, available across Texas and for destination work worldwide.`,
+    a: `Yes. ${serviceArea.summary} ${serviceArea.travel} ${serviceArea.weddingTravel}`,
   },
   {
     q: 'What about wedding pricing?',
-    a: `Collections start at ${startingPrice}. Build a package online, then inquire with your selection already filled in.`,
+    a: `Collections start at ${startingPrice}. Build a collection online, then inquire with your selection already filled in.`,
   },
   {
-    q: 'Commercial / aerospace rates?',
-    a: 'Scoped per assignment (day rate, remotes, deliverables). Send the brief — I’ll quote clearly.',
+    q: 'Commercial and aerospace rates?',
+    a: 'Quoted per assignment: day rate, remote cameras and deliverables. Send the brief and I will quote it.',
   },
 ];
 
@@ -125,7 +125,6 @@ export default function HirePage() {
   return (
     <RouteShell path={path} nodes={[faqSchema]}>
       <div className="bg-[#0a0a0a] min-h-screen">
-
         {/* Hero */}
         <section className="relative min-h-[72vh] flex items-end overflow-hidden border-b border-[#2a2a2a]">
           <img
@@ -136,47 +135,36 @@ export default function HirePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/70 to-[#0a0a0a]/40" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
-            <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">
-              Hire · {siteConfig.location}
-            </p>
             <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-white mb-5">
-              Book the photographer
-              <br />
-              <span className="text-[#c9a962]">who shows up ready</span>
+              Weddings, live events and aerospace.
             </h1>
             <p className="text-[#cfcfcf] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
-              Weddings. Live events. Aerospace. Three specialties, one standard — work that earns trust
-              in the room and holds up forever after.
+              Send the date and what you need.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
-              >
-                Start an inquiry
-                <ArrowRight size={16} className="ml-2" />
-              </Link>
-            </div>
-            <p className="mt-6 text-[#a0a0a0] text-xs tracking-wider uppercase">
-              Now booking {season} weddings · events &amp; launches year-round
-            </p>
+            <Link
+              href={contactCta.path}
+              className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
+            >
+              {contactCta.label}
+              <ArrowRight size={16} className="ml-2" />
+            </Link>
+            <p className="mt-6 text-[#a0a0a0] text-sm">{bookingLine}.</p>
           </div>
         </section>
 
         {/* Process */}
         <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-16 border-b border-[#2a2a2a] bg-[#0f0f0f]">
           <div className="max-w-6xl mx-auto">
-            <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-8 text-center">
+            <h2 className="font-wedding-display text-3xl md:text-4xl text-white mb-8 text-center">
               How booking works
-            </p>
+            </h2>
             <div className="grid md:grid-cols-3 gap-6 md:gap-10">
               {steps.map((s) => (
-                <div key={s.n} className="text-center md:text-left">
+                <div key={s.title} className="text-center md:text-left">
                   <div className="inline-flex items-center justify-center w-10 h-10 border border-[#c9a962]/40 text-[#c9a962] mb-4">
                     <s.icon size={18} />
                   </div>
-                  <p className="text-[#666] text-xs tracking-[0.2em] uppercase mb-2">{s.n}</p>
-                  <h2 className="font-wedding-display text-2xl text-white mb-2">{s.title}</h2>
+                  <h3 className="font-wedding-display text-2xl text-white mb-2">{s.title}</h3>
                   <p className="text-[#a0a0a0] text-sm leading-relaxed">{s.body}</p>
                 </div>
               ))}
@@ -184,21 +172,12 @@ export default function HirePage() {
           </div>
         </section>
 
-        {/* Lanes — visual cards */}
+        {/* Lanes */}
         <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="max-w-6xl mx-auto space-y-8">
-            <div className="text-center mb-4">
-              <h2 className="font-wedding-display text-3xl md:text-5xl text-white mb-3">
-                Pick your lane
-              </h2>
-              <p className="text-[#a0a0a0] max-w-xl mx-auto">
-                Every path ends in the same place: a real conversation about your date and deliverables.
-              </p>
-            </div>
-
             {lanes.map((lane, i) => (
               <article
-                key={lane.key}
+                key={lane.type}
                 className={`grid lg:grid-cols-2 border border-[#2a2a2a] bg-[#141414] overflow-hidden ${
                   i % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''
                 }`}
@@ -208,7 +187,7 @@ export default function HirePage() {
                     src={lane.image}
                     alt={lane.imageAlt}
                     className={`absolute inset-0 w-full h-full object-cover ${
-                      lane.key === 'weddings' ? 'object-[50%_20%]' : 'object-center'
+                      lane.type === 'wedding' ? 'object-[50%_20%]' : 'object-center'
                     }`}
                     loading={i === 0 ? 'eager' : 'lazy'}
                   />
@@ -216,8 +195,7 @@ export default function HirePage() {
                 </div>
                 <div className="p-6 md:p-10 flex flex-col justify-center">
                   <lane.icon className="text-[#c9a962] mb-3" size={22} />
-                  <p className="text-[#c9a962] text-xs tracking-[0.25em] uppercase mb-2">{lane.kicker}</p>
-                  <h3 className="font-wedding-display text-3xl md:text-4xl text-white mb-3">{lane.title}</h3>
+                  <h2 className="font-wedding-display text-3xl md:text-4xl text-white mb-3">{lane.title}</h2>
                   <p className="text-[#a0a0a0] leading-relaxed mb-6">{lane.body}</p>
                   <ul className="space-y-2 mb-8">
                     {lane.bullets.map((b) => (
@@ -229,10 +207,10 @@ export default function HirePage() {
                   </ul>
                   <div className="flex flex-wrap gap-3">
                     <Link
-                      href={lane.primary.href}
+                      href={contactHref(lane.type)}
                       className="inline-flex items-center bg-[#c9a962] text-[#0a0a0a] px-6 py-3 text-xs tracking-wider uppercase font-medium hover:bg-white transition-colors"
                     >
-                      {lane.primary.label}
+                      {getInquiryType(lane.type).verb}
                       <ArrowRight size={14} className="ml-2" />
                     </Link>
                     <Link
@@ -254,22 +232,9 @@ export default function HirePage() {
           </div>
         </section>
 
-        {/* Proof strip */}
         <section className="px-4 sm:px-6 lg:px-8 py-14 bg-[#0f0f0f] border-y border-[#2a2a2a]">
           <div className="max-w-6xl mx-auto">
-            <p className="text-center text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-8">Worked with</p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6 items-center justify-items-center opacity-85">
-              {aerospacePage.experience.companies.map((c) => (
-                <div key={c.name} className="h-12 flex items-center justify-center w-full px-2" title={c.name}>
-                  <img
-                    src={c.logo}
-                    alt={c.name}
-                    className={`max-h-9 max-w-[100px] object-contain ${c.invert ? 'invert' : ''}`}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
+            <PressLogos theme="dark" />
           </div>
         </section>
 
@@ -277,7 +242,7 @@ export default function HirePage() {
         <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-20">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-wedding-display text-3xl md:text-4xl text-white text-center mb-10">
-              Straight answers
+              Questions
             </h2>
             <div className="space-y-4">
               {faqs.map((f) => (
@@ -296,30 +261,7 @@ export default function HirePage() {
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="px-4 sm:px-6 lg:px-8 py-20 border-t border-[#2a2a2a] text-center">
-          <h2 className="font-wedding-display text-3xl md:text-5xl text-white mb-4">
-            Ready when you are
-          </h2>
-          <p className="text-[#a0a0a0] max-w-lg mx-auto mb-8">
-            Send the date. I&apos;ll send the plan.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-10 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
-            >
-              Inquire now
-              <ArrowRight size={16} className="ml-2" />
-            </Link>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center justify-center border border-white/25 text-white px-10 py-4 text-sm tracking-wider uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-            >
-              {siteConfig.email}
-            </a>
-          </div>
-        </section>
+        <ClosingCta />
       </div>
     </RouteShell>
   );

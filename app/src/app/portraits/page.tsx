@@ -10,7 +10,7 @@ import {
   getFirstImage,
   type GalleryImage
 } from '@/lib/gallery-config';
-import { portraitAlbums as portraitAlbumContent, portraitsPage } from '@/lib/content';
+import { portraitAlbums as portraitAlbumContent, portraitsPage, contactHref, getInquiryType } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 
@@ -79,17 +79,6 @@ export default function PortraitsPage() {
         </div>
 
         <div className="relative z-10 text-center px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center space-x-2 mb-6"
-          >
-            <User size={16} className="text-[#c9a962] drop-shadow-lg" />
-            <span className="text-[#c9a962] text-sm tracking-[0.3em] uppercase drop-shadow-lg">{portraitsPage.hero.subtitle}</span>
-            <User size={16} className="text-[#c9a962] drop-shadow-lg" />
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -133,7 +122,6 @@ export default function PortraitsPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#c9a962] text-sm tracking-[0.3em] uppercase mb-4">Collections</p>
             <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
               Portrait Galleries
             </h2>
@@ -265,10 +253,10 @@ export default function PortraitsPage() {
               {portraitsPage.cta.description}
             </p>
             <Link
-              href="/contact"
+              href={contactHref(portraitsPage.cta.type)}
               className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
             >
-              <span>{portraitsPage.cta.buttonText}</span>
+              <span>{getInquiryType(portraitsPage.cta.type).cta}</span>
               <ArrowRight size={16} />
             </Link>
           </motion.div>

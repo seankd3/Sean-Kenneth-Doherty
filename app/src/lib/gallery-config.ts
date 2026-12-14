@@ -151,7 +151,12 @@ export const abstractGalleries: any[] = [];
 // Export legacy image helpers that pages use
 export const weddingHeroImage = '/images/hero/home-hero.webp';
 export const homeHeroImage = '/images/hero/home-hero.webp';
-export const homeAboutImage = getFirstImage('portraits/hillary-astrid') || '';
+/** Starship Flight 9 liftoff, 2025-05-27 (portrait, 1280x1920). */
+export const aerospaceHeroImage =
+  '/images/galleries/aerospace/starbase/SKD-Starbase-Flight-9-2025-05-27.webp';
+/** Sean's own frame, not a client portrait. Swap for a headshot when one exists. */
+export const homeAboutImage =
+  '/images/galleries/aerospace/starbase/SKD-Starbase-Print-2024-10-02.webp';
 
 // Home page category cards — full portfolio surface
 export const homeCategoryCards = [
@@ -160,42 +165,42 @@ export const homeCategoryCards = [
     link: '/weddings',
     icon: 'Camera',
     image: '/images/hero/home-hero.webp',
-    description: 'Capturing your forever with timeless elegance',
+    description: 'Weddings in Texas and New York.',
   },
   {
     title: 'Aerospace',
     link: '/aerospace',
     icon: 'Rocket',
     image: getFirstImage('aerospace/starbase') || '',
-    description: 'Documenting the new space age',
+    description: 'Starship launches at Starbase, Texas.',
   },
   {
     title: 'Events',
     link: '/events',
     icon: 'Music',
     image: getFirstLandscapeImage('events/beach-house-concert') || '',
-    description: 'Capturing the energy of special occasions',
+    description: 'Concerts, performances and racing.',
   },
   {
     title: 'Landscapes',
     link: '/landscapes',
     icon: 'Mountain',
     image: getFirstImage('landscapes/american-landscapes') || '',
-    description: 'From dramatic vistas to intimate scenes',
+    description: 'Texas, the American West, Costa Rica and the Hudson Valley.',
   },
   {
     title: 'Portraits',
     link: '/portraits',
     icon: 'User',
     image: getFirstImage('portraits/hillary-astrid') || '',
-    description: 'Character-driven portrait sessions',
+    description: 'Portrait and martial arts sessions.',
   },
   {
     title: 'Abstract',
     link: '/abstract',
     icon: 'Sparkles',
     image: getFirstImage('abstract/from-above') || '',
-    description: 'Form, light, and unexpected frames',
+    description: 'Form, light and aerial patterns.',
   },
 ];
 

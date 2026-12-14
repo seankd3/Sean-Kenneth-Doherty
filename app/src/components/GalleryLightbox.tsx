@@ -243,7 +243,7 @@ export default function GalleryLightbox({
 
           {/* Image counter */}
           <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white/70 text-sm tracking-wider text-center max-w-[70vw] truncate">
-            {current.albumTitle} — {current.imageIndex + 1} / {current.albumCount}
+            {current.albumTitle} · {current.imageIndex + 1} / {current.albumCount}
           </div>
 
           {/* Active image */}
