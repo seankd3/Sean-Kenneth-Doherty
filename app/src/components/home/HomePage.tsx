@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Camera, Rocket, Music, Mountain, User, Sparkles } from 'lucide-react';
 import {
   homeCategoryCards,
@@ -24,9 +24,9 @@ import { featuredTestimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
 import PressLogos from '@/components/PressLogos';
 import ClosingCta from '@/components/ClosingCta';
+import Reveal from '@/components/Reveal';
 
 export default function HomePage() {
-  const reduceMotion = useReducedMotion();
   const iconMap: Record<string, React.ElementType> = {
     Camera,
     Rocket,
@@ -41,41 +41,10 @@ export default function HomePage() {
     icon: iconMap[card.icon],
   }));
 
-  const fadeUp = (delay = 0) =>
-    reduceMotion
-      ? { initial: { opacity: 1, y: 0 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
-      : {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay },
-        };
-
-  const containerVariants = {
-    hidden: { opacity: reduceMotion ? 1 : 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: reduceMotion ? 0 : 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: reduceMotion ? 0 : 0.5,
-        ease: [0.22, 1, 0.36, 1] as const,
-      },
-    },
-  };
-
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0">
           <img
             src={homeHeroImage}
@@ -83,31 +52,25 @@ export default function HomePage() {
             className="w-full h-full object-cover object-center"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-[#0a0a0a]/40 to-[#0a0a0a]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0a0a0a]" />
           <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
         </div>
 
         <div className="relative z-10 text-center px-4">
-          <motion.h1
-            {...fadeUp(0.25)}
-            className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-white mb-6"
+          <h1
+            className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-white mb-5"
+            style={{ textShadow: '0 4px 24px rgba(0,0,0,0.65)' }}
           >
             SEAN <span className="text-[#c9a962]">KENNETH</span>
             <br />
             DOHERTY
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            {...fadeUp(0.35)}
-            className="text-[#a0a0a0] text-lg md:text-xl max-w-2xl mx-auto mb-10"
-          >
+          <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
             {homePage.hero.description}
-          </motion.p>
+          </p>
 
-          <motion.div
-            {...fadeUp(0.45)}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href={contactCta.path}
               className="group flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
@@ -117,35 +80,28 @@ export default function HomePage() {
             </Link>
             <Link
               href="/galleries"
-              className="group flex items-center space-x-2 border border-white/30 text-white px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
+              className="group flex items-center space-x-2 border border-white/40 bg-[#0a0a0a]/40 text-white px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
             >
               <span>{homePage.hero.ctaSecondary}</span>
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-          </motion.div>
+          </div>
         </div>
 
-        {!reduceMotion && (
+        <div className="hide-short-viewport motion-reduce:hidden absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2"
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="text-white/60"
           >
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="text-white/50"
-            >
-              <ChevronDown size={32} />
-            </motion.div>
+            <ChevronDown size={32} />
           </motion.div>
-        )}
+        </div>
       </section>
 
       {/* Engineering band */}
       <section className="px-4 sm:px-6 lg:px-8 py-5 border-b border-[#1a1a1a]">
-        <p className="max-w-4xl mx-auto text-center text-sm text-[#a0a0a0] leading-relaxed">
+        <p className="max-w-4xl mx-auto text-center text-sm text-[var(--ink-secondary)] leading-relaxed">
           {career.engineeringBand}{' '}
           <Link href="/resume" className="text-[#c9a962] hover:text-white transition-colors whitespace-nowrap">
             See my engineering work →
@@ -179,7 +135,7 @@ export default function HomePage() {
                 </div>
                 <div className="p-5 flex flex-col flex-1">
                   <h2 className="font-wedding-display text-2xl text-white mb-2">{path.label}</h2>
-                  <p className="text-[#a0a0a0] text-sm mb-4 flex-1">{path.description}</p>
+                  <p className="text-[var(--ink-secondary)] text-sm mb-4 flex-1">{path.description}</p>
                   <div className="flex flex-wrap gap-3 items-center">
                     <Link
                       href={contactHref(path.type)}
@@ -190,14 +146,14 @@ export default function HomePage() {
                     </Link>
                     <Link
                       href={path.explore}
-                      className="text-xs tracking-wider uppercase text-white/70 hover:text-[#c9a962] transition-colors"
+                      className="text-xs tracking-wider uppercase text-white/80 hover:text-[#c9a962] transition-colors"
                     >
                       Gallery
                     </Link>
                     {path.type === 'wedding' && (
                       <Link
                         href="/pricing"
-                        className="text-xs tracking-wider uppercase text-[#c9a962]/80 hover:text-white transition-colors"
+                        className="text-xs tracking-wider uppercase text-[#c9a962] hover:text-white transition-colors"
                       >
                         Pricing
                       </Link>
@@ -209,7 +165,7 @@ export default function HomePage() {
           })}
         </div>
         <p className="text-center mt-5">
-          <Link href="/hire" className="text-xs tracking-[0.2em] uppercase text-[#666] hover:text-[#c9a962] transition-colors">
+          <Link href="/hire" className="text-xs tracking-[0.2em] uppercase text-[var(--ink-muted)] hover:text-[#c9a962] transition-colors">
             How booking works →
           </Link>
         </p>
@@ -224,15 +180,9 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {categoryCards.map((card, index) => (
-              <motion.div key={card.title} variants={itemVariants}>
+              <Reveal key={card.title} delay={index * 0.06}>
                 <Link href={card.link} className="group block relative overflow-hidden border border-[#1a1a1a]">
                   <div className="relative aspect-[3/2] overflow-hidden bg-[#111]">
                     <img
@@ -241,7 +191,7 @@ export default function HomePage() {
                       className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                       loading={index < 2 ? 'eager' : 'lazy'}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/35 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 to-transparent" />
                   </div>
 
                   <div className="absolute bottom-0 left-0 right-0 p-6 md:p-7">
@@ -249,16 +199,16 @@ export default function HomePage() {
                     <h3 className="font-wedding-display text-2xl md:text-3xl text-white mb-2 group-hover:text-[#c9a962] transition-colors">
                       {card.title}
                     </h3>
-                    <p className="text-[#a0a0a0] text-sm mb-4">{card.description}</p>
+                    <p className="text-[#d4d4d4] text-sm mb-4">{card.description}</p>
                     <div className="flex items-center text-white text-sm tracking-wider uppercase">
                       <span>View Gallery</span>
                       <ArrowRight size={14} className="ml-2 group-hover:translate-x-2 transition-transform" />
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </Reveal>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -273,7 +223,7 @@ export default function HomePage() {
               {homePage.about.paragraphs.map((paragraph, index) => (
                 <p
                   key={index}
-                  className={`text-[#a0a0a0] ${index < homePage.about.paragraphs.length - 1 ? 'mb-6' : 'mb-8'} leading-relaxed`}
+                  className={`text-[var(--ink-secondary)] ${index < homePage.about.paragraphs.length - 1 ? 'mb-6' : 'mb-8'} leading-relaxed`}
                 >
                   {paragraph}
                 </p>
@@ -309,7 +259,6 @@ export default function HomePage() {
       {/* Astronomy Research Highlight */}
       {(() => {
         const featured = astronomySummary.featured;
-        const featuredImg = featured ? (reduceMotion ? featured.poster : featured.blink) : null;
         return (
           <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-20 bg-[#0a0a0a] border-t border-[#1a1a1a]">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -320,7 +269,7 @@ export default function HomePage() {
                 <h2 className="font-wedding-display text-3xl sm:text-4xl md:text-5xl text-white">
                   {astronomySummary.totalObjects} minor-planet tracklets submitted to the MPC
                 </h2>
-                <p className="mt-4 text-[#a0a0a0] text-base leading-relaxed max-w-2xl">
+                <p className="mt-4 text-[var(--ink-secondary)] text-base leading-relaxed max-w-2xl">
                   Alongside photography, I search archival DECam and CFHT telescope images for moving
                   objects. I measured {astronomySummary.totalObservations.toLocaleString('en-US')} positions
                   for {astronomySummary.totalObjects} of them against the Gaia star catalog and submitted
@@ -341,27 +290,35 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-5 flex flex-col gap-3">
-                {featured && featuredImg && (
+                {featured && (
                   <Link
                     href={`/astronomy/${featured.id}`}
                     className="group flex items-center gap-4 border border-[#222] bg-[#111] hover:border-[#c9a962]/70 transition-colors p-4"
                   >
                     <div className="bg-black border border-[#1c1c1c] w-24 shrink-0">
-                      <img
-                        src={withBasePath(featuredImg.src)}
-                        alt={`${featured.id} moving across ${featured.instrument} image cutouts`}
-                        width={featuredImg.width}
-                        height={featuredImg.height}
-                        loading="lazy"
-                        className="w-full h-auto block [image-rendering:pixelated]"
-                      />
+                      <picture>
+                        <source
+                          media="(prefers-reduced-motion: reduce)"
+                          srcSet={withBasePath(featured.poster.src)}
+                          width={featured.poster.width}
+                          height={featured.poster.height}
+                        />
+                        <img
+                          src={withBasePath(featured.blink.src)}
+                          alt={`${featured.id} moving across ${featured.instrument} image cutouts`}
+                          width={featured.blink.width}
+                          height={featured.blink.height}
+                          loading="lazy"
+                          className="w-full h-auto block [image-rendering:pixelated]"
+                        />
+                      </picture>
                     </div>
                     <div className="min-w-0 flex-1 font-aerospace-display">
                       <p className="text-[10px] uppercase tracking-wider text-[#c9a962]">Example tracklet</p>
                       <p className="text-sm text-white font-bold group-hover:text-[#c9a962] transition-colors mt-0.5">
                         {featured.id} · {featured.instrument}
                       </p>
-                      <p className="text-[11px] text-[#8a8a8a] tabular-nums mt-0.5">
+                      <p className="text-[11px] text-[var(--ink-secondary)] tabular-nums mt-0.5">
                         {featured.rmsArcsec.toFixed(3)}&Prime; O&minus;C RMS · MPC status: {astronomySummary.status.line}
                       </p>
                     </div>

@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight, Check, ChevronUp, Minus, Plus } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 import {
   weddingPackages,
   weddingAddOns,
@@ -130,34 +131,23 @@ export default function WeddingPricingBuilder() {
     <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <Reveal className="text-center mb-16">
           <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
             Build Your Collection
           </h2>
-          <p className="text-[#a0a0a0] max-w-2xl mx-auto">
+          <p className="text-[var(--ink-secondary)] max-w-2xl mx-auto">
             Choose a base package, add what you need, and see your total instantly.
             Every collection includes professional editing, a private online gallery
             with full-resolution downloads, and a print release.
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* Desktop: 2/3 + 1/3 layout | Mobile: single column */}
         <div className="lg:grid lg:grid-cols-3 lg:gap-8">
           {/* Left Column: Packages + Add-ons */}
           <div className="lg:col-span-2">
             {/* Package Cards */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
+            <Reveal>
               <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-4">1. Choose Your Package</p>
               <div
                 ref={packageGroupRef}
@@ -165,25 +155,19 @@ export default function WeddingPricingBuilder() {
                 aria-label="Wedding packages"
                 className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12"
               >
-                {weddingPackages.map((pkg, index) => (
+                {weddingPackages.map((pkg) => (
                   <PackageCard
                     key={pkg.id}
                     pkg={pkg}
                     selected={pkg.id === selectedPackageId}
                     onSelect={selectPackage}
-                    index={index}
                   />
                 ))}
               </div>
-            </motion.div>
+            </Reveal>
 
             {/* Add-On Toggles */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
+            <Reveal delay={0.05}>
               <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-4">2. Enhance Your Collection</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-12">
                 {weddingAddOns.map((addon) => (
@@ -198,20 +182,14 @@ export default function WeddingPricingBuilder() {
                   />
                 ))}
               </div>
-            </motion.div>
+            </Reveal>
 
             {/* Destination & Custom */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="border border-[#2a2a2a] bg-[#111111] p-10 md:p-14 text-center mb-12 lg:mb-0"
-            >
+            <Reveal className="border border-[#2a2a2a] bg-[#111111] p-10 md:p-14 text-center mb-12 lg:mb-0">
               <h3 className="font-wedding-display text-3xl md:text-4xl text-white mb-4">
                 Destination &amp; Custom
               </h3>
-              <p className="text-[#666] max-w-xl mx-auto mb-8 text-sm">
+              <p className="text-[var(--ink-muted)] max-w-xl mx-auto mb-8 text-sm">
                 Multi-day celebrations, destination weddings, or need something entirely bespoke?
                 I&apos;ll build a custom collection around your timeline. {serviceArea.weddingTravel}
               </p>
@@ -222,7 +200,7 @@ export default function WeddingPricingBuilder() {
                 <span>{getInquiryType('wedding').verb}</span>
                 <ArrowRight size={16} />
               </Link>
-            </motion.div>
+            </Reveal>
           </div>
 
           {/* Right Column: Sticky Summary (desktop) */}
@@ -248,17 +226,21 @@ export default function WeddingPricingBuilder() {
       </div>
 
       {/* Mobile Bottom Summary Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40">
+      <div
+        data-fixed-chrome=""
+        className="lg:hidden hide-short-viewport fixed bottom-0 left-0 right-0 z-40"
+      >
         <AnimatePresence>
           {mobileExpanded && (
             <motion.div
+              id="mobile-pricing-breakdown"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
               className="bg-[#111111] border-t border-[#2a2a2a] overflow-hidden"
             >
-              <div className="p-4 max-h-[60vh] overflow-y-auto">
+              <div className="p-4 max-h-[60vh] overflow-y-auto overscroll-contain">
                 <SummaryBreakdown
                   selectedPackage={selectedPackage}
                   activeAddOns={activeAddOns}
@@ -278,11 +260,16 @@ export default function WeddingPricingBuilder() {
           )}
         </AnimatePresence>
 
-        <div className="bg-[#0a0a0a] border-t border-[#2a2a2a] px-4 py-3 flex items-center justify-between">
+        <div
+          className="bg-[#0a0a0a] border-t border-[#2a2a2a] px-4 pt-3 flex items-center justify-between gap-2"
+          style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+        >
           <button
             type="button"
             onClick={() => setMobileExpanded((e) => !e)}
-            className="flex items-center gap-2"
+            aria-expanded={mobileExpanded}
+            aria-controls="mobile-pricing-breakdown"
+            className="flex items-center gap-2 min-h-[44px] py-1 text-left"
           >
             <span className="text-white font-medium" aria-live="polite">
               {formatPrice(total)}
@@ -291,15 +278,15 @@ export default function WeddingPricingBuilder() {
               animate={{ rotate: mobileExpanded ? 180 : 0 }}
               transition={{ duration: 0.2 }}
             >
-              <ChevronUp size={16} className="text-[#a0a0a0]" />
+              <ChevronUp size={16} className="text-[var(--ink-secondary)]" />
             </motion.span>
-            <span className="text-[#666] text-sm">
+            <span className="text-[var(--ink-muted)] text-sm">
               {payInFull ? 'pay in full' : `${formatPrice(retainer)} retainer`}
             </span>
           </button>
           <Link
             href={contactUrl}
-            className="shrink-0 whitespace-nowrap bg-[#c9a962] text-[#0a0a0a] px-4 py-2.5 font-medium tracking-wider uppercase text-xs hover:bg-white transition-colors duration-300"
+            className="shrink-0 whitespace-nowrap inline-flex items-center justify-center min-h-[44px] bg-[#c9a962] text-[#0a0a0a] px-4 py-2.5 font-medium tracking-wider uppercase text-xs hover:bg-white transition-colors duration-300"
           >
             Check Availability
           </Link>
@@ -317,25 +304,19 @@ function PackageCard({
   pkg,
   selected,
   onSelect,
-  index,
 }: {
   pkg: WeddingPackage;
   selected: boolean;
   onSelect: (id: string) => void;
-  index: number;
 }) {
   return (
-    <motion.button
+    <button
       type="button"
       role="radio"
       aria-checked={selected}
       data-pkg-id={pkg.id}
       tabIndex={selected ? 0 : -1}
       onClick={() => onSelect(pkg.id)}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
       className={`relative text-left p-5 border-2 transition-all duration-300 ${
         selected
           ? 'border-[#c9a962] bg-[#c9a962]/5'
@@ -351,36 +332,37 @@ function PackageCard({
       <div className="flex items-start justify-between mb-3">
         <div>
           <h3 className="font-wedding-display text-xl text-white">{pkg.name}</h3>
-          <p className="text-[#666] text-xs mt-0.5">{pkg.subtitle}</p>
+          <p className="text-[var(--ink-muted)] text-xs mt-0.5">{pkg.subtitle}</p>
         </div>
         <div
           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-1 transition-colors ${
             selected ? 'border-[#c9a962] bg-[#c9a962]' : 'border-[#444]'
           }`}
+          aria-hidden="true"
         >
           {selected && <Check size={12} className="text-[#0a0a0a]" />}
         </div>
       </div>
 
       <p className="text-2xl font-bold text-white mb-1">{formatPrice(pkg.price)}</p>
-      <p className="text-[#a0a0a0] text-xs mb-3">
+      <p className="text-[var(--ink-secondary)] text-xs mb-3">
         {pkg.hours} hours &middot; {pkg.photoCount} photos
       </p>
 
       <ul className="space-y-1.5">
         {pkg.features.slice(0, 5).map((f) => (
           <li key={f} className="flex items-start gap-2">
-            <Check size={12} className="text-[#c9a962] mt-0.5 flex-shrink-0" />
-            <span className="text-[#a0a0a0] text-xs leading-tight">{f}</span>
+            <Check size={12} className="text-[#c9a962] mt-0.5 flex-shrink-0" aria-hidden="true" />
+            <span className="text-[var(--ink-secondary)] text-xs leading-tight">{f}</span>
           </li>
         ))}
         {pkg.features.length > 5 && (
-          <li className="text-[#666] text-xs pl-5">
+          <li className="text-[var(--ink-muted)] text-xs pl-5">
             +{pkg.features.length - 5} more included
           </li>
         )}
       </ul>
-    </motion.button>
+    </button>
   );
 }
 
@@ -403,74 +385,77 @@ function AddOnToggle({
 
   return (
     <div
-      className={`flex items-center justify-between p-3.5 border transition-all duration-200 ${
+      className={`flex items-center border transition-all duration-200 ${
         included
-          ? 'border-[#2a2a2a] bg-[#0a0a0a] opacity-60'
+          ? 'border-[#2a2a2a] bg-[#0a0a0a] opacity-75'
           : active
             ? 'border-[#c9a962] bg-[#c9a962]/5'
             : 'border-[#2a2a2a] bg-[#111111] hover:border-[#444]'
       }`}
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={included || active}
-          aria-label={addon.name}
-          disabled={included}
-          onClick={() => onToggle(addon.id)}
-          className={`w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 transition-colors ${
-            included
-              ? 'border-[#c9a962]/40 bg-[#c9a962]/20'
-              : active
-                ? 'border-[#c9a962] bg-[#c9a962]'
-                : 'border-[#444] hover:border-[#666]'
-          }`}
-        >
-          {(included || active) && <Check size={12} className={included ? 'text-[#c9a962]/60' : 'text-[#0a0a0a]'} />}
-        </button>
-        <div className="min-w-0">
-          <p className={`text-sm truncate ${included ? 'text-[#666]' : 'text-[#a0a0a0]'}`}>
-            {addon.name}
-          </p>
-          {included && (
-            <span className="text-[#c9a962]/60 text-[10px] tracking-wider uppercase">Included</span>
-          )}
-        </div>
-      </div>
-
-      <div className="flex items-center gap-2 flex-shrink-0 ml-2">
-        {addon.hasQuantity && active && (
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label={`Decrease ${addon.name} quantity`}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (quantity > 1) onQuantityChange(addon.id, quantity - 1);
-              }}
-              className="w-6 h-6 border border-[#444] flex items-center justify-center text-[#a0a0a0] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-            >
-              <Minus size={10} />
-            </button>
-            <span className="text-white text-xs w-4 text-center">{quantity}</span>
-            <button
-              type="button"
-              aria-label={`Increase ${addon.name} quantity`}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (quantity < (addon.maxQuantity || 4)) onQuantityChange(addon.id, quantity + 1);
-              }}
-              className="w-6 h-6 border border-[#444] flex items-center justify-center text-[#a0a0a0] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-            >
-              <Plus size={10} />
-            </button>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={included || active}
+        disabled={included}
+        onClick={() => onToggle(addon.id)}
+        className="flex-1 min-w-0 flex items-center justify-between gap-3 p-3.5 min-h-[48px] text-left cursor-pointer disabled:cursor-default"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span
+            aria-hidden="true"
+            className={`w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 transition-colors ${
+              included
+                ? 'border-[#c9a962]/50 bg-[#c9a962]/20'
+                : active
+                  ? 'border-[#c9a962] bg-[#c9a962]'
+                  : 'border-[#555]'
+            }`}
+          >
+            {(included || active) && (
+              <Check size={12} className={included ? 'text-[#c9a962]' : 'text-[#0a0a0a]'} />
+            )}
+          </span>
+          <div className="min-w-0">
+            <p className={`text-sm truncate ${included ? 'text-[var(--ink-muted)]' : 'text-white'}`}>
+              {addon.name}
+            </p>
+            {included && (
+              <span className="text-[#c9a962] text-[10px] tracking-wider uppercase">Included</span>
+            )}
           </div>
-        )}
-        <span className={`text-sm font-medium ${included ? 'text-[#666] line-through' : 'text-white'}`}>
+        </div>
+
+        <span className={`text-sm font-medium flex-shrink-0 ${included ? 'text-[var(--ink-muted)] line-through' : 'text-white'}`}>
           {formatPrice(addon.price)}
         </span>
-      </div>
+      </button>
+
+      {addon.hasQuantity && active && (
+        <div className="flex items-center gap-1 pr-3 flex-shrink-0">
+          <button
+            type="button"
+            aria-label={`Decrease ${addon.name} quantity`}
+            onClick={() => {
+              if (quantity > 1) onQuantityChange(addon.id, quantity - 1);
+            }}
+            className="w-8 h-8 border border-[#444] flex items-center justify-center text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
+          >
+            <Minus size={12} />
+          </button>
+          <span className="text-white text-xs w-5 text-center tabular-nums">{quantity}</span>
+          <button
+            type="button"
+            aria-label={`Increase ${addon.name} quantity`}
+            onClick={() => {
+              if (quantity < (addon.maxQuantity || 4)) onQuantityChange(addon.id, quantity + 1);
+            }}
+            className="w-8 h-8 border border-[#444] flex items-center justify-center text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
+          >
+            <Plus size={12} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -517,10 +502,10 @@ function SummaryBreakdown({
     <div>
       {/* Package line */}
       <div className="flex justify-between items-start mb-1">
-        <span className="text-[#a0a0a0] text-sm">{selectedPackage.name}</span>
+        <span className="text-[var(--ink-secondary)] text-sm">{selectedPackage.name}</span>
         <span className="text-white text-sm font-medium">{formatPrice(selectedPackage.price)}</span>
       </div>
-      <p className="text-[#666] text-xs mb-4">
+      <p className="text-[var(--ink-muted)] text-xs mb-4">
         {selectedPackage.hours} hrs &middot; {selectedPackage.photoCount} photos
       </p>
 
@@ -531,9 +516,9 @@ function SummaryBreakdown({
             const qty = addon.hasQuantity ? (addOnQuantities[addon.id] || 1) : 1;
             return (
               <div key={addon.id} className="flex justify-between text-sm">
-                <span className="text-[#a0a0a0]">
+                <span className="text-[var(--ink-secondary)]">
                   {addon.name}
-                  {qty > 1 && <span className="text-[#666]"> &times;{qty}</span>}
+                  {qty > 1 && <span className="text-[var(--ink-muted)]"> &times;{qty}</span>}
                 </span>
                 <span className="text-white font-medium">{formatPrice(addon.price * qty)}</span>
               </div>
@@ -546,7 +531,7 @@ function SummaryBreakdown({
       {discount > 0 && (
         <div className="border-t border-[#1a1a1a] pt-3 mb-2">
           <div className="flex justify-between text-sm">
-            <span className="text-[#a0a0a0]">Subtotal</span>
+            <span className="text-[var(--ink-secondary)]">Subtotal</span>
             <span className="text-white">{formatPrice(subtotal)}</span>
           </div>
         </div>
@@ -556,11 +541,14 @@ function SummaryBreakdown({
       <div className="border-t border-[#1a1a1a] pt-3 mb-4">
         <button
           type="button"
+          role="switch"
+          aria-checked={payInFull}
           onClick={onTogglePayInFull}
-          className="flex items-center justify-between w-full group"
+          className="flex items-center justify-between w-full min-h-[44px] py-1 group"
         >
           <div className="flex items-center gap-2">
             <div
+              aria-hidden="true"
               className={`w-8 h-[18px] rounded-full relative transition-colors duration-200 ${
                 payInFull ? 'bg-[#c9a962]' : 'bg-[#333]'
               }`}
@@ -571,11 +559,13 @@ function SummaryBreakdown({
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               />
             </div>
-            <span className="text-[#a0a0a0] text-sm group-hover:text-white transition-colors">Pay in full</span>
+            <span className="text-[var(--ink-secondary)] text-sm group-hover:text-white transition-colors">Pay in full</span>
           </div>
-          <span className={`text-xs font-medium tracking-wider uppercase px-2 py-0.5 transition-colors ${
-            payInFull ? 'bg-[#c9a962]/20 text-[#c9a962]' : 'bg-[#1a1a1a] text-[#666]'
-          }`}>
+          <span
+            className={`text-xs font-medium tracking-wider uppercase px-2 py-0.5 transition-colors ${
+              payInFull ? 'bg-[#c9a962]/20 text-[#c9a962]' : 'bg-[#1a1a1a] text-[var(--ink-muted)]'
+            }`}
+          >
             Save {formatPrice(pricingConfig.payInFullDiscount)}
           </span>
         </button>
@@ -596,7 +586,7 @@ function SummaryBreakdown({
           </span>
         </div>
         {!payInFull && monthlyPayments > 0 && (
-          <p className="text-[#666] text-xs mt-1 text-right">
+          <p className="text-[var(--ink-muted)] text-xs mt-1 text-right">
             {formatPrice(retainer)} retainer + {formatPrice(perMonth)}/mo &times; {monthlyPayments}
           </p>
         )}
@@ -611,7 +601,7 @@ function SummaryBreakdown({
         <ArrowRight size={16} />
       </Link>
 
-      <p className="text-[#666] text-[10px] text-center mt-3 leading-relaxed">
+      <p className="text-[var(--ink-muted)] text-[10px] text-center mt-3 leading-relaxed">
         Flexible payment plans on all collections.
         <br />
         {retainerPercent} retainer to book, remainder before your date.

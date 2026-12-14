@@ -12,19 +12,19 @@ export default function StarbaseAerospacePhotographerPage() {
 
   return (
     <div className="bg-[#e8e6e1] min-h-screen tech-grid">
-      <section className="relative min-h-[70vh] flex items-end border-b-2 border-[#1a1a1a]">
+      <section className="relative min-h-[68svh] flex items-end border-b-2 border-[#1a1a1a]">
         <img
           src={hero}
           alt="Starbase and aerospace photography by Sean Kenneth Doherty"
           className="absolute inset-0 w-full h-full object-cover object-center"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/90 to-[#e8e6e1]/50" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-20 md:pt-24 w-full">
           <h1 className="font-aerospace-display text-4xl md:text-6xl text-[#1a1a1a] mb-5">
             Aerospace photographer
             <br />
-            <span className="text-[#c41e3a]">for launches & programs</span>
+            <span className="text-[#a51830]">for launches &amp; programs</span>
           </h1>
           <p className="font-aerospace-body text-[#2a2a2a] text-lg max-w-2xl mb-8 leading-relaxed">
             Documentation from the pad, the dunes and the dark sky.{' '}
@@ -68,7 +68,7 @@ export default function StarbaseAerospacePhotographerPage() {
             },
           ].map((item) => (
             <div key={item.title} className="border-2 border-[#1a1a1a] bg-[#d4d0c8] p-6">
-              <item.icon className="text-[#c41e3a] mb-4" size={22} />
+              <item.icon className="text-[#a51830] mb-4" size={22} />
               <h2 className="font-aerospace-display text-lg text-[#1a1a1a] mb-2 tracking-wide">
                 {item.title.toUpperCase()}
               </h2>
@@ -87,7 +87,7 @@ export default function StarbaseAerospacePhotographerPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-20 text-center">
         <h2 className="font-aerospace-display text-3xl md:text-5xl text-[#1a1a1a] mb-4">
           {aerospacePage.cta.title}
-          <span className="text-[#c41e3a]"> {aerospacePage.cta.titleAccent}</span>
+          <span className="text-[#a51830]"> {aerospacePage.cta.titleAccent}</span>
         </h2>
         <p className="font-aerospace-body text-[#4a4a4a] max-w-xl mx-auto mb-8">
           {aerospacePage.cta.description}

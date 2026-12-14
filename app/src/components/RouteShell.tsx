@@ -33,11 +33,9 @@ export default function RouteShell({
     <div className={`min-h-screen ${themeSurface[theme]}`} data-theme={theme}>
       {path && <RouteJsonLd path={path} nodes={nodes} />}
       <Navigation theme={theme} currentPath={path ?? null} />
-      <div className="pt-16 md:pt-20">{chrome.bookingBanner && <BookingBanner />}</div>
-      <main id="main-content">
-        <div key={path} className="animate-fadeIn">
-          {children}
-        </div>
+      <div className="pt-16 md:pt-20 print:pt-0">{chrome.bookingBanner && <BookingBanner />}</div>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+        {children}
       </main>
       <Footer theme={theme} bottomBar={bottomBar} />
       {bottomBar.kind === 'inquire' && <InquireStrip intent={bottomBar.intent} theme={theme} />}

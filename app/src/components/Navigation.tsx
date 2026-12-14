@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { Download, Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   primaryNavigationLinks,
   mobileExtraNavigationLinks,
@@ -14,6 +13,7 @@ import {
 } from '@/lib/content';
 import type { Theme } from '@/lib/route-sections';
 import { withBasePath } from '@/lib/site-paths';
+import { useScrollLock } from '@/hooks/use-scroll-lock';
 
 /**
  * `currentPath` comes from the server (RouteShell), not usePathname(), so the
@@ -22,18 +22,64 @@ import { withBasePath } from '@/lib/site-paths';
  */
 const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string | null }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuDialogRef = useRef<HTMLDialogElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = currentPath;
 
   const isAerospace = theme === 'aerospace';
   const isResume = pathname === '/resume/' || Boolean(pathname?.startsWith('/resume/'));
 
-  // Lock body when mobile menu open
+  const closeMenu = useCallback(() => {
+    setIsMobileMenuOpen(false);
+  }, []);
+
+  useScrollLock(isMobileMenuOpen);
+
+  // Sync mobile menu native <dialog> with React state (top layer, above all fixed bars)
   useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
+    const dialog = menuDialogRef.current;
+    if (!dialog) return;
+
+    if (isMobileMenuOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      closeButtonRef.current?.focus();
+    } else if (dialog.open) {
+      dialog.close();
+      openButtonRef.current?.focus();
+    }
   }, [isMobileMenuOpen]);
+
+  // Close mobile menu automatically if viewport grows to desktop breakpoint
+  useEffect(() => {
+    if (!isMobileMenuOpen || typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (e.matches) closeMenu();
+    };
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, [isMobileMenuOpen, closeMenu]);
+
+  // Keep Tab cycling strictly inside the mobile menu dialog
+  const handleMenuKeyDown = (e: React.KeyboardEvent<HTMLDialogElement>) => {
+    if (e.key !== 'Tab' || !menuDialogRef.current) return;
+    const focusable = menuDialogRef.current.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled])',
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   const bgClass = isAerospace
     ? 'bg-[#e8e6e1]/95 border-[#1a1a1a]'
@@ -42,8 +88,8 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
   const headerSurfaceClass = `${bgClass} border-b backdrop-blur-md`;
 
   const textClass = isAerospace ? 'text-[#1a1a1a]' : 'text-white';
-  const accentClass = isAerospace ? 'text-[#c41e3a]' : 'text-[#c9a962]';
-  const hoverClass = isAerospace ? 'hover:text-[#c41e3a]' : 'hover:text-[#c9a962]';
+  const accentClass = isAerospace ? 'text-[#a51830]' : 'text-[#c9a962]';
+  const hoverClass = isAerospace ? 'hover:text-[#a51830]' : 'hover:text-[#c9a962]';
   const ctaClass = isAerospace
     ? 'bg-[#c41e3a] text-white hover:bg-[#1a1a1a]'
     : 'bg-[#c9a962] text-[#0a0a0a] hover:bg-white';
@@ -94,7 +140,7 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
   const renderCta = (className: string, iconSize: number, onSelect?: () => void) =>
     isResume ? (
       <a href={ctaHref} download onClick={onSelect} className={className}>
-        <Download aria-hidden size={iconSize} />
+        <Download aria-hidden="true" size={iconSize} />
         {ctaLabel}
       </a>
     ) : (
@@ -106,6 +152,7 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
   return (
     <>
       <header
+        data-fixed-chrome=""
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${headerSurfaceClass}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -147,11 +194,13 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
 
             {/* Mobile toggle */}
             <button
+              ref={openButtonRef}
               type="button"
               onClick={() => setIsMobileMenuOpen((v) => !v)}
-              className={`lg:hidden p-2 ${textClass} focus:outline-none focus-visible:ring-2 ${ringClass}`}
+              className={`lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 p-2 ${textClass} focus:outline-none focus-visible:ring-2 ${ringClass}`}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-menu"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -159,28 +208,68 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
         </div>
       </header>
 
-      {/* Mobile full-screen menu */}
-      <AnimatePresence>
+      {/* Mobile full-screen menu in native top-layer <dialog> (always above fixed bottom bars) */}
+      <dialog
+        id="mobile-nav-menu"
+        ref={menuDialogRef}
+        aria-label="Mobile navigation menu"
+        onCancel={(e) => {
+          e.preventDefault();
+          closeMenu();
+        }}
+        onClose={() => {
+          if (isMobileMenuOpen) closeMenu();
+        }}
+        onKeyDown={handleMenuKeyDown}
+        className={`fixed inset-0 m-0 h-dvh w-full max-h-none max-w-none border-0 p-0 overflow-y-auto overscroll-contain backdrop:bg-black/80 ${
+          isAerospace ? 'bg-[#e8e6e1] text-[#1a1a1a]' : 'bg-[#0a0a0a] text-white'
+        }`}
+      >
         {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className={`fixed inset-0 z-40 pt-20 overflow-y-auto ${
-              isAerospace ? 'bg-[#e8e6e1]' : 'bg-[#0a0a0a]'
-            }`}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation menu"
-          >
-            <div className="max-w-lg mx-auto px-6 pb-16">
+          <>
+            <div className={`sticky top-0 z-10 ${headerSurfaceClass}`}>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex items-center justify-between h-16 md:h-20 gap-4">
+                  <Link
+                    href="/"
+                    onClick={closeMenu}
+                    className="flex items-center min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-sm"
+                    aria-label="Sean Kenneth Doherty, home"
+                  >
+                    <span
+                      className={`font-wedding-display text-lg sm:text-xl md:text-2xl font-semibold tracking-wide ${textClass}`}
+                    >
+                      <span className="hidden sm:inline">
+                        SEAN <span className={accentClass}>KENNETH</span> DOHERTY
+                      </span>
+                      <span className="sm:hidden">
+                        SEAN <span className={accentClass}>KD</span>
+                      </span>
+                    </span>
+                  </Link>
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={closeMenu}
+                    className={`inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 p-2 ${textClass} focus:outline-none focus-visible:ring-2 ${ringClass}`}
+                    aria-label="Close menu"
+                  >
+                    <X size={24} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="max-w-lg mx-auto px-6 pt-6 pb-16"
+              style={{ paddingBottom: 'max(4rem, env(safe-area-inset-bottom))' }}
+            >
               <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
                 {navLinks.map((link) =>
                   renderNavLink(
                     link,
                     'font-wedding-display text-3xl py-3 tracking-wide transition-colors',
-                    () => setIsMobileMenuOpen(false),
+                    closeMenu,
                   ),
                 )}
               </nav>
@@ -193,8 +282,8 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
                   {mobileExtraNavigationLinks.map((link) =>
                     renderNavLink(
                       link,
-                      'font-wedding-display text-2xl py-2 tracking-wide transition-colors opacity-80',
-                      () => setIsMobileMenuOpen(false),
+                      'font-wedding-display text-2xl py-2 tracking-wide transition-colors opacity-85',
+                      closeMenu,
                     ),
                   )}
                 </nav>
@@ -203,12 +292,12 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
               {renderCta(
                 `mt-10 flex items-center justify-center gap-2 w-full py-4 text-sm tracking-[0.18em] uppercase font-medium transition-colors ${ctaClass}`,
                 16,
-                () => setIsMobileMenuOpen(false),
+                closeMenu,
               )}
             </div>
-          </motion.div>
+          </>
         )}
-      </AnimatePresence>
+      </dialog>
     </>
   );
 };

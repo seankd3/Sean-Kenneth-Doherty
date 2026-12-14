@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Mountain, ChevronDown } from 'lucide-react';
 import { getGalleryImages, getFirstGalleryImage, type GalleryImage } from '@/lib/gallery-config';
 import { landscapeAlbums as landscapeAlbumContent, landscapesPage, contactHref, getInquiryType } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
+import Reveal from '@/components/Reveal';
 
 interface LandscapeAlbum {
   id: string;
@@ -20,8 +20,7 @@ interface LandscapeAlbum {
 
 const emptyImage: GalleryImage = { filename: '', src: '', width: 0, height: 0 };
 
-// Landscape albums - metadata from content layer, images from gallery config
-const landscapeAlbums: LandscapeAlbum[] = landscapeAlbumContent.map(content => ({
+const landscapeAlbums: LandscapeAlbum[] = landscapeAlbumContent.map((content) => ({
   id: content.id,
   title: content.title,
   description: content.description,
@@ -34,128 +33,97 @@ const heroImage = (getFirstGalleryImage('landscapes-american-landscapes') || lan
 
 export default function LandscapesPage() {
   const [lightboxState, setLightboxState] = useState<LightboxPosition | null>(null);
-  const galleryRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const openLightbox = (albumIndex: number, imageIndex: number) => {
     setLightboxState({ albumIndex, imageIndex });
   };
 
-  const scrollToGallery = (albumId: string) => {
-    const element = galleryRefs.current[albumId];
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToGalleries = () => {
-    document.getElementById('galleries-start')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0">
           <img
             src={heroImage}
             alt="Landscape photography"
             className="w-full h-full object-cover object-center"
+            fetchPriority="high"
           />
-          {/* Stronger dark overlay for text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0f0f0f]" />
-          <div className="absolute inset-0 bg-[#0a0a0a]/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0f0f0f]" />
+          <div className="absolute inset-0 bg-[#0a0a0a]/25" />
           <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/80 to-transparent" />
         </div>
 
         <div className="relative z-10 text-center px-4">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+          <h1
             className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-white mb-6 drop-shadow-2xl"
             style={{ textShadow: '0 4px 30px rgba(0,0,0,0.5), 0 2px 10px rgba(0,0,0,0.8)' }}
           >
             {landscapesPage.hero.title} <span className="text-[#c9a962]">{landscapesPage.hero.titleAccent}</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-white text-lg md:text-xl max-w-2xl mx-auto mb-10 drop-shadow-lg"
+          <p
+            className="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10 drop-shadow-lg"
             style={{ textShadow: '0 2px 20px rgba(0,0,0,0.8)' }}
           >
             {landscapesPage.hero.description}
-          </motion.p>
+          </p>
 
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            onClick={scrollToGalleries}
+          <a
+            href="#galleries-start"
             className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
           >
             <span>Explore Galleries</span>
             <ChevronDown size={16} />
-          </motion.button>
+          </a>
         </div>
       </section>
 
       {/* Album Cover Cards - Masonry Grid */}
       <section id="galleries-start" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0f0f0f]">
         <div className="max-w-[1920px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
+          <Reveal className="text-center mb-16">
             <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
               Landscape Galleries
             </h2>
-            <p className="text-[#a0a0a0] max-w-2xl mx-auto">
+            <p className="text-[var(--ink-secondary)] max-w-2xl mx-auto">
               Select a gallery to explore, or scroll to view all collections
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Masonry Grid */}
           <div className="columns-1 sm:columns-2 gap-4">
             {landscapeAlbums.map((album, index) => (
-              <motion.button
-                key={album.id}
-                type="button"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                onClick={() => scrollToGallery(album.id)}
-                aria-label={`View ${album.title} gallery`}
-                className="group cursor-pointer break-inside-avoid mb-4 w-full text-left block"
-              >
-                <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
-                  <img
-                    src={album.coverImage.src}
-                    alt={album.title}
-                    width={album.coverImage.width}
-                    height={album.coverImage.height}
-                    className="w-full h-auto object-contain"
-                    style={{ aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+              <Reveal key={album.id} delay={index * 0.05} className="break-inside-avoid mb-4">
+                <a
+                  href={`#gallery-${album.id}`}
+                  aria-label={`View ${album.title} gallery`}
+                  className="group block w-full text-left"
+                >
+                  <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
+                    <img
+                      src={album.coverImage.src}
+                      alt={album.title}
+                      width={album.coverImage.width}
+                      height={album.coverImage.height}
+                      className="w-full h-auto object-contain"
+                      style={{ aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
 
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <Mountain size={16} className="text-[#c9a962]" />
-                      <span className="text-[#c9a962] text-xs tracking-wider uppercase">{album.location}</span>
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <div className="flex items-center space-x-3 mb-2">
+                        <Mountain size={16} className="text-[#c9a962]" aria-hidden="true" />
+                        <span className="text-[#c9a962] text-xs tracking-wider uppercase">{album.location}</span>
+                      </div>
+                      <h3 className="font-wedding-display text-2xl text-white mb-1 group-hover:text-[#c9a962] transition-colors">
+                        {album.title}
+                      </h3>
+                      <p className="text-[#d4d4d4] text-sm">{album.images.length} Photos</p>
                     </div>
-                    <h3 className="font-wedding-display text-2xl text-white mb-1 group-hover:text-[#c9a962] transition-colors">
-                      {album.title}
-                    </h3>
-                    <p className="text-[#a0a0a0] text-sm">{album.images.length} Photos</p>
                   </div>
-                </div>
-              </motion.button>
+                </a>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -165,30 +133,24 @@ export default function LandscapesPage() {
       {landscapeAlbums.map((album, albumIndex) => (
         <section
           key={album.id}
-          ref={(el) => { galleryRefs.current[album.id] = el; }}
+          id={`gallery-${album.id}`}
           className={`py-20 px-2 sm:px-4 ${albumIndex % 2 === 0 ? 'bg-[#0a0a0a]' : 'bg-[#0f0f0f]'}`}
         >
           <div className="max-w-[1920px] mx-auto">
             {/* Section Header */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="px-2 mb-8 text-center"
-            >
+            <Reveal className="px-2 mb-8 text-center">
               <div className="flex items-center justify-center space-x-3 mb-2">
                 <span className="text-[#c9a962] text-sm tracking-[0.2em] uppercase">
                   {String(albumIndex + 1).padStart(2, '0')}
                 </span>
                 <div className="h-px w-12 bg-[#c9a962]/30" />
-                <span className="text-[#a0a0a0] text-sm">{album.images.length} Photos</span>
+                <span className="text-[var(--ink-secondary)] text-sm">{album.images.length} Photos</span>
               </div>
               <h3 className="font-wedding-display text-3xl md:text-4xl text-white">
                 {album.title}
               </h3>
-              <p className="text-[#a0a0a0] mt-2">{album.location}</p>
-            </motion.div>
+              <p className="text-[var(--ink-secondary)] mt-2">{album.location}</p>
+            </Reveal>
 
             {/* Masonry Grid */}
             <ProgressiveGalleryGrid
@@ -198,15 +160,14 @@ export default function LandscapesPage() {
               theme="dark"
             />
 
-
             {/* Back to Top Link */}
             <div className="mt-12 text-center">
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="text-[#a0a0a0] hover:text-[#c9a962] text-sm tracking-wider uppercase transition-colors"
+              <a
+                href="#main-content"
+                className="inline-block py-2 text-[var(--ink-secondary)] hover:text-[#c9a962] text-sm tracking-wider uppercase transition-colors"
               >
                 Back to Top
-              </button>
+              </a>
             </div>
           </div>
         </section>
@@ -222,17 +183,12 @@ export default function LandscapesPage() {
       {/* Prints CTA */}
       <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <Mountain size={32} className="text-[#c9a962] mx-auto mb-6" />
+          <Reveal>
+            <Mountain size={32} className="text-[#c9a962] mx-auto mb-6" aria-hidden="true" />
             <h2 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
               {landscapesPage.cta.title} <span className="text-[#c9a962]">{landscapesPage.cta.titleAccent}</span>
             </h2>
-            <p className="text-[#a0a0a0] mb-10 max-w-xl mx-auto">
+            <p className="text-[var(--ink-secondary)] mb-10 max-w-xl mx-auto">
               {landscapesPage.cta.description}
             </p>
             <Link
@@ -242,7 +198,7 @@ export default function LandscapesPage() {
               <span>{getInquiryType(landscapesPage.cta.type).cta}</span>
               <ArrowRight size={16} />
             </Link>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </div>

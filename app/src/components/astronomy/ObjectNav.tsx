@@ -34,7 +34,7 @@ export default function ObjectNav({ id, rows, labels }: { id: string; rows: Filt
               <ChevronLeft size={13} /> {prev}
             </Link>
           ) : (
-            <span className={`${step} border-[#1a1a1a] text-[#555]`}>
+            <span className={`${step} border-[#1a1a1a] text-[var(--ink-muted)] opacity-75`}>
               <ChevronLeft size={13} /> First
             </span>
           )}
@@ -46,7 +46,7 @@ export default function ObjectNav({ id, rows, labels }: { id: string; rows: Filt
               {next} <ChevronRight size={13} />
             </Link>
           ) : (
-            <span className={`${step} border-[#1a1a1a] text-[#555]`}>
+            <span className={`${step} border-[#1a1a1a] text-[var(--ink-muted)] opacity-75`}>
               Last <ChevronRight size={13} />
             </span>
           )}

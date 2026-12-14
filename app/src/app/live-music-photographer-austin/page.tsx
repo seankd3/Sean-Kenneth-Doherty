@@ -9,14 +9,14 @@ export default function LiveMusicPhotographerAustinPage() {
 
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
-      <section className="relative min-h-[65vh] flex items-end overflow-hidden">
+      <section className="relative min-h-[65svh] flex items-end overflow-hidden">
         <img
           src={hero}
           alt="Live music photography in Austin"
           className="absolute inset-0 w-full h-full object-cover object-center"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/40" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
           <h1 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
             Live music photographer
