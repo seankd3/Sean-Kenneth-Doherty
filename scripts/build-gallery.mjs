@@ -379,6 +379,12 @@ async function main() {
   const startMs = Date.now();
   const clean = process.argv.includes('--clean');
   const frozen = process.argv.includes('--frozen');
+  if (frozen && !fs.existsSync(OUTPUT_FILE)) {
+    throw new Error(
+      `Frozen gallery check failed: ${path.relative(PROJECT_ROOT, OUTPUT_FILE)} is missing.\n` +
+        'Run `cd app && npm run build-gallery` and commit the generated manifest before deploying.',
+    );
+  }
   const photosDir = resolvePhotosDir();
 
   const flags = [clean && '--clean', frozen && '--frozen'].filter(Boolean).join(' ');

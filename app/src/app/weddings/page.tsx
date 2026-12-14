@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, Heart, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import WeddingPricingBuilder from '@/components/WeddingPricingBuilder';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
+import AlbumCoverCard from '@/components/AlbumCoverCard';
 import Photo from '@/components/Photo';
 import Reveal from '@/components/Reveal';
 import {
@@ -71,44 +71,43 @@ export default function WeddingsPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
+      <section className="relative min-h-[82svh] flex items-end justify-center overflow-hidden pt-32 pb-14 sm:pb-20">
         <div className="absolute inset-0">
           <Photo
             photo={heroPhoto}
             sizes="100vw"
             priority
             alt="Wedding photography"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0f0f0f]" />
-          <div className="absolute inset-0 bg-[#0a0a0a]/25" />
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0a0a0a]/60 via-40% to-[#0a0a0a]/15" />
+          <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/80 to-transparent" />
         </div>
 
         <div className="relative z-10 text-center px-4">
           <h1
-            className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-white mb-6 drop-shadow-2xl"
-            style={{ textShadow: '0 4px 30px rgba(0,0,0,0.5), 0 2px 10px rgba(0,0,0,0.8)' }}
+            className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-[var(--ink)] mb-5"
+            style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
           >
             {weddingsPage.hero.title.split(', ')[0]},<br />
             <span className="text-[#c9a962]">{weddingsPage.hero.title.split(', ')[1]}</span>
           </h1>
 
-          <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
+          <p className="text-[#f4f1ea]/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
             {weddingsPage.hero.description}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#pricing"
-              className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
+              className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
             >
               <span>View Pricing</span>
               <ArrowRight size={16} />
             </a>
             <a
               href="#galleries-start"
-              className="inline-flex items-center space-x-2 border border-white/40 bg-[#0a0a0a]/40 text-white px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
+              className="inline-flex items-center space-x-2 border border-white/35 bg-[#0a0a0a]/45 text-[var(--ink)] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
             >
               <span>View Galleries</span>
               <ChevronDown size={16} />
@@ -121,7 +120,7 @@ export default function WeddingsPage() {
       <section id="galleries-start" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0f0f0f]">
         <div className="max-w-[1920px] mx-auto">
           <Reveal className="text-center mb-16">
-            <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
+            <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)] mb-5">
               Wedding Stories
             </h2>
             <p className="text-[var(--ink-secondary)] max-w-2xl mx-auto">
@@ -130,44 +129,16 @@ export default function WeddingsPage() {
           </Reveal>
 
           {/* Masonry Grid */}
-          <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
+          <div className="columns-2 md:columns-3 lg:columns-4 gap-6">
             {weddingAlbums.map((album, index) => (
-              <Reveal key={album.id} delay={index * 0.05} className="break-inside-avoid mb-4">
-                <a
+              <Reveal key={album.id} delay={index * 0.05} className="break-inside-avoid mb-8">
+                <AlbumCoverCard
                   href={`#gallery-${album.id}`}
-                  aria-label={`View ${album.couple} gallery`}
-                  className="group block w-full text-left"
-                >
-                  <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
-                    <Photo
-                      photo={album.coverImage}
-                      sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
-                      alt={album.couple}
-                      className="w-full h-auto object-contain"
-                      style={
-                        album.coverImage?.width && album.coverImage?.height
-                          ? { aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }
-                          : undefined
-                      }
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
-
-                    {/* Overlay Info */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <p className="text-[#c9a962] text-xs tracking-wider uppercase mb-1">
-                        {album.images.length} Photos
-                      </p>
-                      <h3 className="font-wedding-display text-xl text-white group-hover:text-[#c9a962] transition-colors">
-                        {album.couple}
-                      </h3>
-                      {album.location && (
-                        <p className="text-[#d4d4d4] text-sm mt-1">
-                          {album.location} {album.date && `• ${album.date}`}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </a>
+                  title={album.couple}
+                  meta={[album.location, album.date, `${album.images.length} photos`].filter(Boolean).join(' · ')}
+                  photo={album.coverImage}
+                  sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
+                />
               </Reveal>
             ))}
           </div>
@@ -230,7 +201,7 @@ export default function WeddingsPage() {
       />
 
       {/* Testimonials */}
-      <div className="border-t border-[#2a2a2a]">
+      <div className="border-t border-white/10">
         <Testimonials
           testimonials={testimonials}
           title="Kind words from couples"
@@ -238,11 +209,10 @@ export default function WeddingsPage() {
       </div>
 
       {/* CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal>
-            <Heart size={32} className="text-[#c9a962] mx-auto mb-6" aria-hidden="true" />
-            <h2 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
+            <h2 className="font-wedding-display text-4xl md:text-6xl text-[var(--ink)] mb-6">
               {weddingsPage.cta.title}
             </h2>
             <p className="text-[var(--ink-secondary)] mb-10 max-w-xl mx-auto">
@@ -250,7 +220,7 @@ export default function WeddingsPage() {
             </p>
             <Link
               href={contactHref(weddingsPage.cta.type)}
-              className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
+              className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
             >
               <span>{getInquiryType(weddingsPage.cta.type).cta}</span>
               <ArrowRight size={16} />
@@ -260,26 +230,24 @@ export default function WeddingsPage() {
       </section>
 
       {/* Floating CTA, desktop only (mobile uses the WeddingPricingBuilder sticky bar) */}
-      <AnimatePresence>
-        {showFloatingCta && !lightboxState && (
-          <motion.div
-            data-fixed-chrome=""
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.3 }}
-            className="hidden lg:block hide-short-viewport fixed bottom-6 right-6 z-40"
-          >
-            <Link
-              href={contactHref('wedding')}
-              className="flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-6 py-3 shadow-lg shadow-black/30 hover:bg-white transition-colors duration-300 font-medium tracking-wider uppercase text-sm"
-            >
-              <span>{getInquiryType('wedding').verb}</span>
-              <ArrowRight size={16} />
-            </Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        data-fixed-chrome=""
+        aria-hidden={!(showFloatingCta && !lightboxState)}
+        className={`hidden lg:block hide-short-viewport fixed bottom-6 right-6 z-40 transition-all duration-300 ${
+          showFloatingCta && !lightboxState
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}
+      >
+        <Link
+          href={contactHref('wedding')}
+          tabIndex={showFloatingCta && !lightboxState ? undefined : -1}
+          className="flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-6 py-3 shadow-lg shadow-black/30 hover:bg-[#f4f1ea] transition-colors duration-300 font-medium tracking-[0.14em] uppercase text-xs sm:text-sm"
+        >
+          <span>{getInquiryType('wedding').verb}</span>
+          <ArrowRight size={16} />
+        </Link>
+      </div>
     </div>
   );
 }

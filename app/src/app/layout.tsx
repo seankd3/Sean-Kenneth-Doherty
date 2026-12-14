@@ -3,7 +3,6 @@ import { Cormorant_Garamond, Inter, Space_Mono, IBM_Plex_Sans, IBM_Plex_Mono } f
 import './globals.css';
 import SkipLink from '@/components/SkipLink';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import MotionProvider from '@/components/MotionProvider';
 import { siteConfig } from '@/lib/content/site';
 import { siteGraph } from '@/lib/seo/entities';
 import { JsonLd } from '@/lib/seo/jsonld';
@@ -83,11 +82,9 @@ export default function RootLayout({
       </head>
       <body>
         <ErrorBoundary>
-          <MotionProvider>
-            <SkipLink />
-            {/* Each route renders its own chrome (RouteShell) so the server decides it per page. */}
-            {children}
-          </MotionProvider>
+          <SkipLink />
+          {/* Each route renders its own chrome (RouteShell) so the server decides it per page. */}
+          {children}
         </ErrorBoundary>
       </body>
     </html>

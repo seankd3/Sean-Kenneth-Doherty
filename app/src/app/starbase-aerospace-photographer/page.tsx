@@ -1,31 +1,24 @@
 import Link from 'next/link';
-import { ArrowRight, Target, Camera, Radio } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { aerospacePage, career, contactHref, getInquiryType } from '@/lib/content';
 import PressLogos from '@/components/PressLogos';
 import Photo from '@/components/Photo';
-import {
-  aerospaceHeroPhoto,
-  getFirstGalleryImage,
-  getFirstLandscapeGalleryImage,
-} from '@/lib/gallery-config';
+import { aerospaceCardPhoto } from '@/lib/gallery-config';
 
 export default function StarbaseAerospacePhotographerPage() {
-  const hero =
-    getFirstLandscapeGalleryImage('aerospace/starbase') ??
-    getFirstGalleryImage('aerospace/starbase-film') ??
-    aerospaceHeroPhoto;
+  const hero = aerospaceCardPhoto;
 
   return (
     <div className="bg-[#e8e6e1] min-h-screen tech-grid">
-      <section className="relative min-h-[68svh] flex items-end border-b-2 border-[#1a1a1a]">
+      <section className="relative min-h-[68svh] flex items-end border-b-2 border-[#1a1a1a] overflow-hidden">
         <Photo
           photo={hero}
           sizes="100vw"
           priority
           alt="Starbase and aerospace photography by Sean Kenneth Doherty"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/90 to-[#e8e6e1]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/85 via-55% to-[#e8e6e1]/25" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-20 md:pt-24 w-full">
           <h1 className="font-aerospace-display text-4xl md:text-6xl text-[#1a1a1a] mb-5">
             Aerospace photographer
@@ -58,23 +51,25 @@ export default function StarbaseAerospacePhotographerPage() {
         <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-4">
           {[
             {
-              icon: Target,
+              num: '01',
               title: 'Program documentation',
               body: 'Starbase day to day, static fires and flight milestones. Stills that brief engineers and tell the public story.',
             },
             {
-              icon: Radio,
+              num: '02',
               title: 'Remote & multi-cam',
               body: 'Pad-proximate remote bodies, long glass, and coordinated coverage when one shooter isn’t enough.',
             },
             {
-              icon: Camera,
+              num: '03',
               title: 'Press & commercial',
               body: 'Clean deliverables for media partners and brands. Fast turnaround when the window is short.',
             },
           ].map((item) => (
             <div key={item.title} className="border-2 border-[#1a1a1a] bg-[#d4d0c8] p-6">
-              <item.icon className="text-[#a51830] mb-4" size={22} />
+              <p className="font-aerospace-display text-xs tracking-[0.2em] text-[#a51830] pb-2 mb-3 border-b border-[#1a1a1a]/25">
+                {item.num}
+              </p>
               <h2 className="font-aerospace-display text-lg text-[#1a1a1a] mb-2 tracking-wide">
                 {item.title.toUpperCase()}
               </h2>

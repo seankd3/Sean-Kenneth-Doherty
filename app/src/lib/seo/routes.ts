@@ -14,7 +14,7 @@ import { projects, projectsPage } from '@/lib/content/projects';
 import { formatPrice, startingPrice, weddingPriceRange } from '@/lib/content/wedding-pricing';
 import { astronomyObjects } from '@/lib/content/astronomy-data';
 import { astronomyHubCopy, trackletCopy } from '@/lib/content/astronomy-pages';
-import { getFirstLandscapeImage, homeHeroImage } from '@/lib/gallery-config';
+import { aerospaceCardPhoto, getFirstLandscapeImage, homeHeroImage } from '@/lib/gallery-config';
 import {
   aerospaceChrome,
   chromeFor,
@@ -72,7 +72,7 @@ const fromPrice = `from ${startingPrice}`;
 
 const defaultCard = '/og-image.jpg';
 const weddingImage = getFirstLandscapeImage('weddings/lauren-elphin') || homeHeroImage;
-const aerospaceImage = getFirstLandscapeImage('aerospace/starbase') || homeHeroImage;
+const aerospaceImage = aerospaceCardPhoto.src;
 const eventsImage = getFirstLandscapeImage('events/beach-house-concert') || homeHeroImage;
 const projectsImage = projects.find((p) => p.slug === 'azimuth-photo')?.image?.src ?? defaultCard;
 

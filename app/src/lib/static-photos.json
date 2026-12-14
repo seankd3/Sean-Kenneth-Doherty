@@ -3,6 +3,7 @@
     "src": "/images/hero/home-hero.webp",
     "width": 1920,
     "height": 1281,
+    "objectPosition": "66% 8%",
     "variants": [
       { "width": 720, "src": "/images/hero/home-hero-720w.webp" },
       { "width": 1080, "src": "/images/hero/home-hero-1080w.webp" },

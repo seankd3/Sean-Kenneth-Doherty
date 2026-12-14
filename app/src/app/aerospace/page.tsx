@@ -62,7 +62,7 @@ export default function AerospacePage() {
               sizes="(max-width: 1023px) calc(100vw - 32px), 600px"
               priority
               alt={aerospacePage.hero.imageAlt}
-              className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
           <div>

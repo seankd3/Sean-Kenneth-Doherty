@@ -10,6 +10,8 @@ export interface PhotoSource {
   readonly width?: number;
   readonly height?: number;
   readonly variants?: readonly PhotoVariant[];
+  /** CSS object-position (e.g. '66% 8%') so faces and key subjects stay in frame across aspect ratios. */
+  readonly objectPosition?: string;
 }
 
 export function buildSrcSet(variants?: readonly PhotoVariant[]): string | undefined {
@@ -46,6 +48,13 @@ export default function Photo({
   if (!photo?.src) return null;
 
   const srcSet = buildSrcSet(photo.variants);
+  const mergedStyle: CSSProperties | undefined =
+    photo.objectPosition || style
+      ? {
+          ...(photo.objectPosition ? { objectPosition: photo.objectPosition } : null),
+          ...style,
+        }
+      : undefined;
 
   return (
     <img
@@ -56,7 +65,7 @@ export default function Photo({
       width={photo.width || undefined}
       height={photo.height || undefined}
       className={className}
-      style={style}
+      style={mergedStyle}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       fetchPriority={priority ? 'high' : undefined}

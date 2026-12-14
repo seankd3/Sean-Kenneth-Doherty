@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Camera, Music, Rocket, Check, Clock, MessageSquare, Calendar } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import {
   bookingLine,
   career,
@@ -19,6 +19,7 @@ import RouteShell from '@/components/RouteShell';
 import { routeMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl } from '@/lib/seo/url';
 import {
+  aerospaceCardPhoto,
   homeHeroPhoto,
   getFirstGalleryImage,
   getFirstLandscapeGalleryImage,
@@ -29,7 +30,6 @@ export const metadata = routeMetadata(path);
 
 const lanes: Array<{
   type: InquiryTypeId;
-  icon: typeof Camera;
   title: string;
   body: string;
   photo: PhotoSource;
@@ -40,7 +40,6 @@ const lanes: Array<{
 }> = [
   {
     type: 'wedding',
-    icon: Camera,
     title: 'Weddings',
     body: 'Documentary wedding photography and film. Build your collection online and see the price before you write.',
     photo: getFirstLandscapeGalleryImage('weddings/lauren-elphin') ?? homeHeroPhoto,
@@ -51,7 +50,6 @@ const lanes: Array<{
   },
   {
     type: 'event',
-    icon: Music,
     title: 'Events and concerts',
     body: 'Live music, festivals, brand nights and private parties.',
     photo:
@@ -65,13 +63,9 @@ const lanes: Array<{
   },
   {
     type: 'aerospace',
-    icon: Rocket,
     title: 'Aerospace and press',
     body: career.avionicsForPhotoClients,
-    photo:
-      getFirstGalleryImage('aerospace/starbase') ??
-      getFirstGalleryImage('aerospace/starbase-film') ??
-      homeHeroPhoto,
+    photo: aerospaceCardPhoto,
     imageAlt: 'Aerospace and launch photography',
     bullets: ['Starbase and Texas launch programs', 'Press and commercial clients', 'Remote cameras and long lenses'],
     secondary: { href: '/aerospace', label: 'Aerospace galleries' },
@@ -81,17 +75,17 @@ const lanes: Array<{
 
 const steps = [
   {
-    icon: MessageSquare,
+    num: '01',
     title: 'Tell me the job',
     body: 'Date, place and what you need delivered. The form comes straight to my inbox.',
   },
   {
-    icon: Calendar,
+    num: '02',
     title: 'Lock the date',
     body: `${responseTime} You get availability, scope and next steps. Weddings can start from a built collection.`,
   },
   {
-    icon: Clock,
+    num: '03',
     title: 'Shoot & deliver',
     body: 'I show up prepared and deliver edited files for albums, decks and press.',
   },
@@ -131,15 +125,15 @@ export default function HirePage() {
     <RouteShell path={path} nodes={[faqSchema]}>
       <div className="bg-[#0a0a0a] min-h-screen">
         {/* Hero */}
-        <section className="relative min-h-[70svh] flex items-end overflow-hidden border-b border-white/10">
+        <section className="relative min-h-[72svh] flex items-end overflow-hidden border-b border-white/10">
           <Photo
             photo={homeHeroPhoto}
             sizes="100vw"
             priority
             alt=""
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 via-45% to-[#0a0a0a]/15" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
             <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-[var(--ink)] mb-5">
               Weddings, live events and aerospace.
@@ -167,9 +161,9 @@ export default function HirePage() {
             <div className="grid md:grid-cols-3 gap-6 md:gap-10">
               {steps.map((s) => (
                 <div key={s.title} className="text-center md:text-left">
-                  <div className="inline-flex items-center justify-center w-10 h-10 border border-[#c9a962]/40 text-[#c9a962] mb-4">
-                    <s.icon size={18} />
-                  </div>
+                  <p className="font-wedding-display text-2xl text-[#c9a962]/85 pb-2 mb-3 border-b border-white/10">
+                    {s.num}
+                  </p>
                   <h3 className="font-wedding-display text-2xl text-[var(--ink)] mb-2">{s.title}</h3>
                   <p className="text-[var(--ink-secondary)] text-sm leading-relaxed">{s.body}</p>
                 </div>
@@ -188,19 +182,15 @@ export default function HirePage() {
                   i % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''
                 }`}
               >
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[340px] bg-[#0a0a0a]">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[340px] bg-[#0a0a0a] overflow-hidden">
                   <Photo
                     photo={lane.photo}
                     sizes="(max-width: 1023px) calc(100vw - 32px), 576px"
                     alt={lane.imageAlt}
-                    className={`absolute inset-0 w-full h-full object-cover ${
-                      lane.type === 'wedding' ? 'object-[50%_20%]' : 'object-center'
-                    }`}
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#101010]/30" />
                 </div>
                 <div className="p-6 md:p-10 flex flex-col justify-center">
-                  <lane.icon className="text-[#c9a962] mb-3" size={20} />
                   <h2 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] mb-3">{lane.title}</h2>
                   <p className="text-[var(--ink-secondary)] leading-relaxed mb-6">{lane.body}</p>
                   <ul className="space-y-2 mb-8">

@@ -47,10 +47,10 @@ for (const page of allPages) {
   const relPage = page.slice(outDir.length);
 
   for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
-    const srcMatch = tag.match(/\bsrc="([^"]+)"/i);
+    const srcMatch = tag.match(/\s+src="([^"]+)"/i);
     if (srcMatch) recordLocalImage(srcMatch[1], pageUrl, relPage);
 
-    const srcSetMatch = tag.match(/\bsrcset="([^"]+)"/i);
+    const srcSetMatch = tag.match(/\s+srcset="([^"]+)"/i);
     if (srcSetMatch) {
       for (const candidate of srcSetMatch[1].split(',')) {
         const candidateUrl = candidate.trim().split(/\s+/)[0];

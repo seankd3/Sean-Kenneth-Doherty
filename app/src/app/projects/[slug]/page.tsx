@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CalendarDays, Cpu } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { projects } from '@/lib/content';
 import { CommitHash, ProjectActions } from '@/components/ProjectParts';
 import Photo from '@/components/Photo';
@@ -91,8 +91,7 @@ export default async function ProjectDetailPage({
             </p>
 
             <section className="mt-12">
-              <h2 className="mb-4 flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-[#f4f1ea]">
-                <Cpu size={15} className="text-[#c9a962]" />
+              <h2 className="mb-4 text-xs uppercase tracking-[0.18em] text-[#c9a962]">
                 What it does
               </h2>
               <ul className="grid gap-3 md:grid-cols-2">
@@ -109,8 +108,7 @@ export default async function ProjectDetailPage({
 
             {project.updates.length > 0 && (
               <section className="mt-12">
-                <h2 className="mb-2 flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-[#f4f1ea]">
-                  <CalendarDays size={15} className="text-[#c9a962]" />
+                <h2 className="mb-2 text-xs uppercase tracking-[0.18em] text-[#c9a962]">
                   Recent changes
                 </h2>
                 {project.build && (

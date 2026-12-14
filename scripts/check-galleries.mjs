@@ -126,7 +126,7 @@ async function checkStaticPhotos() {
   ];
 
   const problems = [];
-  let checkedFiles = 0;
+  const checkedPaths = new Set();
 
   for (const [label, photo] of entries) {
     if (!photo?.src) {
@@ -139,7 +139,7 @@ async function checkStaticPhotos() {
       problems.push(`${label}: missing or empty file ${photo.src}`);
     } else {
       const meta = await sharp(primaryPath).metadata();
-      checkedFiles++;
+      checkedPaths.add(primaryPath);
       if (!photo.width || !photo.height) {
         problems.push(`${label}: missing declared width/height for ${photo.src}`);
       } else {
@@ -159,7 +159,7 @@ async function checkStaticPhotos() {
         continue;
       }
       const meta = await sharp(variantPath).metadata();
-      checkedFiles++;
+      checkedPaths.add(variantPath);
       if (meta.width !== variant.width) {
         problems.push(`${label}: variant ${variant.src} declared width=${variant.width} but actual is ${meta.width}`);
       }
@@ -172,7 +172,7 @@ async function checkStaticPhotos() {
     process.exit(1);
   }
 
-  return { entryCount: entries.length, checkedFiles };
+  return { entryCount: entries.length, checkedFiles: checkedPaths.size };
 }
 
 const variantCount = checkGalleryManifest();

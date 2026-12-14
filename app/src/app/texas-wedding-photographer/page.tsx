@@ -14,15 +14,15 @@ import { homeHeroPhoto } from '@/lib/gallery-config';
 export default function TexasWeddingPhotographerPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
-      <section className="relative min-h-[65svh] flex items-end overflow-hidden">
+      <section className="relative min-h-[68svh] flex items-end overflow-hidden">
         <Photo
           photo={homeHeroPhoto}
           sizes="100vw"
           priority
           alt="Texas wedding photography"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 via-45% to-[#0a0a0a]/15" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
           <h1 className="font-wedding-display text-4xl md:text-6xl text-[var(--ink)] mb-6">
             Texas wedding photographer
