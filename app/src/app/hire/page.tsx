@@ -125,7 +125,7 @@ export default function HirePage() {
     <RouteShell path={path} nodes={[faqSchema]}>
       <div className="bg-[#0a0a0a] min-h-screen">
         {/* Hero */}
-        <section className="relative min-h-[72svh] flex items-end overflow-hidden border-b border-white/10">
+        <section className="relative min-h-[72svh] flex items-end overflow-hidden border-b border-white/10 pt-36 sm:pt-44">
           <Photo
             photo={homeHeroPhoto}
             sizes="100vw"
@@ -133,22 +133,23 @@ export default function HirePage() {
             alt=""
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 via-45% to-[#0a0a0a]/15" />
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
-            <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-[var(--ink)] mb-5">
-              Weddings, live events and aerospace.
-            </h1>
-            <p className="text-[#d4d0c8] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
-              Send the date and what you need.
-            </p>
-            <Link
-              href={contactCta.path}
-              className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:bg-[#f4f1ea] transition-colors"
-            >
-              {contactCta.label}
-              <ArrowRight size={16} className="ml-2" />
-            </Link>
-            <p className="mt-6 text-[var(--ink-secondary)] text-sm">{bookingLine}.</p>
+          <div className="relative z-10 w-full bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/85 via-75% to-transparent pt-28 pb-16">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-[var(--ink)] mb-5">
+                Weddings, live events and aerospace.
+              </h1>
+              <p className="text-[#d4d0c8] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
+                Send the date and what you need.
+              </p>
+              <Link
+                href={contactCta.path}
+                className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:bg-[#f4f1ea] transition-colors"
+              >
+                {contactCta.label}
+                <ArrowRight size={16} className="ml-2" />
+              </Link>
+              <p className="mt-6 text-[var(--ink-secondary)] text-sm">{bookingLine}.</p>
+            </div>
           </div>
         </section>
 

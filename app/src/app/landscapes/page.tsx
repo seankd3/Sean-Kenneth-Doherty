@@ -41,7 +41,7 @@ export default function LandscapesPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[82svh] flex items-end justify-center overflow-hidden pt-32 pb-14 sm:pb-20">
+      <section className="relative min-h-[82svh] flex items-end overflow-hidden pt-40 sm:pt-48">
         <div className="absolute inset-0">
           <Photo
             photo={heroPhoto}
@@ -50,29 +50,29 @@ export default function LandscapesPage() {
             alt="Landscape photography"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0a0a0a]/60 via-40% to-[#0a0a0a]/15" />
-          <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/80 to-transparent" />
         </div>
 
-        <div className="relative z-10 text-center px-4">
-          <h1
-            className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-[var(--ink)] mb-5"
-            style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
-          >
-            {landscapesPage.hero.title} <span className="text-[#c9a962]">{landscapesPage.hero.titleAccent}</span>
-          </h1>
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#0f0f0f] via-[#0a0a0a]/85 via-75% to-transparent pt-28 sm:pt-32 pb-14 sm:pb-20 px-4">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1
+              className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-[var(--ink)] mb-5"
+              style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
+            >
+              {landscapesPage.hero.title} <span className="text-[#c9a962]">{landscapesPage.hero.titleAccent}</span>
+            </h1>
 
-          <p className="text-[#f4f1ea]/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
-            {landscapesPage.hero.description}
-          </p>
+            <p className="text-[#f4f1ea]/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
+              {landscapesPage.hero.description}
+            </p>
 
-          <a
-            href="#galleries-start"
-            className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
-          >
-            <span>Explore Galleries</span>
-            <ChevronDown size={16} />
-          </a>
+            <a
+              href="#galleries-start"
+              className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
+            >
+              <span>Explore Galleries</span>
+              <ChevronDown size={16} />
+            </a>
+          </div>
         </div>
       </section>
 

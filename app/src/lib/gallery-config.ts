@@ -70,7 +70,6 @@ const photoFocalPoints: Record<string, string> = {
   'events/beach-house-concert/beach-house-concert-6': '50% 15%',
   'aerospace/starbase/skd-starbase-flight-9-2025-05-27': '50% 10%',
   'aerospace/starbase/skd-starbase-flight-9-2025-05-27-9': '58% 25%',
-  'aerospace/starbase/skd-starbase-print-2024-09-24-print-2': '35% 18%',
 };
 
 function hydratePhoto(albumId: string, albumPath: string, photo: ManifestPhoto): GalleryImage {
@@ -202,6 +201,15 @@ export const aerospaceCardPhoto: GalleryImage = requireGalleryImage(
   'aerospace/starbase',
   'skd-starbase-flight-9-2025-05-27-9',
 );
+
+const albumCoverOverrides: Record<string, GalleryImage> = {
+  'aerospace/starbase': aerospaceCardPhoto,
+};
+
+/** Return the curated cover for an album, falling back to its first image. */
+export function getAlbumCoverImage(albumId: string): GalleryImage | undefined {
+  return albumCoverOverrides[albumId] ?? getFirstGalleryImage(albumId);
+}
 
 /** Sean's own frame, not a client portrait. Swap for a headshot when one exists. */
 export const homeAboutPhoto: GalleryImage = requireGalleryImage(

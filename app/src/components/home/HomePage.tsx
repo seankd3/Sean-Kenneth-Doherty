@@ -32,8 +32,8 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
-      {/* Hero Section — bottom-anchored so faces in the upper frame stay bright, crisp, and never cropped */}
-      <section className="relative min-h-[84svh] flex items-end justify-center overflow-hidden pt-32 pb-14 sm:pb-20">
+      {/* Hero Section — content-anchored bottom scrim guarantees contrast while keeping faces bright & uncropped */}
+      <section className="relative min-h-[84svh] flex items-end overflow-hidden pt-40 sm:pt-48">
         <div className="absolute inset-0">
           <Photo
             photo={homeHeroPhoto}
@@ -42,42 +42,42 @@ export default function HomePage() {
             alt="Bride and groom by the water, photographed by Sean Kenneth Doherty"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/65 via-40% to-[#0a0a0a]/15" />
-          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
         </div>
 
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <h1
-            className="font-wedding-display font-normal tracking-[0.04em] text-5xl md:text-7xl lg:text-[84px] leading-[1.02] text-[#f4f1ea] mb-4"
-            style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
-          >
-            SEAN KENNETH DOHERTY
-          </h1>
-
-          <p className="text-[#f4f1ea]/90 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-7 sm:mb-9">
-            {homePage.hero.description}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href={contactCta.path}
-              className="group flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/85 via-75% to-transparent pt-28 sm:pt-32 pb-14 sm:pb-20 px-4">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1
+              className="font-wedding-display font-normal tracking-[0.04em] text-5xl md:text-7xl lg:text-[84px] leading-[1.02] text-[#f4f1ea] mb-4"
+              style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
             >
-              <span>Check Availability</span>
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              href="/galleries"
-              className="group flex items-center space-x-2 border border-white/35 bg-[#0a0a0a]/45 text-[#f4f1ea] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
-            >
-              <span>{homePage.hero.ctaSecondary}</span>
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+              SEAN KENNETH DOHERTY
+            </h1>
+
+            <p className="text-[#f4f1ea]/90 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-7 sm:mb-9">
+              {homePage.hero.description}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href={contactCta.path}
+                className="group flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
+              >
+                <span>{homePage.hero.cta}</span>
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                href="/galleries"
+                className="group flex items-center space-x-2 border border-white/35 bg-[#0a0a0a]/45 text-[#f4f1ea] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
+              >
+                <span>{homePage.hero.ctaSecondary}</span>
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            <p className="mt-6 text-xs tracking-[0.14em] uppercase text-[#d4d0c8]/90">
+              {serviceArea.cities} · Weddings from {startingPrice} · {responseTime}
+            </p>
           </div>
-
-          <p className="mt-6 text-xs tracking-[0.14em] uppercase text-[#d4d0c8]/85">
-            {serviceArea.cities} · Weddings from {startingPrice} · {responseTime}
-          </p>
         </div>
       </section>
 

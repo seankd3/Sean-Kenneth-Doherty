@@ -71,7 +71,7 @@ export default function WeddingsPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[82svh] flex items-end justify-center overflow-hidden pt-32 pb-14 sm:pb-20">
+      <section className="relative min-h-[82svh] flex items-end overflow-hidden pt-40 sm:pt-48">
         <div className="absolute inset-0">
           <Photo
             photo={heroPhoto}
@@ -80,38 +80,38 @@ export default function WeddingsPage() {
             alt="Wedding photography"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0a0a0a]/60 via-40% to-[#0a0a0a]/15" />
-          <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/80 to-transparent" />
         </div>
 
-        <div className="relative z-10 text-center px-4">
-          <h1
-            className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-[var(--ink)] mb-5"
-            style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
-          >
-            {weddingsPage.hero.title.split(', ')[0]},<br />
-            <span className="text-[#c9a962]">{weddingsPage.hero.title.split(', ')[1]}</span>
-          </h1>
-
-          <p className="text-[#f4f1ea]/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
-            {weddingsPage.hero.description}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#pricing"
-              className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#0f0f0f] via-[#0a0a0a]/85 via-75% to-transparent pt-28 sm:pt-32 pb-14 sm:pb-20 px-4">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1
+              className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-[var(--ink)] mb-5"
+              style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
             >
-              <span>View Pricing</span>
-              <ArrowRight size={16} />
-            </a>
-            <a
-              href="#galleries-start"
-              className="inline-flex items-center space-x-2 border border-white/35 bg-[#0a0a0a]/45 text-[var(--ink)] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
-            >
-              <span>View Galleries</span>
-              <ChevronDown size={16} />
-            </a>
+              {weddingsPage.hero.title.split(', ')[0]},<br />
+              <span className="text-[#c9a962]">{weddingsPage.hero.title.split(', ')[1]}</span>
+            </h1>
+
+            <p className="text-[#f4f1ea]/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
+              {weddingsPage.hero.description}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="#pricing"
+                className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
+              >
+                <span>View Pricing</span>
+                <ArrowRight size={16} />
+              </a>
+              <a
+                href="#galleries-start"
+                className="inline-flex items-center space-x-2 border border-white/35 bg-[#0a0a0a]/45 text-[var(--ink)] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:border-[#c9a962] hover:text-[#c9a962] transition-colors duration-300"
+              >
+                <span>View Galleries</span>
+                <ChevronDown size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -235,8 +235,8 @@ export default function WeddingsPage() {
         aria-hidden={!(showFloatingCta && !lightboxState)}
         className={`hidden lg:block hide-short-viewport fixed bottom-6 right-6 z-40 transition-all duration-300 ${
           showFloatingCta && !lightboxState
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 translate-y-4 pointer-events-none'
+            ? 'opacity-100 translate-y-0 visible'
+            : 'opacity-0 translate-y-4 pointer-events-none invisible'
         }`}
       >
         <Link

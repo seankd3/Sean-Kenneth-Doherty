@@ -22,7 +22,7 @@ import { formatPrice, startingPrice, weddingPriceRange } from './wedding-pricing
 export const homePage = {
   hero: {
     description: oneLiner,
-    cta: 'Inquire',
+    cta: 'Check Availability',
     ctaSecondary: 'View the work',
   },
   hirePaths: [

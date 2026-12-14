@@ -21,7 +21,7 @@ export default function AustinEventConcertPhotographerPage() {
 
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
-      <section className="relative min-h-[70svh] flex items-end overflow-hidden">
+      <section className="relative min-h-[70svh] flex items-end overflow-hidden pt-36 sm:pt-44">
         <Photo
           photo={hero}
           sizes="100vw"
@@ -29,31 +29,32 @@ export default function AustinEventConcertPhotographerPage() {
           alt="Austin concert and event photography by Sean Kenneth Doherty"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 via-45% to-[#0a0a0a]/15" />
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-24 md:pt-28 w-full">
-          <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-[var(--ink)] mb-6">
-            Event &amp; concert photographer
-            <br />
-            <span className="text-[#c9a962]">for nights that move</span>
-          </h1>
-          <p className="text-[#d4d0c8] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
-            Live music, festivals, private parties, and brand events. I chase stage light, crowd
-            energy and the quiet beats between songs.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link
-              href={contactHref('event')}
-              className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:bg-[#f4f1ea] transition-colors"
-            >
-              {getInquiryType('event').verb}
-              <ArrowRight size={16} className="ml-2" />
-            </Link>
-            <Link
-              href="/events"
-              className="inline-flex items-center justify-center border border-white/30 bg-[#0a0a0a]/40 text-[var(--ink)] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-            >
-              View event galleries
-            </Link>
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/85 via-75% to-transparent pt-28 pb-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-[var(--ink)] mb-6">
+              Event &amp; concert photographer
+              <br />
+              <span className="text-[#c9a962]">for nights that move</span>
+            </h1>
+            <p className="text-[#d4d0c8] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
+              Live music, festivals, private parties, and brand events. I chase stage light, crowd
+              energy and the quiet beats between songs.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link
+                href={contactHref('event')}
+                className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:bg-[#f4f1ea] transition-colors"
+              >
+                {getInquiryType('event').verb}
+                <ArrowRight size={16} className="ml-2" />
+              </Link>
+              <Link
+                href="/events"
+                className="inline-flex items-center justify-center border border-white/30 bg-[#0a0a0a]/45 text-[var(--ink)] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
+              >
+                View event galleries
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -10,7 +10,7 @@ export default function StarbaseAerospacePhotographerPage() {
 
   return (
     <div className="bg-[#e8e6e1] min-h-screen tech-grid">
-      <section className="relative min-h-[68svh] flex items-end border-b-2 border-[#1a1a1a] overflow-hidden">
+      <section className="relative min-h-[70svh] flex items-end border-b-2 border-[#1a1a1a] overflow-hidden pt-36 sm:pt-44">
         <Photo
           photo={hero}
           sizes="100vw"
@@ -18,31 +18,32 @@ export default function StarbaseAerospacePhotographerPage() {
           alt="Starbase and aerospace photography by Sean Kenneth Doherty"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/85 via-55% to-[#e8e6e1]/25" />
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-20 md:pt-24 w-full">
-          <h1 className="font-aerospace-display text-4xl md:text-6xl text-[#1a1a1a] mb-5">
-            Aerospace photographer
-            <br />
-            <span className="text-[#a51830]">for launches &amp; programs</span>
-          </h1>
-          <p className="font-aerospace-body text-[#2a2a2a] text-lg max-w-2xl mb-8 leading-relaxed">
-            Documentation from the pad, the dunes and the dark sky.{' '}
-            {career.avionicsForPhotoClients}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Link
-              href={contactHref('aerospace')}
-              className="inline-flex items-center justify-center bg-[#c41e3a] text-white px-8 py-4 font-aerospace-display text-sm tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors"
-            >
-              {getInquiryType('aerospace').verb}
-              <ArrowRight size={16} className="ml-2" />
-            </Link>
-            <Link
-              href="/aerospace"
-              className="inline-flex items-center justify-center border-2 border-[#1a1a1a] text-[#1a1a1a] px-8 py-4 font-aerospace-display text-sm tracking-wider hover:bg-[#1a1a1a] hover:text-[#e8e6e1] transition-colors"
-            >
-              VIEW AEROSPACE GALLERIES
-            </Link>
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/90 via-75% to-transparent pt-28 pb-14">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <h1 className="font-aerospace-display text-4xl md:text-6xl text-[#1a1a1a] mb-5">
+              Aerospace photographer
+              <br />
+              <span className="text-[#a51830]">for launches &amp; programs</span>
+            </h1>
+            <p className="font-aerospace-body text-[#2a2a2a] text-lg max-w-2xl mb-8 leading-relaxed">
+              Documentation from the pad, the dunes and the dark sky.{' '}
+              {career.avionicsForPhotoClients}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href={contactHref('aerospace')}
+                className="inline-flex items-center justify-center bg-[#c41e3a] text-white px-8 py-4 font-aerospace-display text-sm tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors"
+              >
+                {getInquiryType('aerospace').verb}
+                <ArrowRight size={16} className="ml-2" />
+              </Link>
+              <Link
+                href="/aerospace"
+                className="inline-flex items-center justify-center border-2 border-[#1a1a1a] bg-[#e8e6e1]/70 text-[#1a1a1a] px-8 py-4 font-aerospace-display text-sm tracking-wider hover:bg-[#1a1a1a] hover:text-[#e8e6e1] transition-colors"
+              >
+                VIEW AEROSPACE GALLERIES
+              </Link>
+            </div>
           </div>
         </div>
       </section>

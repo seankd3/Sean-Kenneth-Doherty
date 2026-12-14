@@ -379,11 +379,15 @@ async function main() {
   const startMs = Date.now();
   const clean = process.argv.includes('--clean');
   const frozen = process.argv.includes('--frozen');
-  if (frozen && !fs.existsSync(OUTPUT_FILE)) {
-    throw new Error(
-      `Frozen gallery check failed: ${path.relative(PROJECT_ROOT, OUTPUT_FILE)} is missing.\n` +
-        'Run `cd app && npm run build-gallery` and commit the generated manifest before deploying.',
-    );
+  let committedJson = null;
+  if (frozen) {
+    if (!fs.existsSync(OUTPUT_FILE)) {
+      throw new Error(
+        `Frozen gallery check failed: ${path.relative(PROJECT_ROOT, OUTPUT_FILE)} is missing.\n` +
+          'Run `cd app && npm run build-gallery` and commit the generated manifest before deploying.',
+      );
+    }
+    committedJson = fs.readFileSync(OUTPUT_FILE, 'utf8');
   }
   const photosDir = resolvePhotosDir();
 
@@ -646,13 +650,6 @@ async function main() {
 
   const manifestJson = formatManifestJson({ categories });
   if (frozen) {
-    if (!fs.existsSync(OUTPUT_FILE)) {
-      throw new Error(
-        `Frozen gallery check failed: ${path.relative(PROJECT_ROOT, OUTPUT_FILE)} is missing.\n` +
-          'Run `cd app && npm run build-gallery` and commit the generated manifest before deploying.',
-      );
-    }
-    const committedJson = fs.readFileSync(OUTPUT_FILE, 'utf8');
     if (committedJson !== manifestJson) {
       throw new Error(
         `Frozen gallery check failed: ${path.relative(PROJECT_ROOT, OUTPUT_FILE)} does not match ${photosDir}.\n` +

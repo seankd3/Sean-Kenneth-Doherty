@@ -10,8 +10,8 @@ import Photo from '@/components/Photo';
 import Reveal from '@/components/Reveal';
 import {
   aerospaceHeroPhoto,
+  getAlbumCoverImage,
   getGalleryImages,
-  getFirstGalleryImage,
   type GalleryImage,
 } from '@/lib/gallery-config';
 import {
@@ -37,7 +37,7 @@ const aerospaceAlbums: AerospaceAlbum[] = aerospaceAlbumContent.map((content) =>
   title: content.title,
   description: content.description,
   images: getGalleryImages(content.galleryId),
-  coverImage: getFirstGalleryImage(content.galleryId),
+  coverImage: getAlbumCoverImage(content.galleryId),
   specs: content.specs,
 }));
 
@@ -160,7 +160,7 @@ export default function AerospacePage() {
                             sizes="(max-width: 1023px) calc(100vw - 32px), 600px"
                             alt={album.title}
                             className={`absolute inset-0 h-full w-full ${
-                              useContain ? 'object-contain p-2' : 'object-cover object-center'
+                              useContain ? 'object-contain p-2' : 'object-cover'
                             }`}
                           />
                         </div>
