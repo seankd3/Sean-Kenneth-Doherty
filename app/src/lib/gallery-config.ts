@@ -108,7 +108,7 @@ export const homeCategoryCards = [
     title: 'Weddings',
     link: '/weddings',
     icon: 'Camera',
-    image: '/images/hero/home-hero.webp',
+    image: getFirstLandscapeImage('weddings/rachel-andrew') || homeHeroImage,
     description: 'Weddings in Texas and New York.',
   },
   {

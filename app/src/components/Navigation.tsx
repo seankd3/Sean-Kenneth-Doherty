@@ -82,17 +82,17 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
   };
 
   const bgClass = isAerospace
-    ? 'bg-[#e8e6e1]/95 border-[#1a1a1a]'
-    : 'bg-[#0a0a0a] border-[#2a2a2a]';
+    ? 'bg-[#e8e6e1]/95 border-[#1a1a1a]/25'
+    : 'bg-[#0a0a0a]/95 border-white/10';
 
   const headerSurfaceClass = `${bgClass} border-b backdrop-blur-md`;
 
-  const textClass = isAerospace ? 'text-[#1a1a1a]' : 'text-white';
+  const textClass = isAerospace ? 'text-[#1a1a1a]' : 'text-[#f4f1ea]';
   const accentClass = isAerospace ? 'text-[#a51830]' : 'text-[#c9a962]';
   const hoverClass = isAerospace ? 'hover:text-[#a51830]' : 'hover:text-[#c9a962]';
   const ctaClass = isAerospace
     ? 'bg-[#c41e3a] text-white hover:bg-[#1a1a1a]'
-    : 'bg-[#c9a962] text-[#0a0a0a] hover:bg-white';
+    : 'bg-[#c9a962] text-[#0a0a0a] hover:bg-[#f4f1ea]';
   const ringClass = isAerospace
     ? 'focus-visible:ring-[#c41e3a] focus-visible:ring-offset-[#e8e6e1]'
     : 'focus-visible:ring-[#c9a962] focus-visible:ring-offset-[#0a0a0a]';
@@ -164,14 +164,10 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
               aria-label="Sean Kenneth Doherty, home"
             >
               <span
-                className={`font-wedding-display text-lg sm:text-xl md:text-2xl font-semibold tracking-wide ${textClass}`}
+                className={`font-wedding-display text-lg sm:text-xl md:text-2xl font-normal tracking-[0.08em] ${textClass}`}
               >
-                <span className="hidden sm:inline">
-                  SEAN <span className={accentClass}>KENNETH</span> DOHERTY
-                </span>
-                <span className="sm:hidden">
-                  SEAN <span className={accentClass}>KD</span>
-                </span>
+                <span className="hidden sm:inline">SEAN KENNETH DOHERTY</span>
+                <span className="sm:hidden">SEAN KD</span>
               </span>
             </Link>
 
@@ -222,7 +218,7 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
         }}
         onKeyDown={handleMenuKeyDown}
         className={`fixed inset-0 m-0 h-dvh w-full max-h-none max-w-none border-0 p-0 overflow-y-auto overscroll-contain backdrop:bg-black/80 ${
-          isAerospace ? 'bg-[#e8e6e1] text-[#1a1a1a]' : 'bg-[#0a0a0a] text-white'
+          isAerospace ? 'bg-[#e8e6e1] text-[#1a1a1a]' : 'bg-[#0a0a0a] text-[#f4f1ea]'
         }`}
       >
         {isMobileMenuOpen && (
@@ -237,14 +233,10 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
                     aria-label="Sean Kenneth Doherty, home"
                   >
                     <span
-                      className={`font-wedding-display text-lg sm:text-xl md:text-2xl font-semibold tracking-wide ${textClass}`}
+                      className={`font-wedding-display text-lg sm:text-xl md:text-2xl font-normal tracking-[0.08em] ${textClass}`}
                     >
-                      <span className="hidden sm:inline">
-                        SEAN <span className={accentClass}>KENNETH</span> DOHERTY
-                      </span>
-                      <span className="sm:hidden">
-                        SEAN <span className={accentClass}>KD</span>
-                      </span>
+                      <span className="hidden sm:inline">SEAN KENNETH DOHERTY</span>
+                      <span className="sm:hidden">SEAN KD</span>
                     </span>
                   </Link>
                   <button
@@ -276,7 +268,7 @@ const Navigation = ({ theme, currentPath }: { theme: Theme; currentPath: string 
 
               {!isResume && (
                 <nav
-                  className={`mt-6 pt-6 border-t flex flex-col gap-1 ${isAerospace ? 'border-[#1a1a1a]/25' : 'border-[#2a2a2a]'}`}
+                  className={`mt-6 pt-6 border-t flex flex-col gap-1 ${isAerospace ? 'border-[#1a1a1a]/25' : 'border-white/10'}`}
                   aria-label="More photography"
                 >
                   {mobileExtraNavigationLinks.map((link) =>

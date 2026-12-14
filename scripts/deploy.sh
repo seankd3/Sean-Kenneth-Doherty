@@ -29,7 +29,7 @@ fail() {
 }
 
 [[ -d out ]] || fail "build did not produce app/out"
-grep -q 'name="firstName"' out/contact/index.html || fail "contact form fields missing from static HTML"
+grep -q 'name="name"' out/contact/index.html || fail "contact form fields missing from static HTML"
 grep -q 'aspect-\[3/2\]' out/aerospace/index.html || fail "aerospace cover aspect frame missing"
 for route in pricing astronomy astronomy/AHT0027; do
   [[ -f "out/${route}/index.html" ]] || fail "/${route} not exported"

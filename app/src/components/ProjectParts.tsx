@@ -21,9 +21,9 @@ export function CommitHash({ project, commit }: { project: Project; commit: stri
 }
 
 const primary =
-  'inline-flex items-center gap-2 border border-[#c9a962] bg-[#c9a962] font-medium uppercase text-black transition-colors hover:bg-white hover:border-white';
+  'inline-flex items-center gap-2 border border-[#c9a962]/70 bg-[#c9a962] font-medium uppercase text-[#0a0a0a] transition-colors hover:bg-[#f4f1ea] hover:border-[#f4f1ea]';
 const secondary =
-  'inline-flex items-center gap-2 border border-white/30 uppercase text-white transition-colors hover:border-[#c9a962] hover:text-[#c9a962]';
+  'inline-flex items-center gap-2 border border-white/20 uppercase text-[#f4f1ea] transition-colors hover:border-[#c9a962] hover:text-[#c9a962]';
 
 /**
  * The project's actions, in one order everywhere: the thing to try, then the

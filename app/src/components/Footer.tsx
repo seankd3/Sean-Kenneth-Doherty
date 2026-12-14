@@ -15,17 +15,17 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
   const isAerospace = theme === 'aerospace';
 
   const bgClass = isAerospace
-    ? 'bg-[#d4d0c8] border-[#1a1a1a]'
-    : 'bg-[#141414] border-[#2a2a2a]';
+    ? 'bg-[#d4d0c8] border-[#1a1a1a]/25'
+    : 'bg-[#101010] border-white/10';
 
-  const textClass = isAerospace ? 'text-[#1a1a1a]' : 'text-white';
+  const textClass = isAerospace ? 'text-[#1a1a1a]' : 'text-[#f4f1ea]';
   const textSecondaryClass = 'text-[var(--ink-secondary)]';
   const accentClass = isAerospace ? 'text-[#a51830]' : 'text-[#c9a962]';
   const hoverClass = isAerospace ? 'hover:text-[#a51830]' : 'hover:text-[#c9a962]';
-  const borderClass = isAerospace ? 'border-[#1a1a1a]/20' : 'border-[#2a2a2a]';
+  const borderClass = isAerospace ? 'border-[#1a1a1a]/20' : 'border-white/10';
   const ctaClass = isAerospace
-    ? 'bg-[#c41e3a] text-white hover:bg-[#1a1a1a]'
-    : 'bg-[#c9a962] text-[#0a0a0a] hover:bg-white';
+    ? 'border border-[#1a1a1a] text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-[#e8e6e1]'
+    : 'border border-[#c9a962]/60 text-[#f4f1ea] hover:border-[#c9a962] hover:bg-[#c9a962] hover:text-[#0a0a0a]';
 
   const socialLinks = [
     { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
@@ -35,12 +35,12 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
   return (
     <footer className={`${bgClass} border-t ${bottomBarPadding[bottomBar.kind]}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr_0.95fr_0.75fr_1.35fr] gap-10 lg:gap-10">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block mb-5">
-              <span className={`font-wedding-display text-2xl font-semibold ${textClass}`}>
-                SEAN <span className={accentClass}>KENNETH</span> DOHERTY
+              <span className={`font-wedding-display text-xl font-normal tracking-[0.08em] ${textClass}`}>
+                SEAN KENNETH DOHERTY
               </span>
             </Link>
             <p className={`${textSecondaryClass} text-sm leading-relaxed mb-4 max-w-xs`}>
@@ -89,7 +89,7 @@ const Footer = ({ theme, bottomBar }: { theme: Theme; bottomBar: BottomBar }) =>
                 <Mail size={16} className={`${accentClass} shrink-0`} />
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className={`inline-flex items-center min-h-[32px] ${textSecondaryClass} ${hoverClass} transition-colors duration-300 text-sm break-all`}
+                  className={`inline-flex items-center min-h-[32px] ${textSecondaryClass} ${hoverClass} transition-colors duration-300 text-sm break-all sm:break-normal sm:whitespace-nowrap`}
                 >
                   {siteConfig.email}
                 </a>
