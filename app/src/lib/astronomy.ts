@@ -73,6 +73,7 @@ export const CLASS_COLORS: Record<string, string> = {
   'main-belt': '#c9a962',
   hilda: '#c084fc',
   cybele: '#a78bfa',
+  'outer-belt': '#818cf8',
   'mars-crosser': '#f87171',
   neo: '#fb923c',
   'jupiter-crosser': '#38bdf8',

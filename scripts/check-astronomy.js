@@ -104,7 +104,7 @@ if (objects) {
       const m = block.match(new RegExp(`<${name}>([^<]*)</${name}>`));
       return m ? m[1].trim() : null;
     };
-    const numOrNull = (v) => (v === null ? null : Number(v));
+    const numOrNull = (v) => (v === null || v === '' ? null : Number(v));
     for (const o of objects) {
       if (!o.ades.href) continue;
       const xml = fs.readFileSync(path.join(PUBLIC, o.ades.href), 'utf8');

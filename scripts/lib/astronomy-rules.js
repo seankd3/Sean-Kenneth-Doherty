@@ -95,12 +95,15 @@ function orbitClass(a, e, q) {
   if (q < 1.666) return { key: 'mars-crosser', label: 'Mars-crosser' };
   if (a < 2.0) return { key: 'inner', label: 'Inner solar system' };
   if (a < 3.3) return { key: 'main-belt', label: 'Main belt' };
-  // Regions defined by a come before the Jupiter-crossing test, which almost
-  // every orbit near a = 5.2 AU would otherwise meet.
+  // Resonant bands (low e) come before the Jupiter-crossing test, which almost
+  // every orbit near a = 5.2 AU would otherwise meet. Whatever is left is
+  // sorted only by where it sits relative to Jupiter's orbit, so every (a, e)
+  // lands in a region consistent with it.
   if (a < 3.7 && Q < 5.2) return { key: 'cybele', label: 'Cybele region' };
   if (a >= 3.7 && a < 4.2 && e < 0.3) return { key: 'hilda', label: 'Hilda region' };
-  if (a >= 5.05 && a <= 5.35) return { key: 'trojan', label: 'Jupiter Trojan region' };
+  if (a >= 5.05 && a <= 5.35 && e < 0.3) return { key: 'trojan', label: 'Jupiter Trojan region' };
   if (q < 5.2 && Q > 5.2) return { key: 'jupiter-crosser', label: 'Jupiter-crossing' };
+  if (Q <= 5.2) return { key: 'outer-belt', label: 'Outer main belt' };
   return { key: 'outer', label: 'Outer solar system' };
 }
 
@@ -109,6 +112,7 @@ const CLASS_ORDER = [
   'main-belt',
   'hilda',
   'cybele',
+  'outer-belt',
   'mars-crosser',
   'neo',
   'jupiter-crosser',
