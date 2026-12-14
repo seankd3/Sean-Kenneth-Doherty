@@ -1,69 +1,51 @@
 #!/usr/bin/env bash
-# Build + smoke-check + deploy seankennethdoherty.com to Cloudflare Pages production.
-# Run from repo root or app/:  bash scripts/deploy.sh
+# Build, smoke-check and deploy seankennethdoherty.com to Cloudflare Pages production.
+#
+#   bash scripts/deploy.sh --confirm-production
+#
+# A human runs this after Sean approves the deploy. It never commits or pushes.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-if [[ -d "$ROOT/app" ]]; then
-  APP="$ROOT/app"
-elif [[ -f "$ROOT/package.json" ]]; then
-  APP="$ROOT"
-else
-  APP="$(cd "$ROOT/../app" 2>/dev/null && pwd || true)"
+if [[ "${1:-}" != "--confirm-production" ]]; then
+  echo "Refusing to deploy: this publishes app/out to the live site." >&2
+  echo "Run again with --confirm-production once the deploy is approved." >&2
+  exit 2
 fi
 
-if [[ -z "${APP:-}" || ! -f "$APP/package.json" ]]; then
-  echo "Could not find app/package.json" >&2
-  exit 1
-fi
-
+APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/../app" && pwd)"
 PROJECT_NAME="seankennethdoherty"
 # Cloudflare Pages treats uploads labelled with its production branch ("master") as live.
 CF_BRANCH="master"
+# Cloudflare Pages rejects any single file over 25 MiB.
 MAX_PAGES_FILE_BYTES=$((25 * 1024 * 1024))
 
 cd "$APP"
-echo "==> Building static export (root basePath)…"
+echo "==> Building static export (root basePath) from $(git rev-parse --abbrev-ref HEAD) @ $(git rev-parse --short HEAD)"
 NEXT_PUBLIC_SITE_BASE_PATH="" npm run build
 
-if [[ ! -d out ]]; then
-  echo "Build did not produce app/out" >&2
+fail() {
+  echo "SMOKE FAIL: $*" >&2
   exit 1
-fi
+}
 
-echo "==> Checking project and /play links…"
-npm run check:links
-
-# Smoke: contact form markup must be present (not CSR bailout empty)
-if ! grep -q 'name="firstName"' out/contact/index.html 2>/dev/null; then
-  echo "SMOKE FAIL: contact form fields missing from static HTML" >&2
-  exit 1
-fi
-
-# Smoke: aerospace covers use centered 3:2 frame
-if ! grep -q 'aspect-\[3/2\]' out/aerospace/index.html 2>/dev/null; then
-  echo "SMOKE FAIL: aerospace cover aspect frame missing" >&2
-  exit 1
-fi
-
-# Smoke: key routes exported
+[[ -d out ]] || fail "build did not produce app/out"
+grep -q 'name="firstName"' out/contact/index.html || fail "contact form fields missing from static HTML"
+grep -q 'aspect-\[3/2\]' out/aerospace/index.html || fail "aerospace cover aspect frame missing"
 for route in pricing astronomy astronomy/AHT0027; do
-  if [[ ! -f "out/${route}/index.html" ]]; then
-    echo "SMOKE FAIL: /${route} not exported" >&2
-    exit 1
-  fi
+  [[ -f "out/${route}/index.html" ]] || fail "/${route} not exported"
 done
 
-DEPLOY_DIR="$(mktemp -d -t skd-pages-XXXXXXXXXX)"
-cleanup() {
-  rm -rf "$DEPLOY_DIR"
-}
-trap cleanup EXIT
+oversized="$(find out -type f -size +"${MAX_PAGES_FILE_BYTES}"c -printf '%s\t%p\n')"
+if [[ -n "$oversized" ]]; then
+  echo "Refusing to deploy: Cloudflare Pages rejects files over 25 MiB. Move these out of app/public:" >&2
+  echo "$oversized" >&2
+  exit 1
+fi
 
-cp -a out/. "$DEPLOY_DIR/"
-find "$DEPLOY_DIR" -type f -size +"${MAX_PAGES_FILE_BYTES}"c -delete
+echo "==> Checking project and /play links"
+npm run check:links
 
-echo "==> Deploying to Cloudflare Pages (${PROJECT_NAME}, branch=${CF_BRANCH})…"
-npx wrangler pages deploy "$DEPLOY_DIR" --project-name "$PROJECT_NAME" --branch "$CF_BRANCH"
+echo "==> Deploying to Cloudflare Pages (${PROJECT_NAME}, branch=${CF_BRANCH})"
+npx wrangler pages deploy out --project-name "$PROJECT_NAME" --branch "$CF_BRANCH"
 
 echo "==> Done. Live: https://seankennethdoherty.com"
