@@ -1,0 +1,45 @@
+{
+  "commit": "bcc7352cac9c60b91bb08b70c5f62e9b6f83bd0d",
+  "updates": [
+    {
+      "date": "2026-07-26",
+      "title": "Align autumn leafling bonus economy",
+      "commit": "bcc7352"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Add autumn leafling rustle",
+      "commit": "3a4976f"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Show autumn leafling river flashes",
+      "commit": "ecbab14"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Label autumn leafling catch",
+      "commit": "51fb370"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Add autumn leafling fish",
+      "commit": "73044e3"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Add glimmer tadpole rain plink",
+      "commit": "12528f0"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Show spring tadpole river glints",
+      "commit": "83f8fbb"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Label glimmer tadpole catch",
+      "commit": "ab5fb7f"
+    }
+  ]
+}

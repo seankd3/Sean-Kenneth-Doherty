@@ -15,3 +15,6 @@
 
 /g/*
   X-Robots-Tag: noindex, nofollow
+
+/play/*
+  X-Robots-Tag: noindex

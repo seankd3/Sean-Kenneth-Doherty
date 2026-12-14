@@ -1,2 +1,12 @@
-/photoarchive /projects/photoarchive/ 301
-/photoarchive/ /projects/photoarchive/ 301
+# Retired pages. Each rule lists the bare path and the path with anything after it
+# (which includes the trailing slash), so every old URL reaches its target in one hop.
+
+# photoArchive became Azimuth Photo, which has its own site.
+/photoarchive                https://azimuthphoto.com/ 301
+/photoarchive/*              https://azimuthphoto.com/ 301
+/projects/photoarchive       https://azimuthphoto.com/ 301
+/projects/photoarchive/*     https://azimuthphoto.com/ 301
+
+# The OpenReviews landing page was retired; its card on /projects/ links to the repo.
+/openreviews                 /projects/ 301
+/openreviews/*               /projects/ 301

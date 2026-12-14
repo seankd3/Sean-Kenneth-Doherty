@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "orbital-mechanics",
+    "repo": "https://github.com/seankd3/orbital-mechanics.git",
+    "ref": "1f9ee57f1b9530c40ad105d92caf7dffa9e46192",
+    "build": "npm run build",
+    "note": "Needs a desktop browser with a keyboard.",
+    "needsWebGL": true
+  },
+  {
+    "slug": "machine-frame-lab",
+    "repo": "https://github.com/seankd3/machine-frame-lab.git",
+    "ref": "2f234e73c0227876d83eb5a7711ad349d7d6ea4a",
+    "build": "npx tsc --noEmit && npx vite build --base ./"
+  },
+  {
+    "slug": "marshlight-sanctuary",
+    "repo": "https://github.com/seankd3/Rodent-Sanctuary.git",
+    "ref": "bcc7352cac9c60b91bb08b70c5f62e9b6f83bd0d",
+    "install": "npm ci --no-audit --no-fund --ignore-scripts",
+    "build": "npx vite build --config vite.static.config.ts --outDir dist",
+    "exclude": ["og.png"]
+  },
+  {
+    "slug": "tenfold",
+    "repo": "~/Projects/tenfold.git",
+    "ref": "ee08f69d31900bb7e415ef90143b004ea7f3ffc1",
+    "build": "npm run build"
+  }
+]

@@ -12,7 +12,8 @@
     "lint": "next lint",
     "build-gallery": "node ../scripts/build-gallery.js",
     "build-thumbs": "node ../scripts/build-gallery.js --thumbs-only",
-    "sync-projects": "node ../scripts/sync-orbital-project.js",
+    "sync-play": "node ../scripts/sync-play-builds.mjs",
+    "check:links": "node ../scripts/check-links.mjs out",
     "sync-astronomy": "node ../scripts/sync-astronomy.js"
   },
   "dependencies": {

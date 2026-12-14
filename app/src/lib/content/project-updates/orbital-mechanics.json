@@ -1,68 +1,51 @@
-[
-  {
-    "date": "2026-07-09",
-    "title": "Full Apollo Stack: CSM + LM",
-    "summary": "Two independently simulated craft: undock the LM, fly a powered descent to a lunar touchdown, jettison the descent stage, ride the APS back to orbit, rendezvous and hard-dock with the CSM. S-IVB third stage (real J-2 numbers) flies TLI and gets staged away. Verified end-to-end: landing at 278 kg of DPS fuel, ascent to a 331x296 km lunar orbit, crew transfer, TEI home.",
-    "commit": "172b67c"
-  },
-  {
-    "date": "2026-07-09",
-    "title": "V3.0: The Merge",
-    "summary": "Unified the two lineages: the Apollo feature build (Moon + SOI patched conics, maneuver nodes, orbit-ops assists, navball, map view, star catalog, coastlines, audio) now runs on the modern Vite + TypeScript architecture. One canonical main branch again.",
-    "commit": "08ee2fb"
-  },
-  {
-    "date": "2026-07-09",
-    "title": "V2 Vector Console Rebuild (Branch)",
-    "summary": "Rebuilt the simulator as a modern Vite + TypeScript app on the v2-vector-console branch: SI-unit RK4 physics with atmospheric drag, zero-drift on-rails time warp to 100,000x, fuel/delta-v budget, and a mission chain ending in reentry splashdown. Candidate architecture for migrating the Apollo feature set off the legacy script-tag stack.",
-    "commit": "67e7372"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Use Finite Plain-line Maneuver Burns",
-    "summary": "Replaced instant maneuver execution with finite SPS burns, removed the remaining shader-style atmosphere helper, and slowed attitude inputs for cleaner CRT line motion.",
-    "commit": "10410f2"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Trigger Auto Burns At Ignition Time",
-    "summary": "Changed auto-burn execution to trigger at ignition time, centering planned burns around the maneuver node.",
-    "commit": "6d6394c"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Arm Future Maneuver Burns",
-    "summary": "Made future maneuver burns arm and count down instead of instantly jumping the spacecraft to the node.",
-    "commit": "02ef85a"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Maneuver Alignment Guidance",
-    "summary": "Added burn-vector alignment guidance, ignition timing, and pointing error readouts so planned nodes connect directly to spacecraft attitude.",
-    "commit": "d893649"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Direct Maneuver Node Placement",
-    "summary": "Added click-to-place maneuver nodes on the orbit line, scene markers, map connectors, and a maneuver cue on the navball.",
-    "commit": "c00baa5"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Intuitive Maneuver Node Editor",
-    "summary": "Added a MechJeb-style maneuver editor with prograde, normal, radial, TIG, AP/PE placement, predicted orbit, and burn timing.",
-    "commit": "05703cc"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Maneuver Planning And Flight Display Controls",
-    "summary": "Added the first maneuver planning pass with flight display controls, predicted orbit telemetry, and burn execution.",
-    "commit": "d1ead05"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "Roadmap For Clean CRT Display Target",
-    "summary": "Updated the roadmap around a clean CRT display target and Apollo mission-control visual direction.",
-    "commit": "89b51cd"
-  }
-]
+{
+  "commit": "1f9ee57f1b9530c40ad105d92caf7dffa9e46192",
+  "note": "Needs a desktop browser with a keyboard.",
+  "updates": [
+    {
+      "date": "2026-09-23",
+      "title": "Real Apollo 11 mission audio at the big moments",
+      "summary": "4.2.0: the real voices.",
+      "commit": "3fc14aa"
+    },
+    {
+      "date": "2026-09-23",
+      "title": "Descent drama: program alarms, boulder field, LPD, fuel calls",
+      "summary": "4.1.0: the landing as it happened.",
+      "commit": "03a2d6b"
+    },
+    {
+      "date": "2026-09-23",
+      "title": "Rewrite as an Apollo 11 campaign",
+      "summary": "Nine graded chapters from TLI to splashdown with flight-director cues, real targeting and guidance, no dead ends, and analytically anti-aliased vector rendering.",
+      "commit": "1430508"
+    },
+    {
+      "date": "2026-07-09",
+      "title": "Base-path-safe build for embedding on the portfolio site",
+      "commit": "50618a3"
+    },
+    {
+      "date": "2026-07-09",
+      "title": "Full Apollo CSM + LM: two-craft sim, S-IVB TLI stage, landing, rendezvous",
+      "summary": "Two independently simulated craft (inactive rides Kepler rails): undock, transposition dock with range/rel-velocity gating, crew transfer + LM jettison after ascent rendezvous. Stage-aware vehicles: CSM = S-IVB (real J-2 numbers, flies TLI, jettisoned) + SPS; LM = DPS descent + APS ascent (game-tuned margins so hand-flown profiles survive). Surface touchdown on airless bodies (<8 m/s), liftoff TWR gating, per-craft RCS/attitude authority, LM + S-IVB vector meshes, vehicle ops buttons, target distance/rel-velocity readout, V to swap craft.",
+      "commit": "ca4f261"
+    },
+    {
+      "date": "2026-07-09",
+      "title": "Merge v2-vector-console: unify Apollo feature depth with the Vite+TS architecture",
+      "summary": "The Apollo lineage (this branch, Feb-May 2026) contributed the feature set: Moon + SOI patched conics, maneuver nodes, orbit-ops assists, navball, map view, HYG star catalog, coastlines, audio. The v2-vector-console lineage contributed the architecture: Vite + TypeScript ES modules, SI-unit RK4 sim core with drag and zero-drift rails, modular src/sim + src/render + src/ui. Result: one canonical v3.0 flight console. Dormant Apollo data modules (checklists, lessons, failures, rendezvous, entry guidance) intentionally not ported yet.",
+      "commit": "3ba89e4"
+    },
+    {
+      "date": "2026-04-24",
+      "title": "Simplify Apollo orbit operations panel",
+      "commit": "06443f6"
+    },
+    {
+      "date": "2026-04-24",
+      "title": "Add Apollo orbit guard checks",
+      "commit": "121dfe9"
+    }
+  ]
+}
