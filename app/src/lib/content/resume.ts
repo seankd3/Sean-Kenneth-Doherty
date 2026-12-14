@@ -18,16 +18,11 @@ export type ResumeFigure =
       kind: 'flow';
       caption: string;
       steps: string[];
-      /**
-       * Steps that follow `steps`, with a return path from the last loop step back to the first.
-       * `after` continues the flow once the loop is done.
-       */
-      loop?: { steps: [string, string, ...string[]]; text: string; after: string[] };
     }
   | {
       kind: 'compare';
       caption: string;
-      rows: { label: string; before: number; after: number; unit: string }[];
+      rows: { label: string; before: number; after: number; beforeLabel?: string; afterLabel?: string; unit: string }[];
     }
   | {
       kind: 'stats';
@@ -105,15 +100,15 @@ export const resume = {
   },
 
   intro: [
-    'I walked into an empty warehouse at Loombotic, built out the factory in three weeks, ran manual production, and built the full-stack ERP that ran the floor end-to-end. Before that, I built and tested flight avionics harnesses at SpaceX and Firefly Aerospace.',
-    'I learn fast, work directly beside the people using the software, and ship fixes where the problem happens. Outside work, I build local-first systems software from scratch: a 4,000-commit Rust, Python, and Android photo and AI platform for 150,000+ photos, an archival astronomy pipeline with 124 IAU Minor Planet Center-accepted submissions, and low-level C and Linux tools.',
+    'I led the shop-floor software technicians at Loombotic use every day, from the Austin wire harness factory’s first weeks through a live data-model cutover. Before that, I built and tested flight avionics harnesses at SpaceX and Firefly Aerospace.',
+    'I learn fast, work directly beside the people using the software, and direct AI coding agents to design, build, test, and ship production systems. Outside work, I build local-first systems software from scratch: a 4,000-commit Rust, Python, and Android photo and AI platform for 150,000+ photos, an archival astronomy pipeline with 124 IAU Minor Planet Center-accepted tracklets, and low-level C and Linux tools.',
   ],
 
   highlights: [
     {
-      metric: '3 weeks',
-      label: 'Empty warehouse to running factory and live ERP',
-      href: '#factory-build',
+      metric: '10 s → <0.35 s',
+      label: 'Core factory work-queue read on production data copy',
+      href: '#work-queue-speedup',
     },
     {
       metric: '4,000+ commits',
@@ -127,7 +122,7 @@ export const resume = {
     },
     {
       metric: '124 accepted',
-      label: 'Archival objects accepted by the IAU MPC',
+      label: 'Archival tracklets accepted by the IAU MPC',
       href: '#astronomy',
     },
   ] satisfies HighlightCard[],
@@ -142,172 +137,126 @@ export const resume = {
       dates: 'Sep – Dec 2026',
       items: [
         {
-          id: 'factory-build',
-          lead: 'Zero-to-one factory build & operations:',
+          id: 'shop-floor-software',
+          lead: 'Shop-floor software & AI-directed delivery:',
           summary:
-            'Walked into an empty warehouse, built out the physical factory in three weeks, led manual production (production manager and technicians), and built every production process from scratch to prepare for an AS9100 audit.',
+            'Led the software that technicians at a new US wire harness factory use at their workstations every day, starting in the factory’s first weeks of production. Directed AI coding agents to design, build, test, and release that software, setting the goals and making the product decisions.',
           story: {
             problem:
-              'The building was an empty warehouse with no work stations, no written procedures, and no production software on the floor.',
+              'A new factory needed daily workstation software built and refined alongside active production from its first weeks.',
             built: [
-              'Stood up the physical production floor in three weeks and led day-to-day manual production alongside the production manager and technicians.',
-              'Spent the following months refining the ERP and writing every production process from scratch to prepare the operation for an AS9100 audit.',
-              'Worked through hundreds of live station issues at the bench, reproducing problems beside technicians, shipping fixes on the spot, and linking floor reports directly to releases.',
+              'Owned the product goals, technical decisions, and release cadence for the shop-floor software technicians use at their workstations every day.',
+              'Directed AI coding agents to design, implement, test, and release changes across the in-house application.',
             ],
             verification: [
-              'Prepared the production processes and ERP workflows for AS9100 audit readiness (preparation work; no audit outcome or certification claimed).',
-              'Owned the full production software lifecycle from prioritization through deployment and floor support.',
+              'Shipped continuously into daily technician use across the Austin factory’s early production months.',
             ],
-            figure: {
-              kind: 'flow',
-              caption: 'From empty warehouse to running production and AS9100 readiness.',
-              steps: ['Empty warehouse', 'Factory built in 3 weeks', 'Live ERP & production', 'Processes built for AS9100'],
-            },
           },
         },
         {
-          id: 'erp',
-          lead: 'End-to-end factory ERP & rework engine:',
+          id: 'data-model-cutover',
+          lead: 'Transactional data model & live cutover:',
           summary:
-            'Built the production ERP connecting receiving, inventory, and work orders with kitting, assembly, inspection, rework, and shipping. Redesigned rework so failed inspections returned only unfinished steps while preserving consumed material (7/7 end-to-end scenarios verified).',
+            'Redesigned the factory’s production data model around one transactional record of floor activity, wrote its specification, and moved live production onto it in November 2026 with open orders carried across.',
           defaultOpen: true,
           story: {
             problem:
-              'Every station needed one shared source of truth for material received, material consumed, work completed, and shipment destination. Restarting a failed work order wiped out completed steps and consumed wire.',
+              'Production activity needed one coherent transactional record rather than older schemas split across the in-house ERP.',
             built: [
-              'Receiving: added weight-vs-count verification that triggers a recount prompt when entered part counts disagree with scale weight.',
-              'Kitting: eliminated a race condition where a late network response could undo a completed pick.',
-              'Rework & inspection: redesigned the rework loop so completed steps and consumed wire stayed on the record while only unfinished steps returned to assembly; corrected tote counts, placement instructions, QA bin returns, and added four default checks for harnesses without custom checklists.',
-              'Shipping: traced a wrong-destination bug to two conflicting address sources; standardized on the confirmed order address, preserved deliberate overrides, and blocked mixed-destination shipments.',
-              'Build instructions: unified setup guidance and improved measurement diagrams across work orders and crimp stations.',
+              'Designed a unified transactional data model capturing floor activity in one record and wrote its specification.',
+              'Moved live production onto the new model in November 2026 with open orders carried across.',
             ],
             verification: [
-              'Six merged changes brought all seven automated end-to-end station rework journeys to passing.',
-              'In receiving validation against production reads and simulated writes, the weight-check prompt caught an entered count five times higher than scale weight implied.',
-              'Verified the shipping address fix against the original failing case and isolated shipment tests.',
+              'Live production moved onto the new transactional model in November 2026 with open orders carried across.',
             ],
             figure: {
               kind: 'flow',
-              caption: 'One record tracks each harness from receiving dock to shipping truck.',
-              steps: ['Receiving', 'Inventory', 'Work orders', 'Kitting'],
-              loop: {
-                steps: ['Assembly', 'Inspection'],
-                text: 'Failed inspection returns only unfinished steps to assembly while keeping consumed material on the record.',
-                after: ['Shipping'],
-              },
+              caption: 'Migration from legacy schemas to one transactional record of floor activity.',
+              steps: [
+                'Legacy schemas',
+                'Transactional data-model spec',
+                'Nov 2026 live cutover (open orders carried)',
+              ],
             },
           },
         },
         {
-          id: 'agents',
-          lead: 'AI-directed engineering at scale:',
+          id: 'work-queue-speedup',
+          lead: 'Core work-queue performance:',
           summary:
-            'Shipped 7,000+ pull requests by directing coding agents alongside automated tests, browser traces, and on-floor verification; post-launch, used AI agents to operate the live ERP and manage software delivery.',
+            'Made a core work queue faster: its read went from about 10 seconds to under 0.35 seconds, measured on a copy of production data before release.',
           story: {
             problem:
-              'Owning the entire production software stack while running manual production demanded far more engineering throughput than manual coding alone could deliver.',
+              'A core work queue took about 10 seconds to read, slowing daily workstation use.',
             built: [
-              'Built and scaled an agent-directed development workflow to architect, implement, review, and ship the ERP across the full stack.',
-              'After launch, used AI agents to operate the live ERP, triage station reports, and coordinate software releases.',
+              'Optimized the core work-queue read path so latency dropped from about 10 seconds to under 0.35 seconds.',
             ],
             verification: [
-              'Every change was verified through automated test suites, repeatable browser traces, and hands-on checks on station hardware.',
-              'The 7,000+ pull request count reflects total merged PRs including agent-directed work.',
-            ],
-          },
-        },
-        {
-          id: 'performance',
-          lead: 'Station latency & database optimization:',
-          summary:
-            'Cut network requests 50% per bag scan and 59% per job change in repeatable browser tests, reduced sequential shipment DB calls from 18 to 6, cut initial JS chunks from 39 to 19, and shrank compressed entry JS from 282 kB to 166 kB.',
-          story: {
-            problem:
-              'Floor stations repeated redundant requests on every barcode scan and job switch, and shipment screens blocked on sequential database round-trips.',
-            built: [
-              'Profiled network waterfalls per operator action in repeatable browser tests and eliminated duplicate fetches.',
-              'Parallelized independent database lookups and reused loaded records on shipment detail views.',
-              'Helped split front-end bundles and moved PDF generation to on-demand loading.',
-              'Traced a 3-second typing freeze in the problem-report dialog to eager screenshot capture and deferred it to submission (dropping interaction delay below 0.5 s in browser tests).',
-            ],
-            verification: [
-              'Measured before and after in repeatable browser tests and production-equivalent builds; station network reductions confirmed shipped in release reporting.',
+              'Measured before release on a copy of production data (about 10 seconds down to under 0.35 seconds).',
             ],
             figure: {
               kind: 'compare',
-              caption: 'Before and after in repeatable browser tests and production-equivalent builds.',
+              caption: 'Core work-queue read latency measured on a copy of production data before release.',
               rows: [
-                { label: 'Requests per bag scan (wire-stripping)', before: 10, after: 5, unit: '' },
-                { label: 'Requests per job change', before: 80, after: 33, unit: '' },
-                { label: 'Sequential DB calls (shipment details)', before: 18, after: 6, unit: '' },
-                { label: 'Initial JavaScript chunks', before: 39, after: 19, unit: '' },
-                { label: 'Compressed entry JavaScript', before: 282.4, after: 166.0, unit: ' kB' },
+                {
+                  label: 'Core work-queue read (production data copy)',
+                  before: 10,
+                  after: 0.35,
+                  beforeLabel: '~10',
+                  afterLabel: '<0.35',
+                  unit: ' s',
+                },
               ],
             },
           },
         },
         {
-          id: 'harness-tester',
-          lead: 'Hardware-in-the-loop QA tester & 288-channel instrument:',
+          id: 'legacy-erp-retirement',
+          lead: 'Legacy ERP retirement:',
           summary:
-            'Wired an Arduino Mega + Python USB continuity tester displaying live faults on the technicians’ connector assembly diagram; designed a reusable 288-channel ESP32-S3 custom-PCB instrument (41,328 wire-pair short matrix, clean ERC/DRC, 21 tests passing).',
+            'Retired the legacy screens of the in-house ERP, about 41,000 lines, after checking that nothing had written to their tables in 90 days.',
           story: {
             problem:
-              'QA technicians needed instant pass/fail continuity feedback mapped visually onto the assembly drawing they already used, without decoding raw serial pin dumps or wiring a one-off fixture for every harness.',
+              'Unused legacy screens in the in-house ERP added maintenance surface once active work no longer depended on them.',
             built: [
-              'Built and deployed an Arduino Mega 2560 continuity tester with audio feedback and a known-good reference harness to catch opens, shorts, and swapped pins.',
-              'Deployed a Python USB-serial service streaming live test state to a browser UI laid out identically to the assembly connector drawing.',
-              'Architected a reusable successor instrument with swappable harness adapters: ESP32-S3 controller, custom KiCad main board, backlit faceplate, enclosure, firmware, test suite, and manufacturing package.',
+              'Verified that nothing had written to the legacy screens’ tables for 90 days, then retired roughly 41,000 lines of unused ERP screens.',
             ],
             verification: [
-              'Bench tester verified on a four-connector harness (catching an initial open, then passing 10/10 connections on retest) and deployed to the QA station.',
-              'Reusable 288-channel design passed offline continuity simulation across all 288 channels (41,328 wire pairs), clean electrical and design rule checks, and 21 automated tests (ready for hardware fab).',
-            ],
-            figure: {
-              kind: 'stats',
-              caption: 'Deployed QA bench tester and next-generation 288-channel reusable design.',
-              stats: [
-                { value: '10 / 10', label: 'connections verified on QA bench tester' },
-                { value: '288', label: 'channels in reusable ESP32-S3 design' },
-                { value: '41,328', label: 'wire pairs checked for shorts' },
-                { value: '21', label: 'automated tests passing with clean ERC/DRC' },
-              ],
-            },
-          },
-        },
-        {
-          id: 'scheduling',
-          lead: 'Discrete-event scheduling simulator & live-editor AI QA:',
-          summary:
-            'Built a TypeScript/Vue discrete-event simulator comparing production schedules against historical task times and machine capacity; tested an AI harness-editor integration against the live editor (42 passing integration checks).',
-          story: {
-            problem:
-              'Batching similar machine setups cuts changeover time but can push promised customer orders late; meanwhile, testing AI integrations only against mocks hides real editor failure modes.',
-            built: [
-              'Built a discrete-event factory simulator on read-only order snapshots, historical task durations, staffing, and machine capacity to compare FIFO, setup-grouped, and earliest-due-date policies.',
-              'Validated an AI harness-editor integration against the real editor instead of simulated stubs, building a 38-connection CNC control-cabinet harness to stress-test it and packaging 42 integration checks.',
-            ],
-            verification: [
-              'Simulator shipped in a November production release, surfacing setup-time vs. on-time-delivery tradeoffs on real order snapshots.',
-              'All 42 real-editor integration checks passed, with reproducible bugs filed from the live runs.',
+              'Confirmed nothing had written to the legacy tables for 90 days before removing the screens.',
             ],
           },
         },
         {
-          id: 'floor-pcs',
-          lead: 'Unattended floor PC fleet & ARM64 CI:',
+          id: 'quality-compliance',
+          lead: 'IPC/WHMA-A-620 inspection & ISO 9001 audit records:',
           summary:
-            'Built automated USB provisioning for floor stations, fixed an updater hang so four floor PCs updated unattended with active station screens open, and configured a 5-slot ARM64 CI worker.',
+            'Built final inspection to IPC/WHMA-A-620 with the clause recorded against each finding, and added the traceability, calibration, training, and nonconformance records reviewed by the company’s ISO 9001 internal audit.',
           story: {
             problem:
-              'Floor PCs drive live station screens all shift; manual setup slowed expansion and hung updates halted production.',
+              'Quality findings needed standard-backed clause tracking, and an internal ISO 9001 audit required structured traceability, calibration, training, and nonconformance records in the software.',
             built: [
-              'Created a zero-touch USB enrollment workflow that provisions new floor PCs automatically.',
-              'Root-caused an updater hang to a second browser process spawning during updates and fixed how browser settings were applied.',
-              'Configured a 5-slot ARM64 CI worker and contributed automatic worker allocation at enrollment.',
+              'Built the final inspection workflow around IPC/WHMA-A-620 criteria, recording the applicable clause against each finding.',
+              'Added software records for traceability, equipment calibration, operator training, and nonconformance tracking.',
             ],
             verification: [
-              'Verified automatic USB enrollment on a fresh machine, unattended background updates across four live floor PCs with station screens open, and signed updater runs on two machines.',
+              'Traceability, calibration, training, and nonconformance records were reviewed during the company’s ISO 9001 internal audit (software scope only; no IPC or ISO certification or audit result is claimed).',
+            ],
+          },
+        },
+        {
+          id: 'ste-operator-text',
+          lead: 'ASD-STE100 Simplified Technical English:',
+          summary:
+            'Rewrote the text technicians read on screen to ASD-STE100 Simplified Technical English, with an automated check enforcing the standard on new text.',
+          story: {
+            problem:
+              'Ambiguous or inconsistent on-screen wording slows technicians down and introduces avoidable interpretation errors.',
+            built: [
+              'Rewrote workstation-facing UI copy to follow ASD-STE100 Simplified Technical English.',
+              'Added an automated check so new on-screen text stays compliant as features ship.',
+            ],
+            verification: [
+              'Automated check runs on newly added technician-facing copy to prevent regressions.',
             ],
           },
         },
@@ -499,8 +448,8 @@ export const resume = {
       items: 'React, Vue, Next.js, Jetpack Compose (Android), native desktop (Rust, Qt/QML), HTTP/peer oplog sync',
     },
     {
-      area: 'Hardware & Factory',
-      items: 'Flight & production wire harnesses, schematics, oscilloscopes, Arduino, ESP32-S3, KiCad PCB design, USB serial, libgphoto2, CAD, CNC, 3D printing, ERP/MES, AS9100 process design',
+      area: 'Hardware & Manufacturing',
+      items: 'Flight wire harnesses, schematics, oscilloscopes, microcontrollers, KiCad, libgphoto2, CAD, CNC, 3D printing, ERP/MES, IPC/WHMA-A-620, ISO 9001 quality records, ASD-STE100',
     },
   ],
 

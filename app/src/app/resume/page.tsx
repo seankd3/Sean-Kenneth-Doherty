@@ -292,7 +292,11 @@ export default function ResumePage() {
 
         <p className="mt-16 border-t border-[#2a2a2a] pt-8 text-sm text-[#9a9a9a] print:hidden">
           Diagrams are my own summaries; no employer data or screenshots appear on this page.{' '}
-          <a href={pdfHref} download className="text-[#c9a962] underline-offset-4 hover:underline">
+          <a
+            href={pdfHref}
+            download
+            className="text-[#c9a962] underline decoration-[#c9a962]/60 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+          >
             Download the PDF
           </a>
           .
