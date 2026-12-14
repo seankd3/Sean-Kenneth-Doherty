@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight, Check, ChevronUp, Minus, Plus } from 'lucide-react';
 import Reveal from '@/components/Reveal';
@@ -128,11 +127,11 @@ export default function WeddingPricingBuilder() {
   const contactUrl = buildContactUrl(selectedPackageId, selectedAddOnIds, addOnQuantities, payInFull);
 
   return (
-    <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">
+    <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <Reveal className="text-center mb-16">
-          <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
+          <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)] mb-6">
             Build Your Collection
           </h2>
           <p className="text-[var(--ink-secondary)] max-w-2xl mx-auto">
@@ -148,7 +147,7 @@ export default function WeddingPricingBuilder() {
           <div className="lg:col-span-2">
             {/* Package Cards */}
             <Reveal>
-              <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-4">1. Choose Your Package</p>
+              <p className="text-[#c9a962] text-xs tracking-[0.22em] uppercase mb-4">1. Choose Your Package</p>
               <div
                 ref={packageGroupRef}
                 role="radiogroup"
@@ -168,7 +167,7 @@ export default function WeddingPricingBuilder() {
 
             {/* Add-On Toggles */}
             <Reveal delay={0.05}>
-              <p className="text-[#c9a962] text-xs tracking-[0.3em] uppercase mb-4">2. Enhance Your Collection</p>
+              <p className="text-[#c9a962] text-xs tracking-[0.22em] uppercase mb-4">2. Enhance Your Collection</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-12">
                 {weddingAddOns.map((addon) => (
                   <AddOnToggle
@@ -185,17 +184,17 @@ export default function WeddingPricingBuilder() {
             </Reveal>
 
             {/* Destination & Custom */}
-            <Reveal className="border border-[#2a2a2a] bg-[#111111] p-10 md:p-14 text-center mb-12 lg:mb-0">
-              <h3 className="font-wedding-display text-3xl md:text-4xl text-white mb-4">
+            <Reveal className="border border-white/10 bg-[#101010] p-10 md:p-14 text-center mb-12 lg:mb-0">
+              <h3 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] mb-4">
                 Destination &amp; Custom
               </h3>
-              <p className="text-[var(--ink-muted)] max-w-xl mx-auto mb-8 text-sm">
+              <p className="text-[var(--ink-secondary)] max-w-xl mx-auto mb-8 text-sm leading-relaxed">
                 Multi-day celebrations, destination weddings, or need something entirely bespoke?
                 I&apos;ll build a custom collection around your timeline. {serviceArea.weddingTravel}
               </p>
               <Link
                 href={contactHref('wedding')}
-                className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-4 font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
+                className="inline-flex items-center space-x-3 border border-[#c9a962]/60 text-[var(--ink)] px-9 py-3.5 font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:border-[#c9a962] hover:bg-[#c9a962] hover:text-[#0a0a0a] transition-colors duration-300"
               >
                 <span>{getInquiryType('wedding').verb}</span>
                 <ArrowRight size={16} />
@@ -230,38 +229,32 @@ export default function WeddingPricingBuilder() {
         data-fixed-chrome=""
         className="lg:hidden hide-short-viewport fixed bottom-0 left-0 right-0 z-40"
       >
-        <AnimatePresence>
-          {mobileExpanded && (
-            <motion.div
-              id="mobile-pricing-breakdown"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="bg-[#111111] border-t border-[#2a2a2a] overflow-hidden"
-            >
-              <div className="p-4 max-h-[60vh] overflow-y-auto overscroll-contain">
-                <SummaryBreakdown
-                  selectedPackage={selectedPackage}
-                  activeAddOns={activeAddOns}
-                  addOnQuantities={addOnQuantities}
-                  payInFull={payInFull}
-                  onTogglePayInFull={() => setPayInFull((p) => !p)}
-                  subtotal={subtotal}
-                  discount={discount}
-                  total={total}
-                  retainer={retainer}
-                  perMonth={perMonth}
-                  monthlyPayments={monthlyPayments}
-                  contactUrl={contactUrl}
-                />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {mobileExpanded && (
+          <div
+            id="mobile-pricing-breakdown"
+            className="bg-[#101010] border-t border-white/15 overflow-hidden"
+          >
+            <div className="p-4 max-h-[60vh] overflow-y-auto overscroll-contain">
+              <SummaryBreakdown
+                selectedPackage={selectedPackage}
+                activeAddOns={activeAddOns}
+                addOnQuantities={addOnQuantities}
+                payInFull={payInFull}
+                onTogglePayInFull={() => setPayInFull((p) => !p)}
+                subtotal={subtotal}
+                discount={discount}
+                total={total}
+                retainer={retainer}
+                perMonth={perMonth}
+                monthlyPayments={monthlyPayments}
+                contactUrl={contactUrl}
+              />
+            </div>
+          </div>
+        )}
 
         <div
-          className="bg-[#0a0a0a] border-t border-[#2a2a2a] px-4 pt-3 flex items-center justify-between gap-2"
+          className="bg-[#0a0a0a]/95 backdrop-blur-md border-t border-white/15 px-4 pt-3 flex items-center justify-between gap-2"
           style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
         >
           <button
@@ -271,22 +264,20 @@ export default function WeddingPricingBuilder() {
             aria-controls="mobile-pricing-breakdown"
             className="flex items-center gap-2 min-h-[44px] py-1 text-left"
           >
-            <span className="text-white font-medium" aria-live="polite">
+            <span className="text-[var(--ink)] font-medium" aria-live="polite">
               {formatPrice(total)}
             </span>
-            <motion.span
-              animate={{ rotate: mobileExpanded ? 180 : 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ChevronUp size={16} className="text-[var(--ink-secondary)]" />
-            </motion.span>
+            <ChevronUp
+              size={16}
+              className={`text-[var(--ink-secondary)] transition-transform duration-200 ${mobileExpanded ? 'rotate-180' : ''}`}
+            />
             <span className="text-[var(--ink-muted)] text-sm">
               {payInFull ? 'pay in full' : `${formatPrice(retainer)} retainer`}
             </span>
           </button>
           <Link
             href={contactUrl}
-            className="shrink-0 whitespace-nowrap inline-flex items-center justify-center min-h-[44px] bg-[#c9a962] text-[#0a0a0a] px-4 py-2.5 font-medium tracking-wider uppercase text-xs hover:bg-white transition-colors duration-300"
+            className="shrink-0 whitespace-nowrap inline-flex items-center justify-center min-h-[44px] bg-[#c9a962] text-[#0a0a0a] px-4 py-2.5 font-medium tracking-[0.12em] uppercase text-xs hover:bg-[#f4f1ea] transition-colors duration-300"
           >
             Check Availability
           </Link>
@@ -317,26 +308,26 @@ function PackageCard({
       data-pkg-id={pkg.id}
       tabIndex={selected ? 0 : -1}
       onClick={() => onSelect(pkg.id)}
-      className={`relative text-left p-5 border-2 transition-all duration-300 ${
+      className={`relative text-left p-5 border transition-all duration-300 ${
         selected
-          ? 'border-[#c9a962] bg-[#c9a962]/5'
-          : 'border-[#2a2a2a] bg-[#111111] hover:border-[#444]'
+          ? 'border-[#c9a962] bg-[#c9a962]/[0.06]'
+          : 'border-white/10 bg-[#101010] hover:border-white/25'
       }`}
     >
       {pkg.popular && (
-        <span className="absolute -top-3 right-4 bg-[#c9a962] text-[#0a0a0a] px-3 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+        <span className="absolute -top-2.5 right-4 bg-[#c9a962] text-[#0a0a0a] px-2.5 py-0.5 text-[10px] font-medium tracking-[0.14em] uppercase">
           Best Value
         </span>
       )}
 
       <div className="flex items-start justify-between mb-3">
         <div>
-          <h3 className="font-wedding-display text-xl text-white">{pkg.name}</h3>
+          <h3 className="font-wedding-display text-xl text-[var(--ink)]">{pkg.name}</h3>
           <p className="text-[var(--ink-muted)] text-xs mt-0.5">{pkg.subtitle}</p>
         </div>
         <div
-          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-1 transition-colors ${
-            selected ? 'border-[#c9a962] bg-[#c9a962]' : 'border-[#444]'
+          className={`w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 mt-1 transition-colors ${
+            selected ? 'border-[#c9a962] bg-[#c9a962]' : 'border-white/25'
           }`}
           aria-hidden="true"
         >
@@ -344,7 +335,7 @@ function PackageCard({
         </div>
       </div>
 
-      <p className="text-2xl font-bold text-white mb-1">{formatPrice(pkg.price)}</p>
+      <p className="text-2xl font-semibold text-[var(--ink)] mb-1">{formatPrice(pkg.price)}</p>
       <p className="text-[var(--ink-secondary)] text-xs mb-3">
         {pkg.hours} hours &middot; {pkg.photoCount} photos
       </p>
@@ -387,10 +378,10 @@ function AddOnToggle({
     <div
       className={`flex items-center border transition-all duration-200 ${
         included
-          ? 'border-[#2a2a2a] bg-[#0a0a0a] opacity-75'
+          ? 'border-white/[0.08] bg-[#0a0a0a] opacity-75'
           : active
-            ? 'border-[#c9a962] bg-[#c9a962]/5'
-            : 'border-[#2a2a2a] bg-[#111111] hover:border-[#444]'
+            ? 'border-[#c9a962] bg-[#c9a962]/[0.06]'
+            : 'border-white/10 bg-[#101010] hover:border-white/25'
       }`}
     >
       <button
@@ -409,7 +400,7 @@ function AddOnToggle({
                 ? 'border-[#c9a962]/50 bg-[#c9a962]/20'
                 : active
                   ? 'border-[#c9a962] bg-[#c9a962]'
-                  : 'border-[#555]'
+                  : 'border-white/30'
             }`}
           >
             {(included || active) && (
@@ -417,7 +408,7 @@ function AddOnToggle({
             )}
           </span>
           <div className="min-w-0">
-            <p className={`text-sm truncate ${included ? 'text-[var(--ink-muted)]' : 'text-white'}`}>
+            <p className={`text-sm truncate ${included ? 'text-[var(--ink-muted)]' : 'text-[var(--ink)]'}`}>
               {addon.name}
             </p>
             {included && (
@@ -426,7 +417,7 @@ function AddOnToggle({
           </div>
         </div>
 
-        <span className={`text-sm font-medium flex-shrink-0 ${included ? 'text-[var(--ink-muted)] line-through' : 'text-white'}`}>
+        <span className={`text-sm font-medium flex-shrink-0 ${included ? 'text-[var(--ink-muted)] line-through' : 'text-[var(--ink)]'}`}>
           {formatPrice(addon.price)}
         </span>
       </button>
@@ -439,18 +430,18 @@ function AddOnToggle({
             onClick={() => {
               if (quantity > 1) onQuantityChange(addon.id, quantity - 1);
             }}
-            className="w-8 h-8 border border-[#444] flex items-center justify-center text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
+            className="w-8 h-8 border border-white/20 flex items-center justify-center text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
           >
             <Minus size={12} />
           </button>
-          <span className="text-white text-xs w-5 text-center tabular-nums">{quantity}</span>
+          <span className="text-[var(--ink)] text-xs w-5 text-center tabular-nums">{quantity}</span>
           <button
             type="button"
             aria-label={`Increase ${addon.name} quantity`}
             onClick={() => {
               if (quantity < (addon.maxQuantity || 4)) onQuantityChange(addon.id, quantity + 1);
             }}
-            className="w-8 h-8 border border-[#444] flex items-center justify-center text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
+            className="w-8 h-8 border border-white/20 flex items-center justify-center text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
           >
             <Plus size={12} />
           </button>
@@ -462,8 +453,8 @@ function AddOnToggle({
 
 function SummaryCard(props: SummaryProps) {
   return (
-    <div className="border border-[#2a2a2a] bg-[#111111] p-6">
-      <h3 className="font-wedding-display text-2xl text-white mb-6">Your Collection</h3>
+    <div className="border border-white/10 bg-[#101010] p-6">
+      <h3 className="font-wedding-display text-2xl text-[var(--ink)] mb-6">Your Collection</h3>
       <SummaryBreakdown {...props} />
     </div>
   );
@@ -503,7 +494,7 @@ function SummaryBreakdown({
       {/* Package line */}
       <div className="flex justify-between items-start mb-1">
         <span className="text-[var(--ink-secondary)] text-sm">{selectedPackage.name}</span>
-        <span className="text-white text-sm font-medium">{formatPrice(selectedPackage.price)}</span>
+        <span className="text-[var(--ink)] text-sm font-medium">{formatPrice(selectedPackage.price)}</span>
       </div>
       <p className="text-[var(--ink-muted)] text-xs mb-4">
         {selectedPackage.hours} hrs &middot; {selectedPackage.photoCount} photos
@@ -511,7 +502,7 @@ function SummaryBreakdown({
 
       {/* Add-ons */}
       {activeAddOns.length > 0 && (
-        <div className="border-t border-[#1a1a1a] pt-3 mb-4 space-y-2">
+        <div className="border-t border-white/[0.08] pt-3 mb-4 space-y-2">
           {activeAddOns.map((addon) => {
             const qty = addon.hasQuantity ? (addOnQuantities[addon.id] || 1) : 1;
             return (
@@ -520,7 +511,7 @@ function SummaryBreakdown({
                   {addon.name}
                   {qty > 1 && <span className="text-[var(--ink-muted)]"> &times;{qty}</span>}
                 </span>
-                <span className="text-white font-medium">{formatPrice(addon.price * qty)}</span>
+                <span className="text-[var(--ink)] font-medium">{formatPrice(addon.price * qty)}</span>
               </div>
             );
           })}
@@ -529,16 +520,16 @@ function SummaryBreakdown({
 
       {/* Subtotal */}
       {discount > 0 && (
-        <div className="border-t border-[#1a1a1a] pt-3 mb-2">
+        <div className="border-t border-white/[0.08] pt-3 mb-2">
           <div className="flex justify-between text-sm">
             <span className="text-[var(--ink-secondary)]">Subtotal</span>
-            <span className="text-white">{formatPrice(subtotal)}</span>
+            <span className="text-[var(--ink)]">{formatPrice(subtotal)}</span>
           </div>
         </div>
       )}
 
       {/* Pay-in-full toggle */}
-      <div className="border-t border-[#1a1a1a] pt-3 mb-4">
+      <div className="border-t border-white/[0.08] pt-3 mb-4">
         <button
           type="button"
           role="switch"
@@ -553,17 +544,17 @@ function SummaryBreakdown({
                 payInFull ? 'bg-[#c9a962]' : 'bg-[#333]'
               }`}
             >
-              <motion.div
-                className="absolute top-[2px] w-[14px] h-[14px] rounded-full bg-white"
-                animate={{ left: payInFull ? 14 : 2 }}
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+              <div
+                className={`absolute top-[2px] w-[14px] h-[14px] rounded-full bg-[#f4f1ea] transition-[left] duration-200 ${
+                  payInFull ? 'left-[14px]' : 'left-[2px]'
+                }`}
               />
             </div>
-            <span className="text-[var(--ink-secondary)] text-sm group-hover:text-white transition-colors">Pay in full</span>
+            <span className="text-[var(--ink-secondary)] text-sm group-hover:text-[var(--ink)] transition-colors">Pay in full</span>
           </div>
           <span
             className={`text-xs font-medium tracking-wider uppercase px-2 py-0.5 transition-colors ${
-              payInFull ? 'bg-[#c9a962]/20 text-[#c9a962]' : 'bg-[#1a1a1a] text-[var(--ink-muted)]'
+              payInFull ? 'bg-[#c9a962]/20 text-[#c9a962]' : 'bg-white/[0.06] text-[var(--ink-muted)]'
             }`}
           >
             Save {formatPrice(pricingConfig.payInFullDiscount)}
@@ -580,8 +571,8 @@ function SummaryBreakdown({
       {/* Total */}
       <div className="border-t border-[#c9a962]/30 pt-4 mb-4">
         <div className="flex justify-between items-baseline">
-          <span className="text-white font-medium">Total</span>
-          <span className="text-white text-2xl font-bold" aria-live="polite">
+          <span className="text-[var(--ink)] font-medium">Total</span>
+          <span className="text-[var(--ink)] text-2xl font-semibold" aria-live="polite">
             {formatPrice(total)}
           </span>
         </div>
@@ -595,7 +586,7 @@ function SummaryBreakdown({
       {/* CTA */}
       <Link
         href={contactUrl}
-        className="flex items-center justify-center gap-2 w-full bg-[#c9a962] text-[#0a0a0a] py-3.5 font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
+        className="flex items-center justify-center gap-2 w-full bg-[#c9a962] text-[#0a0a0a] py-3.5 font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
       >
         <span>Check Availability</span>
         <ArrowRight size={16} />

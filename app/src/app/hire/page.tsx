@@ -38,7 +38,7 @@ const lanes: Array<{
     icon: Camera,
     title: 'Weddings',
     body: 'Documentary wedding photography and film. Build your collection online and see the price before you write.',
-    image: homeHeroImage,
+    image: getFirstLandscapeImage('weddings/lauren-elphin') || homeHeroImage,
     imageAlt: 'Wedding photography',
     bullets: [bookingLine, `Collections from ${startingPrice}`, serviceArea.weddingTravel],
     secondary: { href: '/pricing', label: 'Build a collection' },
@@ -126,7 +126,7 @@ export default function HirePage() {
     <RouteShell path={path} nodes={[faqSchema]}>
       <div className="bg-[#0a0a0a] min-h-screen">
         {/* Hero */}
-        <section className="relative min-h-[70svh] flex items-end overflow-hidden border-b border-[#2a2a2a]">
+        <section className="relative min-h-[70svh] flex items-end overflow-hidden border-b border-white/10">
           <img
             src={homeHeroImage}
             alt=""
@@ -135,27 +135,27 @@ export default function HirePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/45" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
-            <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-white mb-5">
+            <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-[var(--ink)] mb-5">
               Weddings, live events and aerospace.
             </h1>
-            <p className="text-[#cfcfcf] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
+            <p className="text-[#d4d0c8] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
               Send the date and what you need.
             </p>
             <Link
               href={contactCta.path}
-              className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
+              className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:bg-[#f4f1ea] transition-colors"
             >
               {contactCta.label}
               <ArrowRight size={16} className="ml-2" />
             </Link>
-            <p className="mt-6 text-[#a0a0a0] text-sm">{bookingLine}.</p>
+            <p className="mt-6 text-[var(--ink-secondary)] text-sm">{bookingLine}.</p>
           </div>
         </section>
 
         {/* Process */}
-        <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-16 border-b border-[#2a2a2a] bg-[#0f0f0f]">
+        <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-16 border-b border-white/10 bg-[#0f0f0f]">
           <div className="max-w-6xl mx-auto">
-            <h2 className="font-wedding-display text-3xl md:text-4xl text-white mb-8 text-center">
+            <h2 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] mb-8 text-center">
               How booking works
             </h2>
             <div className="grid md:grid-cols-3 gap-6 md:gap-10">
@@ -164,8 +164,8 @@ export default function HirePage() {
                   <div className="inline-flex items-center justify-center w-10 h-10 border border-[#c9a962]/40 text-[#c9a962] mb-4">
                     <s.icon size={18} />
                   </div>
-                  <h3 className="font-wedding-display text-2xl text-white mb-2">{s.title}</h3>
-                  <p className="text-[#a0a0a0] text-sm leading-relaxed">{s.body}</p>
+                  <h3 className="font-wedding-display text-2xl text-[var(--ink)] mb-2">{s.title}</h3>
+                  <p className="text-[var(--ink-secondary)] text-sm leading-relaxed">{s.body}</p>
                 </div>
               ))}
             </div>
@@ -178,7 +178,7 @@ export default function HirePage() {
             {lanes.map((lane, i) => (
               <article
                 key={lane.type}
-                className={`grid lg:grid-cols-2 border border-[#2a2a2a] bg-[#141414] overflow-hidden ${
+                className={`grid lg:grid-cols-2 border border-white/10 bg-[#101010] overflow-hidden ${
                   i % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''
                 }`}
               >
@@ -191,15 +191,15 @@ export default function HirePage() {
                     }`}
                     loading={i === 0 ? 'eager' : 'lazy'}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#141414]/30" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#101010]/30" />
                 </div>
                 <div className="p-6 md:p-10 flex flex-col justify-center">
-                  <lane.icon className="text-[#c9a962] mb-3" size={22} />
-                  <h2 className="font-wedding-display text-3xl md:text-4xl text-white mb-3">{lane.title}</h2>
-                  <p className="text-[#a0a0a0] leading-relaxed mb-6">{lane.body}</p>
+                  <lane.icon className="text-[#c9a962] mb-3" size={20} />
+                  <h2 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] mb-3">{lane.title}</h2>
+                  <p className="text-[var(--ink-secondary)] leading-relaxed mb-6">{lane.body}</p>
                   <ul className="space-y-2 mb-8">
                     {lane.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm text-[#cfcfcf]">
+                      <li key={b} className="flex items-start gap-2 text-sm text-[#d4d0c8]">
                         <Check size={14} className="text-[#c9a962] mt-0.5 shrink-0" />
                         {b}
                       </li>
@@ -208,21 +208,21 @@ export default function HirePage() {
                   <div className="flex flex-wrap gap-3">
                     <Link
                       href={contactHref(lane.type)}
-                      className="inline-flex items-center bg-[#c9a962] text-[#0a0a0a] px-6 py-3 text-xs tracking-wider uppercase font-medium hover:bg-white transition-colors"
+                      className="inline-flex items-center border border-[#c9a962]/60 text-[var(--ink)] px-6 py-3 text-xs tracking-[0.14em] uppercase font-medium hover:border-[#c9a962] hover:bg-[#c9a962] hover:text-[#0a0a0a] transition-colors"
                     >
                       {getInquiryType(lane.type).verb}
                       <ArrowRight size={14} className="ml-2" />
                     </Link>
                     <Link
                       href={lane.secondary.href}
-                      className="inline-flex items-center border border-[#2a2a2a] text-white px-6 py-3 text-xs tracking-wider uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
+                      className="inline-flex items-center border border-white/15 text-[var(--ink)] px-6 py-3 text-xs tracking-[0.14em] uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
                     >
                       {lane.secondary.label}
                     </Link>
                   </div>
                   <Link
                     href={lane.tertiary.href}
-                    className="mt-4 text-xs tracking-wider uppercase text-[var(--ink-muted)] hover:text-[#c9a962] transition-colors w-fit"
+                    className="mt-4 text-xs tracking-[0.14em] uppercase text-[var(--ink-muted)] hover:text-[#c9a962] transition-colors w-fit"
                   >
                     {lane.tertiary.label} →
                   </Link>
@@ -232,7 +232,7 @@ export default function HirePage() {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6 lg:px-8 py-14 bg-[#0f0f0f] border-y border-[#2a2a2a]">
+        <section className="px-4 sm:px-6 lg:px-8 py-14 bg-[#0f0f0f] border-y border-white/10">
           <div className="max-w-6xl mx-auto">
             <PressLogos theme="dark" />
           </div>
@@ -241,20 +241,20 @@ export default function HirePage() {
         {/* FAQ */}
         <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-20">
           <div className="max-w-3xl mx-auto">
-            <h2 className="font-wedding-display text-3xl md:text-4xl text-white text-center mb-10">
+            <h2 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] text-center mb-10">
               Questions
             </h2>
             <div className="space-y-4">
               {faqs.map((f) => (
                 <details
                   key={f.q}
-                  className="group border border-[#2a2a2a] bg-[#141414] open:border-[#c9a962]/40"
+                  className="group border border-white/10 bg-[#101010] open:border-[#c9a962]/40"
                 >
-                  <summary className="cursor-pointer list-none px-5 py-4 font-medium text-white flex items-center justify-between gap-4">
+                  <summary className="cursor-pointer list-none px-5 py-4 font-medium text-[var(--ink)] flex items-center justify-between gap-4">
                     {f.q}
                     <span className="text-[#c9a962] text-lg group-open:rotate-45 transition-transform">+</span>
                   </summary>
-                  <p className="px-5 pb-5 text-[#a0a0a0] text-sm leading-relaxed">{f.a}</p>
+                  <p className="px-5 pb-5 text-[var(--ink-secondary)] text-sm leading-relaxed">{f.a}</p>
                 </details>
               ))}
             </div>

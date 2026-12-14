@@ -14,7 +14,7 @@ export default function PressLogos({ theme }: { theme: 'dark' | 'light' }) {
         className={cn(
           'text-center mb-8',
           dark
-            ? 'font-wedding-display text-2xl md:text-3xl text-white'
+            ? 'font-wedding-display text-2xl md:text-3xl text-[var(--ink)]'
             : 'font-aerospace-display text-2xl md:text-3xl text-[#1a1a1a]'
         )}
       >
@@ -37,7 +37,7 @@ export default function PressLogos({ theme }: { theme: 'dark' | 'light' }) {
             <span
               className={cn(
                 'mt-3 text-sm',
-                dark ? 'text-white' : 'font-aerospace-body text-[#1a1a1a]'
+                dark ? 'text-[var(--ink)]' : 'font-aerospace-body text-[#1a1a1a]'
               )}
             >
               {outlet.name}
@@ -45,7 +45,7 @@ export default function PressLogos({ theme }: { theme: 'dark' | 'light' }) {
             <span
               className={cn(
                 'mt-1 text-xs leading-snug',
-                dark ? 'text-[#a0a0a0]' : 'font-aerospace-body text-[#4a4a4a]'
+                dark ? 'text-[var(--ink-muted)]' : 'font-aerospace-body text-[#4a4a4a]'
               )}
             >
               {outlet.role}
