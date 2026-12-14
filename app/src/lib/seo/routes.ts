@@ -105,7 +105,7 @@ const staticRoutes: Route[] = [
     title: 'Aerospace & Launch Photography',
     name: 'Aerospace',
     description:
-      `Launch photography from Starbase, Texas, by a former ${career.avionics} who photographed Starship for ${career.nsf.org} from ${career.nsf.start} to ${career.nsf.end}. Plus astrophotography.`,
+      `Starbase launch photography by a former ${career.avionics} who shot Starship for ${career.nsf.org} from ${career.nsf.start} to ${career.nsf.end}.`,
     image: aerospaceImage,
   },
   {
