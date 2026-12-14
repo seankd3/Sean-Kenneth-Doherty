@@ -7,29 +7,28 @@ import { getGalleryImages, getFirstGalleryImage, type GalleryImage } from '@/lib
 import { landscapeAlbums as landscapeAlbumContent, landscapesPage, contactHref, getInquiryType } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
+import Photo from '@/components/Photo';
 import Reveal from '@/components/Reveal';
 
 interface LandscapeAlbum {
   id: string;
   title: string;
   description: string;
-  images: GalleryImage[];
-  coverImage: GalleryImage;
+  images: readonly GalleryImage[];
+  coverImage: GalleryImage | undefined;
   location: string;
 }
-
-const emptyImage: GalleryImage = { filename: '', src: '', width: 0, height: 0 };
 
 const landscapeAlbums: LandscapeAlbum[] = landscapeAlbumContent.map((content) => ({
   id: content.id,
   title: content.title,
   description: content.description,
   images: getGalleryImages(content.galleryId),
-  coverImage: getFirstGalleryImage(content.galleryId) || emptyImage,
+  coverImage: getFirstGalleryImage(content.galleryId),
   location: content.location,
 }));
 
-const heroImage = (getFirstGalleryImage('landscapes-american-landscapes') || landscapeAlbums[0].coverImage).src;
+const heroPhoto = getFirstGalleryImage('landscapes-american-landscapes') ?? landscapeAlbums[0]?.coverImage;
 
 export default function LandscapesPage() {
   const [lightboxState, setLightboxState] = useState<LightboxPosition | null>(null);
@@ -43,11 +42,12 @@ export default function LandscapesPage() {
       {/* Hero Section */}
       <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0">
-          <img
-            src={heroImage}
+          <Photo
+            photo={heroPhoto}
+            sizes="100vw"
+            priority
             alt="Landscape photography"
             className="w-full h-full object-cover object-center"
-            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0f0f0f]" />
           <div className="absolute inset-0 bg-[#0a0a0a]/25" />
@@ -101,13 +101,16 @@ export default function LandscapesPage() {
                   className="group block w-full text-left"
                 >
                   <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
-                    <img
-                      src={album.coverImage.src}
+                    <Photo
+                      photo={album.coverImage}
+                      sizes="(max-width: 639px) 100vw, 50vw"
                       alt={album.title}
-                      width={album.coverImage.width}
-                      height={album.coverImage.height}
                       className="w-full h-auto object-contain"
-                      style={{ aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }}
+                      style={
+                        album.coverImage?.width && album.coverImage?.height
+                          ? { aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }
+                          : undefined
+                      }
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
 

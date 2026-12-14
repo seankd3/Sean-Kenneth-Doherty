@@ -2,22 +2,28 @@ import Link from 'next/link';
 import { ArrowRight, Target, Camera, Radio } from 'lucide-react';
 import { aerospacePage, career, contactHref, getInquiryType } from '@/lib/content';
 import PressLogos from '@/components/PressLogos';
-import { getFirstImage } from '@/lib/gallery-config';
+import Photo from '@/components/Photo';
+import {
+  aerospaceHeroPhoto,
+  getFirstGalleryImage,
+  getFirstLandscapeGalleryImage,
+} from '@/lib/gallery-config';
 
 export default function StarbaseAerospacePhotographerPage() {
   const hero =
-    getFirstImage('aerospace/starbase') ||
-    getFirstImage('aerospace/starbase-film') ||
-    '/images/galleries/aerospace/starbase/SKD-Starbase-2025-01-16-SKD-Starbase-2.webp';
+    getFirstLandscapeGalleryImage('aerospace/starbase') ??
+    getFirstGalleryImage('aerospace/starbase-film') ??
+    aerospaceHeroPhoto;
 
   return (
     <div className="bg-[#e8e6e1] min-h-screen tech-grid">
       <section className="relative min-h-[68svh] flex items-end border-b-2 border-[#1a1a1a]">
-        <img
-          src={hero}
+        <Photo
+          photo={hero}
+          sizes="100vw"
+          priority
           alt="Starbase and aerospace photography by Sean Kenneth Doherty"
           className="absolute inset-0 w-full h-full object-cover object-center"
-          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#e8e6e1] via-[#e8e6e1]/90 to-[#e8e6e1]/50" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-20 md:pt-24 w-full">

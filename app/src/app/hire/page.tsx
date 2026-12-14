@@ -14,10 +14,15 @@ import {
 } from '@/lib/content';
 import PressLogos from '@/components/PressLogos';
 import ClosingCta from '@/components/ClosingCta';
+import Photo, { type PhotoSource } from '@/components/Photo';
 import RouteShell from '@/components/RouteShell';
 import { routeMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl } from '@/lib/seo/url';
-import { homeHeroImage, getFirstImage, getFirstLandscapeImage } from '@/lib/gallery-config';
+import {
+  homeHeroPhoto,
+  getFirstGalleryImage,
+  getFirstLandscapeGalleryImage,
+} from '@/lib/gallery-config';
 
 const path = '/hire/';
 export const metadata = routeMetadata(path);
@@ -27,7 +32,7 @@ const lanes: Array<{
   icon: typeof Camera;
   title: string;
   body: string;
-  image: string;
+  photo: PhotoSource;
   imageAlt: string;
   bullets: string[];
   secondary: { href: string; label: string };
@@ -38,7 +43,7 @@ const lanes: Array<{
     icon: Camera,
     title: 'Weddings',
     body: 'Documentary wedding photography and film. Build your collection online and see the price before you write.',
-    image: getFirstLandscapeImage('weddings/lauren-elphin') || homeHeroImage,
+    photo: getFirstLandscapeGalleryImage('weddings/lauren-elphin') ?? homeHeroPhoto,
     imageAlt: 'Wedding photography',
     bullets: [bookingLine, `Collections from ${startingPrice}`, serviceArea.weddingTravel],
     secondary: { href: '/pricing', label: 'Build a collection' },
@@ -49,10 +54,10 @@ const lanes: Array<{
     icon: Music,
     title: 'Events and concerts',
     body: 'Live music, festivals, brand nights and private parties.',
-    image:
-      getFirstLandscapeImage('events/beach-house-concert') ||
-      getFirstImage('events/fire-dancer') ||
-      homeHeroImage,
+    photo:
+      getFirstLandscapeGalleryImage('events/beach-house-concert') ??
+      getFirstGalleryImage('events/fire-dancer') ??
+      homeHeroPhoto,
     imageAlt: 'Concert and event photography',
     bullets: ['Concerts and festivals', 'Corporate and private events', turnaround.event],
     secondary: { href: '/events', label: 'Event galleries' },
@@ -63,10 +68,10 @@ const lanes: Array<{
     icon: Rocket,
     title: 'Aerospace and press',
     body: career.avionicsForPhotoClients,
-    image:
-      getFirstImage('aerospace/starbase') ||
-      getFirstImage('aerospace/starbase-film') ||
-      homeHeroImage,
+    photo:
+      getFirstGalleryImage('aerospace/starbase') ??
+      getFirstGalleryImage('aerospace/starbase-film') ??
+      homeHeroPhoto,
     imageAlt: 'Aerospace and launch photography',
     bullets: ['Starbase and Texas launch programs', 'Press and commercial clients', 'Remote cameras and long lenses'],
     secondary: { href: '/aerospace', label: 'Aerospace galleries' },
@@ -127,11 +132,12 @@ export default function HirePage() {
       <div className="bg-[#0a0a0a] min-h-screen">
         {/* Hero */}
         <section className="relative min-h-[70svh] flex items-end overflow-hidden border-b border-white/10">
-          <img
-            src={homeHeroImage}
+          <Photo
+            photo={homeHeroPhoto}
+            sizes="100vw"
+            priority
             alt=""
             className="absolute inset-0 w-full h-full object-cover object-center"
-            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/45" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
@@ -183,13 +189,13 @@ export default function HirePage() {
                 }`}
               >
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[340px] bg-[#0a0a0a]">
-                  <img
-                    src={lane.image}
+                  <Photo
+                    photo={lane.photo}
+                    sizes="(max-width: 1023px) calc(100vw - 32px), 576px"
                     alt={lane.imageAlt}
                     className={`absolute inset-0 w-full h-full object-cover ${
                       lane.type === 'wedding' ? 'object-[50%_20%]' : 'object-center'
                     }`}
-                    loading={i === 0 ? 'eager' : 'lazy'}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#101010]/30" />
                 </div>

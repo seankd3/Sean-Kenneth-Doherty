@@ -6,30 +6,28 @@ import { ArrowRight, Music, ChevronDown } from 'lucide-react';
 import {
   getGalleryImages,
   getFirstGalleryImage,
-  getFirstLandscapeImage,
+  getFirstLandscapeGalleryImage,
   type GalleryImage,
 } from '@/lib/gallery-config';
 import { eventAlbums as eventAlbumContent, eventsPage, contactHref, getInquiryType } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
+import Photo from '@/components/Photo';
 import Reveal from '@/components/Reveal';
 
-const heroImage =
-  getFirstLandscapeImage('events/beach-house-concert') ||
-  getFirstGalleryImage('events/beach-house-concert')?.src ||
-  '';
+const heroPhoto =
+  getFirstLandscapeGalleryImage('events/beach-house-concert') ??
+  getFirstGalleryImage('events/beach-house-concert');
 
 interface SubAlbum {
   id: string;
   title: string;
   description: string;
-  images: GalleryImage[];
-  coverImage: GalleryImage;
+  images: readonly GalleryImage[];
+  coverImage: GalleryImage | undefined;
   location?: string;
   date?: string;
 }
-
-const emptyImage: GalleryImage = { filename: '', src: '', width: 0, height: 0 };
 
 // Events albums data - metadata from content layer, images from gallery config
 const subAlbums: SubAlbum[] = eventAlbumContent.map((content) => ({
@@ -37,7 +35,7 @@ const subAlbums: SubAlbum[] = eventAlbumContent.map((content) => ({
   title: content.title,
   description: content.description,
   images: getGalleryImages(content.galleryId),
-  coverImage: getFirstGalleryImage(content.galleryId) || emptyImage,
+  coverImage: getFirstGalleryImage(content.galleryId),
   location: content.location,
   date: content.date,
 }));
@@ -54,11 +52,12 @@ export default function EventsPage() {
       {/* Hero Section */}
       <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0">
-          <img
-            src={heroImage}
+          <Photo
+            photo={heroPhoto}
+            sizes="100vw"
+            priority
             alt="Events photography"
             className="w-full h-full object-cover object-center"
-            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0f0f0f]" />
           <div className="absolute inset-0 bg-[#0a0a0a]/25" />
@@ -112,13 +111,16 @@ export default function EventsPage() {
                   className="group block w-full text-left"
                 >
                   <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
-                    <img
-                      src={album.coverImage.src}
+                    <Photo
+                      photo={album.coverImage}
+                      sizes="(max-width: 639px) 100vw, 50vw"
                       alt={album.title}
-                      width={album.coverImage.width}
-                      height={album.coverImage.height}
                       className="w-full h-auto object-contain"
-                      style={{ aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }}
+                      style={
+                        album.coverImage?.width && album.coverImage?.height
+                          ? { aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }
+                          : undefined
+                      }
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
 

@@ -1,13 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import Photo from '@/components/Photo';
 import type { GalleryImage } from '@/lib/gallery-config';
 
 const INITIAL = 12;
 const STEP = 24;
+const GRID_SIZES =
+  '(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw';
 
 interface ProgressiveGalleryGridProps {
-  images: GalleryImage[];
+  images: readonly GalleryImage[];
   title: string;
   onOpen: (index: number) => void;
   /** Visual theme for grid frames and load-more buttons */
@@ -83,28 +86,14 @@ export default function ProgressiveGalleryGrid({
                     aria-label={`Open ${title} photo ${index + 1}`}
                   >
                     <div className={`relative overflow-hidden ${cellBorder} transition-all duration-500`}>
-                      <img
-                        src={image.thumbSrc || image.src}
-                        srcSet={
-                          image.thumbSrc
-                            ? `${image.thumbSrc} 720w, ${image.src} ${image.width || 1920}w`
-                            : undefined
-                        }
-                        sizes={
-                          image.thumbSrc
-                            ? '(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw'
-                            : undefined
-                        }
+                      <Photo
+                        photo={image}
+                        sizes={GRID_SIZES}
                         alt={`${title} - photo ${index + 1} of ${images.length}`}
-                        width={image.width}
-                        height={image.height}
                         className="w-full h-auto object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                         style={{
                           aspectRatio: image.width && image.height ? `${image.width} / ${image.height}` : undefined,
                         }}
-                        loading={index < 4 ? 'eager' : 'lazy'}
-                        decoding="async"
-                        fetchPriority={index < 2 ? 'high' : undefined}
                         onLoad={onImgLoad}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

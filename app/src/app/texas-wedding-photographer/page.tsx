@@ -8,17 +8,19 @@ import {
   serviceArea,
   startingPrice,
 } from '@/lib/content';
-import { homeHeroImage } from '@/lib/gallery-config';
+import Photo from '@/components/Photo';
+import { homeHeroPhoto } from '@/lib/gallery-config';
 
 export default function TexasWeddingPhotographerPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       <section className="relative min-h-[65svh] flex items-end overflow-hidden">
-        <img
-          src={homeHeroImage}
+        <Photo
+          photo={homeHeroPhoto}
+          sizes="100vw"
+          priority
           alt="Texas wedding photography"
           className="absolute inset-0 w-full h-full object-cover object-center"
-          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/40" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">

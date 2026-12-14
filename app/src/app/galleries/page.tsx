@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { galleriesPage } from '@/lib/content';
 import { homeCategoryCards } from '@/lib/gallery-config';
 import ClosingCta from '@/components/ClosingCta';
+import Photo from '@/components/Photo';
 import RouteShell from '@/components/RouteShell';
 import { routeMetadata } from '@/lib/seo/metadata';
 
@@ -45,14 +46,12 @@ export default function GalleriesPage() {
                   className="group block border border-[#2a2a2a] bg-[#141414] transition-colors duration-300 hover:border-[#c9a962]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a962] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
                 >
                   <div className="relative aspect-[3/2] overflow-hidden bg-[#0a0a0a]">
-                    {card.image ? (
-                      <img
-                        src={card.image}
-                        alt={`${card.title} gallery`}
-                        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                        loading="lazy"
-                      />
-                    ) : null}
+                    <Photo
+                      photo={card.photo}
+                      sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 50vw, 420px"
+                      alt={`${card.title} gallery`}
+                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/85 via-transparent to-transparent" />
                   </div>
 

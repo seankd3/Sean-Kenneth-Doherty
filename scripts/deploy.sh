@@ -16,10 +16,14 @@ APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/../app" && pwd)"
 PROJECT_NAME="seankennethdoherty"
 # Cloudflare Pages treats uploads labelled with its production branch ("master") as live.
 CF_BRANCH="master"
-# Cloudflare Pages rejects any single file over 25 MiB.
+# Cloudflare Pages rejects any single file over 25 MiB and deployments over 20,000 files.
 MAX_PAGES_FILE_BYTES=$((25 * 1024 * 1024))
+MAX_PAGES_FILES=20000
 
 cd "$APP"
+echo "==> Syncing incremental gallery artifacts (frozen manifest)"
+npm run build-gallery -- --frozen
+
 echo "==> Building static export (root basePath) from $(git rev-parse --abbrev-ref HEAD) @ $(git rev-parse --short HEAD)"
 NEXT_PUBLIC_SITE_BASE_PATH="" npm run build
 
@@ -39,6 +43,12 @@ oversized="$(find out -type f -size +"${MAX_PAGES_FILE_BYTES}"c -printf '%s\t%p\
 if [[ -n "$oversized" ]]; then
   echo "Refusing to deploy: Cloudflare Pages rejects files over 25 MiB. Move these out of app/public:" >&2
   echo "$oversized" >&2
+  exit 1
+fi
+
+out_files="$(find out -type f | wc -l)"
+if (( out_files >= MAX_PAGES_FILES )); then
+  echo "Refusing to deploy: app/out has ${out_files} files (Cloudflare Pages limit is ${MAX_PAGES_FILES})." >&2
   exit 1
 fi
 

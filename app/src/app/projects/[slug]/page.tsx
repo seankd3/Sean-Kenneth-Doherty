@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, CalendarDays, Cpu } from 'lucide-react';
 import { projects } from '@/lib/content';
 import { CommitHash, ProjectActions } from '@/components/ProjectParts';
+import Photo from '@/components/Photo';
 import RouteShell from '@/components/RouteShell';
 import { routeMetadata } from '@/lib/seo/metadata';
 
@@ -59,8 +60,10 @@ export default async function ProjectDetailPage({
 
             {project.image ? (
               <div className="overflow-hidden border border-white/10 bg-[#0b0b0b] p-3 sm:p-5">
-                <img
-                  src={project.image}
+                <Photo
+                  photo={project.image}
+                  sizes="(max-width: 1023px) calc(100vw - 56px), 960px"
+                  priority
                   alt={project.imageAlt || project.title}
                   className="mx-auto h-auto max-h-[560px] w-full object-contain"
                 />
