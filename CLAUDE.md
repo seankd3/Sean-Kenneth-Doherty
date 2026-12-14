@@ -61,7 +61,7 @@ Never fabricate testimonials or review structured data. `src/lib/testimonials.ts
 - `npm run build` runs `npm run check:seo` (`scripts/check-seo.mjs`) on `out/`: titles ≤ 60 chars, descriptions ≤ 160, one trailing-slash canonical, og/twitter agree, 1200x630 JPEG cards, JSON-LD parses and its `@id` references resolve, and the sitemap lists exactly the indexable pages.
 
 ### Contact Form
-The contact form posts client-side from `src/lib/submit-inquiry.ts` to FormSubmit (`https://formsubmit.co/ajax/<email>`). If `NEXT_PUBLIC_WEB3FORMS_KEY` is set at build time it uses Web3Forms instead (that also needs `https://api.web3forms.com` added to `connect-src` in `app/public/_headers`). FormSubmit needs a one-time activation: submit a test inquiry from the live site and click the confirmation email.
+The contact form posts client-side from `src/lib/submit-inquiry.ts` to FormSubmit (`https://formsubmit.co/ajax/<email>`). It is the only provider, and the only origin the CSP's `connect-src` allows besides the site itself. FormSubmit needs a one-time activation: submit a test inquiry from the live site and click the confirmation email.
 
 ### Gallery Pipeline
 1. Source photos go in `/Photos/<Category>/<Album>/` (gitignored). Categories: Abstract, Aerospace, Events, Landscapes, Portraits, Weddings.
