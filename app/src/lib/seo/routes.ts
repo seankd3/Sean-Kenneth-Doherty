@@ -74,7 +74,7 @@ const defaultCard = '/og-image.jpg';
 const weddingImage = getFirstLandscapeImage('weddings/lauren-elphin') || homeHeroImage;
 const aerospaceImage = getFirstLandscapeImage('aerospace/starbase') || homeHeroImage;
 const eventsImage = getFirstLandscapeImage('events/beach-house-concert') || homeHeroImage;
-const projectsImage = '/images/projects/azimuth-photo.webp';
+const projectsImage = projects.find((p) => p.slug === 'azimuth-photo')?.image?.src ?? defaultCard;
 
 
 /** The lede sentence of longer copy, for a meta description. */

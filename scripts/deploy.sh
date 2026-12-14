@@ -21,8 +21,8 @@ MAX_PAGES_FILE_BYTES=$((25 * 1024 * 1024))
 MAX_PAGES_FILES=20000
 
 cd "$APP"
-echo "==> Syncing incremental gallery artifacts"
-npm run build-gallery
+echo "==> Syncing incremental gallery artifacts (frozen manifest)"
+npm run build-gallery -- --frozen
 
 echo "==> Building static export (root basePath) from $(git rev-parse --abbrev-ref HEAD) @ $(git rev-parse --short HEAD)"
 NEXT_PUBLIC_SITE_BASE_PATH="" npm run build

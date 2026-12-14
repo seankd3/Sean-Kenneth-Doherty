@@ -5,6 +5,7 @@ import tenfoldBuild from './project-updates/tenfold.json';
 import { astronomySummary } from './astronomy-summary';
 import { designationSentence } from '@/lib/astronomy';
 import { siteConfig } from './site';
+import staticPhotos from '@/lib/static-photos.json';
 import type { PhotoSource } from '@/components/Photo';
 
 export type ProjectUpdate = {
@@ -83,15 +84,7 @@ const allProjects: Project[] = [
     status: 'In daily use',
     summary:
       'A photo library that runs on your own computer. It browses, culls, ranks and searches a large archive without uploading it anywhere. One Python program, one native window, no server.',
-    image: {
-      src: '/images/projects/azimuth-photo.webp',
-      width: 1600,
-      height: 1000,
-      variants: [
-        { width: 720, src: '/images/projects/azimuth-photo-720w.webp' },
-        { width: 1600, src: '/images/projects/azimuth-photo.webp' },
-      ],
-    },
+    image: staticPhotos.projects['azimuth-photo'],
     imageAlt: 'Azimuth Photo library grid with a folder tree and ranking panel.',
     liveUrl: 'https://azimuthphoto.com',
     tags: ['Python', 'SQLite', 'Desktop app', 'Search', 'Elo ranking'],
@@ -141,15 +134,7 @@ const allProjects: Project[] = [
     status: 'Live',
     summary:
       'An interactive history of computing speed, one factor of ten per page. Each rung names the first machine to reach that speed, what it made possible, and how long it took, from three astronomers computing by hand in 1758 to the AI clusters of 2025.',
-    image: {
-      src: '/images/projects/tenfold.webp',
-      width: 1440,
-      height: 900,
-      variants: [
-        { width: 720, src: '/images/projects/tenfold-720w.webp' },
-        { width: 1440, src: '/images/projects/tenfold.webp' },
-      ],
-    },
+    image: staticPhotos.projects.tenfold,
     imageAlt: 'Tenfold at the 10³ rung: ENIAC in 1945, with a field of base-ten blocks and the acceleration curve on punch-card paper.',
     tags: ['React', 'TypeScript', 'Canvas', 'History of computing'],
     highlights: [
@@ -192,15 +177,7 @@ const allProjects: Project[] = [
     status: 'Playable',
     summary:
       'An Apollo 11 flight game on a green vector display, from trans-lunar injection to splashdown. Nine graded chapters, each with flight-director cues and real targeting and guidance.',
-    image: {
-      src: '/images/projects/orbital-mechanics.webp',
-      width: 1280,
-      height: 758,
-      variants: [
-        { width: 720, src: '/images/projects/orbital-mechanics-720w.webp' },
-        { width: 1280, src: '/images/projects/orbital-mechanics.webp' },
-      ],
-    },
+    image: staticPhotos.projects['orbital-mechanics'],
     imageAlt: 'Orbital Mechanics showing a vector Earth map, spacecraft, maneuver node editor, and navball.',
     sourceUrl: githubRepo('orbital-mechanics'),
     tags: ['TypeScript', 'Three.js', 'Orbital mechanics', 'Vite'],
@@ -220,15 +197,7 @@ const allProjects: Project[] = [
     status: 'Playable',
     summary:
       'A small farming and building game. You play a capybara restoring an overgrown riverside into a home for rescued guinea pigs, chinchillas and degus.',
-    image: {
-      src: '/images/projects/marshlight-sanctuary.webp',
-      width: 1440,
-      height: 900,
-      variants: [
-        { width: 720, src: '/images/projects/marshlight-sanctuary-720w.webp' },
-        { width: 1440, src: '/images/projects/marshlight-sanctuary.webp' },
-      ],
-    },
+    image: staticPhotos.projects['marshlight-sanctuary'],
     imageAlt: 'Marshlight Sanctuary pixel-art scene with capybara caretakers, a guinea pig, cottages, flowers, and a river.',
     tags: ['TypeScript', 'Canvas', 'Pixel art', 'Mobile'],
     highlights: [
@@ -247,15 +216,7 @@ const allProjects: Project[] = [
     status: 'Working tool',
     summary:
       'A browser tool for sizing the frame of a CNC machine. It compares aluminum extrusion, rail and fill choices against deflection and vibration limits you set, and exports the analysis as JSON.',
-    image: {
-      src: '/images/projects/machine-frame-lab.webp',
-      width: 1600,
-      height: 900,
-      variants: [
-        { width: 720, src: '/images/projects/machine-frame-lab-720w.webp' },
-        { width: 1600, src: '/images/projects/machine-frame-lab.webp' },
-      ],
-    },
+    image: staticPhotos.projects['machine-frame-lab'],
     imageAlt: 'Machine Frame Lab showing extrusion inputs, finite-element mode shapes, design criteria, and resonance analysis.',
     sourceUrl: githubRepo('machine-frame-lab'),
     tags: ['TypeScript', 'React', 'Finite elements', 'Modal analysis'],

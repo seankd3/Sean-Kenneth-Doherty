@@ -105,7 +105,7 @@ export default function AustinEventConcertPhotographerPage() {
             </div>
             <div className="columns-2 md:columns-3 gap-2 md:gap-3">
               {samples.map((img, i) => (
-                <div key={img.id} className="break-inside-avoid mb-2 md:mb-3 overflow-hidden border border-[#2a2a2a] bg-[#111]">
+                <div key={img.src} className="break-inside-avoid mb-2 md:mb-3 overflow-hidden border border-[#2a2a2a] bg-[#111]">
                   <Photo
                     photo={img}
                     sizes="(max-width: 767px) 50vw, 33vw"

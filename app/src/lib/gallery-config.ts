@@ -1,8 +1,92 @@
-import { categories } from './gallery-config-auto';
-import type { GalleryImage, ImageVariant } from './gallery-config-auto';
-import type { PhotoSource } from '@/components/Photo';
+import galleryManifest from './gallery-manifest.json';
+import staticPhotos from './static-photos.json';
+import type { PhotoSource, PhotoVariant } from '@/components/Photo';
 
-export type { GalleryImage, ImageVariant, PhotoSource };
+export type { PhotoSource, PhotoVariant };
+
+export interface GalleryImage extends PhotoSource {
+  readonly id: string;
+  readonly width: number;
+  readonly height: number;
+  readonly variants: readonly PhotoVariant[];
+}
+
+export interface AlbumConfig {
+  readonly id: string;
+  readonly title: string;
+  readonly path: string;
+  readonly images: readonly GalleryImage[];
+}
+
+export interface CategoryConfig {
+  readonly id: string;
+  readonly title: string;
+  readonly albums: readonly AlbumConfig[];
+}
+
+interface ManifestPhoto {
+  readonly id: string;
+  readonly hash: string;
+  readonly width: number;
+  readonly height: number;
+  readonly widths: readonly number[];
+}
+
+interface ManifestAlbum {
+  readonly id: string;
+  readonly name: string;
+  readonly path: string;
+  readonly photos: readonly ManifestPhoto[];
+}
+
+interface ManifestCategory {
+  readonly id: string;
+  readonly name: string;
+  readonly albums: readonly ManifestAlbum[];
+}
+
+const FALLBACK_MAX_WIDTH = 1920;
+
+function pickFallbackSrc(variants: readonly PhotoVariant[]): string {
+  let fallback = variants[0].src;
+  for (const variant of variants) {
+    if (variant.width <= FALLBACK_MAX_WIDTH) fallback = variant.src;
+  }
+  return fallback;
+}
+
+function hydratePhoto(albumPath: string, photo: ManifestPhoto): GalleryImage {
+  const variants: PhotoVariant[] = photo.widths.map((width) => ({
+    width,
+    src: `${albumPath}/${photo.id}-${photo.hash}-${width}w.webp`,
+  }));
+
+  return {
+    id: photo.id,
+    width: photo.width,
+    height: photo.height,
+    src: pickFallbackSrc(variants),
+    variants,
+  };
+}
+
+const rawCategories = galleryManifest.categories as Record<string, ManifestCategory>;
+
+const categories: Record<string, CategoryConfig> = Object.fromEntries(
+  Object.entries(rawCategories).map(([key, cat]) => [
+    key,
+    {
+      id: cat.id,
+      title: cat.name,
+      albums: cat.albums.map((album) => ({
+        id: album.id,
+        title: album.name,
+        path: album.path,
+        images: album.photos.map((photo) => hydratePhoto(album.path, photo)),
+      })),
+    },
+  ]),
+);
 
 // Legacy mappings from IDs used in content files to build-gallery.mjs album IDs
 const legacyMappings: Record<string, string> = {
@@ -18,7 +102,7 @@ const legacyMappings: Record<string, string> = {
   'abstract-from-above': 'abstract/from-above',
 };
 
-function findAlbum(albumId: string) {
+function findAlbum(albumId: string): AlbumConfig | undefined {
   for (const cat of Object.values(categories)) {
     const album = cat.albums.find((a) => a.id === albumId);
     if (album) return album;
@@ -34,7 +118,7 @@ function findAlbum(albumId: string) {
 }
 
 /** Get all albums in a category (e.g. 'weddings'). */
-export function getCategoryAlbums(categoryId: string) {
+export function getCategoryAlbums(categoryId: string): readonly AlbumConfig[] {
   return categories[categoryId]?.albums ?? [];
 }
 
@@ -78,16 +162,7 @@ export function getFirstLandscapeImage(albumId: string): string | undefined {
 }
 
 /** Responsive static hero photo (tracked in git under app/public/images/hero/). */
-export const homeHeroPhoto: PhotoSource = {
-  src: '/images/hero/home-hero.webp',
-  width: 1920,
-  height: 1281,
-  variants: [
-    { width: 720, src: '/images/hero/home-hero-720w.webp' },
-    { width: 1080, src: '/images/hero/home-hero-1080w.webp' },
-    { width: 1920, src: '/images/hero/home-hero.webp' },
-  ],
-};
+export const homeHeroPhoto: PhotoSource = staticPhotos.homeHero;
 
 export const weddingHeroPhoto: PhotoSource = homeHeroPhoto;
 export const homeHeroImage = homeHeroPhoto.src;

@@ -1,0 +1,59 @@
+{
+  "homeHero": {
+    "src": "/images/hero/home-hero.webp",
+    "width": 1920,
+    "height": 1281,
+    "variants": [
+      { "width": 720, "src": "/images/hero/home-hero-720w.webp" },
+      { "width": 1080, "src": "/images/hero/home-hero-1080w.webp" },
+      { "width": 1920, "src": "/images/hero/home-hero.webp" }
+    ]
+  },
+  "projects": {
+    "azimuth-photo": {
+      "src": "/images/projects/azimuth-photo.webp",
+      "width": 1600,
+      "height": 1000,
+      "variants": [
+        { "width": 720, "src": "/images/projects/azimuth-photo-720w.webp" },
+        { "width": 1600, "src": "/images/projects/azimuth-photo.webp" }
+      ]
+    },
+    "tenfold": {
+      "src": "/images/projects/tenfold.webp",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        { "width": 720, "src": "/images/projects/tenfold-720w.webp" },
+        { "width": 1440, "src": "/images/projects/tenfold.webp" }
+      ]
+    },
+    "orbital-mechanics": {
+      "src": "/images/projects/orbital-mechanics.webp",
+      "width": 1280,
+      "height": 758,
+      "variants": [
+        { "width": 720, "src": "/images/projects/orbital-mechanics-720w.webp" },
+        { "width": 1280, "src": "/images/projects/orbital-mechanics.webp" }
+      ]
+    },
+    "marshlight-sanctuary": {
+      "src": "/images/projects/marshlight-sanctuary.webp",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        { "width": 720, "src": "/images/projects/marshlight-sanctuary-720w.webp" },
+        { "width": 1440, "src": "/images/projects/marshlight-sanctuary.webp" }
+      ]
+    },
+    "machine-frame-lab": {
+      "src": "/images/projects/machine-frame-lab.webp",
+      "width": 1600,
+      "height": 900,
+      "variants": [
+        { "width": 720, "src": "/images/projects/machine-frame-lab-720w.webp" },
+        { "width": 1600, "src": "/images/projects/machine-frame-lab.webp" }
+      ]
+    }
+  }
+}
