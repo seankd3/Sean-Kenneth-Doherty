@@ -1,5 +1,3 @@
-'use client';
-
 import { Star, Quote } from 'lucide-react';
 import type { Testimonial } from '@/lib/testimonials';
 import Reveal from '@/components/Reveal';
@@ -21,7 +19,7 @@ export default function Testimonials({
     <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center mb-16">
-          <h2 className="font-wedding-display text-4xl md:text-5xl text-white">
+          <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)]">
             {title}
           </h2>
         </Reveal>
@@ -31,7 +29,7 @@ export default function Testimonials({
             <Reveal
               key={testimonial.id}
               delay={index * 0.08}
-              className="bg-[#111111] border border-[#1a1a1a] p-8 relative group hover:border-[#c9a962]/30 transition-colors duration-300"
+              className="bg-[#101010] border border-white/10 p-8 relative group hover:border-[#c9a962]/40 transition-colors duration-300"
             >
               <Quote className="absolute top-6 right-6 w-8 h-8 text-[#c9a962]/10 group-hover:text-[#c9a962]/20 transition-colors" aria-hidden="true" />
 
@@ -53,8 +51,8 @@ export default function Testimonials({
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
 
-              <div className="border-t border-[#1a1a1a] pt-4">
-                <p className="text-white font-medium text-sm">
+              <div className="border-t border-white/[0.08] pt-4">
+                <p className="text-[var(--ink)] font-medium text-sm">
                   {testimonial.name}
                 </p>
                 <p className="text-[var(--ink-muted)] text-xs">

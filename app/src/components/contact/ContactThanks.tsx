@@ -25,25 +25,25 @@ export default function ThanksDetails() {
 
   return (
     <>
-      <p className="text-[#d8d8d8] mb-2 leading-relaxed">{responseTimeDetail}</p>
+      <p className="text-[#d8d4cc] mb-2 leading-relaxed">{responseTimeDetail}</p>
       {type ? (
         <>
-          <p className="text-[#a0a0a0] mt-4 mb-10 leading-relaxed">{type.nextSteps}</p>
-          <Link href={type.whileYouWait.href} className="block text-white hover:text-[#c9a962] text-sm mb-3">
+          <p className="text-[var(--ink-secondary)] mt-4 mb-10 leading-relaxed">{type.nextSteps}</p>
+          <Link href={type.whileYouWait.href} className="block text-[var(--ink)] hover:text-[#c9a962] text-sm mb-3 transition-colors">
             {type.whileYouWait.label} →
           </Link>
         </>
       ) : (
         <div className="mb-10" />
       )}
-      <Link href="/galleries" className="block text-white hover:text-[#c9a962] text-sm mb-3">
+      <Link href="/galleries" className="block text-[var(--ink)] hover:text-[#c9a962] text-sm mb-3 transition-colors">
         Explore the full portfolio →
       </Link>
       <a
         href={siteConfig.social.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center text-white hover:text-[#c9a962] text-sm mb-12"
+        className="inline-flex items-center text-[var(--ink)] hover:text-[#c9a962] text-sm mb-12 transition-colors"
       >
         <Instagram size={14} className="mr-2" /> Follow recent work
       </a>

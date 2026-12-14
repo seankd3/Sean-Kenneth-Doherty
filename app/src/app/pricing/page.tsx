@@ -8,8 +8,8 @@ export default function PricingPage() {
     <div className="bg-[#0a0a0a] min-h-screen">
       <section className="pt-10 pb-10 md:pt-14 md:pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
-            Transparent <span className="text-[#c9a962]">pricing</span>
+          <h1 className="font-wedding-display text-4xl md:text-6xl text-[var(--ink)] mb-6">
+            Transparent pricing
           </h1>
           <p className="text-[var(--ink-secondary)] text-lg max-w-2xl mx-auto mb-8">
             Build a collection that fits your day, then send an inquiry with your selection
@@ -17,7 +17,7 @@ export default function PricingPage() {
           </p>
           <Link
             href="/weddings"
-            className="inline-flex items-center text-sm tracking-wider uppercase text-white/85 hover:text-[#c9a962] transition-colors"
+            className="inline-flex items-center text-xs tracking-[0.16em] uppercase text-[var(--ink-secondary)] hover:text-[#c9a962] transition-colors"
           >
             <span>View wedding galleries</span>
             <ArrowRight size={14} className="ml-2" />
@@ -27,9 +27,9 @@ export default function PricingPage() {
 
       <WeddingPricingBuilder />
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-wedding-display text-3xl text-white mb-4">
+          <h2 className="font-wedding-display text-3xl text-[var(--ink)] mb-4">
             Prefer to talk first?
           </h2>
           <p className="text-[var(--ink-secondary)] mb-8">
@@ -37,7 +37,7 @@ export default function PricingPage() {
           </p>
           <Link
             href={contactHref('wedding')}
-            className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
+            className="inline-flex items-center space-x-2 border border-[#c9a962]/60 text-[var(--ink)] px-8 py-3.5 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:border-[#c9a962] hover:bg-[#c9a962] hover:text-[#0a0a0a] transition-colors"
           >
             <span>{getInquiryType('wedding').verb}</span>
             <ArrowRight size={16} />

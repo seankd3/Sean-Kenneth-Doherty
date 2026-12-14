@@ -276,8 +276,8 @@ export default function ContactPage() {
   ];
 
   const inputClass = (invalid: boolean) =>
-    `w-full bg-[#0a0a0a] border text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#c9a962] transition-colors ${invalid ? 'border-red-500' : 'border-[#2a2a2a] focus:border-[#c9a962]'}`;
-  const plainInputClass = 'w-full bg-[#0a0a0a] border border-[#2a2a2a] text-white px-4 py-3 focus:border-[#c9a962] focus:outline-none focus:ring-2 focus:ring-[#c9a962] transition-colors';
+    `w-full bg-[#0a0a0a] border text-[var(--ink)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#c9a962] transition-colors ${invalid ? 'border-red-500' : 'border-white/15 focus:border-[#c9a962]'}`;
+  const plainInputClass = 'w-full bg-[#0a0a0a] border border-white/15 text-[var(--ink)] px-4 py-3 focus:border-[#c9a962] focus:outline-none focus:ring-2 focus:ring-[#c9a962] transition-colors';
 
   const fieldError = (field: keyof FormErrors) =>
     errors[field] ? (
@@ -300,33 +300,33 @@ export default function ContactPage() {
       <section className="pt-10 pb-20 md:pt-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10">
-            <h1 className="font-wedding-display text-5xl md:text-6xl text-white mb-4">
+            <h1 className="font-wedding-display text-5xl md:text-6xl text-[var(--ink)] mb-4">
               {contactPage.title}
             </h1>
-            <p className="text-[#a0a0a0] text-lg">{contactPage.description}</p>
+            <p className="text-[var(--ink-secondary)] text-lg">{contactPage.description}</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Form first in the DOM so it leads on mobile; sits right on desktop. */}
             <div className="lg:col-span-2 lg:order-2">
-              <div className="bg-[#141414] p-6 md:p-12">
+              <div className="bg-[#101010] border border-white/10 p-6 md:p-12">
                 {pricingSelection && (
                   <div className="mb-8 p-4 border border-[#c9a962]/30 bg-[#c9a962]/5">
                     <div className="flex items-center gap-2 mb-3">
                       <Package size={16} className="text-[#c9a962]" />
-                      <h2 className="text-white font-medium text-sm">Your selection</h2>
+                      <h2 className="text-[var(--ink)] font-medium text-sm">Your selection</h2>
                     </div>
                     <div className="space-y-1.5 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-[#a0a0a0]">{pricingSelection.pkg.name}</span>
-                        <span className="text-white">{formatPrice(pricingSelection.pkg.price)}</span>
+                        <span className="text-[var(--ink-secondary)]">{pricingSelection.pkg.name}</span>
+                        <span className="text-[var(--ink)]">{formatPrice(pricingSelection.pkg.price)}</span>
                       </div>
                       {pricingSelection.addons.map((a) => (
                         <div key={a.id} className="flex justify-between">
-                          <span className="text-[#a0a0a0]">
+                          <span className="text-[var(--ink-secondary)]">
                             {a.name}{a.qty > 1 ? ` x${a.qty}` : ''}
                           </span>
-                          <span className="text-white">{formatPrice(a.price * a.qty)}</span>
+                          <span className="text-[var(--ink)]">{formatPrice(a.price * a.qty)}</span>
                         </div>
                       ))}
                       {pricingSelection.discount > 0 && (
@@ -336,8 +336,8 @@ export default function ContactPage() {
                         </div>
                       )}
                       <div className="flex justify-between pt-2 border-t border-[#c9a962]/20 mt-2">
-                        <span className="text-white font-medium">Total</span>
-                        <span className="text-white font-bold">{formatPrice(pricingSelection.total)}</span>
+                        <span className="text-[var(--ink)] font-medium">Total</span>
+                        <span className="text-[var(--ink)] font-semibold">{formatPrice(pricingSelection.total)}</span>
                       </div>
                     </div>
                   </div>
@@ -351,7 +351,7 @@ export default function ContactPage() {
                   className="relative"
                 >
                   <div className="mb-6">
-                    <label htmlFor="name" className="block text-[#a0a0a0] text-sm mb-2">
+                    <label htmlFor="name" className="block text-[var(--ink-secondary)] text-sm mb-2">
                       Name{required}
                     </label>
                     <input
@@ -371,7 +371,7 @@ export default function ContactPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
-                      <label htmlFor="email" className="block text-[#a0a0a0] text-sm mb-2">
+                      <label htmlFor="email" className="block text-[var(--ink-secondary)] text-sm mb-2">
                         Email{required}
                       </label>
                       <input
@@ -389,7 +389,7 @@ export default function ContactPage() {
                       {fieldError('email')}
                     </div>
                     <div>
-                      <label htmlFor="phone" className="block text-[#a0a0a0] text-sm mb-2">
+                      <label htmlFor="phone" className="block text-[var(--ink-secondary)] text-sm mb-2">
                         Phone{optional}
                       </label>
                       <input
@@ -406,7 +406,7 @@ export default function ContactPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
-                      <label htmlFor="type" className="block text-[#a0a0a0] text-sm mb-2">
+                      <label htmlFor="type" className="block text-[var(--ink-secondary)] text-sm mb-2">
                         Type of work{optional}
                       </label>
                       <select
@@ -425,7 +425,7 @@ export default function ContactPage() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="date" className="block text-[#a0a0a0] text-sm mb-2">
+                      <label htmlFor="date" className="block text-[var(--ink-secondary)] text-sm mb-2">
                         Date{optional}
                       </label>
                       <input
@@ -440,7 +440,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="mb-6">
-                    <label htmlFor="referralSource" className="block text-[#a0a0a0] text-sm mb-2">
+                    <label htmlFor="referralSource" className="block text-[var(--ink-secondary)] text-sm mb-2">
                       How did you hear about me?{optional}
                     </label>
                     <select
@@ -460,7 +460,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="mb-8">
-                    <label htmlFor="message" className="block text-[#a0a0a0] text-sm mb-2">
+                    <label htmlFor="message" className="block text-[var(--ink-secondary)] text-sm mb-2">
                       Message{required}
                     </label>
                     <textarea
@@ -496,12 +496,12 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <p className="text-[#a0a0a0] text-sm mb-4">{responseTimeDetail}</p>
+                  <p className="text-[var(--ink-secondary)] text-sm mb-4">{responseTimeDetail}</p>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#c9a962] text-[#0a0a0a] py-4 px-6 font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#c9a962] focus:ring-offset-2 focus:ring-offset-[#141414]"
+                    className="w-full bg-[#c9a962] text-[#0a0a0a] py-4 px-6 font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#c9a962] focus:ring-offset-2 focus:ring-offset-[#101010]"
                   >
                     {isSubmitting ? (
                       <>
@@ -524,7 +524,7 @@ export default function ContactPage() {
                         <div className="space-y-3 text-sm">
                           <p className="text-red-200">
                             Your message did not send. Email me at{' '}
-                            <a href={`mailto:${siteConfig.email}`} className="underline text-white">
+                            <a href={`mailto:${siteConfig.email}`} className="underline text-[var(--ink)]">
                               {siteConfig.email}
                             </a>
                             . You can copy what you wrote and paste it into the email.
@@ -538,7 +538,7 @@ export default function ContactPage() {
                             Copy inquiry
                           </button>
                           {failure.copy !== 'idle' && (
-                            <p className="text-[#d8d8d8]" role="status">
+                            <p className="text-[#d8d4cc]" role="status">
                               {failure.copy === 'copied'
                                 ? 'Copied. Paste it into your email.'
                                 : 'Copy did not work in this browser. Your message is still in the form.'}
@@ -557,12 +557,12 @@ export default function ContactPage() {
                 {contactInfo.map((item) => {
                   const content = (
                     <>
-                      <div className="w-12 h-12 border border-[#2a2a2a] flex items-center justify-center group-hover:border-[#c9a962] transition-colors">
-                        <item.icon size={20} className="text-[#c9a962]" />
+                      <div className="w-12 h-12 border border-white/15 flex items-center justify-center group-hover:border-[#c9a962] transition-colors">
+                        <item.icon size={18} className="text-[#c9a962]" />
                       </div>
                       <div>
-                        <p className="text-[#a0a0a0] text-sm">{item.label}</p>
-                        <p className={`text-white ${item.href ? 'group-hover:text-[#c9a962] transition-colors' : ''}`}>
+                        <p className="text-[var(--ink-muted)] text-xs uppercase tracking-[0.12em]">{item.label}</p>
+                        <p className={`text-[var(--ink)] mt-0.5 ${item.href ? 'group-hover:text-[#c9a962] transition-colors' : ''}`}>
                           {item.value}
                         </p>
                       </div>
@@ -583,17 +583,17 @@ export default function ContactPage() {
                 })}
               </ul>
 
-              <div className="flex space-x-4">
+              <div className="flex space-x-3">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 border border-[#2a2a2a] flex items-center justify-center hover:border-[#c9a962] hover:text-[#c9a962] transition-colors text-white"
+                    className="w-12 h-12 border border-white/15 flex items-center justify-center hover:border-[#c9a962] hover:text-[#c9a962] transition-colors text-[var(--ink)]"
                     aria-label={social.label}
                   >
-                    <social.icon size={20} />
+                    <social.icon size={18} />
                   </a>
                 ))}
               </div>
@@ -603,18 +603,18 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-wedding-display text-4xl md:text-5xl text-white text-center mb-12">
+          <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)] text-center mb-12">
             Common questions
           </h2>
           <Accordion type="single" collapsible className="space-y-0">
             {contactPage.faq.map((item, index) => (
-              <AccordionItem key={index} value={`faq-${index}`} className="border-b border-[#2a2a2a]">
-                <AccordionTrigger className="text-white hover:text-[#c9a962] text-left py-5 text-sm font-medium">
+              <AccordionItem key={index} value={`faq-${index}`} className="border-b border-white/10">
+                <AccordionTrigger className="text-[var(--ink)] hover:text-[#c9a962] text-left py-5 text-sm font-medium">
                   {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-[#a0a0a0] text-sm leading-relaxed pb-5">
+                <AccordionContent className="text-[var(--ink-secondary)] text-sm leading-relaxed pb-5">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -623,12 +623,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#141414]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#101010] border-t border-white/10">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
-            Based in <span className="text-[#c9a962]">{serviceArea.base}</span>
+          <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)] mb-6">
+            Based in {serviceArea.base}
           </h2>
-          <p className="text-[#a0a0a0]">{serviceArea.summary} {serviceArea.travel} {serviceArea.weddingTravel}</p>
+          <p className="text-[var(--ink-secondary)]">{serviceArea.summary} {serviceArea.travel} {serviceArea.weddingTravel}</p>
         </div>
       </section>
     </div>

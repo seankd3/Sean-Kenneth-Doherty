@@ -14,8 +14,8 @@ export default function InquireStrip({ intent, theme }: { intent: InquiryIntent;
   const label = type ? getInquiryType(type).verb : contactCta.label;
   const isAerospace = theme === 'aerospace';
   const bar = isAerospace
-    ? 'bg-[#1a1a1a] border-[#c41e3a] text-[#e8e6e1]'
-    : 'bg-[#0a0a0a]/95 border-[#c9a962] text-white';
+    ? 'bg-[#1a1a1a] border-[#c41e3a]/60 text-[#e8e6e1]'
+    : 'bg-[#0a0a0a]/95 border-white/15 text-[var(--ink)]';
   const btn = isAerospace
     ? 'bg-[#c41e3a] text-white'
     : 'bg-[#c9a962] text-[#0a0a0a]';
