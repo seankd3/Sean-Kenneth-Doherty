@@ -55,11 +55,29 @@ function pickFallbackSrc(variants: readonly PhotoVariant[]): string {
   return fallback;
 }
 
-function hydratePhoto(albumPath: string, photo: ManifestPhoto): GalleryImage {
+/**
+ * Subject focal points (CSS object-position) for photos rendered inside
+ * aspect-ratio cropped heroes and cards. Keeping Y at or above the highest
+ * face/subject top edge mathematically guarantees object-fit: cover never
+ * crops a head off at any viewport width, while X keeps the subject centered
+ * on narrow mobile screens.
+ */
+const photoFocalPoints: Record<string, string> = {
+  'weddings/catskills-wedding/wedding-1': '50% 8%',
+  'weddings/lauren-elphin/lauren-elphin-2': '40% 20%',
+  'weddings/rachel-andrew/rachel-andrew-17': '46% 18%',
+  'portraits/hillary-astrid/astrid-1': '44% 12%',
+  'events/beach-house-concert/beach-house-concert-6': '50% 15%',
+  'aerospace/starbase/skd-starbase-flight-9-2025-05-27': '50% 10%',
+  'aerospace/starbase/skd-starbase-flight-9-2025-05-27-9': '58% 25%',
+};
+
+function hydratePhoto(albumId: string, albumPath: string, photo: ManifestPhoto): GalleryImage {
   const variants: PhotoVariant[] = photo.widths.map((width) => ({
     width,
     src: `${albumPath}/${photo.id}-${photo.hash}-${width}w.webp`,
   }));
+  const objectPosition = photoFocalPoints[`${albumId}/${photo.id}`];
 
   return {
     id: photo.id,
@@ -67,6 +85,7 @@ function hydratePhoto(albumPath: string, photo: ManifestPhoto): GalleryImage {
     height: photo.height,
     src: pickFallbackSrc(variants),
     variants,
+    ...(objectPosition ? { objectPosition } : null),
   };
 }
 
@@ -82,7 +101,7 @@ const categories: Record<string, CategoryConfig> = Object.fromEntries(
         id: album.id,
         title: album.name,
         path: album.path,
-        images: album.photos.map((photo) => hydratePhoto(album.path, photo)),
+        images: album.photos.map((photo) => hydratePhoto(album.id, album.path, photo)),
       })),
     },
   ]),
@@ -164,7 +183,11 @@ export function getFirstLandscapeImage(albumId: string): string | undefined {
 /** Responsive static hero photo (tracked in git under app/public/images/hero/). */
 export const homeHeroPhoto: PhotoSource = staticPhotos.homeHero;
 
-export const weddingHeroPhoto: PhotoSource = homeHeroPhoto;
+/** Distinct wedding page hero (Catskills portrait with safe top focal point). */
+export const weddingHeroPhoto: GalleryImage = requireGalleryImage(
+  'weddings/catskills-wedding',
+  'wedding-1',
+);
 export const homeHeroImage = homeHeroPhoto.src;
 
 /** Starship Flight 9 liftoff, 2025-05-27 (portrait 2:3). */
@@ -173,59 +196,69 @@ export const aerospaceHeroPhoto: GalleryImage = requireGalleryImage(
   'skd-starbase-flight-9-2025-05-27',
 );
 
+/** Clean borderless landscape Starship liftoff for cards and landscape heroes. */
+export const aerospaceCardPhoto: GalleryImage = requireGalleryImage(
+  'aerospace/starbase',
+  'skd-starbase-flight-9-2025-05-27-9',
+);
+
+const albumCoverOverrides: Record<string, GalleryImage> = {
+  'aerospace/starbase': aerospaceCardPhoto,
+};
+
+/** Return the curated cover for an album, falling back to its first image. */
+export function getAlbumCoverImage(albumId: string): GalleryImage | undefined {
+  return albumCoverOverrides[albumId] ?? getFirstGalleryImage(albumId);
+}
+
 /** Sean's own frame, not a client portrait. Swap for a headshot when one exists. */
 export const homeAboutPhoto: GalleryImage = requireGalleryImage(
   'aerospace/starbase',
   'skd-starbase-print-2024-10-02',
 );
 
+export interface PortfolioCategoryCard {
+  readonly title: string;
+  readonly link: string;
+  readonly photo: PhotoSource | undefined;
+  readonly description: string;
+}
+
 // Home page & /galleries category cards — full portfolio surface
-export const homeCategoryCards: Array<{
-  title: string;
-  link: string;
-  icon: string;
-  photo: PhotoSource | undefined;
-  description: string;
-}> = [
+export const homeCategoryCards: readonly PortfolioCategoryCard[] = [
   {
     title: 'Weddings',
     link: '/weddings',
-    icon: 'Camera',
-    photo: getFirstLandscapeGalleryImage('weddings/rachel-andrew') ?? homeHeroPhoto,
+    photo: requireGalleryImage('weddings/rachel-andrew', 'rachel-andrew-17'),
     description: 'Weddings in Texas and New York.',
   },
   {
     title: 'Aerospace',
     link: '/aerospace',
-    icon: 'Rocket',
-    photo: getFirstGalleryImage('aerospace/starbase'),
+    photo: aerospaceCardPhoto,
     description: 'Starship launches at Starbase, Texas.',
   },
   {
     title: 'Events',
     link: '/events',
-    icon: 'Music',
     photo: getFirstLandscapeGalleryImage('events/beach-house-concert'),
     description: 'Concerts, performances and racing.',
   },
   {
     title: 'Landscapes',
     link: '/landscapes',
-    icon: 'Mountain',
     photo: getFirstGalleryImage('landscapes/american-landscapes'),
     description: 'Texas, the American West, Costa Rica and the Hudson Valley.',
   },
   {
     title: 'Portraits',
     link: '/portraits',
-    icon: 'User',
     photo: getFirstGalleryImage('portraits/hillary-astrid'),
     description: 'Portrait and martial arts sessions.',
   },
   {
     title: 'Abstract',
     link: '/abstract',
-    icon: 'Sparkles',
     photo: getFirstGalleryImage('abstract/from-above'),
     description: 'Form, light and aerial patterns.',
   },

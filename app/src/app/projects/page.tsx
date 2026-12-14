@@ -1,4 +1,3 @@
-import { CalendarDays, Cpu } from 'lucide-react';
 import { projects, projectsPage } from '@/lib/content';
 import { CommitHash, ProjectActions } from '@/components/ProjectParts';
 import Photo from '@/components/Photo';
@@ -77,8 +76,7 @@ export default function ProjectsPage() {
 
                       {project.highlights.length > 0 && (
                         <section className="mb-6">
-                          <h3 className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#f4f1ea]">
-                            <Cpu size={14} className="text-[#c9a962]" />
+                          <h3 className="mb-3 text-xs uppercase tracking-[0.18em] text-[#c9a962]">
                             What it does
                           </h3>
                           <ul className="space-y-2.5">
@@ -96,8 +94,7 @@ export default function ProjectsPage() {
 
                       {latest && (
                         <section className="mt-auto pt-2">
-                          <h3 className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#f4f1ea]">
-                            <CalendarDays size={14} className="text-[#c9a962]" />
+                          <h3 className="mb-3 text-xs uppercase tracking-[0.18em] text-[#c9a962]">
                             Latest change
                           </h3>
                           <div className="border-t border-white/[0.08] pt-3">

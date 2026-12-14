@@ -1,4 +1,4 @@
-import { Star, Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 import type { Testimonial } from '@/lib/testimonials';
 import Reveal from '@/components/Reveal';
 
@@ -31,8 +31,6 @@ export default function Testimonials({
               delay={index * 0.08}
               className="bg-[#101010] border border-white/10 p-8 relative group hover:border-[#c9a962]/40 transition-colors duration-300"
             >
-              <Quote className="absolute top-6 right-6 w-8 h-8 text-[#c9a962]/10 group-hover:text-[#c9a962]/20 transition-colors" aria-hidden="true" />
-
               <div className="flex gap-1 mb-4">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star

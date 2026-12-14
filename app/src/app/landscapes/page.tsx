@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Mountain, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { getGalleryImages, getFirstGalleryImage, type GalleryImage } from '@/lib/gallery-config';
 import { landscapeAlbums as landscapeAlbumContent, landscapesPage, contactHref, getInquiryType } from '@/lib/content';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
+import AlbumCoverCard from '@/components/AlbumCoverCard';
 import Photo from '@/components/Photo';
 import Reveal from '@/components/Reveal';
 
@@ -40,42 +41,38 @@ export default function LandscapesPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
+      <section className="relative min-h-[82svh] flex items-end overflow-hidden pt-40 sm:pt-48">
         <div className="absolute inset-0">
           <Photo
             photo={heroPhoto}
             sizes="100vw"
             priority
             alt="Landscape photography"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0f0f0f]" />
-          <div className="absolute inset-0 bg-[#0a0a0a]/25" />
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/80 to-transparent" />
         </div>
 
-        <div className="relative z-10 text-center px-4">
-          <h1
-            className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-white mb-6 drop-shadow-2xl"
-            style={{ textShadow: '0 4px 30px rgba(0,0,0,0.5), 0 2px 10px rgba(0,0,0,0.8)' }}
-          >
-            {landscapesPage.hero.title} <span className="text-[#c9a962]">{landscapesPage.hero.titleAccent}</span>
-          </h1>
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#0f0f0f] via-[#0a0a0a]/85 via-75% to-transparent pt-28 sm:pt-32 pb-14 sm:pb-20 px-4">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1
+              className="font-wedding-display text-5xl md:text-7xl lg:text-8xl text-[var(--ink)] mb-5"
+              style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
+            >
+              {landscapesPage.hero.title} <span className="text-[#c9a962]">{landscapesPage.hero.titleAccent}</span>
+            </h1>
 
-          <p
-            className="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10 drop-shadow-lg"
-            style={{ textShadow: '0 2px 20px rgba(0,0,0,0.8)' }}
-          >
-            {landscapesPage.hero.description}
-          </p>
+            <p className="text-[#f4f1ea]/90 text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
+              {landscapesPage.hero.description}
+            </p>
 
-          <a
-            href="#galleries-start"
-            className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
-          >
-            <span>Explore Galleries</span>
-            <ChevronDown size={16} />
-          </a>
+            <a
+              href="#galleries-start"
+              className="inline-flex items-center space-x-2 bg-[#c9a962] text-[#0a0a0a] px-8 py-4 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
+            >
+              <span>Explore Galleries</span>
+              <ChevronDown size={16} />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -83,7 +80,7 @@ export default function LandscapesPage() {
       <section id="galleries-start" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0f0f0f]">
         <div className="max-w-[1920px] mx-auto">
           <Reveal className="text-center mb-16">
-            <h2 className="font-wedding-display text-4xl md:text-5xl text-white mb-6">
+            <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)] mb-5">
               Landscape Galleries
             </h2>
             <p className="text-[var(--ink-secondary)] max-w-2xl mx-auto">
@@ -92,40 +89,16 @@ export default function LandscapesPage() {
           </Reveal>
 
           {/* Masonry Grid */}
-          <div className="columns-1 sm:columns-2 gap-4">
+          <div className="columns-1 sm:columns-2 gap-6">
             {landscapeAlbums.map((album, index) => (
-              <Reveal key={album.id} delay={index * 0.05} className="break-inside-avoid mb-4">
-                <a
+              <Reveal key={album.id} delay={index * 0.05} className="break-inside-avoid mb-8">
+                <AlbumCoverCard
                   href={`#gallery-${album.id}`}
-                  aria-label={`View ${album.title} gallery`}
-                  className="group block w-full text-left"
-                >
-                  <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
-                    <Photo
-                      photo={album.coverImage}
-                      sizes="(max-width: 639px) 100vw, 50vw"
-                      alt={album.title}
-                      className="w-full h-auto object-contain"
-                      style={
-                        album.coverImage?.width && album.coverImage?.height
-                          ? { aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }
-                          : undefined
-                      }
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
-
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <div className="flex items-center space-x-3 mb-2">
-                        <Mountain size={16} className="text-[#c9a962]" aria-hidden="true" />
-                        <span className="text-[#c9a962] text-xs tracking-wider uppercase">{album.location}</span>
-                      </div>
-                      <h3 className="font-wedding-display text-2xl text-white mb-1 group-hover:text-[#c9a962] transition-colors">
-                        {album.title}
-                      </h3>
-                      <p className="text-[#d4d4d4] text-sm">{album.images.length} Photos</p>
-                    </div>
-                  </div>
-                </a>
+                  title={album.title}
+                  meta={[album.location, `${album.images.length} photos`].filter(Boolean).join(' · ')}
+                  photo={album.coverImage}
+                  sizes="(max-width: 639px) 100vw, 50vw"
+                />
               </Reveal>
             ))}
           </div>
@@ -184,11 +157,10 @@ export default function LandscapesPage() {
       />
 
       {/* Prints CTA */}
-      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-[#2a2a2a]">
+      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal>
-            <Mountain size={32} className="text-[#c9a962] mx-auto mb-6" aria-hidden="true" />
-            <h2 className="font-wedding-display text-4xl md:text-6xl text-white mb-6">
+            <h2 className="font-wedding-display text-4xl md:text-6xl text-[var(--ink)] mb-6">
               {landscapesPage.cta.title} <span className="text-[#c9a962]">{landscapesPage.cta.titleAccent}</span>
             </h2>
             <p className="text-[var(--ink-secondary)] mb-10 max-w-xl mx-auto">
@@ -196,7 +168,7 @@ export default function LandscapesPage() {
             </p>
             <Link
               href={contactHref(landscapesPage.cta.type)}
-              className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors duration-300"
+              className="inline-flex items-center space-x-3 bg-[#c9a962] text-[#0a0a0a] px-10 py-5 rounded-none font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300"
             >
               <span>{getInquiryType(landscapesPage.cta.type).cta}</span>
               <ArrowRight size={16} />
