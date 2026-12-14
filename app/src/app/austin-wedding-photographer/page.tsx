@@ -8,24 +8,23 @@ import {
   serviceArea,
   startingPrice,
 } from '@/lib/content';
-import { homeHeroImage, getGalleryImages } from '@/lib/gallery-config';
+import Photo from '@/components/Photo';
+import { homeHeroPhoto, requireGalleryImage } from '@/lib/gallery-config';
 
 /** Frames shown inline, picked from the existing wedding galleries. */
-const featuredFrames: Array<[album: string, filename: string]> = [
-  ['weddings/catskills-wedding', 'Wedding-1.webp'],
-  ['weddings/hudson-valley-wedding', '_MG_0117.webp'],
-  ['weddings/lauren-elphin', 'Lauren_Elphin-0024.webp'],
-  ['weddings/catskills-wedding', 'Wedding-15.webp'],
-  ['weddings/nicole-kawame', 'Nicole_Kawame-.webp'],
-  ['weddings/hudson-valley-wedding', '_MG_0145.webp'],
-  ['weddings/rachel-andrew', 'Rachel _ Andrew-12.webp'],
-  ['weddings/lauren-elphin', 'Lauren_Elphin--2.webp'],
-  ['weddings/nicole-kawame', 'Nicole_Kawame-9085.webp'],
+const featuredFrames: Array<[album: string, imageId: string]> = [
+  ['weddings/catskills-wedding', 'wedding-1'],
+  ['weddings/hudson-valley-wedding', 'mg-0117'],
+  ['weddings/lauren-elphin', 'lauren-elphin-0024'],
+  ['weddings/catskills-wedding', 'wedding-15'],
+  ['weddings/nicole-kawame', 'nicole-kawame'],
+  ['weddings/hudson-valley-wedding', 'mg-0145'],
+  ['weddings/rachel-andrew', 'rachel-andrew-12'],
+  ['weddings/lauren-elphin', 'lauren-elphin-2'],
+  ['weddings/nicole-kawame', 'nicole-kawame-9085'],
 ];
 
-const frames = featuredFrames.flatMap(([album, filename]) =>
-  getGalleryImages(album).filter((img) => img.filename === filename)
-);
+const frames = featuredFrames.map(([album, imageId]) => requireGalleryImage(album, imageId));
 
 export default function AustinWeddingPhotographerPage() {
   const wedding = getInquiryType('wedding');
@@ -33,11 +32,12 @@ export default function AustinWeddingPhotographerPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       <section className="relative min-h-[68svh] flex items-end overflow-hidden">
-        <img
-          src={homeHeroImage}
+        <Photo
+          photo={homeHeroPhoto}
+          sizes="100vw"
+          priority
           alt="Austin wedding photography by Sean Kenneth Doherty"
           className="absolute inset-0 w-full h-full object-cover object-center"
-          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/40" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
@@ -74,14 +74,12 @@ export default function AustinWeddingPhotographerPage() {
         <section className="px-4 sm:px-6 lg:px-8 pt-16 md:pt-24" aria-label="Wedding photographs">
           <div className="max-w-6xl mx-auto columns-2 md:columns-3 gap-3 [&>*]:mb-3">
             {frames.map((img) => (
-              <img
+              <Photo
                 key={img.src}
-                src={img.thumbSrc ?? img.src}
+                photo={img}
+                sizes="(max-width: 767px) 50vw, 33vw"
                 alt="Wedding photograph by Sean Kenneth Doherty"
-                width={img.width}
-                height={img.height}
                 className="w-full h-auto block break-inside-avoid bg-[#141414]"
-                loading="lazy"
               />
             ))}
           </div>

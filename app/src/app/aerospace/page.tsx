@@ -6,9 +6,10 @@ import { ArrowRight } from 'lucide-react';
 import PressLogos from '@/components/PressLogos';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
+import Photo from '@/components/Photo';
 import Reveal from '@/components/Reveal';
 import {
-  aerospaceHeroImage,
+  aerospaceHeroPhoto,
   getGalleryImages,
   getFirstGalleryImage,
   type GalleryImage,
@@ -25,12 +26,10 @@ interface AerospaceAlbum {
   id: string;
   title: string;
   description: string;
-  images: GalleryImage[];
-  coverImage: GalleryImage;
+  images: readonly GalleryImage[];
+  coverImage: GalleryImage | undefined;
   specs: string[];
 }
-
-const emptyImage: GalleryImage = { filename: '', src: '', width: 0, height: 0 };
 
 // Aerospace albums - metadata from content layer, images from gallery config
 const aerospaceAlbums: AerospaceAlbum[] = aerospaceAlbumContent.map((content) => ({
@@ -38,7 +37,7 @@ const aerospaceAlbums: AerospaceAlbum[] = aerospaceAlbumContent.map((content) =>
   title: content.title,
   description: content.description,
   images: getGalleryImages(content.galleryId),
-  coverImage: getFirstGalleryImage(content.galleryId) || emptyImage,
+  coverImage: getFirstGalleryImage(content.galleryId),
   specs: content.specs,
 }));
 
@@ -58,13 +57,12 @@ export default function AerospacePage() {
       <section className="pt-12 md:pt-20 pb-12 md:pb-16 border-b-2 border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="relative border-2 border-[#1a1a1a] bg-[#1a1a1a] aspect-[4/5] max-h-[78svh] w-full overflow-hidden">
-            <img
-              src={aerospaceHeroImage}
+            <Photo
+              photo={aerospaceHeroPhoto}
+              sizes="(max-width: 1023px) calc(100vw - 32px), 600px"
+              priority
               alt={aerospacePage.hero.imageAlt}
-              width={1280}
-              height={1920}
               className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
-              fetchPriority="high"
             />
           </div>
           <div>
@@ -151,22 +149,19 @@ export default function AerospacePage() {
                     {/* Show full uncropped frame for portrait/ultrawide covers (e.g. Fred Haise, Rallycross) */}
                     {(() => {
                       const ratio =
-                        album.coverImage.width && album.coverImage.height
+                        album.coverImage?.width && album.coverImage?.height
                           ? album.coverImage.width / album.coverImage.height
                           : 1.5;
                       const useContain = Math.abs(ratio - 1.5) > 0.35;
                       return (
                         <div className="relative overflow-hidden bg-[#1a1a1a] aspect-[3/2]">
-                          <img
-                            src={album.coverImage.src}
+                          <Photo
+                            photo={album.coverImage}
+                            sizes="(max-width: 1023px) calc(100vw - 32px), 600px"
                             alt={album.title}
-                            width={album.coverImage.width}
-                            height={album.coverImage.height}
                             className={`absolute inset-0 h-full w-full ${
                               useContain ? 'object-contain p-2' : 'object-cover object-center'
                             }`}
-                            fetchPriority={index < 2 ? 'high' : 'auto'}
-                            loading={index < 2 ? 'eager' : 'lazy'}
                           />
                         </div>
                       );

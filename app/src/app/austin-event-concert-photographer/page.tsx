@@ -1,13 +1,18 @@
 import Link from 'next/link';
 import { ArrowRight, Sparkles, Users, Zap } from 'lucide-react';
 import { contactHref, getInquiryType, serviceArea, turnaround } from '@/lib/content';
-import { getFirstImage, getFirstLandscapeImage, getGalleryImages } from '@/lib/gallery-config';
+import Photo from '@/components/Photo';
+import {
+  getFirstGalleryImage,
+  getFirstLandscapeGalleryImage,
+  getGalleryImages,
+} from '@/lib/gallery-config';
 
 export default function AustinEventConcertPhotographerPage() {
   const hero =
-    getFirstLandscapeImage('events/beach-house-concert') ||
-    getFirstImage('events/fire-dancer') ||
-    '/og-image.jpg';
+    getFirstLandscapeGalleryImage('events/beach-house-concert') ??
+    getFirstGalleryImage('events/fire-dancer') ??
+    { src: '/og-image.jpg' };
 
   const samples = [
     ...getGalleryImages('events/beach-house-concert').slice(0, 3),
@@ -17,11 +22,12 @@ export default function AustinEventConcertPhotographerPage() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       <section className="relative min-h-[68svh] flex items-end overflow-hidden">
-        <img
-          src={hero}
+        <Photo
+          photo={hero}
+          sizes="100vw"
+          priority
           alt="Austin concert and event photography by Sean Kenneth Doherty"
           className="absolute inset-0 w-full h-full object-cover object-center"
-          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/40" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-20 md:pt-24 w-full">
@@ -99,15 +105,13 @@ export default function AustinEventConcertPhotographerPage() {
             </div>
             <div className="columns-2 md:columns-3 gap-2 md:gap-3">
               {samples.map((img, i) => (
-                <div key={img.src + i} className="break-inside-avoid mb-2 md:mb-3 overflow-hidden border border-[#2a2a2a] bg-[#111]">
-                  <img
-                    src={img.src}
+                <div key={img.id} className="break-inside-avoid mb-2 md:mb-3 overflow-hidden border border-[#2a2a2a] bg-[#111]">
+                  <Photo
+                    photo={img}
+                    sizes="(max-width: 767px) 50vw, 33vw"
                     alt={`Event photography sample ${i + 1}`}
-                    width={img.width}
-                    height={img.height}
                     className="w-full h-auto block"
                     style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : undefined }}
-                    loading="lazy"
                   />
                 </div>
               ))}

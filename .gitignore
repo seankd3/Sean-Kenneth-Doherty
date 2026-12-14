@@ -35,11 +35,15 @@ lerna-debug.log*
 # Original unoptimized photos
 Photos/
 
+# Generated gallery WebPs & incremental build cache (build artifact from Photos/)
+/app/public/images/galleries/
+/.gallery-cache.json
+
 # Original unoptimized photos (huge files from camera)
 app/public/images/SKD-West-*.jpg
 
 # Keep folder structure
-!app/public/images/**/.gitkeep
+!app/public/images/.gitkeep
 
 # Generated gallery config (regenerated on build)
 # Uncomment below if you want to exclude from git:

@@ -1,6 +1,7 @@
 import { CalendarDays, Cpu } from 'lucide-react';
 import { projects, projectsPage } from '@/lib/content';
 import { CommitHash, ProjectActions } from '@/components/ProjectParts';
+import Photo from '@/components/Photo';
 import RouteShell from '@/components/RouteShell';
 import { routeMetadata } from '@/lib/seo/metadata';
 import { cn } from '@/lib/utils';
@@ -24,7 +25,7 @@ export default function ProjectsPage() {
             </div>
 
             <div className="space-y-10">
-              {projects.map((project) => {
+              {projects.map((project, index) => {
                 const latest = project.updates[0];
 
                 return (
@@ -38,11 +39,12 @@ export default function ProjectsPage() {
                     {project.image ? (
                       <div className="flex flex-col justify-center border-b border-white/[0.08] bg-[#0b0b0b] p-4 sm:p-6 lg:border-b-0 lg:border-r">
                         <div className="overflow-hidden border border-white/[0.08] bg-black">
-                          <img
-                            src={project.image}
+                          <Photo
+                            photo={project.image}
+                            sizes="(max-width: 1023px) calc(100vw - 64px), 640px"
+                            priority={index === 0}
                             alt={project.imageAlt || project.title}
                             className="block h-auto w-full object-contain"
-                            loading="lazy"
                           />
                         </div>
                       </div>

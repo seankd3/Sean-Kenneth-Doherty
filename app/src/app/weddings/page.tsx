@@ -7,46 +7,41 @@ import { ArrowRight, Heart, ChevronDown } from 'lucide-react';
 import WeddingPricingBuilder from '@/components/WeddingPricingBuilder';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
+import Photo from '@/components/Photo';
 import Reveal from '@/components/Reveal';
-import { categories, type GalleryImage } from '@/lib/gallery-config-auto';
-import { weddingHeroImage as configuredWeddingHero } from '@/lib/gallery-config';
+import {
+  getCategoryAlbums,
+  weddingHeroPhoto as configuredWeddingHero,
+  type GalleryImage,
+} from '@/lib/gallery-config';
 import { weddingAlbums as weddingAlbumContent, weddingsPage, contactHref, getInquiryType } from '@/lib/content';
 import { testimonials } from '@/lib/testimonials';
 import Testimonials from '@/components/Testimonials';
-import { safeImageSrc } from '@/lib/utils';
 
 interface WeddingAlbum {
   id: string;
   couple: string;
   description: string;
-  images: GalleryImage[];
-  coverImage: GalleryImage;
+  images: readonly GalleryImage[];
+  coverImage: GalleryImage | undefined;
   date?: string;
   location?: string;
 }
 
-const emptyImage: GalleryImage = { filename: '', src: '', width: 0, height: 0 };
-
-// Build wedding albums dynamically from the auto-generated config
-const buildWeddingAlbums = (): WeddingAlbum[] => {
-  const weddingCategory = categories.weddings;
-  if (!weddingCategory || !weddingCategory.albums) return [];
-
-  return weddingCategory.albums.map((album) => {
+const buildWeddingAlbums = (): WeddingAlbum[] =>
+  getCategoryAlbums('weddings').map((album) => {
     const contentAlbum = weddingAlbumContent.find((a) => a.galleryId === album.id);
-    const images = album.images.map((img) => ({ ...img, src: safeImageSrc(img.src) }));
 
     return {
       id: album.id.replace('weddings/', ''),
       couple: contentAlbum?.title || album.title,
       description: contentAlbum?.description || 'A beautiful celebration of love and commitment',
-      images,
-      coverImage: images[0] || emptyImage,
+      images: album.images,
+      coverImage: album.images[0],
       date: contentAlbum?.date,
       location: contentAlbum?.location,
     };
   });
-};
 
 const weddingAlbums = buildWeddingAlbums();
 const lightboxAlbums = weddingAlbums.map((album) => ({
@@ -54,7 +49,7 @@ const lightboxAlbums = weddingAlbums.map((album) => ({
   images: album.images,
 }));
 
-const weddingHeroImage = configuredWeddingHero || weddingAlbums[0]?.coverImage.src || '';
+const heroPhoto = configuredWeddingHero ?? weddingAlbums[0]?.coverImage;
 
 export default function WeddingsPage() {
   const [lightboxState, setLightboxState] = useState<LightboxPosition | null>(null);
@@ -78,11 +73,12 @@ export default function WeddingsPage() {
       {/* Hero Section */}
       <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0">
-          <img
-            src={weddingHeroImage}
+          <Photo
+            photo={heroPhoto}
+            sizes="100vw"
+            priority
             alt="Wedding photography"
             className="w-full h-full object-cover object-center"
-            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0f0f0f]" />
           <div className="absolute inset-0 bg-[#0a0a0a]/25" />
@@ -143,13 +139,16 @@ export default function WeddingsPage() {
                   className="group block w-full text-left"
                 >
                   <div className="relative overflow-hidden border-2 border-[#2a2a2a] hover:border-[#c9a962] transition-all duration-300 bg-[#141414]">
-                    <img
-                      src={album.coverImage.src}
+                    <Photo
+                      photo={album.coverImage}
+                      sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
                       alt={album.couple}
-                      width={album.coverImage.width}
-                      height={album.coverImage.height}
                       className="w-full h-auto object-contain"
-                      style={{ aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }}
+                      style={
+                        album.coverImage?.width && album.coverImage?.height
+                          ? { aspectRatio: `${album.coverImage.width} / ${album.coverImage.height}` }
+                          : undefined
+                      }
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
 

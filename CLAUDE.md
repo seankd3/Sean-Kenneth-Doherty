@@ -15,15 +15,15 @@ cd app
 
 npm run dev             # Dev server at localhost:3000
 npm run build           # Static export to app/out/, then npm run check:seo
-                        # (prebuild checks the resume PDF; postbuild runs check:astronomy)
+                        # (prebuild checks the resume PDF and generated galleries; postbuild runs check:astronomy)
 npm run check:seo       # SEO properties of app/out/ (scripts/check-seo.mjs)
+npm run check:galleries # Verify app/public/images/galleries/ matches gallery-config-auto.ts
 npm run check:links     # Check every link on the built project and /play pages
 npm run check:astronomy # scripts/check-astronomy.js
 npm run start           # Serve app/out locally (scripts/preview-static-export.mjs)
 npm run lint            # ESLint (Next.js + TypeScript rules)
 npx tsc --noEmit        # Type check
-npm run build-gallery   # Photos/ -> public/images/galleries/ + gallery-config-auto.ts
-npm run build-thumbs    # Regenerate gallery thumbnails only
+npm run build-gallery   # Photos/ -> gitignored public/images/galleries/ + gallery-config-auto.ts
 npm run sync-play       # Rebuild /play/* from the commits pinned in scripts/play-builds.json
 npm run resume-pdf      # scripts/build-resume-pdf.mjs
 npm run sync-astronomy  # scripts/sync-astronomy.js
@@ -64,13 +64,15 @@ Never fabricate testimonials or review structured data. `src/lib/testimonials.ts
 The contact form posts client-side from `src/lib/submit-inquiry.ts` to FormSubmit (`https://formsubmit.co/ajax/<email>`). It is the only provider, and the only origin the CSP's `connect-src` allows besides the site itself. FormSubmit needs a one-time activation: submit a test inquiry from the live site and click the confirmation email.
 
 ### Gallery Pipeline
-1. Source photos go in `/Photos/<Category>/<Album>/` (gitignored). Categories: Abstract, Aerospace, Events, Landscapes, Portraits, Weddings.
-2. `npm run build-gallery` (`scripts/build-gallery.js`):
-   - resizes to 1920px max width and converts to WebP (quality 85) with sharp
-   - writes 720px WebP thumbnails (quality 78) to each album's `thumbs/`
-   - writes to `app/public/images/galleries/` (`--clean` wipes it first)
-   - **generates** `src/lib/gallery-config-auto.ts`
-3. `src/lib/gallery-config.ts` wraps the generated config with lookup helpers, hero/card selections and legacy ID mappings.
+1. Source photos go in `/Photos/<Category>/<Album>/` (gitignored; override with `GALLERY_SOURCE_DIR`, or auto-discovered from the main checkout when running in a git worktree). Categories: Abstract, Aerospace, Events, Landscapes, Portraits, Weddings.
+2. `npm run build-gallery` (`scripts/build-gallery.mjs`):
+   - fails fast if `sharp` is unavailable or any image fails to decode/encode (never copies raw originals)
+   - naturally sorts photos (`1, 2, 3 ... 10`), auto-orients EXIF, converts to sRGB, strips all EXIF/GPS/XMP/IPTC/ICC metadata
+   - emits content-hashed responsive WebP variants (`480`, `720`, `1080`, `1920`, `2880` longest-edge tiers without enlargement) to `app/public/images/galleries/` (gitignored build artifact, cached incrementally via `.gallery-cache.json`, stale files pruned automatically; `--clean` forces full rebuild)
+   - **generates** `src/lib/gallery-config-auto.ts` (committed so `tsc` and `lint` pass on machines without `Photos/`)
+3. `src/lib/gallery-config.ts` wraps the generated manifest with typed album/photo lookups and hero/card selections; `src/components/Photo.tsx` renders every responsive photo with `srcSet`/`sizes`.
+4. `npm run check:galleries` (`scripts/check-galleries.mjs`, run in `prebuild`) fails fast if generated gallery WebPs are missing or out of sync before `next build`.
+5. `app/public/_headers` serves `/images/galleries/*` with `Cache-Control: public, max-age=31536000, immutable`.
 
 **`gallery-config-auto.ts` is generated. Do not edit it by hand.**
 

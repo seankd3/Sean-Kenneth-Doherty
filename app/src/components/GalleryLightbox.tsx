@@ -2,18 +2,16 @@
 
 import { useEffect, useMemo, useRef, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import Photo, { buildSrcSet, type PhotoSource } from '@/components/Photo';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
 
-export interface LightboxImage {
-  src: string;
-  name?: string;
-  width?: number;
-  height?: number;
+export interface LightboxImage extends PhotoSource {
+  readonly name?: string;
 }
 
 export interface LightboxAlbum {
-  title: string;
-  images: LightboxImage[];
+  readonly title: string;
+  readonly images: readonly LightboxImage[];
 }
 
 export interface LightboxPosition {
@@ -22,10 +20,16 @@ export interface LightboxPosition {
 }
 
 interface GalleryLightboxProps {
-  albums: LightboxAlbum[];
+  albums: readonly LightboxAlbum[];
   position: LightboxPosition | null;
   onChange: (next: LightboxPosition | null) => void;
 }
+
+/**
+ * Viewport-matched sizes so Retina desktop displays request up to 2880w
+ * while phones request ~720-1080w instead of full desktop assets.
+ */
+const LIGHTBOX_SIZES = '(max-width: 639px) calc(100vw - 80px), calc(100vw - 120px)';
 
 /**
  * Shared accessible lightbox for all portfolio galleries.
@@ -111,12 +115,17 @@ export default function GalleryLightbox({
     }
   }, [isOpen]);
 
-  // Preload adjacent images across album boundaries
+  // Preload adjacent images at the exact responsive variant matching this viewport
   useEffect(() => {
     if (!isOpen) return;
     const adjacent = [entries[currentIndex - 1], entries[currentIndex + 1]].filter(Boolean);
     adjacent.forEach((entry) => {
       const img = new Image();
+      const srcSet = buildSrcSet(entry.image.variants);
+      if (srcSet) {
+        img.sizes = LIGHTBOX_SIZES;
+        img.srcset = srcSet;
+      }
       img.src = entry.image.src;
     });
   }, [isOpen, currentIndex, entries]);
@@ -215,11 +224,13 @@ export default function GalleryLightbox({
           </div>
 
           {/* Active image */}
-          <img
+          <Photo
             key={current.image.src}
-            src={current.image.src}
+            photo={current.image}
+            sizes={LIGHTBOX_SIZES}
+            priority
             alt={`${current.albumTitle} - photo ${current.imageIndex + 1} of ${current.albumCount}`}
-            className="max-w-[calc(100%-80px)] sm:max-w-[calc(100%-120px)] max-h-[80dvh] sm:max-h-[85dvh] object-contain select-none"
+            className="max-w-[calc(100%-80px)] sm:max-w-[calc(100%-120px)] max-h-[80dvh] sm:max-h-[85dvh] w-auto h-auto object-contain select-none"
           />
 
           {/* Navigation hint */}

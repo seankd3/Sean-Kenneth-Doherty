@@ -2,10 +2,11 @@ import Link from 'next/link';
 import { ArrowRight, Camera, Rocket, Music, Mountain, User, Sparkles } from 'lucide-react';
 import {
   homeCategoryCards,
-  homeHeroImage,
-  homeAboutImage,
-  getFirstLandscapeImage,
+  homeHeroPhoto,
+  homeAboutPhoto,
+  getFirstLandscapeGalleryImage,
 } from '@/lib/gallery-config';
+import Photo from '@/components/Photo';
 import {
   homePage,
   career,
@@ -43,11 +44,12 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0">
-          <img
-            src={homeHeroImage}
+          <Photo
+            photo={homeHeroPhoto}
+            sizes="100vw"
+            priority
             alt="Bride and groom by the water, photographed by Sean Kenneth Doherty"
             className="w-full h-full object-cover object-center"
-            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/75 via-[#0a0a0a]/60 to-[#0a0a0a]" />
           <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
@@ -103,23 +105,23 @@ export default function HomePage() {
       <section className="px-4 sm:px-6 lg:px-8 pt-10 md:pt-14">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
           {homePage.hirePaths.map((path) => {
-            const img =
+            const photo =
               path.type === 'wedding'
-                ? getFirstLandscapeImage('weddings/lauren-elphin') || homeHeroImage
+                ? getFirstLandscapeGalleryImage('weddings/lauren-elphin') ?? homeHeroPhoto
                 : path.type === 'event'
-                  ? getFirstLandscapeImage('events/beach-house-concert') || homeHeroImage
-                  : getFirstLandscapeImage('aerospace/starbase') || homeHeroImage;
+                  ? getFirstLandscapeGalleryImage('events/beach-house-concert') ?? homeHeroPhoto
+                  : getFirstLandscapeGalleryImage('aerospace/starbase') ?? homeHeroPhoto;
             return (
               <div
                 key={path.type}
                 className="group relative overflow-hidden border border-white/10 bg-[#111111] min-h-[220px] flex flex-col"
               >
                 <div className="relative aspect-[3/2] overflow-hidden bg-[#111]">
-                  <img
-                    src={img}
+                  <Photo
+                    photo={photo}
+                    sizes="(max-width: 767px) calc(100vw - 32px), 380px"
                     alt=""
                     className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
-                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent" />
                 </div>
@@ -175,11 +177,11 @@ export default function HomePage() {
               <Reveal key={card.title} delay={index * 0.06}>
                 <Link href={card.link} className="group block relative overflow-hidden border border-white/[0.08]">
                   <div className="relative aspect-[3/2] overflow-hidden bg-[#111]">
-                    <img
-                      src={card.image}
+                    <Photo
+                      photo={card.photo}
+                      sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 50vw, 420px"
                       alt={card.title}
                       className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                      loading={index < 2 ? 'eager' : 'lazy'}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 to-transparent" />
                   </div>
@@ -231,11 +233,11 @@ export default function HomePage() {
 
             <div>
               <div className="overflow-hidden aspect-[3/2] bg-[#0a0a0a] border border-white/10">
-                <img
-                  src={homeAboutImage}
+                <Photo
+                  photo={homeAboutPhoto}
+                  sizes="(max-width: 1023px) calc(100vw - 32px), 600px"
                   alt="Starbase launch tower at sunset, photographed by Sean Kenneth Doherty"
                   className="w-full h-full object-cover object-center"
-                  loading="lazy"
                 />
               </div>
               <p className="mt-3 pt-3 border-t border-white/10 text-xs tracking-[0.16em] uppercase text-[var(--ink-muted)]">
