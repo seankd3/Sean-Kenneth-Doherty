@@ -14,7 +14,7 @@ export default function GalleriesPage() {
       <section className="page-section">
         <div className="page-column">
           <h1 className="mb-12 text-display text-ink">
-            {galleriesPage.hero.title} {galleriesPage.hero.titleAccent}
+            {galleriesPage.title}
           </h1>
           <PortfolioCategoryGrid cards={homeCategoryCards} />
         </div>

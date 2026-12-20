@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { contactHref, getInquiryType, turnaround } from '@/lib/content';
 import Photo from '@/components/Photo';
 import { getFirstLandscapeGalleryImage, getGalleryImages } from '@/lib/gallery-config';
@@ -9,39 +8,27 @@ export default function LiveMusicPhotographerAustinPage() {
   const samples = getGalleryImages('events/beach-house-concert').slice(0, 6);
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen">
-      <section className="relative min-h-[70svh] flex items-end overflow-hidden pt-36 sm:pt-44">
+    <>
+      <section className="relative flex min-h-[70svh] items-end overflow-hidden bg-surface">
         <Photo
           photo={hero}
           sizes="100vw"
           priority
           alt="Live music photography in Austin"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="relative z-10 w-full bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/85 via-75% to-transparent pt-28 pb-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <h1 className="font-wedding-display text-4xl md:text-6xl text-[var(--ink)] mb-6">
-              Live music photographer
-              <br />
-              <span className="text-[#c9a962]">in Austin, TX</span>
-            </h1>
-            <p className="text-[#d4d0c8] text-lg max-w-2xl mb-8">
-              Club shows, festivals, and tour stops. I shoot the stage, the pit, and the faces that
-              make a night. {turnaround.event}
+        <div className="relative w-full bg-gradient-to-t from-scrim/80 via-scrim/50 to-transparent pb-12 pt-32 md:pb-16">
+          <div className="page-column">
+            <h1 className="text-display text-on-photo">Live music photographer in Austin, TX</h1>
+            <p className="mt-4 max-w-prose text-body text-on-photo/90">
+              Club shows, festivals and tour stops. {turnaround.event}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href={contactHref('event')}
-                className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:bg-[#f4f1ea] transition-colors"
-              >
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href={contactHref('event')} className="button-primary">
                 {getInquiryType('event').verb}
-                <ArrowRight size={16} className="ml-2" />
               </Link>
-              <Link
-                href="/austin-event-concert-photographer"
-                className="inline-flex items-center justify-center border border-white/30 bg-[#0a0a0a]/45 text-[var(--ink)] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-              >
-                All events coverage
+              <Link href="/austin-event-concert-photographer/" className="button-on-photo">
+                All event coverage
               </Link>
             </div>
           </div>
@@ -49,34 +36,32 @@ export default function LiveMusicPhotographerAustinPage() {
       </section>
 
       {samples.length > 0 && (
-        <section className="px-4 py-12 max-w-6xl mx-auto">
-          <div className="columns-2 md:columns-3 gap-2 md:gap-3">
+        <section className="page-section">
+          <div className="page-column columns-2 gap-3 md:columns-3">
             {samples.map((img, i) => (
-              <div key={img.id} className="break-inside-avoid mb-2 md:mb-3 overflow-hidden border border-white/10 bg-[#111]">
-                <Photo
-                  photo={img}
-                  sizes="(max-width: 767px) 50vw, 33vw"
-                  alt={`Live music photo ${i + 1}`}
-                  className="w-full h-auto block"
-                  style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : undefined }}
-                />
-              </div>
+              <Photo
+                key={img.id}
+                photo={img}
+                sizes="(max-width: 767px) 50vw, 33vw"
+                alt={`Live music photo ${i + 1}`}
+                className="mb-3 block h-auto w-full break-inside-avoid"
+                style={img.width && img.height ? { aspectRatio: `${img.width} / ${img.height}` } : undefined}
+              />
             ))}
           </div>
         </section>
       )}
 
-      <section className="px-4 py-16 text-center border-t border-white/10">
-        <p className="text-[#a0a0a0] max-w-xl mx-auto mb-8">
-          Artists, venues, promoters and brands: tell me the room and the deliverable list.
-        </p>
-        <Link
-          href={contactHref('event')}
-          className="inline-flex items-center bg-[#c9a962] text-[#0a0a0a] px-10 py-4 text-sm tracking-wider uppercase font-medium hover:bg-white transition-colors"
-        >
-          {getInquiryType('event').verb}
-        </Link>
+      <section className="page-section border-t border-line">
+        <div className="page-column">
+          <p className="max-w-prose text-body text-ink-quiet">
+            Artists, venues, promoters and brands: tell me the room and what you need delivered.
+          </p>
+          <Link href={contactHref('event')} className="button-primary mt-8">
+            {getInquiryType('event').verb}
+          </Link>
+        </div>
       </section>
-    </div>
+    </>
   );
 }
