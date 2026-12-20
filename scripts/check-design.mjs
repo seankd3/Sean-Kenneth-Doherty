@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Holds the site to its design system (tailwind.config.js, globals.css):
- * one typeface, three sizes, no bold, no eyebrows, color tokens only, one icon
+ * Inter for text and the serif only inside text-display (page titles), three
+ * sizes, no bold, no eyebrows, color tokens only, one icon
  * set, and no middle dots or arrow symbols in anything a visitor reads.
  *
  *   node scripts/check-design.mjs         # source (runs before every build)
@@ -23,6 +24,7 @@ const SOURCE_RULES = [
   [BANNED_CHARS, 'middle dot or arrow symbol'],
   [/\bfont-(thin|extralight|light|semibold|bold|extrabold|black)\b/, 'weight outside normal/medium'],
   [/\bfont-(serif|mono|wedding-display|wedding-body|aerospace-display|aerospace-body)\b/, 'second typeface'],
+  [/\btext-display\b[^"'`]*\b(font-(medium|normal)|tabular-nums)\b|\b(font-(medium|normal)|tabular-nums)\b[^"'`]*\btext-display\b/, 'page title restyled (text-display sets its own weight and figures)'],
   [/\btext-(xs|sm|base|lg|xl|[2-9]xl)\b/, 'type size outside small/body/display'],
   [/\btext-\[(\d|clamp|calc|var\(--font)/, 'arbitrary type size'],
   [/(^|[\s"'`])(uppercase|tracking-[\w[\].-]+|leading-\[)/, 'eyebrow styling (uppercase or tracking)'],

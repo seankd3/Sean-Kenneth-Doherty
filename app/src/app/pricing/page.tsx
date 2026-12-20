@@ -6,7 +6,7 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen">
       <section className="page-column pt-12 md:pt-16">
-        <h1 className="text-display font-medium text-ink">Wedding pricing</h1>
+        <h1 className="text-display text-ink">Wedding pricing</h1>
         <p className="mt-4 max-w-prose text-body text-ink-quiet">
           Build a collection, then send an inquiry with your selection already filled in. {bookingLine}.
         </p>

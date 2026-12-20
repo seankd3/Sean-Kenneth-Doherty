@@ -14,7 +14,7 @@ export default function ProjectsPage() {
       <section className="page-section">
         <div className="page-column">
           <div className="mb-12 max-w-prose">
-            <h1 className="text-display font-medium text-ink">{projectsPage.title}</h1>
+            <h1 className="text-display text-ink">{projectsPage.title}</h1>
             <p className="mt-4 text-body text-ink-quiet">{projectsPage.description}</p>
           </div>
 

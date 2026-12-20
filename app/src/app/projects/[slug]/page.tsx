@@ -46,7 +46,7 @@ export default async function ProjectDetailPage({
           </Link>
 
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-            <h1 className="text-display font-medium text-ink">{project.title}</h1>
+            <h1 className="text-display text-ink">{project.title}</h1>
             <span className="text-small text-ink-quiet">{project.status}</span>
           </div>
 

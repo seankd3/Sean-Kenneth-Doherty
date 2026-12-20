@@ -285,7 +285,7 @@ export default function ContactPage() {
       <section className="page-section">
         <div className="page-column">
           <div className="mb-12 max-w-prose">
-            <h1 className="mb-4 text-display font-medium text-ink">{contactPage.title}</h1>
+            <h1 className="mb-4 text-display text-ink">{contactPage.title}</h1>
             <p className="text-body text-ink-quiet">{contactPage.description}</p>
           </div>
 

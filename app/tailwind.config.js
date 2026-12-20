@@ -1,6 +1,8 @@
 /**
- * The design system is closed: one typeface, three sizes, two weights and
- * color tokens named for what they do. Anything outside these scales does not
+ * The design system is closed: Inter for all text, three sizes, two weights and
+ * color tokens named for what they do. The one exception is the page title
+ * (text-display), which is set in Cormorant Garamond; the serif exists only as
+ * part of that size, so nothing else can ask for it. Anything outside these scales does not
  * exist here, and scripts/check-design.mjs fails the build if a page asks for it.
  *
  * @type {import('tailwindcss').Config}
@@ -49,7 +51,6 @@ module.exports = {
     fontSize: {
       small: ['0.875rem', { lineHeight: '1.375rem' }],
       body: ['1rem', { lineHeight: '1.625rem' }],
-      display: ['clamp(2rem, 1.35rem + 2.2vw, 3.25rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
     },
     fontWeight: {
       normal: '400',
@@ -79,5 +80,18 @@ module.exports = {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // The page title: the third size, in the serif, at its regular weight.
+    ({ addComponents }) =>
+      addComponents({
+        '.text-display': {
+          fontFamily: "var(--font-cormorant), Georgia, 'Times New Roman', serif",
+          fontSize: 'clamp(2.5rem, 1.6rem + 3vw, 4.25rem)',
+          lineHeight: '1.05',
+          fontWeight: '400',
+          fontVariantNumeric: 'lining-nums',
+        },
+      }),
+  ],
 };

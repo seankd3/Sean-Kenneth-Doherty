@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
 import './globals.css';
 import SkipLink from '@/components/SkipLink';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -8,12 +8,20 @@ import { siteGraph } from '@/lib/seo/entities';
 import { JsonLd } from '@/lib/seo/jsonld';
 import { withBasePath } from '@/lib/site-paths';
 
-/** The site's one typeface, in its two weights. */
+/** The text typeface, in its two weights. */
 const inter = Inter({
   weight: ['400', '500'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+/** The page-title serif (text-display only), in its one weight. */
+const cormorant = Cormorant_Garamond({
+  weight: ['400'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-cormorant',
 });
 
 export const viewport: Viewport = {
@@ -46,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
       <head>
         <JsonLd data={siteGraph} />
       </head>
