@@ -50,7 +50,7 @@ export default function AstronomyOverview() {
       <section className="page-section">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <header className="lg:col-span-8">
-            <h1 className="text-display">
+            <h1 className="text-display font-medium">
               {n(S.totalObjects)} moving objects, measured and submitted to the Minor Planet Center
             </h1>
             <p className="mt-6 max-w-prose text-body text-ink">

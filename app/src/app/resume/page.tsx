@@ -77,7 +77,7 @@ export default function ResumePage() {
       <div id="resume">
         <article className="page-column page-section print:max-w-none print:p-0">
           <header className="mb-12 max-w-3xl print:mb-2 print:max-w-none">
-            <h1 className="text-display text-ink">{person.name}</h1>
+            <h1 className="text-display font-medium text-ink">{person.name}</h1>
             <p className="mt-2 text-body text-ink">{person.title}</p>
 
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-small text-ink-quiet print:mt-1 print:gap-x-3 print:gap-y-0">

@@ -57,7 +57,7 @@ export default function WeddingsPage() {
         </div>
         <div className="relative z-10 w-full bg-gradient-to-t from-canvas via-canvas/85 via-75% to-transparent pb-14 pt-28 sm:pb-20 sm:pt-32">
           <div className="page-column">
-            <h1 className="text-display text-ink">{weddingsPage.hero.title}</h1>
+            <h1 className="text-display font-medium text-ink">{weddingsPage.hero.title}</h1>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#pricing" className="button-primary">
                 View pricing

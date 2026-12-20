@@ -110,7 +110,7 @@ export default function ObjectDetail({
 
       <div className="page-column">
         <header className="page-section">
-          <h1 className="text-display">{o.id}</h1>
+          <h1 className="text-display font-medium tabular-nums">{o.id}</h1>
           <p className="mt-6 max-w-prose text-body text-ink">
             {o.nObs} positions over {o.nNights} nights ({o.dateStart} to {o.dateEnd}) measured from archival{' '}
             {o.instrument} images ({o.telescope}, proposal {o.proposal}) and submitted to the IAU Minor Planet Center

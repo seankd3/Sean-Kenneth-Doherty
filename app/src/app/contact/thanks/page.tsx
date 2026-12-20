@@ -16,7 +16,7 @@ export default function ContactThanksPage() {
             <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-ink">
               <Check size={20} />
             </span>
-            <h1 className="mb-4 text-display text-ink">Inquiry received</h1>
+            <h1 className="mb-4 text-display font-medium text-ink">Inquiry received</h1>
             <ThanksDetails />
           </div>
         </div>

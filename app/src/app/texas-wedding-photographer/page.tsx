@@ -23,7 +23,7 @@ export default function TexasWeddingPhotographerPage() {
         />
         <div className="relative z-10 w-full bg-gradient-to-t from-canvas via-canvas/85 via-75% to-transparent pb-16 pt-28">
           <div className="page-column">
-            <h1 className="text-display text-ink">Texas wedding photographer</h1>
+            <h1 className="text-display font-medium text-ink">Texas wedding photographer</h1>
             <p className="mt-4 max-w-prose text-body text-ink">
               Austin-based documentary wedding photography for couples across Texas: Hill Country
               venues, city halls, ranches and destination weekends. Collections from {startingPrice}.

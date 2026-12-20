@@ -35,7 +35,9 @@ export default function HomePage() {
         />
         <div className="relative w-full bg-gradient-to-t from-scrim/85 via-scrim/50 to-transparent pb-12 pt-32 sm:pb-16">
           <div className="page-column">
-            <h1 className="text-display text-on-photo">Sean Kenneth Doherty</h1>
+            <h1 className="name-heading text-on-photo">
+              Sean <span className="text-name-accent">Kenneth</span> Doherty
+            </h1>
             <p className="mt-3 max-w-prose text-body text-on-photo/90">{homePage.hero.description}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={contactCta.path} className="button-primary">

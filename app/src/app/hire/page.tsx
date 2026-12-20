@@ -131,7 +131,7 @@ export default function HirePage() {
           />
           <div className="relative z-10 w-full bg-gradient-to-t from-canvas via-canvas/85 via-75% to-transparent pb-16 pt-28">
             <div className="page-column">
-              <h1 className="mb-8 max-w-prose text-display text-ink">Weddings, live events and aerospace</h1>
+              <h1 className="mb-8 max-w-prose text-display font-medium text-ink">Weddings, live events and aerospace</h1>
               <Link href={contactCta.path} className="button-primary">
                 {contactCta.label}
               </Link>

@@ -36,6 +36,7 @@
   --color-danger: 248 113 113;
   --color-success: 74 222 128;
   --color-on-photo: 255 255 255;
+  --color-name-accent: 201 169 98;
   --color-scrim: 0 0 0;
 }
 
@@ -54,6 +55,7 @@
   --color-danger: 185 28 28;
   --color-success: 21 128 61;
   --color-on-photo: 255 255 255;
+  --color-name-accent: 201 169 98;
   --color-scrim: 0 0 0;
 }
 

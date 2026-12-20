@@ -32,7 +32,7 @@ export default function StarbaseAerospacePhotographerPage() {
         />
         <div className="relative z-10 w-full bg-gradient-to-t from-canvas via-canvas/90 via-75% to-transparent pb-14 pt-28">
           <div className="page-column">
-            <h1 className="text-display text-ink">Aerospace photographer</h1>
+            <h1 className="text-display font-medium text-ink">Aerospace photographer</h1>
             <p className="mt-4 max-w-prose text-body text-ink">
               Documentation from the pad, the dunes and the dark sky. {career.avionicsForPhotoClients}
             </p>

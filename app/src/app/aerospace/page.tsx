@@ -57,7 +57,7 @@ export default function AerospacePage() {
           />
         </div>
         <div>
-          <h1 className="text-display text-ink">{aerospacePage.hero.title}</h1>
+          <h1 className="text-display font-medium text-ink">{aerospacePage.hero.title}</h1>
           <p className="mt-4 max-w-prose text-body text-ink">{aerospacePage.hero.subtitle}</p>
           <p className="mt-2 max-w-prose text-body text-ink-quiet">{career.avionicsForPhotoClients}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

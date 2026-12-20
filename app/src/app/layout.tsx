@@ -8,7 +8,7 @@ import { siteGraph } from '@/lib/seo/entities';
 import { JsonLd } from '@/lib/seo/jsonld';
 import { withBasePath } from '@/lib/site-paths';
 
-/** The text typeface, in its two weights. */
+/** The site's one typeface, in its two weights. */
 const inter = Inter({
   weight: ['400', '500'],
   subsets: ['latin'],
@@ -16,7 +16,7 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-/** The page-title serif (text-display only), in its one weight. */
+/** The serif for Sean's name on the home page (.name-heading), in its one weight. */
 const cormorant = Cormorant_Garamond({
   weight: ['400'],
   subsets: ['latin'],

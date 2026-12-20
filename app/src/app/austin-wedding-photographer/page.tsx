@@ -55,7 +55,7 @@ export default function AustinWeddingPhotographerPage() {
         />
         <div className="relative z-10 w-full bg-gradient-to-t from-canvas via-canvas/85 via-75% to-transparent pb-16 pt-28">
           <div className="page-column">
-            <h1 className="text-display text-ink">Austin wedding photographer</h1>
+            <h1 className="text-display font-medium text-ink">Austin wedding photographer</h1>
             <p className="mt-4 max-w-prose text-body text-ink">
               Documentary-style wedding photography and cinematography based in Austin.
             </p>

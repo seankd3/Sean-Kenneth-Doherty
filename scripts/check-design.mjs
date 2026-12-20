@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Holds the site to its design system (tailwind.config.js, globals.css):
- * Inter for text and the serif only inside text-display (page titles), three
+ * one typeface (the serif and gold only for Sean's name on the home page), three
  * sizes, no bold, no eyebrows, color tokens only, one icon
  * set, and no middle dots or arrow symbols in anything a visitor reads.
  *
@@ -24,7 +24,6 @@ const SOURCE_RULES = [
   [BANNED_CHARS, 'middle dot or arrow symbol'],
   [/\bfont-(thin|extralight|light|semibold|bold|extrabold|black)\b/, 'weight outside normal/medium'],
   [/\bfont-(serif|mono|wedding-display|wedding-body|aerospace-display|aerospace-body)\b/, 'second typeface'],
-  [/\btext-display\b[^"'`]*\b(font-(medium|normal)|tabular-nums)\b|\b(font-(medium|normal)|tabular-nums)\b[^"'`]*\btext-display\b/, 'page title restyled (text-display sets its own weight and figures)'],
   [/\btext-(xs|sm|base|lg|xl|[2-9]xl)\b/, 'type size outside small/body/display'],
   [/\btext-\[(\d|clamp|calc|var\(--font)/, 'arbitrary type size'],
   [/(^|[\s"'`])(uppercase|tracking-[\w[\].-]+|leading-\[)/, 'eyebrow styling (uppercase or tracking)'],
@@ -67,6 +66,9 @@ function checkSource() {
     const lines = fs.readFileSync(file, 'utf8').split('\n');
     lines.forEach((text, i) => {
       for (const [re, what] of rules) if (re.test(text)) report(file, i + 1, what, text);
+      if (/(^|[\s"'`:])(name-heading|[a-z]+-name-accent)\b/.test(text) && rel !== 'components/home/HomePage.tsx') {
+        report(file, i + 1, "Sean's name style used outside the home page", text);
+      }
       if (/from ['"]@phosphor-icons\//.test(text) && rel !== 'components/Icon.tsx') {
         report(file, i + 1, 'icon imported outside components/Icon.tsx', text);
       }
