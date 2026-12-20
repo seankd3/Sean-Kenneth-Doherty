@@ -27,15 +27,11 @@ interface Props {
   classes: Option[];
   sites: Option[];
   statuses: Option[];
-  classColors: Record<string, string>;
 }
 
 const fix = (v: number | null, d: number) => (v === null ? '—' : v.toFixed(d));
 
-const control =
-  'bg-[#111] border border-[#262626] px-2.5 py-1.5 text-base text-white focus:outline-none focus:border-[#c9a962]';
-
-export default function CatalogBrowser({ rows, classes, sites, statuses, classColors }: Props) {
+export default function CatalogBrowser({ rows, classes, sites, statuses }: Props) {
   const [state, setState] = useState<FilterState>(DEFAULT_FILTER);
 
   // The URL holds the state: read it on load and on back/forward.
@@ -56,12 +52,13 @@ export default function CatalogBrowser({ rows, classes, sites, statuses, classCo
   const shown = useMemo(() => applyFilter(rows, state, labels), [rows, state, labels]);
   const query = filterQuery(state);
   const filtered = filterQuery({ ...state, view: DEFAULT_FILTER.view }) !== '';
+  const clear = () => update({ ...DEFAULT_FILTER, view: state.view });
   const href = (id: string) => `/astronomy/${id}/${query}`;
 
   const select = (label: string, value: string, key: keyof FilterState, options: Option[]) => (
-    <label className="flex flex-col gap-1">
-      <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a8a]">{label}</span>
-      <select className={control} value={value} onChange={(e) => update({ [key]: e.target.value })}>
+    <label className="block">
+      <span className="field-label">{label}</span>
+      <select className="field" value={value} onChange={(e) => update({ [key]: e.target.value })}>
         <option value="">All ({rows.length})</option>
         {options.map((o) => (
           <option key={o.key} value={o.key}>
@@ -73,24 +70,24 @@ export default function CatalogBrowser({ rows, classes, sites, statuses, classCo
   );
 
   return (
-    <div className="font-aerospace-display">
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-3 items-end pb-5 border-b border-[#1c1c1c]">
-        <label className="col-span-2 flex flex-col gap-1">
-          <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a8a]">Search</span>
+    <div>
+      <div className="grid grid-cols-1 gap-4 border-b border-line pb-6 sm:grid-cols-2 lg:grid-cols-6">
+        <label className="block sm:col-span-2">
+          <span className="field-label">Search</span>
           <input
             type="search"
             value={state.q}
             onChange={(e) => update({ q: e.target.value })}
-            placeholder="ID, proposal, class…"
-            className={`${control} placeholder:text-[var(--ink-muted)]`}
+            placeholder="ID, proposal or class"
+            className="field"
           />
         </label>
         {select('Orbit (indicative)', state.cls, 'cls', classes)}
         {select('Observatory', state.site, 'site', sites)}
         {select('MPC status', state.status, 'status', statuses)}
-        <label className="flex flex-col gap-1">
-          <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a8a]">Sort</span>
-          <select className={control} value={state.sort} onChange={(e) => update({ sort: e.target.value as SortKey })}>
+        <label className="block">
+          <span className="field-label">Sort</span>
+          <select className="field" value={state.sort} onChange={(e) => update({ sort: e.target.value as SortKey })}>
             {SORTS.map((s) => (
               <option key={s.key} value={s.key}>
                 {s.label}
@@ -100,23 +97,28 @@ export default function CatalogBrowser({ rows, classes, sites, statuses, classCo
         </label>
       </div>
 
-      <div className="flex items-center justify-between gap-3 py-4 text-xs text-[#8a8a8a]">
-        <p aria-live="polite">
-          Showing {shown.length} of {rows.length}
-          {filtered && (
-            <button type="button" onClick={() => update({ ...DEFAULT_FILTER, view: state.view })} className="ml-3 text-[#c9a962] hover:text-white underline underline-offset-4">
-              Clear
-            </button>
-          )}
+      <div className="flex items-center justify-between gap-4 py-4 text-small text-ink-quiet">
+        <p aria-live="polite" className="flex items-center gap-4 tabular-nums">
+          <span>
+            Showing {shown.length} of {rows.length}
+          </span>
+          <button
+            type="button"
+            onClick={clear}
+            disabled={!filtered}
+            className="text-link disabled:invisible"
+          >
+            Clear filters
+          </button>
         </p>
-        <div className="inline-flex border border-[#262626]" role="group" aria-label="Layout">
+        <div className="inline-flex" role="group" aria-label="Layout">
           {(['grid', 'table'] as const).map((v) => (
             <button
               key={v}
               type="button"
               aria-pressed={state.view === v}
               onClick={() => update({ view: v })}
-              className={`px-2.5 py-1 uppercase tracking-wider ${state.view === v ? 'bg-[#c9a962] text-[#0a0a0a]' : 'hover:text-white'}`}
+              className="h-11 border border-line-strong px-4 text-small text-ink-quiet transition-colors first:border-r-0 hover:text-ink active:bg-ink/10 aria-pressed:bg-action aria-pressed:text-on-action"
             >
               {v === 'grid' ? 'Cards' : 'Table'}
             </button>
@@ -125,29 +127,34 @@ export default function CatalogBrowser({ rows, classes, sites, statuses, classCo
       </div>
 
       {shown.length === 0 ? (
-        <p className="py-12 text-center text-sm text-[#8a8a8a] border border-[#1c1c1c]">No objects match these filters.</p>
+        <div className="flex flex-col items-start gap-4 border border-line p-6">
+          <p className="text-body text-ink">No objects match these filters.</p>
+          <button type="button" onClick={clear} className="button-secondary">
+            Clear filters
+          </button>
+        </div>
       ) : state.view === 'table' ? (
-        <div className="overflow-x-auto border-y border-[#222]">
-          <table className="w-full text-left text-xs tabular-nums">
-            <thead className="text-[10px] uppercase tracking-wider text-[#8a8a8a]">
-              <tr className="border-b border-[#222]">
-                <th className={css.cell}>ID</th>
-                <th className={css.cell}>Obs.</th>
-                <th className={css.cell}>Orbit (indicative)</th>
-                <th className={css.num}>a (AU)</th>
-                <th className={css.num}>e</th>
-                <th className={css.num}>q (AU)</th>
-                <th className={css.num}>O−C RMS</th>
-                <th className={css.num}>Mag</th>
-                <th className={css.num}>Positions</th>
-                <th className={css.cell}>MPC status</th>
+        <div className="overflow-x-auto border-y border-line">
+          <table className="w-full text-left text-small tabular-nums">
+            <thead className="text-ink-quiet">
+              <tr className="border-b border-line">
+                <th className={`${css.cell} font-normal`}>ID</th>
+                <th className={`${css.cell} font-normal`}>Obs.</th>
+                <th className={`${css.cell} font-normal`}>Orbit (indicative)</th>
+                <th className={`${css.num} font-normal`}>a (AU)</th>
+                <th className={`${css.num} font-normal`}>e</th>
+                <th className={`${css.num} font-normal`}>q (AU)</th>
+                <th className={`${css.num} font-normal`}>O−C RMS</th>
+                <th className={`${css.num} font-normal`}>Mag</th>
+                <th className={`${css.num} font-normal`}>Positions</th>
+                <th className={`${css.cell} font-normal`}>MPC status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#181818] text-[#c4c4c4]">
+            <tbody className="divide-y divide-line text-ink-quiet">
               {shown.map((r) => (
-                <tr key={r.id}>
+                <tr key={r.id} className="transition-colors hover:bg-surface">
                   <td className={css.cell}>
-                    <Link href={href(r.id)} className="text-white font-bold hover:text-[#c9a962]">
+                    <Link href={href(r.id)} className="font-medium text-ink underline-offset-4 hover:underline">
                       {r.id}
                     </Link>
                   </td>
@@ -166,28 +173,35 @@ export default function CatalogBrowser({ rows, classes, sites, statuses, classCo
           </table>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((r) => (
             <li key={r.id}>
-              <Link href={href(r.id)} className={css.card}>
+              <Link href={href(r.id)} className={`${css.card} text-small`}>
                 {r.poster ? (
-                  <img src={withBasePath(posterSrc(r.id))} alt="" width={96} height={96} loading="lazy" decoding="async" className={css.thumb} />
+                  <img
+                    src={withBasePath(posterSrc(r.id))}
+                    alt=""
+                    width={96}
+                    height={96}
+                    loading="lazy"
+                    decoding="async"
+                    className={css.thumb}
+                  />
                 ) : (
-                  <span className={`${css.thumb} grid place-items-center text-[9px] text-[var(--ink-muted)] text-center`}>no cutout</span>
+                  <span className={`${css.thumb} grid place-items-center text-center text-ink-quiet`}>No cutout</span>
                 )}
                 <span className={css.body}>
                   <span className={css.head}>
                     <span className={css.id}>{r.id}</span>
                     {r.site}
                   </span>
-                  <span className={css.cls}>
-                    <span className={css.dot} style={{ backgroundColor: classColors[r.cls] }} />
-                    {labels[r.cls]}
-                  </span>
+                  <span className={css.line}>{labels[r.cls]}</span>
                   <span className={css.line}>
-                    {r.obs} positions · {r.rms.toFixed(3)}″{r.mag !== null ? ` · ${r.mag.toFixed(1)} mag` : ''}
+                    {r.obs} positions, {r.rms.toFixed(3)}″{r.mag !== null ? `, ${r.mag.toFixed(1)} mag` : ''}
                   </span>
-                  {r.tone !== 'queue' && <span className={`${css.line} ${r.tone === 'flag' ? css.flag : ''}`}>{r.statusLabel}</span>}
+                  {r.tone !== 'queue' && (
+                    <span className={`${css.line} ${r.tone === 'flag' ? css.flag : ''}`}>{r.statusLabel}</span>
+                  )}
                 </span>
               </Link>
             </li>

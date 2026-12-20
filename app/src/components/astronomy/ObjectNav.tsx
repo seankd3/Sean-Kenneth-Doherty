@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CaretLeft, CaretRight } from '@/components/Icon';
 import { applyFilter, filterQuery, readFilter, DEFAULT_FILTER, type FilterRow } from '@/lib/astronomy-filter';
+
+const step = 'button-secondary min-w-32';
+const stepOff = `${step} pointer-events-none opacity-40`;
 
 /** Back link and prev/next that keep the catalog filter from the URL. */
 export default function ObjectNav({ id, rows, labels }: { id: string; rows: FilterRow[]; labels: Record<string, string> }) {
@@ -20,34 +23,33 @@ export default function ObjectNav({ id, rows, labels }: { id: string; rows: Filt
   const next = i < seq.length - 1 ? seq[i + 1].id : null;
   const filtered = inList >= 0 && seq.length < rows.length;
 
-  const step = 'inline-flex items-center gap-1 px-2 py-1 border transition-colors';
   return (
-    <nav aria-label="Objects" className="border-b border-[#1c1c1c]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 font-aerospace-display text-xs">
-        <Link href={`/astronomy/${q}#catalog`} className="inline-flex items-center gap-2 uppercase tracking-wider text-[#a3a3a3] hover:text-[#c9a962]">
-          <ArrowLeft size={14} />
+    <nav aria-label="Objects" className="border-b border-line">
+      <div className="page-column flex flex-wrap items-center justify-between gap-3 py-3 text-small">
+        <Link href={`/astronomy/${q}#catalog`} className="quiet-link inline-flex h-11 items-center gap-2">
+          <CaretLeft />
           {filtered ? 'Filtered list' : 'All objects'}
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           {prev ? (
-            <Link href={`/astronomy/${prev}/${q}`} className={`${step} border-[#262626] text-[#c4c4c4] hover:border-[#c9a962] hover:text-[#c9a962]`}>
-              <ChevronLeft size={13} /> {prev}
+            <Link href={`/astronomy/${prev}/${q}`} className={step} aria-label={`Previous object, ${prev}`}>
+              <CaretLeft /> {prev}
             </Link>
           ) : (
-            <span className={`${step} border-[#1a1a1a] text-[var(--ink-muted)] opacity-75`}>
-              <ChevronLeft size={13} /> First
+            <span className={stepOff} aria-disabled="true">
+              <CaretLeft /> First
             </span>
           )}
-          <span className="px-1 text-[11px] text-[#8a8a8a] tabular-nums">
-            {i + 1}/{seq.length}
+          <span className="min-w-16 text-center tabular-nums text-ink-quiet">
+            {i + 1} of {seq.length}
           </span>
           {next ? (
-            <Link href={`/astronomy/${next}/${q}`} className={`${step} border-[#262626] text-[#c4c4c4] hover:border-[#c9a962] hover:text-[#c9a962]`}>
-              {next} <ChevronRight size={13} />
+            <Link href={`/astronomy/${next}/${q}`} className={step} aria-label={`Next object, ${next}`}>
+              {next} <CaretRight />
             </Link>
           ) : (
-            <span className={`${step} border-[#1a1a1a] text-[var(--ink-muted)] opacity-75`}>
-              Last <ChevronRight size={13} />
+            <span className={stepOff} aria-disabled="true">
+              Last <CaretRight />
             </span>
           )}
         </div>
