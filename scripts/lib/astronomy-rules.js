@@ -168,7 +168,7 @@ function summarize(objects, batches, statusSnapshot, candidates) {
     .map((g) => ({ ...g, ids: g.count <= 5 ? g.ids : [] }));
   const statusLine = statuses
     .map((s) => `${s.count.toLocaleString('en-US')} ${s.label.toLowerCase()}`)
-    .join(' · ');
+    .join(', ');
   const sites = Object.entries(countBy(objects, (o) => o.observatoryCode))
     .sort(([x], [y]) => x.localeCompare(y))
     .map(([code, count]) => ({ ...instrumentFor(code), count }));
