@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
 import { projects } from '@/lib/content';
 import { CommitHash, ProjectActions } from '@/components/ProjectParts';
 import Photo from '@/components/Photo';
@@ -40,103 +39,82 @@ export default async function ProjectDetailPage({
 
   return (
     <RouteShell path={`/projects/${project.slug}/`}>
-      <div className="min-h-screen bg-[#0a0a0a] text-[#f4f1ea]">
-        <section className="px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-14">
-          <div className="mx-auto max-w-5xl">
-            <Link
-              href="/projects/"
-              className="mb-10 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[var(--ink-muted)] transition-colors hover:text-[#c9a962]"
-            >
-              <ArrowLeft size={14} />
-              All projects
-            </Link>
+      <section className="page-section">
+        <div className="page-column">
+          <Link href="/projects/" className="quiet-link mb-8 inline-block text-small">
+            All projects
+          </Link>
 
-            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-              <h1 className="font-wedding-display text-4xl text-[#f4f1ea] md:text-6xl">{project.title}</h1>
-              <span className="text-xs uppercase tracking-[0.18em] text-[#c9a962]">
-                {project.status}
-              </span>
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+            <h1 className="text-display font-medium text-ink">{project.title}</h1>
+            <span className="text-small text-ink-quiet">{project.status}</span>
+          </div>
+
+          {project.image ? (
+            <div className="overflow-hidden border border-line bg-surface p-4 sm:p-6">
+              <Photo
+                photo={project.image}
+                sizes="(max-width: 1023px) calc(100vw - 72px), 1000px"
+                priority
+                alt={project.imageAlt || project.title}
+                className="mx-auto h-auto max-h-[35rem] w-full object-contain"
+              />
             </div>
+          ) : project.cardStats && project.cardStats.length > 0 ? (
+            <dl className="grid grid-cols-2 gap-4 border border-line bg-surface p-6 md:grid-cols-4">
+              {project.cardStats.map((stat) => (
+                <div key={stat.label} className="border-t border-line pt-3">
+                  <dd className="text-body font-medium tabular-nums text-ink">{stat.value}</dd>
+                  <dt className="mt-1 text-small text-ink-quiet">{stat.label}</dt>
+                </div>
+              ))}
+            </dl>
+          ) : null}
 
-            {project.image ? (
-              <div className="overflow-hidden border border-white/10 bg-[#0b0b0b] p-3 sm:p-5">
-                <Photo
-                  photo={project.image}
-                  sizes="(max-width: 1023px) calc(100vw - 56px), 960px"
-                  priority
-                  alt={project.imageAlt || project.title}
-                  className="mx-auto h-auto max-h-[560px] w-full object-contain"
-                />
-              </div>
-            ) : project.cardStats && project.cardStats.length > 0 ? (
-              <div className="grid grid-cols-2 gap-4 border border-white/10 bg-[#101010] p-6 md:grid-cols-4">
-                {project.cardStats.map((stat) => (
-                  <div key={stat.label} className="border border-white/[0.08] bg-[#141414] p-4">
-                    <p className="font-aerospace-display text-2xl text-[#c9a962]">{stat.value}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">{stat.label}</p>
+          <div className="mt-8">
+            <ProjectActions project={project} showProjectPage={false} />
+            {project.playUrl && playNote && <p className="mt-3 text-small text-ink-quiet">{playNote}</p>}
+          </div>
+
+          <div className="mt-12 max-w-prose">
+            <p className="text-body text-ink">{project.summary}</p>
+            <p className="mt-4 text-small text-ink-quiet">{project.tags.join(', ')}</p>
+          </div>
+
+          <ul className="mt-12 grid gap-4 md:grid-cols-2">
+            {project.highlights.map((highlight) => (
+              <li key={highlight} className="border-l border-line-strong pl-4 text-body text-ink-quiet">
+                {highlight}
+              </li>
+            ))}
+          </ul>
+
+          {project.updates.length > 0 && (
+            <section className="mt-16 max-w-prose">
+              <h2 className="mb-2 text-body font-medium text-ink">Recent changes</h2>
+              {project.build && (
+                <p className="mb-6 text-small text-ink-quiet">
+                  The build on this site is commit <CommitHash project={project} commit={project.build.commit} />.
+                </p>
+              )}
+              <div className="space-y-6">
+                {project.updates.map((update) => (
+                  <div key={`${update.date}-${update.title}`} className="border-t border-line pt-4">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-body font-medium text-ink">{update.title}</p>
+                      <p className="flex items-center gap-3 text-small text-ink-quiet">
+                        {update.commit && <CommitHash project={project} commit={update.commit} />}
+                        <time className="tabular-nums">{update.date}</time>
+                      </p>
+                    </div>
+                    {update.summary && <p className="text-body text-ink-quiet">{update.summary}</p>}
                   </div>
                 ))}
               </div>
-            ) : null}
-
-            <div className="mt-8">
-              <ProjectActions project={project} showProjectPage={false} size="lg" />
-              {project.playUrl && playNote && <p className="mt-3 text-sm text-[var(--ink-muted)]">{playNote}</p>}
-            </div>
-
-            <p className="mt-10 max-w-3xl text-lg leading-relaxed text-[#d8d4cc]">{project.summary}</p>
-
-            <p className="mt-5 text-xs tracking-[0.06em] text-[var(--ink-muted)]">
-              {project.tags.join(' · ')}
-            </p>
-
-            <section className="mt-12">
-              <h2 className="mb-4 text-xs uppercase tracking-[0.18em] text-[#c9a962]">
-                What it does
-              </h2>
-              <ul className="grid gap-3 md:grid-cols-2">
-                {project.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="border-l border-[#c9a962]/40 pl-4 text-sm leading-relaxed text-[var(--ink-secondary)]"
-                  >
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
             </section>
-
-            {project.updates.length > 0 && (
-              <section className="mt-12">
-                <h2 className="mb-2 text-xs uppercase tracking-[0.18em] text-[#c9a962]">
-                  Recent changes
-                </h2>
-                {project.build && (
-                  <p className="mb-6 text-sm text-[var(--ink-muted)]">
-                    The build on this site is commit <CommitHash project={project} commit={project.build.commit} />.
-                  </p>
-                )}
-                <div className="space-y-5">
-                  {project.updates.map((update) => (
-                    <div key={`${update.date}-${update.title}`} className="border-t border-white/10 pt-5">
-                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-sm font-medium text-[#f4f1ea]">{update.title}</p>
-                        <div className="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
-                          {update.commit && <CommitHash project={project} commit={update.commit} />}
-                          <time>{update.date}</time>
-                        </div>
-                      </div>
-                      {update.summary && (
-                        <p className="max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)]">{update.summary}</p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-        </section>
-      </div>
+          )}
+        </div>
+      </section>
     </RouteShell>
   );
 }

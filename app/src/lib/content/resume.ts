@@ -108,7 +108,7 @@ export const resume = {
 
   highlights: [
     {
-      metric: '10 s → <0.35 s',
+      metric: '10 s to under 0.35 s',
       label: 'Core factory work-queue read on production data copy',
       href: '#work-queue-speedup',
     },

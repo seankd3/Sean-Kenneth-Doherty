@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Mail, Phone, MapPin, Instagram, Twitter, Copy, AlertCircle, Package } from 'lucide-react';
+import { Check, Copy, Email, Instagram, Location, Package, Phone, Warning, XSocial } from '@/components/Icon';
 import {
   contactPage,
   siteConfig,
@@ -250,108 +250,86 @@ export default function ContactPage() {
   };
 
   const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: siteConfig.email,
-      href: `mailto:${siteConfig.email}`,
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: siteConfig.phone,
-      href: siteConfig.phoneHref,
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: serviceArea.cities,
-      href: undefined,
-    },
+    { icon: Email, label: 'Email', value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+    { icon: Phone, label: 'Phone', value: siteConfig.phone, href: siteConfig.phoneHref },
+    { icon: Location, label: 'Location', value: serviceArea.cities, href: undefined },
   ];
 
   const socialLinks = [
     { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
-    { icon: Twitter, href: siteConfig.social.twitter, label: 'X' },
+    { icon: XSocial, href: siteConfig.social.twitter, label: 'X' },
   ];
 
-  const inputClass = (invalid: boolean) =>
-    `w-full bg-[#0a0a0a] border text-[var(--ink)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#c9a962] transition-colors ${invalid ? 'border-red-500' : 'border-white/15 focus:border-[#c9a962]'}`;
-  const plainInputClass = 'w-full bg-[#0a0a0a] border border-white/15 text-[var(--ink)] px-4 py-3 focus:border-[#c9a962] focus:outline-none focus:ring-2 focus:ring-[#c9a962] transition-colors';
-
-  const fieldError = (field: keyof FormErrors) =>
-    errors[field] ? (
-      <p id={`${field}-error`} className="mt-1 text-red-400 text-xs flex items-center" role="alert">
-        <AlertCircle size={12} className="mr-1" />
-        {errors[field]}
-      </p>
-    ) : null;
+  /** Required fields always reserve their error line, so a message never moves the form. */
+  const fieldError = (field: keyof FormErrors) => (
+    <p id={`${field}-error`} className="field-error" role={errors[field] ? 'alert' : undefined}>
+      {errors[field] && (
+        <>
+          <Warning aria-hidden />
+          {errors[field]}
+        </>
+      )}
+    </p>
+  );
 
   const required = (
     <>
-      <span className="text-[#c9a962]" aria-hidden="true"> *</span>
+      <span className="text-ink-quiet" aria-hidden="true"> *</span>
       <span className="sr-only"> (required)</span>
     </>
   );
-  const optional = <span className="text-[var(--ink-muted)] text-xs"> (optional)</span>;
+  const optional = <span className="text-ink-quiet"> (optional)</span>;
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen">
-      <section className="pt-10 pb-20 md:pt-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-10">
-            <h1 className="font-wedding-display text-5xl md:text-6xl text-[var(--ink)] mb-4">
-              {contactPage.title}
-            </h1>
-            <p className="text-[var(--ink-secondary)] text-lg">{contactPage.description}</p>
+    <div>
+      <section className="page-section">
+        <div className="page-column">
+          <div className="mb-12 max-w-prose">
+            <h1 className="mb-4 text-display font-medium text-ink">{contactPage.title}</h1>
+            <p className="text-body text-ink-quiet">{contactPage.description}</p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
             {/* Form first in the DOM so it leads on mobile; sits right on desktop. */}
-            <div className="lg:col-span-2 lg:order-2">
-              <div className="bg-[#101010] border border-white/10 p-6 md:p-12">
+            <div className="lg:order-2 lg:col-span-2">
+              <div className="border border-line bg-surface p-6 md:p-12">
                 {pricingSelection && (
-                  <div className="mb-8 p-4 border border-[#c9a962]/30 bg-[#c9a962]/5">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Package size={16} className="text-[#c9a962]" />
-                      <h2 className="text-[var(--ink)] font-medium text-sm">Your selection</h2>
+                  <div className="mb-8 border border-line p-4">
+                    <div className="mb-3 flex items-center gap-2">
+                      <Package className="text-ink-quiet" />
+                      <h2 className="text-small font-medium text-ink">Your selection</h2>
                     </div>
-                    <div className="space-y-1.5 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-[var(--ink-secondary)]">{pricingSelection.pkg.name}</span>
-                        <span className="text-[var(--ink)]">{formatPrice(pricingSelection.pkg.price)}</span>
+                    <dl className="space-y-2 text-small tabular-nums">
+                      <div className="flex justify-between gap-4">
+                        <dt className="text-ink-quiet">{pricingSelection.pkg.name}</dt>
+                        <dd className="text-ink">{formatPrice(pricingSelection.pkg.price)}</dd>
                       </div>
                       {pricingSelection.addons.map((a) => (
-                        <div key={a.id} className="flex justify-between">
-                          <span className="text-[var(--ink-secondary)]">
-                            {a.name}{a.qty > 1 ? ` x${a.qty}` : ''}
-                          </span>
-                          <span className="text-[var(--ink)]">{formatPrice(a.price * a.qty)}</span>
+                        <div key={a.id} className="flex justify-between gap-4">
+                          <dt className="text-ink-quiet">
+                            {a.name}
+                            {a.qty > 1 ? ` x${a.qty}` : ''}
+                          </dt>
+                          <dd className="text-ink">{formatPrice(a.price * a.qty)}</dd>
                         </div>
                       ))}
                       {pricingSelection.discount > 0 && (
-                        <div className="flex justify-between">
-                          <span className="text-[#c9a962]">Pay-in-full discount</span>
-                          <span className="text-[#c9a962]">-{formatPrice(pricingSelection.discount)}</span>
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-ink-quiet">Pay-in-full discount</dt>
+                          <dd className="text-ink">-{formatPrice(pricingSelection.discount)}</dd>
                         </div>
                       )}
-                      <div className="flex justify-between pt-2 border-t border-[#c9a962]/20 mt-2">
-                        <span className="text-[var(--ink)] font-medium">Total</span>
-                        <span className="text-[var(--ink)] font-semibold">{formatPrice(pricingSelection.total)}</span>
+                      <div className="mt-2 flex justify-between gap-4 border-t border-line pt-2">
+                        <dt className="font-medium text-ink">Total</dt>
+                        <dd className="font-medium text-ink">{formatPrice(pricingSelection.total)}</dd>
                       </div>
-                    </div>
+                    </dl>
                   </div>
                 )}
 
-                <form
-                  ref={formRef}
-                  onSubmit={handleSubmit}
-                  noValidate
-                  aria-label="Contact form"
-                  className="relative"
-                >
-                  <div className="mb-6">
-                    <label htmlFor="name" className="block text-[var(--ink-secondary)] text-sm mb-2">
+                <form ref={formRef} onSubmit={handleSubmit} noValidate aria-label="Contact form" className="relative">
+                  <div className="mb-4">
+                    <label htmlFor="name" className="field-label">
                       Name{required}
                     </label>
                     <input
@@ -360,18 +338,19 @@ export default function ContactPage() {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
+                      disabled={isSubmitting}
                       aria-required="true"
                       aria-invalid={!!errors.name}
-                      aria-describedby={errors.name ? 'name-error' : undefined}
+                      aria-describedby="name-error"
                       autoComplete="name"
-                      className={inputClass(!!errors.name)}
+                      className="field"
                     />
                     {fieldError('name')}
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="mb-4 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                      <label htmlFor="email" className="block text-[var(--ink-secondary)] text-sm mb-2">
+                      <label htmlFor="email" className="field-label">
                         Email{required}
                       </label>
                       <input
@@ -380,16 +359,17 @@ export default function ContactPage() {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
+                        disabled={isSubmitting}
                         aria-required="true"
                         aria-invalid={!!errors.email}
-                        aria-describedby={errors.email ? 'email-error' : undefined}
+                        aria-describedby="email-error"
                         autoComplete="email"
-                        className={inputClass(!!errors.email)}
+                        className="field"
                       />
                       {fieldError('email')}
                     </div>
                     <div>
-                      <label htmlFor="phone" className="block text-[var(--ink-secondary)] text-sm mb-2">
+                      <label htmlFor="phone" className="field-label">
                         Phone{optional}
                       </label>
                       <input
@@ -398,15 +378,16 @@ export default function ContactPage() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
+                        disabled={isSubmitting}
                         autoComplete="tel"
-                        className={plainInputClass}
+                        className="field"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                      <label htmlFor="type" className="block text-[var(--ink-secondary)] text-sm mb-2">
+                      <label htmlFor="type" className="field-label">
                         Type of work{optional}
                       </label>
                       <select
@@ -414,7 +395,8 @@ export default function ContactPage() {
                         name="type"
                         value={formData.type}
                         onChange={handleChange}
-                        className={plainInputClass}
+                        disabled={isSubmitting}
+                        className="field"
                       >
                         <option value="">Select an option</option>
                         {inquiryTypes.map((t) => (
@@ -425,7 +407,7 @@ export default function ContactPage() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="date" className="block text-[var(--ink-secondary)] text-sm mb-2">
+                      <label htmlFor="date" className="field-label">
                         Date{optional}
                       </label>
                       <input
@@ -434,13 +416,14 @@ export default function ContactPage() {
                         name="date"
                         value={formData.date}
                         onChange={handleChange}
-                        className={`${plainInputClass} [color-scheme:dark]`}
+                        disabled={isSubmitting}
+                        className="field"
                       />
                     </div>
                   </div>
 
                   <div className="mb-6">
-                    <label htmlFor="referralSource" className="block text-[var(--ink-secondary)] text-sm mb-2">
+                    <label htmlFor="referralSource" className="field-label">
                       How did you hear about me?{optional}
                     </label>
                     <select
@@ -448,7 +431,8 @@ export default function ContactPage() {
                       name="referralSource"
                       value={formData.referralSource}
                       onChange={handleChange}
-                      className={plainInputClass}
+                      disabled={isSubmitting}
+                      className="field"
                     >
                       <option value="">Select an option</option>
                       {referralSources.map((source) => (
@@ -459,8 +443,8 @@ export default function ContactPage() {
                     </select>
                   </div>
 
-                  <div className="mb-8">
-                    <label htmlFor="message" className="block text-[var(--ink-secondary)] text-sm mb-2">
+                  <div className="mb-4">
+                    <label htmlFor="message" className="field-label">
                       Message{required}
                     </label>
                     <textarea
@@ -468,22 +452,18 @@ export default function ContactPage() {
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
+                      disabled={isSubmitting}
                       aria-required="true"
                       aria-invalid={!!errors.message}
-                      aria-describedby={errors.message ? 'message-error' : 'message-hint'}
+                      aria-describedby="message-error"
                       rows={6}
-                      className={`${inputClass(!!errors.message)} resize-none`}
-                      placeholder="The date, the place and what you need."
+                      className="field resize-none"
                     />
-                    {fieldError('message') ?? (
-                      <p id="message-hint" className="mt-1 text-[var(--ink-muted)] text-xs">
-                        Include the date, location and any questions you have.
-                      </p>
-                    )}
+                    {fieldError('message')}
                   </div>
 
                   {/* Honeypot, hidden from people. Sent to FormSubmit as _honey. */}
-                  <div className="absolute -left-[9999px] opacity-0 h-0 overflow-hidden" aria-hidden="true">
+                  <div className="absolute -left-[9999px] h-0 overflow-hidden opacity-0" aria-hidden="true">
                     <label htmlFor="companyWebsite">Company website</label>
                     <input
                       id="companyWebsite"
@@ -496,54 +476,56 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <p className="text-[var(--ink-secondary)] text-sm mb-4">{responseTimeDetail}</p>
+                  <p className="mb-4 text-small text-ink-quiet">{responseTimeDetail}</p>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-[#c9a962] text-[#0a0a0a] py-4 px-6 font-medium tracking-[0.14em] uppercase text-xs sm:text-sm hover:bg-[#f4f1ea] transition-colors duration-300 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#c9a962] focus:ring-offset-2 focus:ring-offset-[#101010]"
-                  >
+                  <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="button-primary w-full">
                     {isSubmitting ? (
                       <>
-                        <span>Sending...</span>
-                        <div className="w-4 h-4 border-2 border-[#0a0a0a] border-t-transparent rounded-full animate-spin" aria-hidden="true" />
-                        <span className="sr-only">Sending your inquiry</span>
+                        <span
+                          className="h-4 w-4 animate-spin rounded-full border-2 border-on-action border-t-transparent"
+                          aria-hidden="true"
+                        />
+                        Sending
                       </>
+                    ) : failure ? (
+                      'Try again'
                     ) : (
-                      <>
-                        <span>Send</span>
-                        <Mail size={16} aria-hidden="true" />
-                      </>
+                      'Send'
                     )}
                   </button>
 
                   {failure && (
-                    <div className="mt-6 p-4 border bg-red-900/30 border-red-500/50" role="alert">
+                    <div className="mt-6 border border-danger/60 p-4" role="alert">
                       <div className="flex items-start gap-3">
-                        <AlertCircle className="text-red-400 flex-shrink-0 mt-0.5" size={20} />
-                        <div className="space-y-3 text-sm">
-                          <p className="text-red-200">
-                            Your message did not send. Email me at{' '}
-                            <a href={`mailto:${siteConfig.email}`} className="underline text-[var(--ink)]">
+                        <Warning size={20} className="mt-0.5 shrink-0 text-danger" />
+                        <div className="space-y-4 text-small text-ink">
+                          <p>
+                            Your message did not send. Try again, or email me at{' '}
+                            <a href={`mailto:${siteConfig.email}`} className="text-link">
                               {siteConfig.email}
                             </a>
                             . You can copy what you wrote and paste it into the email.
                           </p>
-                          <button
-                            type="button"
-                            onClick={copyInquiry}
-                            className="inline-flex items-center gap-2 border border-[#c9a962] px-4 py-2 text-[#c9a962] text-xs tracking-wider uppercase hover:bg-[#c9a962] hover:text-[#0a0a0a] transition-colors"
-                          >
-                            <Copy size={14} aria-hidden="true" />
-                            Copy inquiry
-                          </button>
-                          {failure.copy !== 'idle' && (
-                            <p className="text-[#d8d4cc]" role="status">
-                              {failure.copy === 'copied'
-                                ? 'Copied. Paste it into your email.'
-                                : 'Copy did not work in this browser. Your message is still in the form.'}
+                          <div className="flex flex-wrap items-center gap-4">
+                            <button type="button" onClick={copyInquiry} className="button-secondary">
+                              <Copy />
+                              Copy inquiry
+                            </button>
+                            <p className="flex min-h-[1.375rem] items-center gap-1.5 text-ink-quiet" role="status">
+                              {failure.copy === 'copied' && (
+                                <>
+                                  <Check className="text-success" />
+                                  Copied. Paste it into your email.
+                                </>
+                              )}
+                              {failure.copy === 'failed' && (
+                                <>
+                                  <Warning className="text-danger" />
+                                  Copy did not work in this browser. Your message is still in the form.
+                                </>
+                              )}
                             </p>
-                          )}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -552,48 +534,48 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <aside className="lg:col-span-1 lg:order-1" aria-label="Contact details">
-              <ul className="space-y-6 mb-10">
+            <aside className="lg:order-1 lg:col-span-1" aria-label="Contact details">
+              <ul className="mb-8 space-y-6">
                 {contactInfo.map((item) => {
                   const content = (
                     <>
-                      <div className="w-12 h-12 border border-white/15 flex items-center justify-center group-hover:border-[#c9a962] transition-colors">
-                        <item.icon size={18} className="text-[#c9a962]" />
-                      </div>
-                      <div>
-                        <p className="text-[var(--ink-muted)] text-xs uppercase tracking-[0.12em]">{item.label}</p>
-                        <p className={`text-[var(--ink)] mt-0.5 ${item.href ? 'group-hover:text-[#c9a962] transition-colors' : ''}`}>
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-line text-ink-quiet transition-colors group-hover:border-line-strong">
+                        <item.icon size={20} />
+                      </span>
+                      <span>
+                        <span className="block text-small text-ink-quiet">{item.label}</span>
+                        <span className={`block text-body text-ink ${item.href ? 'group-hover:underline group-active:text-ink-quiet' : ''}`}>
                           {item.value}
-                        </p>
-                      </div>
+                        </span>
+                      </span>
                     </>
                   );
 
                   return (
                     <li key={item.label}>
                       {item.href ? (
-                        <a href={item.href} className="flex items-center space-x-4 group">
+                        <a href={item.href} className="group flex items-center gap-4 underline-offset-4">
                           {content}
                         </a>
                       ) : (
-                        <div className="flex items-center space-x-4">{content}</div>
+                        <div className="flex items-center gap-4">{content}</div>
                       )}
                     </li>
                   );
                 })}
               </ul>
 
-              <div className="flex space-x-3">
+              <div className="flex gap-3">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 border border-white/15 flex items-center justify-center hover:border-[#c9a962] hover:text-[#c9a962] transition-colors text-[var(--ink)]"
+                    className="flex h-12 w-12 items-center justify-center border border-line-strong text-ink transition-colors hover:border-ink active:bg-ink/10"
                     aria-label={social.label}
                   >
-                    <social.icon size={18} />
+                    <social.icon size={20} />
                   </a>
                 ))}
               </div>
@@ -602,33 +584,30 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)] text-center mb-12">
-            Common questions
-          </h2>
-          <Accordion type="single" collapsible className="space-y-0">
-            {contactPage.faq.map((item, index) => (
-              <AccordionItem key={index} value={`faq-${index}`} className="border-b border-white/10">
-                <AccordionTrigger className="text-[var(--ink)] hover:text-[#c9a962] text-left py-5 text-sm font-medium">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-[var(--ink-secondary)] text-sm leading-relaxed pb-5">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+      <section className="page-section border-t border-line">
+        <div className="page-column">
+          <div className="max-w-prose">
+            <h2 className="mb-4 text-body font-medium text-ink">Common questions</h2>
+            <Accordion type="single" collapsible>
+              {contactPage.faq.map((item, index) => (
+                <AccordionItem key={index} value={`faq-${index}`}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent>{item.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </section>
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#101010] border-t border-white/10">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)] mb-6">
-            Based in {serviceArea.base}
-          </h2>
-          <p className="text-[var(--ink-secondary)]">{serviceArea.summary} {serviceArea.travel} {serviceArea.weddingTravel}</p>
+      <section className="page-section border-t border-line">
+        <div className="page-column">
+          <div className="max-w-prose">
+            <h2 className="mb-4 text-body font-medium text-ink">Based in {serviceArea.base}</h2>
+            <p className="text-body text-ink-quiet">
+              {serviceArea.summary} {serviceArea.travel} {serviceArea.weddingTravel}
+            </p>
+          </div>
         </div>
       </section>
     </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Warning } from '@/components/Icon';
 
 const allDetails = () => Array.from(document.querySelectorAll<HTMLDetailsElement>('#resume details'));
 
@@ -19,10 +19,27 @@ function openFromHash(hash: string) {
 }
 
 /**
- * Opens the <details> named by the URL hash (on load, hashchange, and repeat clicks)
- * and toggles every expandable case study on the page.
+ * Every label a button can show, stacked in one grid cell: the button is as
+ * wide as its longest label in every state, so changing state moves nothing.
  */
-export default function ResumeControls({ className }: { className: string }) {
+function StableLabel<K extends string>({ labels, shown }: { labels: Record<K, string>; shown: K }) {
+  return (
+    <span className="grid">
+      {(Object.keys(labels) as K[]).map((key) => (
+        <span key={key} aria-hidden={key !== shown} className={`col-start-1 row-start-1 ${key === shown ? '' : 'invisible'}`}>
+          {labels[key]}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Opens the <details> named by the URL hash (on load, hashchange, and repeat clicks)
+ * and toggles every expandable case study on the page. Hidden (but sized) until
+ * JavaScript runs, since it does nothing without it.
+ */
+export default function ResumeControls() {
   const [ready, setReady] = useState(false);
   const [allOpen, setAllOpen] = useState(false);
 
@@ -54,20 +71,34 @@ export default function ResumeControls({ className }: { className: string }) {
         const open = !allOpen;
         for (const details of allDetails()) details.open = open;
       }}
-      className={`${className} ${ready ? '' : 'invisible'}`}
+      aria-expanded={allOpen}
+      className={`button-secondary ${ready ? '' : 'invisible'}`}
     >
-      {allOpen ? 'Collapse all case studies' : 'Expand all case studies'}
+      <StableLabel
+        labels={{ closed: 'Expand all case studies', open: 'Collapse all case studies' }}
+        shown={allOpen ? 'open' : 'closed'}
+      />
     </button>
   );
 }
 
-export function CopyEmailButton({ email, className }: { email: string; className: string }) {
+type CopyState = 'idle' | 'copied' | 'failed';
+
+export function CopyEmailButton({ email }: { email: string }) {
   const [ready, setReady] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<CopyState>('idle');
 
   useEffect(() => {
     setReady(true);
   }, []);
+
+  useEffect(() => {
+    if (state === 'idle') return;
+    const timer = window.setTimeout(() => setState('idle'), 2500);
+    return () => window.clearTimeout(timer);
+  }, [state]);
+
+  const Glyph = state === 'copied' ? Check : state === 'failed' ? Warning : Copy;
 
   return (
     <>
@@ -76,19 +107,18 @@ export function CopyEmailButton({ email, className }: { email: string; className
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(email);
-            setCopied(true);
-            window.setTimeout(() => setCopied(false), 2000);
+            setState('copied');
           } catch {
-            window.location.href = `mailto:${email}`;
+            setState('failed');
           }
         }}
-        className={`${className} ${ready ? '' : 'invisible'}`}
+        className={`button-secondary ${ready ? '' : 'invisible'}`}
       >
-        {copied ? <Check aria-hidden size={14} /> : <Copy aria-hidden size={14} />}
-        {copied ? 'Email copied' : 'Copy email'}
+        <Glyph className={state === 'failed' ? 'text-danger' : undefined} />
+        <StableLabel labels={{ idle: 'Copy email', copied: 'Email copied', failed: 'Copy failed' }} shown={state} />
       </button>
       <span className="sr-only" aria-live="polite">
-        {copied ? `Copied ${email} to clipboard.` : ''}
+        {state === 'copied' ? `Copied ${email} to clipboard.` : state === 'failed' ? `Could not copy. The address is ${email}.` : ''}
       </span>
     </>
   );
