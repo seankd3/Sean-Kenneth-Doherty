@@ -3,7 +3,7 @@ import Photo, { type PhotoSource } from '@/components/Photo';
 interface AlbumCoverCardProps {
   href: string;
   title: string;
-  meta: string;
+  meta?: string;
   photo: PhotoSource | null | undefined;
   sizes: string;
 }
@@ -22,7 +22,7 @@ export default function AlbumCoverCard({ href, title, meta, photo, sizes }: Albu
         />
       </div>
       <h3 className="mt-3 text-body font-medium text-ink underline-offset-4 group-hover:underline">{title}</h3>
-      <p className="text-small text-ink-quiet">{meta}</p>
+      {meta && <p className="text-small text-ink-quiet">{meta}</p>}
     </a>
   );
 }

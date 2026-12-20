@@ -55,7 +55,7 @@ export default function GalleryPage({ title, heroPhoto, heroAlt, albums: allAlbu
                 <AlbumCoverCard
                   href={`#gallery-${album.id}`}
                   title={album.title}
-                  meta={album.meta ?? ''}
+                  meta={album.meta}
                   photo={album.coverImage}
                   sizes="(max-width: 639px) 100vw, 50vw"
                 />

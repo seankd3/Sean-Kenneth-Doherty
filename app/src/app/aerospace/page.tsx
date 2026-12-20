@@ -93,7 +93,7 @@ export default function AerospacePage() {
                     </h3>
                     <p className="text-small text-ink-quiet">{album.description}</p>
                     <p className="text-small text-ink-quiet">
-                      {[...album.specs, `${album.images.length} photos`].join(', ')}
+                      {album.specs.join(', ')}
                     </p>
                   </div>
                   <div className="relative aspect-[3/2] overflow-hidden bg-canvas">
