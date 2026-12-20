@@ -11,7 +11,6 @@ export interface WeddingPackage {
   features: string[];
   /** Add-on IDs that are already included in this package */
   includedAddOns: string[];
-  popular?: boolean;
 }
 
 export interface WeddingAddOn {
@@ -105,7 +104,6 @@ export const weddingPackages: WeddingPackage[] = [
       'Print release included',
     ],
     includedAddOns: ['engagement-session'],
-    popular: true,
   },
   {
     id: 'collection-iii',

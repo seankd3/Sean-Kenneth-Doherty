@@ -64,7 +64,8 @@ export default function Photo({
       alt={alt}
       width={photo.width || undefined}
       height={photo.height || undefined}
-      className={className}
+      // The surface color is the loading state: the box keeps its size and reads as a placeholder.
+      className={className ? `bg-surface ${className}` : 'bg-surface'}
       style={mergedStyle}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"

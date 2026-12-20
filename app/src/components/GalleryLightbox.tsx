@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CaretLeft, CaretRight, Close } from '@/components/Icon';
 import Photo, { buildSrcSet, type PhotoSource } from '@/components/Photo';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
 
@@ -164,6 +164,9 @@ export default function GalleryLightbox({
     else goToPrev();
   };
 
+  const control =
+    'absolute z-10 inline-flex size-11 items-center justify-center text-on-photo/80 transition-colors hover:text-on-photo active:text-on-photo/60 disabled:pointer-events-none disabled:opacity-25 sm:size-14';
+
   return (
     <dialog
       ref={dialogRef}
@@ -183,64 +186,49 @@ export default function GalleryLightbox({
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="fixed inset-0 m-0 h-dvh w-full max-h-none max-w-none border-0 bg-black/95 p-0 text-white backdrop:bg-black/95 open:flex items-center justify-center overflow-hidden [touch-action:pan-y_pinch-zoom]"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-center justify-center overflow-hidden border-0 bg-scrim/95 p-0 text-on-photo backdrop:bg-scrim/95 open:flex [touch-action:pan-y_pinch-zoom]"
     >
       {current && (
         <>
-          {/* Close button */}
-          <button
-            ref={closeRef}
-            type="button"
-            className="absolute top-4 right-4 z-10 inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-white/85 hover:text-white transition-colors p-2"
-            onClick={close}
-            aria-label="Close lightbox"
-          >
-            <X size={32} />
+          <button ref={closeRef} type="button" className={`${control} right-2 top-2 sm:right-4 sm:top-4`} onClick={close} aria-label="Close lightbox">
+            <Close size={28} />
           </button>
 
-          {/* Navigation arrows */}
           <button
             type="button"
-            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-white/75 hover:text-white transition-colors p-3 disabled:opacity-0 disabled:pointer-events-none"
+            className={`${control} left-1 top-1/2 -translate-y-1/2 sm:left-4`}
             onClick={goToPrev}
             disabled={!hasPrev}
             aria-label="Previous image"
           >
-            <ChevronLeft size={36} className="sm:w-12 sm:h-12" />
+            <CaretLeft size={32} />
           </button>
           <button
             type="button"
-            className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-white/75 hover:text-white transition-colors p-3 disabled:opacity-0 disabled:pointer-events-none"
+            className={`${control} right-1 top-1/2 -translate-y-1/2 sm:right-4`}
             onClick={goToNext}
             disabled={!hasNext}
             aria-label="Next image"
           >
-            <ChevronRight size={36} className="sm:w-12 sm:h-12" />
+            <CaretRight size={32} />
           </button>
 
-          {/* Image counter */}
-          <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 text-white/85 text-sm tracking-wider text-center max-w-[65vw] truncate py-2.5">
-            {current.albumTitle} · {current.imageIndex + 1} / {current.albumCount}
-          </div>
+          <p
+            className="pointer-events-none absolute left-1/2 top-2 flex h-11 max-w-[65vw] -translate-x-1/2 items-center truncate text-small text-on-photo/80 sm:top-4"
+            aria-live="polite"
+          >
+            {current.albumTitle}, {current.imageIndex + 1} of {current.albumCount}
+          </p>
 
-          {/* Active image */}
+          {/* The image box holds its aspect ratio while loading, so controls never move. */}
           <Photo
             key={current.image.src}
             photo={current.image}
             sizes={LIGHTBOX_SIZES}
             priority
-            alt={`${current.albumTitle} - photo ${current.imageIndex + 1} of ${current.albumCount}`}
-            className="max-w-[calc(100%-80px)] sm:max-w-[calc(100%-120px)] max-h-[80dvh] sm:max-h-[85dvh] w-auto h-auto object-contain select-none"
+            alt={`${current.albumTitle}, photo ${current.imageIndex + 1} of ${current.albumCount}`}
+            className="h-auto max-h-[80dvh] w-auto max-w-[calc(100%-96px)] select-none object-contain sm:max-h-[85dvh] sm:max-w-[calc(100%-144px)]"
           />
-
-          {/* Navigation hint */}
-          <div
-            className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-white/75 text-xs tracking-wider whitespace-nowrap"
-            style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-          >
-            <span className="hidden sm:inline">Use ← → arrow keys to navigate, ESC to close</span>
-            <span className="sm:hidden">Swipe to navigate · pinch to zoom · tap outside to close</span>
-          </div>
         </>
       )}
     </dialog>

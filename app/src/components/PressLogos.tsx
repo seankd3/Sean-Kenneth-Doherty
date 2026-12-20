@@ -1,55 +1,30 @@
 import { pressAndMedia } from '@/lib/content';
-import { cn } from '@/lib/utils';
 
 /**
  * "Press & media" logo row. Logos are drawn as one-color silhouettes in the
- * theme's ink (white on the dark theme, black on the light aerospace theme),
- * so every logo has contrast on either background without per-logo flags.
+ * theme's ink (light on the dark theme, dark on the light theme), so every
+ * logo has contrast on either background without per-logo flags.
+ *
+ * `theme` is accepted for older callers; the page's data-theme decides the ink.
  */
-export default function PressLogos({ theme }: { theme: 'dark' | 'light' }) {
-  const dark = theme === 'dark';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export default function PressLogos(_props: { theme?: 'dark' | 'light' }) {
   return (
     <div>
-      <h2
-        className={cn(
-          'text-center mb-8',
-          dark
-            ? 'font-wedding-display text-2xl md:text-3xl text-[var(--ink)]'
-            : 'font-aerospace-display text-2xl md:text-3xl text-[#1a1a1a]'
-        )}
-      >
-        Press &amp; media
-      </h2>
-      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 items-start">
+      <h2 className="mb-8 text-body font-medium text-ink">Press &amp; media</h2>
+      <ul className="grid grid-cols-2 items-start gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
         {pressAndMedia.map((outlet) => (
-          <li key={outlet.name} className="flex flex-col items-center text-center">
-            <div className="h-12 flex items-center justify-center w-full px-2">
+          <li key={outlet.name}>
+            <div className="flex h-12 w-full items-center">
               <img
                 src={outlet.logo}
                 alt=""
-                className={cn(
-                  'max-h-10 max-w-[150px] object-contain brightness-0',
-                  dark ? 'invert opacity-85' : 'opacity-80'
-                )}
+                className="max-h-10 max-w-36 object-contain opacity-80 brightness-0 [[data-theme=dark]_&]:invert"
                 loading="lazy"
               />
             </div>
-            <span
-              className={cn(
-                'mt-3 text-sm',
-                dark ? 'text-[var(--ink)]' : 'font-aerospace-body text-[#1a1a1a]'
-              )}
-            >
-              {outlet.name}
-            </span>
-            <span
-              className={cn(
-                'mt-1 text-xs leading-snug',
-                dark ? 'text-[var(--ink-muted)]' : 'font-aerospace-body text-[#4a4a4a]'
-              )}
-            >
-              {outlet.role}
-            </span>
+            <p className="mt-3 text-small text-ink">{outlet.name}</p>
+            <p className="text-small text-ink-quiet">{outlet.role}</p>
           </li>
         ))}
       </ul>

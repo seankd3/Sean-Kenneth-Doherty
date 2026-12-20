@@ -60,151 +60,73 @@ export const aerospaceAlbums = [
   {
     id: 'starbase',
     galleryId: 'aerospace/starbase',
-    title: 'STARBASE',
+    title: 'Starbase',
     description:
       'SpaceX Starship development and launches at Starbase, Texas.',
-    specs: ['4K VIDEO', 'REMOTE CAMERAS', 'LAUNCH COVERAGE'],
+    specs: ['4K video', 'Remote cameras', 'Launch coverage'],
   },
   {
     id: 'starbase-film',
     galleryId: 'aerospace-starbase-film',
-    title: 'STARBASE FILM',
+    title: 'Starbase film',
     description:
       'The Starship program on 35mm and 120 film.',
-    specs: ['35MM FILM', '120 FILM', 'KODAK', 'PORTRA'],
+    specs: ['35mm film', '120 film', 'Kodak', 'Portra'],
   },
   {
     id: 'astro',
     galleryId: 'aerospace/astro',
-    title: 'ASTRO',
+    title: 'Astro',
     description:
       'Deep sky and planetary astrophotography from dark sky locations across the American Southwest.',
-    specs: ['DEEP SKY', 'PLANETARY', 'TRACKING MOUNT'],
+    specs: ['Deep sky', 'Planetary', 'Tracking mount'],
   },
   {
     id: 'charlie-duke',
     galleryId: 'aerospace/astronauts-charlie-duke',
-    title: 'CHARLIE DUKE',
+    title: 'Charlie Duke',
     description:
       'Portrait session with Apollo 16 astronaut Charlie Duke, the tenth person to walk on the Moon.',
-    specs: ['PORTRAIT', 'HISTORICAL', 'APOLLO 16'],
+    specs: ['Portrait', 'Historical', 'Apollo 16'],
   },
   {
     id: 'fred-haise',
     galleryId: 'aerospace/astronauts-fred-haise',
-    title: 'FRED HAISE',
+    title: 'Fred Haise',
     description:
       'Portrait session with Apollo 13 astronaut Fred Haise, lunar module pilot on Apollo 13.',
-    specs: ['PORTRAIT', 'HISTORICAL', 'APOLLO 13'],
+    specs: ['Portrait', 'Historical', 'Apollo 13'],
   },
 ];
 
 // ─── EVENT ALBUMS ──────────────────────────────────────────────────────────────
 
 export const eventAlbums = [
-  {
-    id: 'beach-house-concert',
-    galleryId: 'events/beach-house-concert',
-    title: 'Beach House Concert',
-    description:
-      'Live music photography capturing the ethereal atmosphere and luminous stage presence of Beach House in concert.',
-    location: 'Austin, TX',
-    date: '2023',
-  },
-  {
-    id: 'fire-dancer',
-    galleryId: 'events/fire-dancer',
-    title: 'Fire Dancer',
-    description:
-      'Dynamic fire performance photography with dramatic long-exposure lighting and motion.',
-    location: 'South Padre Island, TX',
-    date: '2022',
-  },
-  {
-    id: 'lone-star-rallycross',
-    galleryId: 'aerospace/lone-star-rallycross',
-    title: 'Lone Star Rallycross',
-    description: 'Rallycross racing in Texas.',
-    location: 'Texas',
-    date: 'December 2025',
-  },
+  { id: 'beach-house-concert', galleryId: 'events/beach-house-concert', title: 'Beach House Concert', location: 'Austin, TX' },
+  { id: 'fire-dancer', galleryId: 'events/fire-dancer', title: 'Fire Dancer', location: 'South Padre Island, TX' },
+  { id: 'lone-star-rallycross', galleryId: 'aerospace/lone-star-rallycross', title: 'Lone Star Rallycross', location: 'Texas' },
 ];
 
 // ─── LANDSCAPE ALBUMS ──────────────────────────────────────────────────────────
 
 export const landscapeAlbums = [
-  {
-    id: 'american-landscapes',
-    galleryId: 'landscapes-american-landscapes',
-    title: 'American Landscapes',
-    description:
-      'Desert mesas and mountain passes across the American West.',
-    location: 'American West',
-  },
-  {
-    id: 'big-bend-film',
-    galleryId: 'landscapes-big-bend-film',
-    title: 'Big Bend Film',
-    description:
-      'Dramatic desert landscapes captured on 35mm film at Big Bend National Park along the Rio Grande.',
-    location: 'Big Bend, TX',
-  },
-  {
-    id: 'costa-rica',
-    galleryId: 'landscapes-costa-rica',
-    title: 'Costa Rica',
-    description:
-      'Lush tropical rainforests, volcanic peaks, and vibrant Pacific coastline of Costa Rica.',
-    location: 'Costa Rica',
-  },
-  {
-    id: 'hudson-valley',
-    galleryId: 'landscapes/hudson-valley',
-    title: 'Hudson Valley',
-    description:
-      'Snow-covered forests, frozen rivers, and quiet winter scenes from the Hudson Valley region of New York.',
-    location: 'Hudson Valley, NY',
-  },
+  { id: 'american-landscapes', galleryId: 'landscapes-american-landscapes', title: 'American Landscapes', location: 'American West' },
+  { id: 'big-bend-film', galleryId: 'landscapes-big-bend-film', title: 'Big Bend Film', location: 'Big Bend, TX' },
+  { id: 'costa-rica', galleryId: 'landscapes-costa-rica', title: 'Costa Rica', location: 'Costa Rica' },
+  { id: 'hudson-valley', galleryId: 'landscapes/hudson-valley', title: 'Hudson Valley', location: 'Hudson Valley, NY' },
 ];
 
 // ─── PORTRAIT ALBUMS ───────────────────────────────────────────────────────────
 
+/** `coverGalleryId` names an older gallery whose first photo is the album cover. */
 export const portraitAlbums = [
-  {
-    id: 'hillary-astrid',
-    galleryId: 'portraits/hillary-astrid',
-    legacyId: 'portraits-hillary-astrid',
-    title: 'Hillary & Astrid',
-    description:
-      'Artistic portrait session capturing the warmth and connection between Hillary and Astrid in natural light.',
-    category: 'Portrait',
-  },
-  {
-    id: 'blackbeltbbj',
-    galleryId: 'portraits/blackbeltbbj',
-    legacyId: 'portraits-blackbeltbbj',
-    title: 'Blackbelt BJJ',
-    description:
-      'Martial arts portraits of practitioners in training.',
-    category: 'Martial Arts',
-  },
+  { id: 'hillary-astrid', galleryId: 'portraits/hillary-astrid', coverGalleryId: 'portraits-hillary-astrid', title: 'Hillary & Astrid' },
+  { id: 'blackbeltbbj', galleryId: 'portraits/blackbeltbbj', coverGalleryId: 'portraits-blackbeltbbj', title: 'Blackbelt BJJ', category: 'Martial arts' },
 ];
 
 // ─── ABSTRACT ALBUMS ───────────────────────────────────────────────────────────
 
 export const abstractAlbums = [
-  {
-    id: 'abstract',
-    galleryId: 'abstract',
-    title: 'Abstract',
-    description:
-      'Abstract photography exploring form, color, and texture in the everyday world.',
-  },
-  {
-    id: 'from-above',
-    galleryId: 'abstract-from-above',
-    title: 'From Above',
-    description:
-      'Aerial perspectives revealing hidden patterns, textures, and geometry from above.',
-  },
+  { id: 'abstract', galleryId: 'abstract', title: 'Abstract' },
+  { id: 'from-above', galleryId: 'abstract-from-above', title: 'From Above' },
 ];

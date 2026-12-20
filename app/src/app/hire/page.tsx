@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check, Plus } from '@/components/Icon';
 import {
   bookingLine,
   career,
@@ -75,18 +75,15 @@ const lanes: Array<{
 
 const steps = [
   {
-    num: '01',
     title: 'Tell me the job',
     body: 'Date, place and what you need delivered. The form comes straight to my inbox.',
   },
   {
-    num: '02',
     title: 'Lock the date',
     body: `${responseTime} You get availability, scope and next steps. Weddings can start from a built collection.`,
   },
   {
-    num: '03',
-    title: 'Shoot & deliver',
+    title: 'Shoot and deliver',
     body: 'I show up prepared and deliver edited files for albums, decks and press.',
   },
 ];
@@ -123,105 +120,78 @@ const faqSchema = {
 export default function HirePage() {
   return (
     <RouteShell path={path} nodes={[faqSchema]}>
-      <div className="bg-[#0a0a0a] min-h-screen">
-        {/* Hero */}
-        <section className="relative min-h-[72svh] flex items-end overflow-hidden border-b border-white/10 pt-36 sm:pt-44">
+      <div>
+        <section className="relative flex min-h-[72svh] items-end overflow-hidden border-b border-line pt-36 sm:pt-44">
           <Photo
             photo={homeHeroPhoto}
             sizes="100vw"
             priority
             alt=""
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="relative z-10 w-full bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/85 via-75% to-transparent pt-28 pb-16">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-              <h1 className="font-wedding-display text-4xl md:text-6xl lg:text-7xl text-[var(--ink)] mb-5">
-                Weddings, live events and aerospace.
-              </h1>
-              <p className="text-[#d4d0c8] text-lg md:text-xl max-w-2xl mb-8 leading-relaxed">
-                Send the date and what you need.
-              </p>
-              <Link
-                href={contactCta.path}
-                className="inline-flex items-center justify-center bg-[#c9a962] text-[#0a0a0a] px-8 py-4 text-xs sm:text-sm tracking-[0.14em] uppercase font-medium hover:bg-[#f4f1ea] transition-colors"
-              >
+          <div className="relative z-10 w-full bg-gradient-to-t from-canvas via-canvas/85 via-75% to-transparent pb-16 pt-28">
+            <div className="page-column">
+              <h1 className="mb-8 max-w-prose text-display font-medium text-ink">Weddings, live events and aerospace</h1>
+              <Link href={contactCta.path} className="button-primary">
                 {contactCta.label}
-                <ArrowRight size={16} className="ml-2" />
               </Link>
-              <p className="mt-6 text-[var(--ink-secondary)] text-sm">{bookingLine}.</p>
+              <p className="mt-6 text-small text-ink-quiet">{bookingLine}.</p>
             </div>
           </div>
         </section>
 
-        {/* Process */}
-        <section className="px-4 sm:px-6 lg:px-8 py-14 md:py-16 border-b border-white/10 bg-[#0f0f0f]">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] mb-8 text-center">
-              How booking works
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6 md:gap-10">
+        <section className="page-section border-b border-line">
+          <div className="page-column">
+            <h2 className="mb-8 text-body font-medium text-ink">How booking works</h2>
+            <ol className="grid gap-8 md:grid-cols-3 md:gap-12">
               {steps.map((s) => (
-                <div key={s.title} className="text-center md:text-left">
-                  <p className="font-wedding-display text-2xl text-[#c9a962]/85 pb-2 mb-3 border-b border-white/10">
-                    {s.num}
-                  </p>
-                  <h3 className="font-wedding-display text-2xl text-[var(--ink)] mb-2">{s.title}</h3>
-                  <p className="text-[var(--ink-secondary)] text-sm leading-relaxed">{s.body}</p>
-                </div>
+                <li key={s.title} className="border-t border-line pt-4">
+                  <h3 className="mb-2 text-body font-medium text-ink">{s.title}</h3>
+                  <p className="text-body text-ink-quiet">{s.body}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        {/* Lanes */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="max-w-6xl mx-auto space-y-8">
+        <section className="page-section">
+          <div className="page-column space-y-8">
             {lanes.map((lane, i) => (
               <article
                 key={lane.type}
-                className={`grid lg:grid-cols-2 border border-white/10 bg-[#101010] overflow-hidden ${
+                className={`grid overflow-hidden border border-line bg-surface lg:grid-cols-2 ${
                   i % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''
                 }`}
               >
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[340px] bg-[#0a0a0a] overflow-hidden">
+                <div className="relative aspect-[3/2] overflow-hidden bg-surface lg:aspect-auto lg:min-h-80">
                   <Photo
                     photo={lane.photo}
-                    sizes="(max-width: 1023px) calc(100vw - 32px), 576px"
+                    sizes="(max-width: 1023px) calc(100vw - 40px), 576px"
                     alt={lane.imageAlt}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
-                <div className="p-6 md:p-10 flex flex-col justify-center">
-                  <h2 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] mb-3">{lane.title}</h2>
-                  <p className="text-[var(--ink-secondary)] leading-relaxed mb-6">{lane.body}</p>
-                  <ul className="space-y-2 mb-8">
+                <div className="flex flex-col justify-center p-6 md:p-12">
+                  <h2 className="mb-2 text-body font-medium text-ink">{lane.title}</h2>
+                  <p className="mb-6 text-body text-ink-quiet">{lane.body}</p>
+                  <ul className="mb-8 space-y-2">
                     {lane.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm text-[#d4d0c8]">
-                        <Check size={14} className="text-[#c9a962] mt-0.5 shrink-0" />
+                      <li key={b} className="flex items-start gap-2 text-small text-ink">
+                        <Check className="mt-0.5 shrink-0 text-ink-quiet" />
                         {b}
                       </li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-3">
-                    <Link
-                      href={contactHref(lane.type)}
-                      className="inline-flex items-center border border-[#c9a962]/60 text-[var(--ink)] px-6 py-3 text-xs tracking-[0.14em] uppercase font-medium hover:border-[#c9a962] hover:bg-[#c9a962] hover:text-[#0a0a0a] transition-colors"
-                    >
+                    <Link href={contactHref(lane.type)} className="button-primary">
                       {getInquiryType(lane.type).verb}
-                      <ArrowRight size={14} className="ml-2" />
                     </Link>
-                    <Link
-                      href={lane.secondary.href}
-                      className="inline-flex items-center border border-white/15 text-[var(--ink)] px-6 py-3 text-xs tracking-[0.14em] uppercase hover:border-[#c9a962] hover:text-[#c9a962] transition-colors"
-                    >
+                    <Link href={lane.secondary.href} className="button-secondary">
                       {lane.secondary.label}
                     </Link>
                   </div>
-                  <Link
-                    href={lane.tertiary.href}
-                    className="mt-4 text-xs tracking-[0.14em] uppercase text-[var(--ink-muted)] hover:text-[#c9a962] transition-colors w-fit"
-                  >
-                    {lane.tertiary.label} →
+                  <Link href={lane.tertiary.href} className="quiet-link mt-4 w-fit text-small">
+                    {lane.tertiary.label}
                   </Link>
                 </div>
               </article>
@@ -229,29 +199,23 @@ export default function HirePage() {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6 lg:px-8 py-14 bg-[#0f0f0f] border-y border-white/10">
-          <div className="max-w-6xl mx-auto">
-            <PressLogos theme="dark" />
+        <section className="page-section border-y border-line">
+          <div className="page-column">
+            <PressLogos />
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-wedding-display text-3xl md:text-4xl text-[var(--ink)] text-center mb-10">
-              Questions
-            </h2>
-            <div className="space-y-4">
+        <section className="page-section">
+          <div className="page-column">
+            <div className="max-w-prose">
+              <h2 className="mb-4 text-body font-medium text-ink">Questions</h2>
               {faqs.map((f) => (
-                <details
-                  key={f.q}
-                  className="group border border-white/10 bg-[#101010] open:border-[#c9a962]/40"
-                >
-                  <summary className="cursor-pointer list-none px-5 py-4 font-medium text-[var(--ink)] flex items-center justify-between gap-4">
+                <details key={f.q} className="group border-b border-line">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 py-4 text-body font-medium text-ink transition-colors hover:text-ink-quiet [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <span className="text-[#c9a962] text-lg group-open:rotate-45 transition-transform">+</span>
+                    <Plus size={20} className="mt-0.5 shrink-0 text-ink-quiet transition-transform group-open:rotate-45" />
                   </summary>
-                  <p className="px-5 pb-5 text-[var(--ink-secondary)] text-sm leading-relaxed">{f.a}</p>
+                  <p className="pb-4 text-body text-ink-quiet">{f.a}</p>
                 </details>
               ))}
             </div>

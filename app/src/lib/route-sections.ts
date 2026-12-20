@@ -9,7 +9,8 @@
  */
 
 export type Section = 'photography' | 'engineering' | 'astronomy' | 'utility';
-export type Theme = 'wedding' | 'aerospace';
+/** The color scheme a page uses. Both share one typeface and one set of token names. */
+export type Theme = 'dark' | 'light';
 import type { InquiryTypeId } from '@/lib/content/inquiry';
 
 /** What the mobile inquire strip offers: an inquiry type (lib/content/inquiry.ts), or general. */
@@ -35,7 +36,7 @@ export type ChromeOverrides = Partial<Pick<Chrome, 'theme' | 'bookingBanner' | '
 
 export const inquire = (intent: InquiryIntent): BottomBar => ({ kind: 'inquire', intent });
 export const aerospaceChrome: ChromeOverrides = {
-  theme: 'aerospace',
+  theme: 'light',
   bookingBanner: false,
   bottomBar: inquire('aerospace'),
 };
@@ -44,10 +45,10 @@ export const pricingChrome: ChromeOverrides = { bottomBar: { kind: 'pricing' } }
 /** Photography pages carry the booking chrome; every other section is bare. */
 export function chromeFor(section: Section, overrides: ChromeOverrides = {}): Chrome {
   if (section !== 'photography') {
-    return { theme: 'wedding', bookingBanner: false, bottomBar: { kind: 'none' }, business: false };
+    return { theme: 'dark', bookingBanner: false, bottomBar: { kind: 'none' }, business: false };
   }
   return {
-    theme: overrides.theme ?? 'wedding',
+    theme: overrides.theme ?? 'dark',
     bookingBanner: overrides.bookingBanner ?? true,
     bottomBar: overrides.bottomBar ?? inquire('general'),
     business: true,

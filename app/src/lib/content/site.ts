@@ -32,7 +32,7 @@ export const siteConfig = {
   about: {
     shortBio: oneLiner,
     /** Who Sean is, for search engines and AI agents (llms.txt, Person JSON-LD). */
-    identity: `Photographer and cinematographer in Austin, TX. Software and systems engineer. Amateur astronomer with MPC-accepted minor planet submissions. Former ${career.avionics}.`,
+    identity: `Photographer and cinematographer in Austin, TX. Software and systems engineer. Amateur astronomer who reports archival minor-planet observations to the MPC. Former ${career.avionics}.`,
   },
 };
 

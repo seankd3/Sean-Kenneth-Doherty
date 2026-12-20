@@ -22,7 +22,7 @@ import { formatPrice, startingPrice, weddingPriceRange } from './wedding-pricing
 export const homePage = {
   hero: {
     description: oneLiner,
-    cta: 'Check Availability',
+    cta: 'Check availability',
     ctaSecondary: 'View the work',
   },
   hirePaths: [
@@ -64,9 +64,7 @@ export const closingCta = {
 
 export const weddingsPage = {
   hero: {
-    title: 'Your Story, Beautifully Told',
-    description:
-      'Every love story is unique. I capture the authentic emotions, stolen glances, and joyful celebrations that make your day unforgettable.',
+    title: 'Weddings',
   },
   cta: {
     title: 'Check your date',
@@ -79,25 +77,24 @@ export const weddingsPage = {
 
 export const aerospacePage = {
   hero: {
-    title: 'AEROSPACE',
+    title: 'Aerospace',
     subtitle: 'Starship launches and test campaigns at Starbase, Texas.',
     imageAlt: 'Starship lifting off from the launch tower at Starbase, Texas, on Flight 9',
   },
   equipment: [
-    { code: 'CAM-01', name: 'Canon R5', type: 'PRIMARY BODY', status: 'ACTIVE' },
-    { code: 'CAM-02', name: 'Canon RP', type: 'REMOTE BODY', status: 'ACTIVE' },
-    { code: 'CAM-03', name: 'Canon A-1', type: '35MM FILM', status: 'DESTROYED' },
-    { code: 'CAM-04', name: 'Minolta Maxxum 5000', type: '35MM FILM', status: 'ACTIVE' },
-    { code: 'CAM-05', name: 'Polaroid Now+', type: 'INSTANT FILM', status: 'ACTIVE' },
-    { code: 'LENS-01', name: 'RF 85mm f/1.2L', type: 'PRIME', status: 'ACTIVE' },
-    { code: 'LENS-02', name: 'RF 50mm f/1.8', type: 'PRIME', status: 'ACTIVE' },
-    { code: 'LENS-03', name: 'RF 24-105mm f/4L', type: 'STANDARD ZOOM', status: 'ACTIVE' },
-    { code: 'LENS-04', name: 'RF 500mm f/6.3', type: 'SUPER TELEPHOTO', status: 'ACTIVE' },
-    { code: 'LENS-05', name: 'Helios 44-2 f/2', type: 'VINTAGE PRIME', status: 'ACTIVE' },
-  ],
+    { name: 'Canon R5', type: 'Primary body' },
+    { name: 'Canon RP', type: 'Remote body' },
+    { name: 'Canon A-1', type: '35mm film', destroyed: true },
+    { name: 'Minolta Maxxum 5000', type: '35mm film' },
+    { name: 'Polaroid Now+', type: 'Instant film' },
+    { name: 'RF 85mm f/1.2L', type: 'Prime' },
+    { name: 'RF 50mm f/1.8', type: 'Prime' },
+    { name: 'RF 24-105mm f/4L', type: 'Standard zoom' },
+    { name: 'RF 500mm f/6.3', type: 'Super telephoto' },
+    { name: 'Helios 44-2 f/2', type: 'Vintage prime' },
+  ] as Array<{ name: string; type: string; destroyed?: true }>,
   cta: {
-    title: 'READY FOR',
-    titleAccent: 'LAUNCH',
+    title: 'Launch coverage',
     description:
       'Available for launch coverage, program documentation and technical photography.',
     type: 'aerospace' as InquiryTypeId,
@@ -113,73 +110,39 @@ export const pressAndMedia = [
   { name: 'Interstellar Gateway', role: 'Cinematographer', logo: '/images/logos/interstellar-gateway.png' },
 ];
 
-// ─── EVENTS PAGE ───────────────────────────────────────────────────────────────
+// ─── PORTFOLIO CATEGORY PAGES ──────────────────────────────────────────────────
+// Each is one GalleryPage (components/GalleryPage.tsx): a title and one way to book.
 
 export const eventsPage = {
-  hero: {
-    title: 'Capturing the',
-    titleAccent: 'Energy',
-    description: 'Concerts, performances, and live events frozen in time',
-  },
+  title: 'Events',
   cta: {
-    title: "Let's Capture Your",
-    titleAccent: 'Event',
-    description:
-      'Available for concerts, performances, corporate events, and private celebrations.',
+    title: 'Book event coverage',
+    description: 'Concerts, performances, corporate events and private celebrations.',
     type: 'event' as InquiryTypeId,
   },
 };
 
-// ─── LANDSCAPES PAGE ───────────────────────────────────────────────────────────
-
 export const landscapesPage = {
-  hero: {
-    title: 'American',
-    titleAccent: 'Landscapes',
-    description:
-      'The beauty of the American Southwest and beyond, captured in golden light',
-  },
+  title: 'Landscapes',
   cta: {
-    title: 'Fine Art',
-    titleAccent: 'Prints',
-    description:
-      'Bring the beauty of the American landscape into your home or office. Limited edition prints available on archival paper and metal.',
+    title: 'Fine art prints',
+    description: 'Limited edition prints on archival paper and metal.',
     type: 'other' as InquiryTypeId,
   },
 };
 
-// ─── PORTRAITS PAGE ────────────────────────────────────────────────────────────
-
 export const portraitsPage = {
-  hero: {
-    title: 'Capturing',
-    titleAccent: 'Character',
-    description:
-      'Professional and artistic portraits that reveal the essence of each subject',
-  },
+  title: 'Portraits',
   cta: {
-    title: 'Book a',
-    titleAccent: 'Session',
-    description:
-      "Ready to capture your story? Let's create portraits that you'll treasure for years to come.",
+    title: 'Book a portrait session',
     type: 'portrait' as InquiryTypeId,
   },
 };
 
-// ─── ABSTRACT PAGE ─────────────────────────────────────────────────────────────
-
 export const abstractPage = {
-  hero: {
-    title: 'Beyond the',
-    titleAccent: 'Literal',
-    description:
-      'Exploring form, color, texture, and the spaces between',
-  },
+  title: 'Abstract',
   cta: {
-    title: 'See the World',
-    titleAccent: 'Differently',
-    description:
-      'Abstract photography challenges perception and invites new ways of seeing.',
+    title: 'Ask about this work',
     type: 'other' as InquiryTypeId,
   },
 };
@@ -187,12 +150,7 @@ export const abstractPage = {
 // ─── PORTFOLIO (GALLERIES) PAGE ───────────────────────────────────────────────
 
 export const galleriesPage = {
-  hero: {
-    title: 'Explore the',
-    titleAccent: 'Work',
-    description: 'Weddings, events, aerospace, landscapes, portraits and abstract work.',
-  },
-  portfolioHeading: 'Portfolio categories',
+  title: 'Galleries',
 };
 
 // ─── CONTACT PAGE ──────────────────────────────────────────────────────────────

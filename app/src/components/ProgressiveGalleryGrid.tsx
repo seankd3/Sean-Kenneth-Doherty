@@ -13,39 +13,23 @@ interface ProgressiveGalleryGridProps {
   images: readonly GalleryImage[];
   title: string;
   onOpen: (index: number) => void;
-  /** Visual theme for grid frames and load-more buttons */
-  theme?: 'dark' | 'aerospace';
+  /** Accepted for older callers; colors come from the page's data-theme. */
+  theme?: 'dark' | 'light' | 'aerospace';
   onImgLoad?: (e: React.SyntheticEvent<HTMLImageElement>) => void;
 }
 
 /**
  * Masonry grid that appends new batches below existing ones so clicking
- * "Load more" or "Show all" never reshuffles photos already on screen.
+ * "Load more" or "Show all" never reshuffles photos already on screen. Each
+ * cell reserves its photo's aspect ratio, so loading never moves the grid.
  */
-export default function ProgressiveGalleryGrid({
-  images,
-  title,
-  onOpen,
-  theme = 'dark',
-  onImgLoad,
-}: ProgressiveGalleryGridProps) {
+export default function ProgressiveGalleryGrid({ images, title, onOpen, onImgLoad }: ProgressiveGalleryGridProps) {
   const [batchEnds, setBatchEnds] = useState<number[]>(() =>
     images.length > 0 ? [Math.min(INITIAL, images.length)] : [],
   );
 
   const visible = batchEnds.length > 0 ? Math.min(batchEnds[batchEnds.length - 1], images.length) : 0;
   const remaining = images.length - visible;
-  const isAero = theme === 'aerospace';
-
-  const primaryBtn = isAero
-    ? 'border border-[#1a1a1a] bg-[#1a1a1a] text-[#e8e6e1] font-aerospace-display hover:bg-[#c41e3a] hover:border-[#c41e3a]'
-    : 'border border-[#c9a962]/50 text-[#c9a962] font-medium hover:bg-[#c9a962] hover:text-[#0a0a0a]';
-  const secondaryBtn = isAero
-    ? 'border border-[#1a1a1a]/60 text-[#1a1a1a] font-aerospace-display hover:border-[#c41e3a] hover:text-[#a51830]'
-    : 'border border-white/15 text-[var(--ink-secondary)] hover:border-[#c9a962] hover:text-[#c9a962]';
-  const cellBorder = isAero
-    ? 'border border-[#1a1a1a]/15 group-hover:border-[#1a1a1a]/45 bg-[#d4d0c8]'
-    : 'border border-white/[0.08] group-hover:border-[#c9a962]/40 bg-[#141414]';
 
   const loadMore = () => {
     setBatchEnds((prev) => {
@@ -71,33 +55,27 @@ export default function ProgressiveGalleryGrid({
           if (slice.length === 0) return null;
 
           return (
-            <div
-              key={`${start}-${end}`}
-              className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-2"
-            >
+            <div key={`${start}-${end}`} className="columns-2 gap-2 md:columns-3 lg:columns-4 xl:columns-5">
               {slice.map((image, localIdx) => {
                 const index = start + localIdx;
                 return (
                   <button
                     key={`${image.src}-${index}`}
                     type="button"
-                    className="group relative break-inside-avoid mb-2 cursor-pointer w-full text-left block"
+                    className="group mb-2 block w-full break-inside-avoid overflow-hidden bg-surface text-left"
                     onClick={() => onOpen(index)}
                     aria-label={`Open ${title} photo ${index + 1}`}
                   >
-                    <div className={`relative overflow-hidden ${cellBorder} transition-all duration-500`}>
-                      <Photo
-                        photo={image}
-                        sizes={GRID_SIZES}
-                        alt={`${title} - photo ${index + 1} of ${images.length}`}
-                        className="w-full h-auto object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                        style={{
-                          aspectRatio: image.width && image.height ? `${image.width} / ${image.height}` : undefined,
-                        }}
-                        onLoad={onImgLoad}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    </div>
+                    <Photo
+                      photo={image}
+                      sizes={GRID_SIZES}
+                      alt={`${title}, photo ${index + 1} of ${images.length}`}
+                      className="h-auto w-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-active:opacity-80"
+                      style={{
+                        aspectRatio: image.width && image.height ? `${image.width} / ${image.height}` : undefined,
+                      }}
+                      onLoad={onImgLoad}
+                    />
                   </button>
                 );
               })}
@@ -108,23 +86,11 @@ export default function ProgressiveGalleryGrid({
 
       {remaining > 0 && (
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={loadMore}
-            className={`min-h-[44px] px-5 py-2.5 text-xs tracking-wider uppercase transition-colors ${primaryBtn}`}
-          >
-            {isAero
-              ? `LOAD MORE (+${Math.min(STEP, remaining)})`
-              : `Load more (+${Math.min(STEP, remaining)})`}
+          <button type="button" onClick={loadMore} className="button-secondary">
+            Load {Math.min(STEP, remaining)} more
           </button>
-          <button
-            type="button"
-            onClick={showAll}
-            className={`min-h-[44px] px-5 py-2.5 text-xs tracking-wider uppercase transition-colors ${secondaryBtn}`}
-          >
-            {isAero
-              ? `SHOW ALL ${String(images.length).padStart(3, '0')}`
-              : `Show all ${images.length}`}
+          <button type="button" onClick={showAll} className="button-secondary">
+            Show all {images.length}
           </button>
         </div>
       )}

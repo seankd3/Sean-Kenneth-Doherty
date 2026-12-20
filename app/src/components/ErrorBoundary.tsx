@@ -27,17 +27,12 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center px-4">
-          <div className="text-center max-w-md">
-            <h1 className="text-4xl font-wedding-display text-white mb-4">Something went wrong</h1>
-            <p className="text-[#a0a0a0] mb-6">
-              We apologize for the inconvenience. Please refresh the page or try again later.
-            </p>
-            <button
-              onClick={() => window.location.reload()}
-              className="bg-[#c9a962] text-[#0a0a0a] px-6 py-3 font-medium tracking-wider uppercase text-sm hover:bg-white transition-colors"
-            >
-              Refresh Page
+        <div className="page-column flex min-h-screen flex-col justify-center bg-canvas py-24 text-ink">
+          <h1 className="text-display">Something went wrong</h1>
+          <p className="mt-4 max-w-prose text-body text-ink-quiet">Refresh the page to try again.</p>
+          <div className="mt-8">
+            <button type="button" onClick={() => window.location.reload()} className="button-primary">
+              Refresh page
             </button>
           </div>
         </div>

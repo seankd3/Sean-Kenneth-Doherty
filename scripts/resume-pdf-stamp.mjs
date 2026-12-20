@@ -21,6 +21,8 @@ function inputFiles() {
     'app/src/app/resume/page.tsx',
     'app/src/app/resume/resume.css',
     'app/src/app/globals.css',
+    'app/src/app/layout.tsx',
+    'app/tailwind.config.js',
     'scripts/build-resume-pdf.mjs',
     ...components,
   ].sort();

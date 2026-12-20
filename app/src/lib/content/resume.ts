@@ -103,12 +103,12 @@ export const resume = {
 
   intro: [
     'I led the shop-floor software technicians at Loombotic use every day, from the Austin wire harness factory’s first weeks through a live data-model cutover. Before that, I built and tested flight avionics harnesses at SpaceX and Firefly Aerospace.',
-    'I learn fast, work directly beside the people using the software, and direct AI coding agents to design, build, test, and ship production systems. Outside work, I build local-first systems software from scratch: a 4,000-commit Rust, Python, and Android photo and AI platform for 150,000+ photos, an archival astronomy pipeline with 124 IAU Minor Planet Center-accepted tracklets, and low-level C and Linux tools.',
+    'I learn fast, work directly beside the people using the software, and direct AI coding agents to design, build, test, and ship production systems. Outside work, I build local-first systems software from scratch: a 4,000-commit Rust, Python, and Android photo and AI platform for 150,000+ photos, an archival astronomy pipeline that has reported 124 tracklets to the IAU Minor Planet Center, and low-level C and Linux tools.',
   ],
 
   highlights: [
     {
-      metric: '10 s → <0.35 s',
+      metric: '10 s to under 0.35 s',
       label: 'Core factory work-queue read on production data copy',
       href: '#work-queue-speedup',
     },
@@ -123,8 +123,8 @@ export const resume = {
       href: '#firefly-heading',
     },
     {
-      metric: '124 accepted',
-      label: 'Archival tracklets accepted by the IAU MPC',
+      metric: '124 tracklets',
+      label: 'Archival observations submitted to the IAU MPC',
       href: '#astronomy',
     },
   ] satisfies HighlightCard[],
@@ -369,7 +369,7 @@ export const resume = {
       href: `${site}/astronomy/`,
       hrefLabel: 'seankennethdoherty.com/astronomy',
       summary:
-        'Built an archival image pipeline measuring positions of 124 moving solar-system objects against Gaia DR3 on original DECam and CFHT pixels; submitted all 124 tracklets to the IAU Minor Planet Center with 100% acceptance.',
+        'Built an archival image pipeline measuring positions of 124 moving solar-system objects against Gaia DR3 on original DECam and CFHT pixels; submitted all 124 tracklets to the IAU Minor Planet Center in 19 files, all accepted for processing with no errors.',
       story: {
         problem:
           'Public archival telescope surveys contain unreported moving objects whose precise astrometric positions must be measured directly on raw FITS pixels and formatted to IAU standards.',
@@ -378,7 +378,7 @@ export const resume = {
           'Published the complete open dataset, blink comparisons, tables, and MPC receipts on the web and GitHub.',
         ],
         verification: [
-          'The IAU Minor Planet Center accepted 124 of 124 submissions; all receipts and data tables are published openly (original survey teams credited as observers).',
+          'The IAU Minor Planet Center accepted all 19 submission files (124 tracklets) for processing with no errors; all receipts and data tables are published openly (original survey teams credited as observers).',
         ],
         links: [
           { label: 'Interactive atlas & receipts', href: `${site}/astronomy/` },

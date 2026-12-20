@@ -7,11 +7,6 @@ import { utilityChrome } from '@/lib/route-sections';
 import { RouteJsonLd } from '@/lib/seo/jsonld';
 import { getRoute, routeChrome } from '@/lib/seo/routes';
 
-const themeSurface = {
-  wedding: 'bg-[#0a0a0a]',
-  aerospace: 'bg-[#e8e6e1]',
-} as const;
-
 /**
  * A page's chrome, decided on the server from its registry path: header,
  * booking banner, footer, bottom bar, theme surface and JSON-LD. Without a
@@ -30,15 +25,15 @@ export default function RouteShell({
   const { theme, bottomBar } = chrome;
 
   return (
-    <div className={`min-h-screen ${themeSurface[theme]}`} data-theme={theme}>
+    <div className="min-h-screen bg-canvas text-ink" data-theme={theme}>
       {path && <RouteJsonLd path={path} nodes={nodes} />}
-      <Navigation theme={theme} currentPath={path ?? null} />
+      <Navigation currentPath={path ?? null} />
       <div className="pt-16 md:pt-20 print:pt-0">{chrome.bookingBanner && <BookingBanner />}</div>
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         {children}
       </main>
-      <Footer theme={theme} bottomBar={bottomBar} />
-      {bottomBar.kind === 'inquire' && <InquireStrip intent={bottomBar.intent} theme={theme} />}
+      <Footer bottomBar={bottomBar} />
+      {bottomBar.kind === 'inquire' && <InquireStrip intent={bottomBar.intent} />}
     </div>
   );
 }

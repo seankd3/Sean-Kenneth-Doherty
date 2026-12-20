@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter, Space_Mono, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
 import './globals.css';
 import SkipLink from '@/components/SkipLink';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -8,42 +8,20 @@ import { siteGraph } from '@/lib/seo/entities';
 import { JsonLd } from '@/lib/seo/jsonld';
 import { withBasePath } from '@/lib/site-paths';
 
-const cormorantGaramond = Cormorant_Garamond({
-  weight: ['400', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-cormorant',
-});
-
+/** The site's one typeface, in its two weights. */
 const inter = Inter({
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
 });
 
-const spaceMono = Space_Mono({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-space-mono',
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  weight: ['400', '500', '600'],
-  subsets: ['latin'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-ibm-plex-sans',
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
+/** The serif for Sean's name on the home page (.name-heading), in its one weight. */
+const cormorant = Cormorant_Garamond({
   weight: ['400'],
   subsets: ['latin'],
   display: 'swap',
-  preload: false,
-  variable: '--font-ibm-plex-mono',
+  variable: '--font-cormorant',
 });
 
 export const viewport: Viewport = {
@@ -76,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorantGaramond.variable} ${inter.variable} ${spaceMono.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
       <head>
         <JsonLd data={siteGraph} />
       </head>

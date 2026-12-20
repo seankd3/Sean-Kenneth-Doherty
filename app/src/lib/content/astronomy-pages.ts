@@ -26,7 +26,7 @@ const datasetBase = {
 
 export const astronomyHubCopy = {
   title: 'MPC-Submitted Minor-Planet Tracklets',
-  description: `${n(S.totalObjects)} moving-object tracklets from archival DECam and CFHT images, submitted to the IAU Minor Planet Center and accepted with ${n(S.totalFaults)} errors. Open data.`,
+  description: `${n(S.totalObjects)} moving-object tracklets from archival DECam and CFHT images, submitted to the IAU Minor Planet Center and accepted for processing with ${n(S.totalFaults)} errors. Open data.`,
   image: S.featured?.sheet.src,
   /** The date the published data last changed: the MPC status check. */
   updated: S.status.checkedUtc,

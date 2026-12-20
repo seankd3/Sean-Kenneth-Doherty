@@ -15,22 +15,26 @@
 @media print {
   #resume {
     page: resume;
+    /* The same three sizes, scaled for paper: body prints at 9pt. */
+    zoom: 0.75;
   }
 
-  html:has(#resume),
-  body:has(#resume) {
-    background: #fff !important;
+  /* Paper colors, set through the same tokens the page uses on screen. */
+  [data-theme]:has(#resume) {
+    --color-canvas: 255 255 255;
+    --color-surface: 255 255 255;
+    --color-ink: 20 20 20;
+    --color-ink-quiet: 82 82 82;
+    --color-line: 214 214 214;
+    --color-line-strong: 214 214 214;
+    min-height: auto !important;
+    background: rgb(var(--color-canvas)) !important;
   }
 
   /* Print the résumé alone: no header, banners, footer or dev overlays. */
   body:has(#resume) > :not([data-theme]),
   [data-theme]:has(#resume) > :not(main) {
     display: none !important;
-  }
-
-  [data-theme]:has(#resume) {
-    min-height: auto !important;
-    background: #fff !important;
   }
 
   body:has(#resume) main > * {
@@ -40,20 +44,7 @@
 
   #resume,
   #resume * {
-    color: #141414 !important;
-    background: transparent !important;
-    border-color: #d6d6d6 !important;
     box-shadow: none !important;
-  }
-
-  #resume .resume-muted,
-  #resume .resume-muted * {
-    color: #525252 !important;
-  }
-
-  #resume .resume-accent,
-  #resume .resume-accent * {
-    color: #7a5f1f !important;
   }
 
   #resume a {

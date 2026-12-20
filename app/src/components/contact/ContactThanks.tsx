@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Instagram } from 'lucide-react';
+import { Instagram } from '@/components/Icon';
 import {
   siteConfig,
   responseTimeDetail,
@@ -13,7 +13,8 @@ import {
 
 /**
  * The body of the thank-you page. Everything but the per-type step is in the
- * static HTML; the step for the inquiry type is added once ?type= is read.
+ * static HTML; the step for the inquiry type is read from ?type= after load
+ * and placed last, so it adds to the page without moving anything above it.
  */
 export default function ThanksDetails() {
   const [type, setType] = useState<InquiryType | null>(null);
@@ -25,28 +26,33 @@ export default function ThanksDetails() {
 
   return (
     <>
-      <p className="text-[#d8d4cc] mb-2 leading-relaxed">{responseTimeDetail}</p>
-      {type ? (
-        <>
-          <p className="text-[var(--ink-secondary)] mt-4 mb-10 leading-relaxed">{type.nextSteps}</p>
-          <Link href={type.whileYouWait.href} className="block text-[var(--ink)] hover:text-[#c9a962] text-sm mb-3 transition-colors">
-            {type.whileYouWait.label} →
+      <p className="mb-8 text-body text-ink-quiet">{responseTimeDetail}</p>
+      <ul className="flex flex-col gap-3 text-body">
+        <li>
+          <Link href="/galleries/" className="text-link">
+            See the galleries
           </Link>
-        </>
-      ) : (
-        <div className="mb-10" />
+        </li>
+        <li>
+          <a
+            href={siteConfig.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link inline-flex items-center gap-2"
+          >
+            <Instagram />
+            Recent work on Instagram
+          </a>
+        </li>
+      </ul>
+      {type && (
+        <div className="mt-12 border-t border-line pt-8">
+          <p className="mb-4 text-body text-ink">{type.nextSteps}</p>
+          <Link href={type.whileYouWait.href} className="text-link text-body">
+            {type.whileYouWait.label}
+          </Link>
+        </div>
       )}
-      <Link href="/galleries" className="block text-[var(--ink)] hover:text-[#c9a962] text-sm mb-3 transition-colors">
-        Explore the full portfolio →
-      </Link>
-      <a
-        href={siteConfig.social.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center text-[var(--ink)] hover:text-[#c9a962] text-sm mb-12 transition-colors"
-      >
-        <Instagram size={14} className="mr-2" /> Follow recent work
-      </a>
     </>
   );
 }

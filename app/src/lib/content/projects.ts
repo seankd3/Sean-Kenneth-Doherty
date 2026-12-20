@@ -99,7 +99,7 @@ const allProjects: Project[] = [
   {
     slug: 'decam-asteroid-discovery',
     title: 'Archival minor-planet astrometry pipeline',
-    status: `${astronomySummary.totalObjects} tracklets submitted to the MPC · ${astronomySummary.totalFaults} errors`,
+    status: `${astronomySummary.totalObjects} tracklets submitted to the MPC, ${astronomySummary.totalFaults} errors`,
     detailHref: '/astronomy',
     detailLabel: 'See the tracklets',
     summary:

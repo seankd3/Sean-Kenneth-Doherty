@@ -68,27 +68,13 @@ export function formatDecDms(decDeg: number): string {
   return `${sign}${String(d).padStart(2, '0')}° ${String(mm).padStart(2, '0')}′ ${ss.toFixed(0).padStart(2, '0')}″`;
 }
 
-/** Colour per orbit class key (display only). */
-export const CLASS_COLORS: Record<string, string> = {
-  'main-belt': '#c9a962',
-  hilda: '#c084fc',
-  cybele: '#a78bfa',
-  'outer-belt': '#818cf8',
-  'mars-crosser': '#f87171',
-  neo: '#fb923c',
-  'jupiter-crosser': '#38bdf8',
-  trojan: '#0ea5e9',
-  inner: '#a3a3a3',
-  outer: '#94a3b8',
-  'no-orbit': '#525252',
-};
-
+/** Status chip colors. Only a flag or a finished state stands out; everything else stays neutral. */
 export const TONE_CLASSES: Record<StatusTone, string> = {
-  queue: 'border-[#2c2c2c] text-[#c9c9c9]',
-  flag: 'border-[#a16207] text-[#fbbf24]',
-  done: 'border-[#c9a962] text-[#c9a962]',
-  other: 'border-[#2c2c2c] text-[#c9c9c9]',
-  unknown: 'border-[#3f3f46] text-[#a1a1aa]',
+  queue: 'border-line-strong text-ink',
+  flag: 'border-warning text-warning',
+  done: 'border-success text-success',
+  other: 'border-line-strong text-ink',
+  unknown: 'border-line text-ink-quiet',
 };
 
 /** "short-arc orbit (2.0-day arc), indicative only" */
@@ -118,7 +104,7 @@ export function sitesPhrase(): string {
 }
 
 export function catalogsPhrase(): string {
-  return S.catalogs.map((c) => `${c.name.replace(/^Gaia(\d)$/, 'Gaia DR$1')}: ${n(c.count)}`).join(' · ');
+  return S.catalogs.map((c) => `${c.name.replace(/^Gaia(\d)$/, 'Gaia DR$1')}: ${n(c.count)}`).join(', ');
 }
 
 export const CREDIT_NOTE =
