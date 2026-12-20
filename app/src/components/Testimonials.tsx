@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react';
+import { Star } from '@/components/Icon';
 import type { Testimonial } from '@/lib/testimonials';
 import Reveal from '@/components/Reveal';
 
@@ -7,56 +7,27 @@ interface TestimonialsProps {
   title?: string;
 }
 
-export default function Testimonials({
-  testimonials,
-  title = 'Kind words',
-}: TestimonialsProps) {
-  if (testimonials.length === 0) {
-    return null;
-  }
+/** Renders nothing while there are no real testimonials (lib/testimonials.ts). */
+export default function Testimonials({ testimonials, title = 'Kind words' }: TestimonialsProps) {
+  if (testimonials.length === 0) return null;
 
   return (
-    <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <Reveal className="text-center mb-16">
-          <h2 className="font-wedding-display text-4xl md:text-5xl text-[var(--ink)]">
-            {title}
-          </h2>
-        </Reveal>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <section className="page-section">
+      <div className="page-column">
+        <h2 className="mb-8 text-body font-medium text-ink">{title}</h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((testimonial, index) => (
-            <Reveal
-              key={testimonial.id}
-              delay={index * 0.08}
-              className="bg-[#101010] border border-white/10 p-8 relative group hover:border-[#c9a962]/40 transition-colors duration-300"
-            >
-              <div className="flex gap-1 mb-4">
+            <Reveal key={testimonial.id} delay={index * 0.08} className="border border-line bg-surface p-6">
+              <div className="mb-4 flex gap-1" role="img" aria-label={`${testimonial.rating} out of 5`}>
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    size={14}
-                    className={
-                      i < testimonial.rating
-                        ? 'fill-[#c9a962] text-[#c9a962]'
-                        : 'text-[#333]'
-                    }
-                  />
+                  <Star key={i} weight={i < testimonial.rating ? 'fill' : 'regular'} className={i < testimonial.rating ? 'text-ink' : 'text-line-strong'} />
                 ))}
               </div>
-
-              <p className="text-[var(--ink-secondary)] leading-relaxed mb-6 text-sm">
-                &ldquo;{testimonial.quote}&rdquo;
+              <p className="text-body text-ink">&ldquo;{testimonial.quote}&rdquo;</p>
+              <p className="mt-6 text-small text-ink">{testimonial.name}</p>
+              <p className="text-small text-ink-quiet">
+                {testimonial.role}, {testimonial.event}
               </p>
-
-              <div className="border-t border-white/[0.08] pt-4">
-                <p className="text-[var(--ink)] font-medium text-sm">
-                  {testimonial.name}
-                </p>
-                <p className="text-[var(--ink-muted)] text-xs">
-                  {testimonial.role} &middot; {testimonial.event}
-                </p>
-              </div>
             </Reveal>
           ))}
         </div>

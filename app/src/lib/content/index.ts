@@ -2,12 +2,12 @@
  * Centralized content management.
  *
  * To update any text on the site, edit the corresponding file:
- *   - site.ts    → Contact info, social links, SEO defaults
- *   - albums.ts  → Album titles, descriptions, locations, dates
- *   - pages.ts   → Page hero text, CTAs, section copy
- *   - facts.ts   → Facts used on several pages (prices, season, turnaround, career)
- *   - inquiry.ts → Inquiry types, CTA labels and contact links
- *   - projects.ts → Project index, build logs and public links
+ *   - site.ts: Contact info, social links, SEO defaults
+ *   - albums.ts: Album titles, descriptions, locations, dates
+ *   - pages.ts: Page hero text, CTAs, section copy
+ *   - facts.ts: Facts used on several pages (prices, season, turnaround, career)
+ *   - inquiry.ts: Inquiry types, CTA labels and contact links
+ *   - projects.ts: Project index, build logs and public links
  *
  * All page components import from here instead of hardcoding strings.
  */

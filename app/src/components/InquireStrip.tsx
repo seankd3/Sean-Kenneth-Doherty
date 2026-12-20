@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { contactCta, contactHref, getInquiryType } from '@/lib/content';
-import type { InquiryIntent, Theme } from '@/lib/route-sections';
+import type { InquiryIntent } from '@/lib/route-sections';
 
 /**
  * Sticky mobile inquire bar, one tap from the contact form. Hidden on desktop
@@ -9,29 +8,17 @@ import type { InquiryIntent, Theme } from '@/lib/route-sections';
  * intent (lib/seo/routes.ts) picks the inquiry type; general falls back to the
  * plain Inquire link.
  */
-export default function InquireStrip({ intent, theme }: { intent: InquiryIntent; theme: Theme }) {
+export default function InquireStrip({ intent }: { intent: InquiryIntent }) {
   const type = intent === 'general' ? undefined : intent;
   const label = type ? getInquiryType(type).verb : contactCta.label;
-  const isAerospace = theme === 'aerospace';
-  const bar = isAerospace
-    ? 'bg-[#1a1a1a] border-[#c41e3a]/60 text-[#e8e6e1]'
-    : 'bg-[#0a0a0a]/95 border-white/15 text-[var(--ink)]';
-  const btn = isAerospace
-    ? 'bg-[#c41e3a] text-white'
-    : 'bg-[#c9a962] text-[#0a0a0a]';
 
   return (
     <div
       data-fixed-chrome=""
-      className={`lg:hidden hide-short-viewport fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md px-4 pt-3 ${bar}`}
-      style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      className="hide-short-viewport fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden"
     >
-      <Link
-        href={contactHref(type)}
-        className={`max-w-lg mx-auto flex items-center justify-center min-h-[44px] gap-2 px-4 py-3 text-xs tracking-[0.14em] uppercase font-medium whitespace-nowrap ${btn}`}
-      >
+      <Link href={contactHref(type)} className="button-primary mx-auto w-full max-w-prose">
         {label}
-        <ArrowRight size={14} aria-hidden="true" />
       </Link>
     </div>
   );
