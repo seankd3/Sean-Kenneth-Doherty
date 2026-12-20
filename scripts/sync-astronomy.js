@@ -19,9 +19,14 @@
  * The MPC status snapshot only changes with --refresh-status, which queries
  * the MPC WAMO API and records the result with its fetch time.
  *
+ * --status-only re-checks the MPC status of the objects already published and
+ * re-derives only their status and the summary. It needs no sources; every
+ * other part of the summary must come out unchanged.
+ *
  * Usage:
  *   node scripts/sync-astronomy.js                    # rebuild from sources
  *   node scripts/sync-astronomy.js --refresh-status   # also re-check MPC status
+ *   node scripts/sync-astronomy.js --status-only      # only re-check MPC status
  */
 
 const fs = require('fs');
@@ -291,14 +296,20 @@ function fetchWamo(keys) {
   });
 }
 
-async function refreshStatus(keys) {
+/**
+ * Keeps only the records from each tracklet's own submission. Later filings
+ * under the same trkSub are not part of the published object.
+ */
+async function refreshStatus(submissionByKey) {
+  const keys = [...submissionByKey.keys()];
   const raw = await fetchWamo(keys);
   if (!raw || !Array.isArray(raw.found)) fail('WAMO response has no "found" list');
   const results = {};
   for (const key of keys) results[key] = null;
   for (const entry of raw.found) {
     for (const [key, records] of Object.entries(entry)) {
-      results[key] = records.map((r) => ({
+      if (!submissionByKey.has(key)) continue;
+      results[key] = records.filter((r) => r.submission_id === submissionByKey.get(key)).map((r) => ({
         status: r.status,
         status_decoded: r.status_decoded,
         iau_desig: r.iau_desig,
@@ -475,7 +486,49 @@ function buildObservations(id, ades, csvPath) {
 // ---------------------------------------------------------------------------
 // Main
 
+/** The short form of an object listed in catalog.json. */
+function catalogEntry(o) {
+  return {
+    id: o.id,
+    observatoryCode: o.observatoryCode,
+    instrument: o.instrument,
+    proposal: o.proposal,
+    dateStart: o.dateStart,
+    nObs: o.nObs,
+    nNights: o.nNights,
+    magMed: o.magMed,
+    rmsArcsec: o.rmsArcsec,
+    orbit: o.orbit,
+    status: { code: o.status.code, label: o.status.label, tone: o.status.tone },
+    poster: o.images ? o.images.poster : null,
+  };
+}
+
+async function statusOnly() {
+  const file = (name) => path.join(OUT.data, name);
+  const objects = readJson(file('objects.json'));
+  const { batches } = readJson(file('catalog.json'));
+  const before = readJson(file('summary.json'));
+  const snapshot = await refreshStatus(new Map(objects.map((o) => [`${o.id} ${o.observatoryCode}`, o.submissionId])));
+  for (const o of objects) {
+    const n = (snapshot.results[`${o.id} ${o.observatoryCode}`] || []).length;
+    if (n !== o.nObs) fail(`${o.id}: MPC lists ${n} observations from its submission, expected ${o.nObs}`);
+  }
+  for (const o of objects) {
+    o.status = { ...statusFor(`${o.id} ${o.observatoryCode}`, snapshot), checkedUtc: snapshot.checkedUtc };
+  }
+  const summary = rules.summarize(objects, batches, snapshot, before.candidates);
+  const rest = (s) => stableJson({ ...s, status: null, featured: null });
+  if (rest(summary) !== rest(before)) fail('Re-checking status changed more than the status');
+  fs.writeFileSync(file('summary.json'), stableJson(summary));
+  fs.writeFileSync(file('catalog.json'), stableJson({ objects: objects.map(catalogEntry), batches }));
+  fs.writeFileSync(file('objects.json'), stableJson(objects));
+  fs.writeFileSync(OUT.statusFile, stableJson(snapshot));
+  console.log(`MPC status as of ${snapshot.checkedUtc}: ${summary.status.line}.`);
+}
+
 async function main() {
+  if (process.argv.includes('--status-only')) return statusOnly();
   const refresh = process.argv.includes('--refresh-status');
   const src = loadSources();
   const releaseDir = src.releaseDir;
@@ -507,7 +560,7 @@ async function main() {
   const keys = rows.map((r) => `${r.id} ${r.observatory}`);
   let snapshot = fs.existsSync(OUT.statusFile) ? readJson(OUT.statusFile) : null;
   if (refresh) {
-    snapshot = await refreshStatus(keys);
+    snapshot = await refreshStatus(new Map(rows.map((r) => [`${r.id} ${r.observatory}`, r.mpc_submission_id])));
     console.log(`MPC WAMO checked ${keys.length} tracklets at ${snapshot.checkedUtc}`);
   }
   if (!snapshot) fail('No MPC status snapshot yet: run with --refresh-status');
@@ -681,23 +734,7 @@ async function main() {
   const candidates2 = readCandidates(src.candidateCatalog);
   const summary = rules.summarize(objects, batchOut, snapshot, candidates2);
 
-  const catalog = {
-    objects: objects.map((o) => ({
-      id: o.id,
-      observatoryCode: o.observatoryCode,
-      instrument: o.instrument,
-      proposal: o.proposal,
-      dateStart: o.dateStart,
-      nObs: o.nObs,
-      nNights: o.nNights,
-      magMed: o.magMed,
-      rmsArcsec: o.rmsArcsec,
-      orbit: o.orbit,
-      status: { code: o.status.code, label: o.status.label, tone: o.status.tone },
-      poster: o.images ? o.images.poster : null,
-    })),
-    batches: batchOut,
-  };
+  const catalog = { objects: objects.map(catalogEntry), batches: batchOut };
 
   fs.writeFileSync(path.join(stage.data, 'summary.json'), stableJson(summary));
   fs.writeFileSync(path.join(stage.data, 'catalog.json'), stableJson(catalog));

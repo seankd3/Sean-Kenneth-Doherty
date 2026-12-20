@@ -59,6 +59,11 @@ const MPC_STATUS = {
     tone: 'flag',
     meaning: 'Flagged by the MPC as a near-duplicate of observations already on file.',
   },
+  D: {
+    label: 'Deleted',
+    tone: 'flag',
+    meaning: 'Deleted by the MPC.',
+  },
   P: {
     label: 'Published',
     tone: 'done',

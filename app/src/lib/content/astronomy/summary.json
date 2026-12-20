@@ -96,8 +96,8 @@
     }
   ],
   "status": {
-    "checkedUtc": "2026-12-13T20:48:26Z",
-    "line": "123 awaiting identification · 1 near-duplicate",
+    "checkedUtc": "2026-12-20T17:51:51Z",
+    "line": "122 awaiting identification · 1 deleted · 1 near-duplicate",
     "designated": 0,
     "groups": [
       {
@@ -105,8 +105,18 @@
         "label": "Awaiting identification",
         "tone": "queue",
         "meaning": "In the MPC's identification ('whatcode') queue, where new observations are matched against known objects.",
-        "count": 123,
+        "count": 122,
         "ids": []
+      },
+      {
+        "code": "D",
+        "label": "Deleted",
+        "tone": "flag",
+        "meaning": "Deleted by the MPC.",
+        "count": 1,
+        "ids": [
+          "CF15A"
+        ]
       },
       {
         "code": "M",

@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-13T20:48:26Z",
+  "checkedUtc": "2026-12-20T17:51:51Z",
   "source": "https://data.minorplanetcenter.net/api/wamo",
   "notFound": [],
   "malformed": [],
@@ -113,64 +113,64 @@
     ],
     "CF15A 568": [
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000001) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000001) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000002) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000002) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000003) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000003) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000004) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000004) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000005) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000005) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000006) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000006) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000007) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000007) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000008) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000008) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"
       },
       {
-        "status": "W",
-        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000009) is in the 'whatcode' processing queue.",
+        "status": "D",
+        "status_decoded": "The trkSub 'CF15A 568' (LxV2sOD60000CMmV010000009) has been deleted.",
         "iau_desig": "hidden",
         "ref": "hidden",
         "submission_id": "2026-12-01T03:04:20.812_0000CMmV"

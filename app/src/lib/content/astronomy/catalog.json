@@ -30,9 +30,9 @@
       "rmsArcsec": 0.17,
       "orbit": null,
       "status": {
-        "code": "W",
-        "label": "Awaiting identification",
-        "tone": "queue"
+        "code": "D",
+        "label": "Deleted",
+        "tone": "flag"
       },
       "poster": null
     },
