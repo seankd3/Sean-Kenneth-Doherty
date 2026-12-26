@@ -68,7 +68,6 @@ const photoFocalPoints: Record<string, string> = {
   'weddings/rachel-andrew/rachel-andrew-17': '46% 18%',
   'portraits/hillary-astrid/astrid-1': '44% 12%',
   'events/beach-house-concert/beach-house-concert-6': '50% 15%',
-  'aerospace/starbase/skd-starbase-flight-9-2025-05-27': '50% 10%',
   'aerospace/starbase/skd-starbase-flight-9-2025-05-27-9': '58% 25%',
 };
 

@@ -93,7 +93,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
   {
     id: 'launches',
     title: 'Launches',
-    description: 'Starship leaving the pad, on digital and film. The bronze torch frame is a composite.',
+    description: 'Starship on the pad and climbing away, on digital and film. The bronze torch frame is a composite.',
     layout: 'lead',
     photos: [
       ...digital(
@@ -229,6 +229,8 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     id: 'night-sky',
     title: 'Night sky',
     description: 'Star trails, the Pleiades, the Andromeda Galaxy and the Orion Nebula.',
+    layout: 'lead',
+    photos: ['aerospace/astro/skd-star-trails-2024-12-29'],
     albums: ['aerospace/astro'],
     link: { href: '/astronomy/', label: 'See my astronomy work' },
   },
