@@ -7,8 +7,8 @@
 <title>Stillmate</title>
 <meta name="description" content="Chess on a marble board, lit by simulated light. Hold still and the picture sharpens into a photograph.">
 <link rel="icon" href="./icon.svg">
-  <script type="module" crossorigin src="./assets/index-BbRceDyx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cx-CBFIt.css">
+  <script type="module" crossorigin src="./assets/index-D5r83FaQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D3cJq3pm.css">
 </head>
 <body class="loading">
 <canvas id="view" tabindex="0" aria-label="Chess board. Arrow keys move the cursor, Enter picks up and puts down a piece."></canvas>
@@ -42,7 +42,8 @@
 <div id="promotion" role="dialog" aria-label="Promote to" hidden>
   <button data-piece="q">Queen</button><button data-piece="r">Rook</button><button data-piece="b">Bishop</button><button data-piece="n">Knight</button>
 </div>
-<div id="photo" hidden><span id="quality"></span><span>Click to focus</span><label>Blur <input id="aperture" type="range" min="0" max="1" step="0.01" value="0.45"></label><label>Light <input id="light" type="range" min="-2" max="2" step="0.05" value="0"></label><button id="save">Save picture</button><button id="leave">Done</button></div>
+<div id="photo" hidden><span id="quality"></span><span class="lens">Click to focus</span><label class="lens">Blur <input id="aperture" type="range" min="0" max="1" step="0.01" value="0.45"></label><label>Light <input id="light" type="range" min="-2" max="2" step="0.05" value="0"></label><button id="save">Save picture</button><button id="leave">Done</button></div>
+<div id="notice" role="status" hidden><span>Your graphics card is nearly full, so this is the quick version. For the photo version, close other apps that use it, then reload.</span><button type="button">OK</button></div>
 <div id="fault" role="alert" hidden></div>
 </body>
 </html>

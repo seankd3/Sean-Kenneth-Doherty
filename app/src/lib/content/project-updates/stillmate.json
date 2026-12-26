@@ -1,7 +1,13 @@
 {
-  "commit": "7ca0e13aa93e4c11bd99c797a51b19886b50f63c",
+  "commit": "44d26f61d4e5a879387fdf636c2961a89a76dab3",
   "note": "Needs a computer with a graphics card.",
   "updates": [
+    {
+      "date": "2026-12-26",
+      "title": "Draw the board without tracing when the graphics card is full",
+      "summary": "The lighter version still traces, so on a nearly full card it could fail too and leave a black page. Now there is a last step that always leaves a game to play.",
+      "commit": "44d26f6"
+    },
     {
       "date": "2026-12-26",
       "title": "Remove specks along edges in some window sizes",
