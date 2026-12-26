@@ -30,7 +30,7 @@
   {
     "slug": "stillmate",
     "repo": "https://github.com/seankd3/stillmate.git",
-    "ref": "d8e1412f2f478a19065c867bcbe5b25aa1d33cda",
+    "ref": "7ca0e13aa93e4c11bd99c797a51b19886b50f63c",
     "build": "npm run build",
     "note": "Needs a computer with a graphics card."
   }

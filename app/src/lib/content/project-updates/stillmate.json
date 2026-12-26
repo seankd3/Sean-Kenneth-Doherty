@@ -1,7 +1,18 @@
 {
-  "commit": "d8e1412f2f478a19065c867bcbe5b25aa1d33cda",
+  "commit": "7ca0e13aa93e4c11bd99c797a51b19886b50f63c",
   "note": "Needs a computer with a graphics card.",
   "updates": [
+    {
+      "date": "2026-12-26",
+      "title": "Remove specks along edges in some window sizes",
+      "summary": "Neighbour checks could land exactly between two pixels, so they now step by whole pixels.",
+      "commit": "7ca0e13"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Save picture waits until the picture is sharp",
+      "commit": "cf12276"
+    },
     {
       "date": "2026-12-26",
       "title": "Rename to Stillmate, pack the scans into a tenth of the size, run from any folder",
