@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils';
 
 /** A set this small sits in a single row from tablet up. */
 const ONE_ROW_MAX = 5;
+/** Lazy photos load at their real width; browsers without `auto` use the rest. */
+const ROW_SIZES = 'auto, (max-width: 639px) 100vw, 33vw';
 
 interface PhotoRowsProps {
   images: readonly GalleryImage[];
@@ -51,12 +53,6 @@ export default function PhotoRows({ images, title, onOpen, lead = false, fullBle
     );
   };
 
-  const rowSizes = ({ width, height }: GalleryImage) => {
-    const aspect = width / height;
-    if (oneRow) return '(max-width: 639px) 100vw, 50vw';
-    return `(max-width: 639px) ${aspect > 1 ? 100 : 50}vw, (max-width: 1023px) ${Math.round(aspect * 36)}vw, ${Math.round(aspect * 25)}vw`;
-  };
-
   return (
     <div className="space-y-2 [container-type:inline-size]">
       {lead && photoButton(0, fullBleed ? '100vw' : '(max-width: 1151px) 100vw, 1056px', false)}
@@ -66,7 +62,7 @@ export default function PhotoRows({ images, title, onOpen, lead = false, fullBle
           oneRow ? '[--row:70cqw] sm:flex-nowrap' : '[--row:45cqw] sm:[--row:28cqw]',
         )}
       >
-        {images.slice(first).map((image, i) => photoButton(first + i, rowSizes(image), true))}
+        {images.slice(first).map((_, i) => photoButton(first + i, ROW_SIZES, true))}
         {/* Takes the spare width of the last row, so its photos keep the row height. */}
         {!oneRow && <div aria-hidden="true" className="grow-[100000]" />}
       </div>
