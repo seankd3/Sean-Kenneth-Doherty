@@ -48,8 +48,8 @@ export default function AerospacePage() {
       {sections.map((section, albumIndex) => {
         const onOpen = (imageIndex: number) => setLightbox({ albumIndex, imageIndex });
         return (
-          <section key={section.id} id={section.id} className="page-column page-section border-t border-line">
-            <div className="mb-8">
+          <section key={section.id} id={section.id} className="pb-16 md:pb-24">
+            <div className="page-column border-t border-line pb-8 pt-16 md:pt-24">
               <h2 className="text-body font-medium text-ink">{section.title}</h2>
               <p className="text-body text-ink-quiet">{section.description}</p>
               {section.link && (
@@ -58,16 +58,19 @@ export default function AerospacePage() {
                 </Link>
               )}
             </div>
-            {section.layout === 'strip' ? (
-              <PhotoStrip images={section.images} title={section.title} onOpen={onOpen} />
-            ) : (
-              <ProgressiveGalleryGrid
-                images={section.images}
-                title={section.title}
-                onOpen={onOpen}
-                lead={section.layout === 'lead'}
-              />
-            )}
+            <div className={section.fullBleed ? 'px-5 sm:px-8 lg:px-2' : 'page-column'}>
+              {section.layout === 'strip' ? (
+                <PhotoStrip images={section.images} title={section.title} onOpen={onOpen} />
+              ) : (
+                <ProgressiveGalleryGrid
+                  images={section.images}
+                  title={section.title}
+                  onOpen={onOpen}
+                  lead={section.layout === 'lead'}
+                  fullBleed={section.fullBleed}
+                />
+              )}
+            </div>
           </section>
         );
       })}

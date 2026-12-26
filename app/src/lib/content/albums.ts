@@ -66,6 +66,8 @@ export interface AerospaceSection {
   albums?: readonly string[];
   /** 'lead' opens with one large photo; 'strip' is a sideways run of frames. */
   layout?: 'lead' | 'strip';
+  /** Photos run the full window width on desktop. Text stays in the page column. */
+  fullBleed?: boolean;
   link?: { href: string; label: string };
 }
 
@@ -95,10 +97,12 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     title: 'Launches',
     description: 'Starship on the pad and climbing away, on digital and film. The bronze torch frame is a composite.',
     layout: 'lead',
+    fullBleed: true,
     photos: [
       ...digital(
-        '2025-01-16',
+        'flight-9-2025-05-27-9',
         'print-2025-01-16-print-1',
+        '2025-01-16',
         '2025-01-16-13',
         '2025-01-16-19',
         '2026-11-13-torch-composite',
@@ -110,7 +114,6 @@ export const aerospaceSections: readonly AerospaceSection[] = [
         'flight-9-2025-05-27-3',
         'flight-9-2025-05-27-4',
         'flight-9-2025-05-27-7',
-        'flight-9-2025-05-27-9',
         'flight-9-2025-05-27-8',
       ),
       ...film('starbase-film-portra-400-2024-11-19', 2),
@@ -124,6 +127,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     title: 'Liftoff, frame by frame',
     description: 'One launch in fifteen frames of film.',
     layout: 'strip',
+    fullBleed: true,
     albums: ['aerospace/film-launch-animation-sequence'],
   },
   {
@@ -143,6 +147,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     title: 'Starbase',
     description: 'The rockets, the towers and the coast around them.',
     layout: 'lead',
+    fullBleed: true,
     photos: [
       ...film('starbase-print-2024-10-02', 'print-3'),
       ...digital(
@@ -162,6 +167,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     title: 'After dark',
     description: 'Night work, floodlights and fireworks over the pad.',
     layout: 'lead',
+    fullBleed: true,
     photos: [
       ...digital(
         '2025-01-10',
@@ -188,6 +194,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     title: 'The people watching',
     description: 'Photographers, friends and crowds waiting on a rocket.',
     layout: 'lead',
+    fullBleed: true,
     photos: [
       ...film('film-2025-05-17', 28, 29, 33),
       ...film('film-2024-11-25', 48, 24, 40, 37, 25, 30, 32, 42, 35, 41, 60, 55, 49, 51, 52, 77, 80),
@@ -198,6 +205,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     title: 'From the air',
     description: 'Starbase and the Gulf coast from above, on digital and film.',
     layout: 'lead',
+    fullBleed: true,
     photos: [
       ...digital(
         'print-2025-01-12-print-3',
@@ -230,6 +238,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     title: 'Night sky',
     description: 'Star trails, the Pleiades, the Andromeda Galaxy and the Orion Nebula.',
     layout: 'lead',
+    fullBleed: true,
     photos: ['aerospace/astro/skd-star-trails-2024-12-29'],
     albums: ['aerospace/astro'],
     link: { href: '/astronomy/', label: 'See my astronomy work' },

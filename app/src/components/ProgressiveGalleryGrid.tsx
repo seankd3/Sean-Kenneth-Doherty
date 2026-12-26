@@ -11,6 +11,8 @@ const STEP = 24;
 const ROW_MAX = 4;
 const GRID_SIZES =
   '(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw';
+const FULL_BLEED_GRID_SIZES =
+  '(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1535px) 25vw, 20vw';
 
 interface ProgressiveGalleryGridProps {
   images: readonly GalleryImage[];
@@ -18,6 +20,8 @@ interface ProgressiveGalleryGridProps {
   onOpen: (index: number) => void;
   /** Show the first photo large above the grid. */
   lead?: boolean;
+  /** The grid spans the window on desktop, so the lead is trimmed to fit the screen and wide windows get a fifth column. */
+  fullBleed?: boolean;
   onImgLoad?: (e: React.SyntheticEvent<HTMLImageElement>) => void;
 }
 
@@ -28,7 +32,7 @@ const aspect = (image: GalleryImage) => image.width / image.height;
  * "Load more" or "Show all" never reshuffles photos already on screen. Each
  * cell reserves its photo's aspect ratio, so loading never moves the grid.
  */
-export default function ProgressiveGalleryGrid({ images, title, onOpen, lead = false, onImgLoad }: ProgressiveGalleryGridProps) {
+export default function ProgressiveGalleryGrid({ images, title, onOpen, lead = false, fullBleed = false, onImgLoad }: ProgressiveGalleryGridProps) {
   const [batchEnds, setBatchEnds] = useState<number[]>(() =>
     images.length > 0 ? [Math.min(INITIAL, images.length)] : [],
   );
@@ -51,7 +55,7 @@ export default function ProgressiveGalleryGrid({ images, title, onOpen, lead = f
     });
   };
 
-  const photoButton = (index: number, sizes: string, layout?: { className: string; flexGrow?: number }) => {
+  const photoButton = (index: number, sizes: string, layout?: { className?: string; imgClassName?: string; flexGrow?: number }) => {
     const image = images[index];
     return (
       <button
@@ -66,7 +70,10 @@ export default function ProgressiveGalleryGrid({ images, title, onOpen, lead = f
           photo={image}
           sizes={sizes}
           alt={`${title}, photo ${index + 1} of ${images.length}`}
-          className="h-auto w-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-active:opacity-80"
+          className={cn(
+            'h-auto w-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-active:opacity-80',
+            layout?.imgClassName,
+          )}
           style={{ aspectRatio: aspect(image) }}
           onLoad={onImgLoad}
         />
@@ -80,7 +87,11 @@ export default function ProgressiveGalleryGrid({ images, title, onOpen, lead = f
   return (
     <>
       <div className="space-y-2">
-        {lead && images.length > 0 && photoButton(0, '(max-width: 1151px) 100vw, 1056px')}
+        {lead &&
+          images.length > 0 &&
+          (fullBleed
+            ? photoButton(0, '100vw', { imgClassName: 'lg:max-h-[calc(100svh-6rem)]' })
+            : photoButton(0, '(max-width: 1151px) 100vw, 1056px'))}
         {isRow ? (
           <div className="flex flex-col gap-2 sm:flex-row">
             {images.slice(first).map((image, i) =>
@@ -92,10 +103,10 @@ export default function ProgressiveGalleryGrid({ images, title, onOpen, lead = f
           batchEnds.map((end, batchIdx) => {
             const start = batchIdx === 0 ? first : batchEnds[batchIdx - 1];
             return (
-              <div key={`${start}-${end}`} className={cn('columns-2 gap-2 md:columns-3 lg:columns-4', !lead && 'xl:columns-5')}>
+              <div key={`${start}-${end}`} className={cn('columns-2 gap-2 md:columns-3 lg:columns-4', fullBleed ? '2xl:columns-5' : !lead && 'xl:columns-5')}>
                 {images
                   .slice(start, end)
-                  .map((_, i) => photoButton(start + i, GRID_SIZES, { className: 'mb-2 break-inside-avoid' }))}
+                  .map((_, i) => photoButton(start + i, fullBleed ? FULL_BLEED_GRID_SIZES : GRID_SIZES, { className: 'mb-2 break-inside-avoid' }))}
               </div>
             );
           })
