@@ -75,14 +75,14 @@ const digital = (...ids: string[]) => ids.map((id) => `aerospace/starbase/skd-st
 const film = (roll: string, ...frames: Array<number | string>) =>
   frames.map((frame) => `aerospace/starbase-film/skd-${roll}${frame && `-${frame}`}`);
 
-/** Near-repeats of stronger frames. They stay in their albums but off the page. */
+/** Near-repeats and weaker frames. They stay in their albums but off the page. */
 export const aerospaceLeftOut: readonly string[] = [
-  ...film('film-2024-11-25', 12, 14, 21, 31, 38, 43, 50, 61, 74),
-  ...film('film-2025-09-02', 109, 116),
+  ...film('film-2024-11-25', 3, 9, 12, 14, 18, 21, 27, 31, 36, 38, 43, 50, 54, 56, 61, 74, 78, ''),
+  ...film('film-2025-09-02', 106, 108, 109, 116),
   ...film('starbase-print-2024-11-19', 'print-2', 'print-3'),
   ...film('starbase-film-portra-400-2024-11-19', 4),
-  ...film('film-metropolis-2024-12-23', 18, 19),
-  ...film('film-gold200-2024-12-23', 8, 18),
+  ...film('film-metropolis-2024-12-23', 16, 17, 18, 19),
+  ...film('film-gold200-2024-12-23', 5, 8, 14, 18, ''),
   ...film('starbase-print-2024-10-02', 2),
 ];
 
