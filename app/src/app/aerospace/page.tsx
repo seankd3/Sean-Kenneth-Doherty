@@ -20,7 +20,7 @@ export default function AerospacePage() {
       <section className="relative flex min-h-[80svh] items-end overflow-hidden bg-surface">
         <Photo
           photo={aerospaceHeroPhoto}
-          sizes="(max-aspect-ratio: 3/2) 120svh, 100vw"
+          sizes="(max-aspect-ratio: 6/5) 120svh, 100vw"
           priority
           alt={aerospacePage.hero.imageAlt}
           className="absolute inset-0 h-full w-full object-cover"

@@ -15,7 +15,7 @@ export default function PhotoStrip({ images, title, onOpen }: PhotoStripProps) {
         <button
           key={image.src}
           type="button"
-          className="group block h-96 shrink-0 bg-surface lg:h-[32rem]"
+          className="group relative isolate block h-96 focus-visible:-outline-offset-2 shrink-0 bg-surface lg:h-[32rem]"
           onClick={() => onOpen(index)}
           aria-label={`Open ${title} photo ${index + 1}`}
         >
@@ -23,7 +23,7 @@ export default function PhotoStrip({ images, title, onOpen }: PhotoStripProps) {
             photo={image}
             sizes="(max-width: 1023px) 256px, 340px"
             alt={`${title}, photo ${index + 1} of ${images.length}`}
-            className="h-full w-auto transition-opacity duration-150 group-active:opacity-80"
+            className="relative -z-10 h-full w-auto transition-opacity duration-150 group-active:opacity-80"
           />
         </button>
       ))}

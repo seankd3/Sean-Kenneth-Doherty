@@ -201,23 +201,34 @@ export const aerospaceCardPhoto: GalleryImage = requireGalleryImage(
 
 /**
  * Fill page sections with photos: hand-picked ones first, then the rest of the
- * section's albums. A picked photo is left out of every album, so each photo
- * appears once. A pick that no longer exists fails the build.
+ * section's albums. Each photo appears once. A missing photo or album, or a
+ * photo claimed twice, fails the build.
  */
 export function resolveSections<T extends { photos?: readonly string[]; albums?: readonly string[] }>(
   sections: readonly T[],
 ): Array<T & { images: readonly GalleryImage[] }> {
-  const picked = new Set(sections.flatMap((section) => section.photos ?? []));
-  return sections.map((section) => ({
+  const placed = new Set<GalleryImage>();
+  const place = (image: GalleryImage) => {
+    if (placed.has(image)) throw new Error(`Gallery image "${image.src}" is placed twice.`);
+    placed.add(image);
+    return image;
+  };
+  // Picks claim their photos before any album is spread, whatever the section order.
+  const picks = sections.map((section) =>
+    (section.photos ?? []).map((ref) => {
+      const slash = ref.lastIndexOf('/');
+      return place(requireGalleryImage(ref.slice(0, slash), ref.slice(slash + 1)));
+    }),
+  );
+  return sections.map((section, i) => ({
     ...section,
     images: [
-      ...(section.photos ?? []).map((ref) => {
-        const slash = ref.lastIndexOf('/');
-        return requireGalleryImage(ref.slice(0, slash), ref.slice(slash + 1));
+      ...picks[i],
+      ...(section.albums ?? []).flatMap((albumId) => {
+        const images = getGalleryImages(albumId);
+        if (images.length === 0) throw new Error(`Missing gallery album "${albumId}".`);
+        return images.filter((image) => !placed.has(image)).map(place);
       }),
-      ...(section.albums ?? []).flatMap((albumId) =>
-        getGalleryImages(albumId).filter((image) => !picked.has(`${albumId}/${image.id}`)),
-      ),
     ],
   }));
 }
