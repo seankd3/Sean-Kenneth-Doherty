@@ -71,6 +71,7 @@ const photoFocalPoints: Record<string, string> = {
   'aerospace/starbase/skd-starbase-flight-9-2025-05-27-9': '58% 25%',
   'aerospace/starbase/skd-starbase-print-2025-01-12-print-3': '50% 25%',
   'aerospace/starbase-film/skd-film-2025-05-17-28': '50% 5%',
+  'aerospace/starbase-film/skd-starbase-print-2024-10-02-print-3': '50% 30%',
 };
 
 function hydratePhoto(albumId: string, albumPath: string, photo: ManifestPhoto): GalleryImage {

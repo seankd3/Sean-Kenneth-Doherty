@@ -9,6 +9,7 @@ import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLigh
 import Photo from '@/components/Photo';
 import { aerospaceHeroPhoto, resolveSections } from '@/lib/gallery-config';
 import { aerospaceLeftOut, aerospacePage, aerospaceSections, contactHref, getInquiryType } from '@/lib/content';
+import { cn } from '@/lib/utils';
 
 const sections = resolveSections(aerospaceSections, aerospaceLeftOut);
 
@@ -58,7 +59,7 @@ export default function AerospacePage() {
                 </Link>
               )}
             </div>
-            <div className={section.fullBleed ? 'px-5 sm:px-8 lg:px-2' : 'page-column'}>
+            <div className={cn('page-column', section.fullBleed && 'lg:max-w-none lg:px-2')}>
               {section.layout === 'strip' ? (
                 <PhotoStrip images={section.images} title={section.title} onOpen={onOpen} />
               ) : (
