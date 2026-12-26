@@ -8,7 +8,7 @@ import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 import Photo from '@/components/Photo';
 import { aerospaceHeroPhoto, resolveSections } from '@/lib/gallery-config';
-import { aerospaceLeftOut, aerospacePage, aerospaceSections, career, contactHref, getInquiryType } from '@/lib/content';
+import { aerospaceLeftOut, aerospacePage, aerospaceSections, contactHref, getInquiryType } from '@/lib/content';
 
 const sections = resolveSections(aerospaceSections, aerospaceLeftOut);
 
@@ -33,9 +33,7 @@ export default function AerospacePage() {
         </div>
       </section>
 
-      <p className="page-column pb-3 pt-10 text-body text-ink">{career.avionicsForPhotoClients}</p>
-
-      <nav aria-label="Photo sections" className="page-column pb-6">
+      <nav aria-label="Photo sections" className="page-column py-6">
         <ul className="flex flex-wrap gap-x-6">
           {sections.map((section) => (
             <li key={section.id}>
