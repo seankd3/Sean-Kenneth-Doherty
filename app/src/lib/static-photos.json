@@ -20,6 +20,15 @@
         { "width": 1600, "src": "/images/projects/azimuth-photo.webp" }
       ]
     },
+    "stillmate": {
+      "src": "/images/projects/stillmate.webp",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        { "width": 720, "src": "/images/projects/stillmate-720w.webp" },
+        { "width": 1440, "src": "/images/projects/stillmate.webp" }
+      ]
+    },
     "tenfold": {
       "src": "/images/projects/tenfold.webp",
       "width": 1440,

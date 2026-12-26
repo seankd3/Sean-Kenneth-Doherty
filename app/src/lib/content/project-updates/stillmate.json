@@ -1,0 +1,32 @@
+{
+  "commit": "d8e1412f2f478a19065c867bcbe5b25aa1d33cda",
+  "note": "Needs a computer with a graphics card.",
+  "updates": [
+    {
+      "date": "2026-12-26",
+      "title": "Rename to Stillmate, pack the scans into a tenth of the size, run from any folder",
+      "summary": "Rooms are stored as two small pictures that keep their full brightness range, and unused scans are gone. Browsers without WebGPU get a picture and a plain explanation.",
+      "commit": "d8e1412"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Return to the game after a memory fallback, cleaner motion frames, steadier pacing",
+      "commit": "51f7636"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Smooth placeholder while tracing, adapt resolution to the card",
+      "commit": "7f2fc32"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Trace at a fixed budget and upscale, candlelight room, photo mode, desktop launcher",
+      "commit": "97124e6"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Marble Chess: path-traced chess with Stockfish",
+      "commit": "f0fc3a6"
+    }
+  ]
+}
