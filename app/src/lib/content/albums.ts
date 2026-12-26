@@ -73,20 +73,35 @@ const digital = (...ids: string[]) => ids.map((id) => `aerospace/starbase/skd-st
 const film = (roll: string, ...frames: Array<number | string>) =>
   frames.map((frame) => `aerospace/starbase-film/skd-${roll}${frame && `-${frame}`}`);
 
+/** Near-repeats of stronger frames. They stay in their albums but off the page. */
+export const aerospaceLeftOut: readonly string[] = [
+  ...film('film-2024-11-25', 12, 14, 21, 31, 38, 43, 50, 61, 74),
+  ...film('film-2025-09-02', 109, 116),
+  ...film('starbase-print-2024-11-19', 'print-2', 'print-3'),
+  ...film('starbase-film-portra-400-2024-11-19', 4),
+  ...film('film-metropolis-2024-12-23', 18, 19),
+  ...film('film-gold200-2024-12-23', 8, 18),
+  ...film('starbase-print-2024-10-02', 2),
+];
+
 /**
  * The aerospace page, top to bottom, sorted by subject. Starbase takes every
- * photo of its two albums that no other section picked, so a new photo always
- * has a place and none shows twice.
+ * photo of its two albums that is not picked elsewhere or left out, so a new
+ * photo always has a place and none shows twice.
  */
 export const aerospaceSections: readonly AerospaceSection[] = [
   {
     id: 'launches',
     title: 'Launches',
-    description: 'Starship leaving the pad, on digital and film.',
+    description: 'Starship leaving the pad, on digital and film. The bronze torch frame is a composite.',
     layout: 'lead',
     photos: [
       ...digital(
         '2025-01-16',
+        'print-2025-01-16-print-1',
+        '2025-01-16-13',
+        '2025-01-16-19',
+        '2026-11-13-torch-composite',
         'flight-9-2025-05-27',
         'flight-9-2025-05-27-2',
         'flight-9-2025-05-27-5',
@@ -112,11 +127,34 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     albums: ['aerospace/film-launch-animation-sequence'],
   },
   {
+    id: 'coming-home',
+    title: 'Coming home',
+    description: 'Boosters flying back to the launch tower, and a ship on its arms after the catch.',
+    photos: digital(
+      'print-2025-01-16-print-5',
+      'print-2025-01-16-print-4',
+      'print-2025-01-16-print-2',
+      '2026-11-13-booster-return',
+      '2026-11-13-ship-catch',
+    ),
+  },
+  {
     id: 'starbase',
     title: 'Starbase',
     description: 'The rockets, the towers and the coast around them.',
     layout: 'lead',
-    photos: film('starbase-print-2024-10-02', 'print-3'),
+    photos: [
+      ...film('starbase-print-2024-10-02', 'print-3'),
+      ...digital(
+        '2024-12-30-100',
+        '2024-12-30-52',
+        '2024-12-30-90',
+        '2024-12-30-131',
+        '2024-12-27-62',
+        '2025-01-03-wai-daily-59',
+        '2025-01-02-66',
+      ),
+    ],
     albums: ['aerospace/starbase', 'aerospace/starbase-film'],
   },
   {
@@ -125,12 +163,23 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     description: 'Night work, floodlights and fireworks over the pad.',
     layout: 'lead',
     photos: [
+      ...digital(
+        '2025-01-10',
+        '2025-01-09-wai-daily-6',
+        '2025-01-09-wai-daily-46',
+        'print-2025-01-14-print-2',
+        '2025-01-09-wai-daily-51',
+        '2025-01-09-wai-daily-11',
+        '2024-11-14-wai-daily-127',
+        '2025-01-09-wai-daily-23',
+        '2024-12-12-67',
+      ),
       ...film('film-2025-09-02', 115),
       ...digital('print-2024-09-23'),
-      ...film('film-metropolis-2024-12-23', 23, 10, 27, 11, 8, 22, 12, 28, 9, 18, 19),
-      ...film('film-2025-09-02', 64, 65, 66, 51, 53, 50, 67, 177, 176, 175, 173, 171, 172, 174, 114, 116, 170, 169, 178),
+      ...film('film-metropolis-2024-12-23', 23, 10, 27, 11, 8, 22, 12, 28, 9),
+      ...film('film-2025-09-02', 64, 65, 66, 51, 53, 50, 67, 177, 176, 175, 173, 171, 172, 174, 114, 170, 169, 178),
       ...film('film-2024-12-23', ''),
-      ...film('film-2024-11-25', 68, 72, 74, 69, 71),
+      ...film('film-2024-11-25', 68, 72, 69, 71),
       ...film('film-gold200-2024-12-23', 21, 12, 20, 6, 10, 2, 4, 15, 9),
     ],
   },
@@ -141,15 +190,25 @@ export const aerospaceSections: readonly AerospaceSection[] = [
     layout: 'lead',
     photos: [
       ...film('film-2025-05-17', 28, 29, 33),
-      ...film('film-2024-11-25', 48, 24, 40, 37, 25, 30, 32, 31, 42, 43, 35, 38, 41, 60, 55, 50, 49, 51, 52, 77, 80),
+      ...film('film-2024-11-25', 48, 24, 40, 37, 25, 30, 32, 42, 35, 41, 60, 55, 49, 51, 52, 77, 80),
     ],
   },
   {
     id: 'from-the-air',
     title: 'From the air',
-    description: 'Starbase and the Gulf coast from a helicopter, on film.',
+    description: 'Starbase and the Gulf coast from above, on digital and film.',
     layout: 'lead',
-    photos: ['aerospace/helicopter-starbase-film/skd-film-2024-11-25-114'],
+    photos: [
+      ...digital(
+        'print-2025-01-12-print-3',
+        '2025-01-12-wai-daily-10',
+        '2025-01-12-wai-daily-45',
+        '2025-01-12-wai-daily-111',
+        '2025-01-18-219',
+        '2025-01-18-199',
+      ),
+      'aerospace/helicopter-starbase-film/skd-film-2024-11-25-114',
+    ],
     albums: ['aerospace/helicopter-starbase-film'],
   },
   {
@@ -169,7 +228,7 @@ export const aerospaceSections: readonly AerospaceSection[] = [
   {
     id: 'night-sky',
     title: 'Night sky',
-    description: 'The Andromeda Galaxy and the Orion Nebula.',
+    description: 'Star trails, the Pleiades, the Andromeda Galaxy and the Orion Nebula.',
     albums: ['aerospace/astro'],
     link: { href: '/astronomy/', label: 'See my astronomy work' },
   },

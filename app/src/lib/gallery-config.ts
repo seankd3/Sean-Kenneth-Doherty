@@ -201,25 +201,26 @@ export const aerospaceCardPhoto: GalleryImage = requireGalleryImage(
 
 /**
  * Fill page sections with photos: hand-picked ones first, then the rest of the
- * section's albums. Each photo appears once. A missing photo or album, or a
- * photo claimed twice, fails the build.
+ * section's albums. Each photo appears once, and `leftOut` photos not at all. A
+ * missing photo or album, or a photo claimed twice, fails the build.
  */
 export function resolveSections<T extends { photos?: readonly string[]; albums?: readonly string[] }>(
   sections: readonly T[],
+  leftOut: readonly string[] = [],
 ): Array<T & { images: readonly GalleryImage[] }> {
   const placed = new Set<GalleryImage>();
   const place = (image: GalleryImage) => {
-    if (placed.has(image)) throw new Error(`Gallery image "${image.src}" is placed twice.`);
+    if (placed.has(image)) throw new Error(`Gallery image "${image.src}" is listed twice.`);
     placed.add(image);
     return image;
   };
+  const pick = (ref: string) => {
+    const slash = ref.lastIndexOf('/');
+    return place(requireGalleryImage(ref.slice(0, slash), ref.slice(slash + 1)));
+  };
+  leftOut.forEach(pick);
   // Picks claim their photos before any album is spread, whatever the section order.
-  const picks = sections.map((section) =>
-    (section.photos ?? []).map((ref) => {
-      const slash = ref.lastIndexOf('/');
-      return place(requireGalleryImage(ref.slice(0, slash), ref.slice(slash + 1)));
-    }),
-  );
+  const picks = sections.map((section) => (section.photos ?? []).map(pick));
   return sections.map((section, i) => ({
     ...section,
     images: [

@@ -25,6 +25,7 @@ export type { NavItem } from './site';
 
 export {
   weddingAlbums,
+  aerospaceLeftOut,
   aerospaceSections,
   eventAlbums,
   landscapeAlbums,

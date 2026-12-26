@@ -8,9 +8,9 @@ import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 import Photo from '@/components/Photo';
 import { aerospaceHeroPhoto, resolveSections } from '@/lib/gallery-config';
-import { aerospacePage, aerospaceSections, career, contactHref, getInquiryType } from '@/lib/content';
+import { aerospaceLeftOut, aerospacePage, aerospaceSections, career, contactHref, getInquiryType } from '@/lib/content';
 
-const sections = resolveSections(aerospaceSections);
+const sections = resolveSections(aerospaceSections, aerospaceLeftOut);
 
 export default function AerospacePage() {
   const [lightbox, setLightbox] = useState<LightboxPosition | null>(null);

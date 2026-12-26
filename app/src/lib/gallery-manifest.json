@@ -102,7 +102,9 @@
           "path": "/images/galleries/aerospace/astro",
           "photos": [
             {"id":"skd-andromeda-2025-11-16","hash":"845dccaf","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
-            {"id":"skd-orion-2025-11-16","hash":"e250963b","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]}
+            {"id":"skd-orion-2025-11-16","hash":"e250963b","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-pleiades-california-2026-12-14","hash":"e0902ada","width":1163,"height":2880,"widths":[194,291,436,775,1163]},
+            {"id":"skd-star-trails-2024-12-29","hash":"a839d488","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]}
           ]
         },
         {
@@ -185,8 +187,33 @@
           "name": "Starbase",
           "path": "/images/galleries/aerospace/starbase",
           "photos": [
+            {"id":"skd-starbase-2024-11-14-wai-daily-127","hash":"8702a5df","width":2880,"height":1201,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2024-12-12-67","hash":"2f02345b","width":2880,"height":1234,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2024-12-27-62","hash":"37318949","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2024-12-30-52","hash":"51d30653","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
+            {"id":"skd-starbase-2024-12-30-90","hash":"5196238c","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2024-12-30-100","hash":"eb43fb55","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
+            {"id":"skd-starbase-2024-12-30-131","hash":"35edebc6","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-02-66","hash":"b03d13d3","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-03-wai-daily-59","hash":"32d84637","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-09-wai-daily-6","hash":"b8a51af0","width":1921,"height":2880,"widths":[320,480,720,1281,1921]},
+            {"id":"skd-starbase-2025-01-09-wai-daily-11","hash":"c176d179","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-09-wai-daily-23","hash":"cd39f039","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-09-wai-daily-46","hash":"c051f761","width":1921,"height":2880,"widths":[320,480,720,1281,1921]},
+            {"id":"skd-starbase-2025-01-09-wai-daily-51","hash":"9e7166ef","width":1921,"height":2880,"widths":[320,480,720,1281,1921]},
+            {"id":"skd-starbase-2025-01-10","hash":"6bac8bac","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-12-wai-daily-10","hash":"3e8530fc","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-12-wai-daily-45","hash":"04174117","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-12-wai-daily-111","hash":"de918b64","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-16-13","hash":"27497a8e","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
+            {"id":"skd-starbase-2025-01-16-19","hash":"a2467038","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
             {"id":"skd-starbase-2025-01-16-skd-starbase-2","hash":"140915e2","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
             {"id":"skd-starbase-2025-01-16","hash":"3fc0ce8f","width":2880,"height":1920,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-18-199","hash":"ce32f476","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2025-01-18-219","hash":"10878dd2","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-2026-11-13-booster-return","hash":"aa82e62c","width":2304,"height":2880,"widths":[384,576,864,1536,2304]},
+            {"id":"skd-starbase-2026-11-13-ship-catch","hash":"13ff6eb9","width":2050,"height":2880,"widths":[342,513,769,1367,2050]},
+            {"id":"skd-starbase-2026-11-13-torch-composite","hash":"ca57d02f","width":1928,"height":2880,"widths":[321,482,723,1285,1928]},
             {"id":"skd-starbase-flight-9-2025-05-27-2","hash":"e0aff4af","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
             {"id":"skd-starbase-flight-9-2025-05-27-3","hash":"0057e030","width":1921,"height":2880,"widths":[320,480,720,1281,1921]},
             {"id":"skd-starbase-flight-9-2025-05-27-4","hash":"9e3dbdcb","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
@@ -198,7 +225,13 @@
             {"id":"skd-starbase-flight-9-2025-05-27","hash":"5dc45009","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
             {"id":"skd-starbase-print-2024-09-23","hash":"bf9bbf64","width":1921,"height":2880,"widths":[320,480,720,1281,1921]},
             {"id":"skd-starbase-print-2024-09-24-print-2","hash":"6e276b70","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
-            {"id":"skd-starbase-print-2024-10-02","hash":"1fd61f8f","width":2880,"height":1910,"widths":[480,720,1080,1920,2880]}
+            {"id":"skd-starbase-print-2024-10-02","hash":"1fd61f8f","width":2880,"height":1910,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-print-2025-01-12-print-3","hash":"3241d33b","width":2880,"height":1921,"widths":[480,720,1080,1920,2880]},
+            {"id":"skd-starbase-print-2025-01-14-print-2","hash":"aa60f246","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
+            {"id":"skd-starbase-print-2025-01-16-print-1","hash":"4d7ce3cc","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
+            {"id":"skd-starbase-print-2025-01-16-print-2","hash":"76994064","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
+            {"id":"skd-starbase-print-2025-01-16-print-4","hash":"41efafe9","width":1920,"height":2880,"widths":[320,480,720,1280,1920]},
+            {"id":"skd-starbase-print-2025-01-16-print-5","hash":"9c8d98ab","width":1920,"height":2880,"widths":[320,480,720,1280,1920]}
           ]
         },
         {
