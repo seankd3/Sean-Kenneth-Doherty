@@ -26,5 +26,12 @@
     "repo": "~/Projects/tenfold.git",
     "ref": "ee08f69d31900bb7e415ef90143b004ea7f3ffc1",
     "build": "npm run build"
+  },
+  {
+    "slug": "stillmate",
+    "repo": "https://github.com/seankd3/stillmate.git",
+    "ref": "d8e1412f2f478a19065c867bcbe5b25aa1d33cda",
+    "build": "npm run build",
+    "note": "Needs a computer with a graphics card."
   }
 ]

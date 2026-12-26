@@ -1,0 +1,413 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 1368,
+      "max": [
+        0.01937238499522209,
+        0.23741817474365234,
+        0
+      ],
+      "min": [
+        -0.019316473975777626,
+        0,
+        -0.16306231915950775
+      ],
+      "bufferView": 0,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 1368,
+      "bufferView": 0,
+      "byteOffset": 12
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 1368,
+      "bufferView": 0,
+      "byteOffset": 24
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 6780,
+      "bufferView": 1,
+      "byteOffset": 0
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 3396,
+      "bufferView": 1,
+      "byteOffset": 13560
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 6780,
+      "bufferView": 1,
+      "byteOffset": 20352
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 3312,
+      "bufferView": 1,
+      "byteOffset": 33912
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 2013,
+      "max": [
+        0.016494140028953552,
+        0.23354820907115936,
+        -0.0009089797385968268
+      ],
+      "min": [
+        -0.016401464119553566,
+        0.006047448143362999,
+        -0.15942445397377014
+      ],
+      "bufferView": 2,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 2013,
+      "bufferView": 2,
+      "byteOffset": 12
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 2013,
+      "bufferView": 2,
+      "byteOffset": 24
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 1368,
+      "max": [
+        0.018301209434866905,
+        0.23741817474365234,
+        0
+      ],
+      "min": [
+        -0.018250109627842903,
+        0,
+        -0.16306231915950775
+      ],
+      "bufferView": 3,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 1368,
+      "bufferView": 3,
+      "byteOffset": 12
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 1368,
+      "bufferView": 3,
+      "byteOffset": 24
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 2009,
+      "max": [
+        0.015585752204060555,
+        0.2335481494665146,
+        -0.0009089915547519922
+      ],
+      "min": [
+        -0.015735484659671783,
+        0.006047489587217569,
+        -0.15942440927028656
+      ],
+      "bufferView": 4,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 2009,
+      "bufferView": 4,
+      "byteOffset": 12
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 2009,
+      "bufferView": 4,
+      "byteOffset": 24
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 43776,
+      "byteStride": 32,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43776,
+      "byteLength": 40536,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 84312,
+      "byteLength": 64416,
+      "byteStride": 32,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 148728,
+      "byteLength": 43776,
+      "byteStride": 32,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 192504,
+      "byteLength": 64288,
+      "byteStride": 32,
+      "target": 34962
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 4
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 3
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 5
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "book_encyclopedia_set_01_cover_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/book_encyclopedia_set_01_cover_nor_gl_1k.webp"
+    },
+    {
+      "name": "book_encyclopedia_set_01_cover_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/book_encyclopedia_set_01_cover_diff_1k.webp"
+    },
+    {
+      "name": "book_encyclopedia_set_01_cover_metallic-book_encyclopedia_set_01_cover_roughness",
+      "mimeType": "image/webp",
+      "uri": "textures/book_encyclopedia_set_01_cover_arm_1k.webp"
+    },
+    {
+      "name": "book_encyclopedia_set_01_paper_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/book_encyclopedia_set_01_paper_nor_gl_1k.webp"
+    },
+    {
+      "name": "book_encyclopedia_set_01_paper_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/book_encyclopedia_set_01_paper_diff_1k.webp"
+    },
+    {
+      "name": "book_encyclopedia_set_01_paper_roughness",
+      "mimeType": "image/webp",
+      "uri": "textures/book_encyclopedia_set_01_paper_roughness_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "book_encyclopedia_set_01.bin",
+      "byteLength": 256792
+    }
+  ],
+  "materials": [
+    {
+      "name": "book_encyclopedia_set_01_cover",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    },
+    {
+      "name": "book_encyclopedia_set_01_paper",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 3
+        },
+        "metallicRoughnessTexture": {
+          "index": 5
+        }
+      },
+      "normalTexture": {
+        "index": 4
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.004",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 3
+        },
+        {
+          "attributes": {
+            "POSITION": 7,
+            "NORMAL": 8,
+            "TEXCOORD_0": 9
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 4
+        }
+      ]
+    },
+    {
+      "name": "Cube.060",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 10,
+            "NORMAL": 11,
+            "TEXCOORD_0": 12
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 5
+        },
+        {
+          "attributes": {
+            "POSITION": 13,
+            "NORMAL": 14,
+            "TEXCOORD_0": 15
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 6
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "book_encyclopedia_set_01_book01",
+      "translation": [
+        0,
+        0,
+        0.10099244862794876
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "book_encyclopedia_set_01_book13",
+      "translation": [
+        0.3001822829246521,
+        0,
+        0.10099244117736816
+      ],
+      "mesh": 1
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_texture_webp"
+  ],
+  "extensionsRequired": [
+    "EXT_texture_webp"
+  ]
+}

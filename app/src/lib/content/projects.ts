@@ -1,6 +1,7 @@
 import machineFrameLabBuild from './project-updates/machine-frame-lab.json';
 import marshlightSanctuaryBuild from './project-updates/marshlight-sanctuary.json';
 import orbitalMechanicsBuild from './project-updates/orbital-mechanics.json';
+import stillmateBuild from './project-updates/stillmate.json';
 import tenfoldBuild from './project-updates/tenfold.json';
 import { astronomySummary } from './astronomy-summary';
 import { designationSentence } from '@/lib/astronomy';
@@ -142,6 +143,25 @@ const allProjects: Project[] = [
       '28 record-holding machines and 56 sources, each one tap away from the figure it supports.',
       'Ten visual eras, from ledger paper to green phosphor, that change faster as the dates approach the present.',
       'One wheel notch, swipe or key press moves exactly one rung.',
+    ],
+  },
+  {
+    slug: 'stillmate',
+    title: 'Stillmate',
+    ...playProject(stillmateBuild, 'stillmate'),
+    playLabel: 'Play',
+    status: 'Playable',
+    summary:
+      'Chess on a marble board that looks like a photograph. The browser simulates light bouncing around a real photographed room, and the picture sharpens while you hold still.',
+    image: staticPhotos.projects.stillmate,
+    imageAlt: 'Stillmate: white marble chess pieces in window light, with black pieces and a brass candlestick behind them.',
+    sourceUrl: githubRepo('stillmate'),
+    tags: ['JavaScript', 'WebGPU', 'Path tracing', 'Three.js', 'Stockfish'],
+    highlights: [
+      'Path traced live on the visitor\'s graphics card, up to 512 light samples per pixel, then denoised. Nothing is rendered ahead of time.',
+      'Light soaks into the white marble and scatters, so thin edges glow the way real stone does.',
+      'While something moves, the last finished picture is carried along with each surface.',
+      'Six Stockfish levels, four rooms, and a photo mode with focus and blur.',
     ],
   },
   {
