@@ -99,6 +99,7 @@ export default function WeddingsPage() {
             images={album.images}
             title={album.couple}
             onOpen={(index) => setLightboxState({ albumIndex, imageIndex: index })}
+            theme="dark"
           />
         </section>
       ))}

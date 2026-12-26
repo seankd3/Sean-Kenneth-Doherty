@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import PressLogos from '@/components/PressLogos';
 import PhotoStrip from '@/components/PhotoStrip';
-import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
+import PhotoRows from '@/components/PhotoRows';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 import Photo from '@/components/Photo';
 import { aerospaceHeroPhoto, resolveSections } from '@/lib/gallery-config';
@@ -63,7 +63,7 @@ export default function AerospacePage() {
               {section.layout === 'strip' ? (
                 <PhotoStrip images={section.images} title={section.title} onOpen={onOpen} />
               ) : (
-                <ProgressiveGalleryGrid
+                <PhotoRows
                   images={section.images}
                   title={section.title}
                   onOpen={onOpen}
