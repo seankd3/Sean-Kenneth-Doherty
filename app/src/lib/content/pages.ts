@@ -79,7 +79,7 @@ export const aerospacePage = {
   hero: {
     title: 'Aerospace',
     subtitle: 'Starship launches and test campaigns at Starbase, Texas.',
-    imageAlt: 'Starship lifting off from the launch tower at Starbase, Texas, on Flight 9',
+    imageAlt: 'Starship climbing above its smoke at dusk at Starbase, Texas',
   },
   equipment: [
     { name: 'Canon R5', type: 'Primary body' },

@@ -3,131 +3,78 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import PressLogos from '@/components/PressLogos';
+import PhotoStrip from '@/components/PhotoStrip';
 import ProgressiveGalleryGrid from '@/components/ProgressiveGalleryGrid';
 import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLightbox';
 import Photo from '@/components/Photo';
-import Reveal from '@/components/Reveal';
-import {
-  aerospaceHeroPhoto,
-  getAlbumCoverImage,
-  getGalleryImages,
-  type GalleryImage,
-} from '@/lib/gallery-config';
-import {
-  aerospaceAlbums as aerospaceAlbumContent,
-  aerospacePage,
-  career,
-  contactHref,
-  getInquiryType,
-} from '@/lib/content';
+import { aerospaceHeroPhoto, resolveSections } from '@/lib/gallery-config';
+import { aerospacePage, aerospaceSections, career, contactHref, getInquiryType } from '@/lib/content';
 
-interface AerospaceAlbum {
-  id: string;
-  title: string;
-  description: string;
-  images: readonly GalleryImage[];
-  coverImage: GalleryImage | undefined;
-  specs: string[];
-}
-
-// Album metadata comes from the content layer, images from the gallery config.
-const aerospaceAlbums: AerospaceAlbum[] = aerospaceAlbumContent.map((content) => ({
-  id: content.id,
-  title: content.title,
-  description: content.description,
-  images: getGalleryImages(content.galleryId),
-  coverImage: getAlbumCoverImage(content.galleryId),
-  specs: content.specs,
-}));
+const sections = resolveSections(aerospaceSections);
 
 export default function AerospacePage() {
-  const [lightboxState, setLightboxState] = useState<LightboxPosition | null>(null);
-  const aerospaceInquiry = getInquiryType('aerospace');
+  const [lightbox, setLightbox] = useState<LightboxPosition | null>(null);
 
   return (
     <div className="min-h-screen">
-      <section className="page-column page-section grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="relative aspect-[4/5] max-h-[78svh] w-full overflow-hidden bg-surface">
-          <Photo
-            photo={aerospaceHeroPhoto}
-            sizes="(max-width: 1023px) calc(100vw - 40px), 560px"
-            priority
-            alt={aerospacePage.hero.imageAlt}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
-        <div>
-          <h1 className="text-display font-medium text-ink">{aerospacePage.hero.title}</h1>
-          <p className="mt-4 max-w-prose text-body text-ink">{aerospacePage.hero.subtitle}</p>
-          <p className="mt-2 max-w-prose text-body text-ink-quiet">{career.avionicsForPhotoClients}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#albums" className="button-primary">
-              View galleries
-            </a>
-            <Link href={contactHref('aerospace')} className="button-secondary">
-              {aerospaceInquiry.verb}
-            </Link>
+      <section className="relative flex min-h-[80svh] items-end overflow-hidden bg-surface">
+        <Photo
+          photo={aerospaceHeroPhoto}
+          sizes="(max-aspect-ratio: 3/2) 120svh, 100vw"
+          priority
+          alt={aerospacePage.hero.imageAlt}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="relative w-full bg-gradient-to-t from-scrim/80 via-scrim/40 to-transparent pb-12 pt-32 md:pb-16">
+          <div className="page-column">
+            <h1 className="text-display text-on-photo">{aerospacePage.hero.title}</h1>
+            <p className="mt-3 max-w-prose text-body text-on-photo">{aerospacePage.hero.subtitle}</p>
           </div>
         </div>
       </section>
 
-      <section id="albums" className="page-column page-section border-t border-line">
-        <h2 className="mb-8 text-body font-medium text-ink">Galleries</h2>
-        <div className="flex flex-col gap-6">
-          {aerospaceAlbums.map((album, index) => {
-            // Show the full frame for portrait or ultrawide covers.
-            const ratio =
-              album.coverImage?.width && album.coverImage?.height
-                ? album.coverImage.width / album.coverImage.height
-                : 1.5;
-            const useContain = Math.abs(ratio - 1.5) > 0.35;
-            return (
-              <Reveal key={album.id} delay={index * 0.05}>
-                <a
-                  href={`#gallery-${album.id}`}
-                  className="group grid grid-cols-1 border border-line bg-surface transition-colors hover:border-line-strong active:border-ink lg:grid-cols-2"
-                >
-                  <div className="flex flex-col gap-2 p-6">
-                    <h3 className="text-body font-medium text-ink underline-offset-4 group-hover:underline">
-                      {album.title}
-                    </h3>
-                    <p className="text-small text-ink-quiet">{album.description}</p>
-                    <p className="text-small text-ink-quiet">
-                      {album.specs.join(', ')}
-                    </p>
-                  </div>
-                  <div className="relative aspect-[3/2] overflow-hidden bg-canvas">
-                    <Photo
-                      photo={album.coverImage}
-                      sizes="(max-width: 1023px) calc(100vw - 40px), 560px"
-                      alt={album.title}
-                      className={`absolute inset-0 h-full w-full ${useContain ? 'object-contain p-2' : 'object-cover'}`}
-                    />
-                  </div>
-                </a>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
+      <p className="page-column pb-3 pt-10 text-body text-ink">{career.avionicsForPhotoClients}</p>
 
-      {aerospaceAlbums.map((album, albumIndex) => (
-        <section
-          key={album.id}
-          id={`gallery-${album.id}`}
-          className="page-column page-section border-t border-line"
-        >
-          <h2 className="mb-8 text-body font-medium text-ink">{album.title}</h2>
-          <ProgressiveGalleryGrid
-            images={album.images}
-            title={album.title}
-            onOpen={(index) => setLightboxState({ albumIndex, imageIndex: index })}
-            theme="aerospace"
-          />
-        </section>
-      ))}
+      <nav aria-label="Photo sections" className="page-column pb-6">
+        <ul className="flex flex-wrap gap-x-6">
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`} className="quiet-link inline-block py-2 text-small">
+                {section.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <GalleryLightbox albums={aerospaceAlbums} position={lightboxState} onChange={setLightboxState} />
+      {sections.map((section, albumIndex) => {
+        const onOpen = (imageIndex: number) => setLightbox({ albumIndex, imageIndex });
+        return (
+          <section key={section.id} id={section.id} className="page-column page-section border-t border-line">
+            <div className="mb-8">
+              <h2 className="text-body font-medium text-ink">{section.title}</h2>
+              <p className="text-body text-ink-quiet">{section.description}</p>
+              {section.link && (
+                <Link href={section.link.href} className="text-link mt-2 inline-block text-body">
+                  {section.link.label}
+                </Link>
+              )}
+            </div>
+            {section.layout === 'strip' ? (
+              <PhotoStrip images={section.images} title={section.title} onOpen={onOpen} />
+            ) : (
+              <ProgressiveGalleryGrid
+                images={section.images}
+                title={section.title}
+                onOpen={onOpen}
+                lead={section.layout === 'lead'}
+              />
+            )}
+          </section>
+        );
+      })}
+
+      <GalleryLightbox albums={sections} position={lightbox} onChange={setLightbox} />
 
       <section className="page-column page-section border-t border-line">
         <h2 className="mb-8 text-body font-medium text-ink">Equipment</h2>

@@ -109,9 +109,6 @@ const categories: Record<string, CategoryConfig> = Object.fromEntries(
 
 // Legacy mappings from IDs used in content files to build-gallery.mjs album IDs
 const legacyMappings: Record<string, string> = {
-  'aerospace-starbase-film': 'aerospace/starbase-film',
-  'aerospace/astronauts-charlie-duke': 'aerospace/charlie-duke',
-  'aerospace/astronauts-fred-haise': 'aerospace/fred-haise',
   'weddings-lauren-2024': 'weddings/lauren-elphin',
   'portraits-hillary-astrid': 'portraits/hillary-astrid',
   'portraits-blackbeltbbj': 'portraits/blackbeltbbj',
@@ -190,10 +187,10 @@ export const weddingHeroPhoto: GalleryImage = requireGalleryImage(
 );
 export const homeHeroImage = homeHeroPhoto.src;
 
-/** Starship Flight 9 liftoff, 2025-05-27 (portrait 2:3). */
+/** Starship climbing out of its smoke at dusk, on film (landscape, rocket centered). */
 export const aerospaceHeroPhoto: GalleryImage = requireGalleryImage(
-  'aerospace/starbase',
-  'skd-starbase-flight-9-2025-05-27',
+  'aerospace/starbase-film',
+  'skd-starbase-film-portra-400-2024-11-19-2',
 );
 
 /** Clean borderless landscape Starship liftoff for cards and landscape heroes. */
@@ -202,13 +199,27 @@ export const aerospaceCardPhoto: GalleryImage = requireGalleryImage(
   'skd-starbase-flight-9-2025-05-27-9',
 );
 
-const albumCoverOverrides: Record<string, GalleryImage> = {
-  'aerospace/starbase': aerospaceCardPhoto,
-};
-
-/** Return the curated cover for an album, falling back to its first image. */
-export function getAlbumCoverImage(albumId: string): GalleryImage | undefined {
-  return albumCoverOverrides[albumId] ?? getFirstGalleryImage(albumId);
+/**
+ * Fill page sections with photos: hand-picked ones first, then the rest of the
+ * section's albums. A picked photo is left out of every album, so each photo
+ * appears once. A pick that no longer exists fails the build.
+ */
+export function resolveSections<T extends { photos?: readonly string[]; albums?: readonly string[] }>(
+  sections: readonly T[],
+): Array<T & { images: readonly GalleryImage[] }> {
+  const picked = new Set(sections.flatMap((section) => section.photos ?? []));
+  return sections.map((section) => ({
+    ...section,
+    images: [
+      ...(section.photos ?? []).map((ref) => {
+        const slash = ref.lastIndexOf('/');
+        return requireGalleryImage(ref.slice(0, slash), ref.slice(slash + 1));
+      }),
+      ...(section.albums ?? []).flatMap((albumId) =>
+        getGalleryImages(albumId).filter((image) => !picked.has(`${albumId}/${image.id}`)),
+      ),
+    ],
+  }));
 }
 
 /** Sean's own frame, not a client portrait. Swap for a headshot when one exists. */

@@ -3,9 +3,12 @@
 import { useState } from 'react';
 import Photo from '@/components/Photo';
 import type { GalleryImage } from '@/lib/gallery-config';
+import { cn } from '@/lib/utils';
 
 const INITIAL = 12;
 const STEP = 24;
+/** A grid this small reads better as one row of equal height. */
+const ROW_MAX = 4;
 const GRID_SIZES =
   '(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw';
 
@@ -13,17 +16,19 @@ interface ProgressiveGalleryGridProps {
   images: readonly GalleryImage[];
   title: string;
   onOpen: (index: number) => void;
-  /** Accepted for older callers; colors come from the page's data-theme. */
-  theme?: 'dark' | 'light' | 'aerospace';
+  /** Show the first photo large above the grid. */
+  lead?: boolean;
   onImgLoad?: (e: React.SyntheticEvent<HTMLImageElement>) => void;
 }
+
+const aspect = (image: GalleryImage) => image.width / image.height;
 
 /**
  * Masonry grid that appends new batches below existing ones so clicking
  * "Load more" or "Show all" never reshuffles photos already on screen. Each
  * cell reserves its photo's aspect ratio, so loading never moves the grid.
  */
-export default function ProgressiveGalleryGrid({ images, title, onOpen, onImgLoad }: ProgressiveGalleryGridProps) {
+export default function ProgressiveGalleryGrid({ images, title, onOpen, lead = false, onImgLoad }: ProgressiveGalleryGridProps) {
   const [batchEnds, setBatchEnds] = useState<number[]>(() =>
     images.length > 0 ? [Math.min(INITIAL, images.length)] : [],
   );
@@ -46,42 +51,55 @@ export default function ProgressiveGalleryGrid({ images, title, onOpen, onImgLoa
     });
   };
 
+  const photoButton = (index: number, sizes: string, layout?: { className: string; flexGrow?: number }) => {
+    const image = images[index];
+    return (
+      <button
+        key={image.src}
+        type="button"
+        className={cn('group block w-full overflow-hidden bg-surface text-left', layout?.className)}
+        style={layout?.flexGrow ? { flexGrow: layout.flexGrow } : undefined}
+        onClick={() => onOpen(index)}
+        aria-label={`Open ${title} photo ${index + 1}`}
+      >
+        <Photo
+          photo={image}
+          sizes={sizes}
+          alt={`${title}, photo ${index + 1} of ${images.length}`}
+          className="h-auto w-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-active:opacity-80"
+          style={{ aspectRatio: aspect(image) }}
+          onLoad={onImgLoad}
+        />
+      </button>
+    );
+  };
+
+  const first = lead ? 1 : 0;
+  const isRow = images.length - first <= ROW_MAX;
+
   return (
     <>
       <div className="space-y-2">
-        {batchEnds.map((end, batchIdx) => {
-          const start = batchIdx === 0 ? 0 : batchEnds[batchIdx - 1];
-          const slice = images.slice(start, end);
-          if (slice.length === 0) return null;
-
-          return (
-            <div key={`${start}-${end}`} className="columns-2 gap-2 md:columns-3 lg:columns-4 xl:columns-5">
-              {slice.map((image, localIdx) => {
-                const index = start + localIdx;
-                return (
-                  <button
-                    key={`${image.src}-${index}`}
-                    type="button"
-                    className="group mb-2 block w-full break-inside-avoid overflow-hidden bg-surface text-left"
-                    onClick={() => onOpen(index)}
-                    aria-label={`Open ${title} photo ${index + 1}`}
-                  >
-                    <Photo
-                      photo={image}
-                      sizes={GRID_SIZES}
-                      alt={`${title}, photo ${index + 1} of ${images.length}`}
-                      className="h-auto w-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-active:opacity-80"
-                      style={{
-                        aspectRatio: image.width && image.height ? `${image.width} / ${image.height}` : undefined,
-                      }}
-                      onLoad={onImgLoad}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          );
-        })}
+        {lead && images.length > 0 && photoButton(0, '(max-width: 1151px) 100vw, 1056px')}
+        {isRow ? (
+          <div className="flex flex-col gap-2 sm:flex-row">
+            {images.slice(first).map((image, i) =>
+              // Growing by aspect ratio gives every photo in the row the same height.
+              photoButton(first + i, '(max-width: 639px) 100vw, 50vw', { className: 'sm:w-0', flexGrow: aspect(image) }),
+            )}
+          </div>
+        ) : (
+          batchEnds.map((end, batchIdx) => {
+            const start = batchIdx === 0 ? first : batchEnds[batchIdx - 1];
+            return (
+              <div key={`${start}-${end}`} className={cn('columns-2 gap-2 md:columns-3 lg:columns-4', !lead && 'xl:columns-5')}>
+                {images
+                  .slice(start, end)
+                  .map((_, i) => photoButton(start + i, GRID_SIZES, { className: 'mb-2 break-inside-avoid' }))}
+              </div>
+            );
+          })
+        )}
       </div>
 
       {remaining > 0 && (
