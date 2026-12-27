@@ -11,6 +11,10 @@ import { aerospaceHeroPhoto, resolveSections } from '@/lib/gallery-config';
 import { aerospaceLeftOut, aerospacePage, aerospaceSections, contactHref, getInquiryType } from '@/lib/content';
 
 const sections = resolveSections(aerospaceSections, aerospaceLeftOut);
+const [exposures] = resolveSections([
+  { ...aerospacePage.exposures, photos: aerospacePage.exposures.shots.map((shot) => shot.photo) },
+]);
+const lightboxAlbums = [...sections, exposures];
 
 export default function AerospacePage() {
   const [lightbox, setLightbox] = useState<LightboxPosition | null>(null);
@@ -75,20 +79,39 @@ export default function AerospacePage() {
         );
       })}
 
-      <GalleryLightbox albums={sections} position={lightbox} onChange={setLightbox} />
+      <GalleryLightbox albums={lightboxAlbums} position={lightbox} onChange={setLightbox} />
 
-      <section className="page-column page-section border-t border-line">
-        <h2 className="mb-8 text-body font-medium text-ink">Equipment</h2>
-        <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-12">
-          {aerospacePage.equipment.map((item) => (
-            <li key={item.name} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-              <span className="text-body text-ink">{item.name}</span>
-              <span className="text-right text-small text-ink-quiet">
-                {item.destroyed ? `${item.type}, destroyed` : item.type}
-              </span>
-            </li>
+      <section className="pb-16 md:pb-24">
+        <div className="page-column border-t border-line pb-8 pt-16 md:pt-24">
+          <h2 className="text-body font-medium text-ink">{exposures.title}</h2>
+          <p className="text-body text-ink-quiet">{exposures.description}</p>
+        </div>
+        <div className="page-column lg:max-w-none lg:px-2">
+          <PhotoRows
+            images={exposures.images}
+            title={exposures.title}
+            onOpen={(imageIndex) => setLightbox({ albumIndex: sections.length, imageIndex })}
+            captions={exposures.shots.map((shot) => (
+              <p key={shot.photo} className="pb-6 pr-2 pt-3 text-small text-ink-quiet">
+                <span className="block text-body font-medium text-ink">{shot.time}</span>
+                <span className="block">{shot.subject}</span>
+                <span className="block">{shot.gear}</span>
+              </p>
+            ))}
+          />
+        </div>
+        <dl className="page-column mt-8 grid gap-8 sm:grid-cols-3">
+          {aerospacePage.equipment.map(({ group, items }) => (
+            <div key={group}>
+              <dt className="mb-2 text-small font-medium text-ink">{group}</dt>
+              {items.map((item) => (
+                <dd key={item} className="text-small text-ink-quiet">
+                  {item}
+                </dd>
+              ))}
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
 
       <section className="page-column page-section border-t border-line">
