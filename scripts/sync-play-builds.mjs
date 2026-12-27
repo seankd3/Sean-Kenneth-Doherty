@@ -153,7 +153,8 @@ iframe{flex:1;width:100%;border:0;display:block}
 ${entry.needsWebGL ? '<p class="webgl" role="alert" hidden>This needs WebGL. Turn on hardware acceleration in your browser settings, or open it on another computer.</p>\n' : ''}<iframe src="app/" title="${title}" allow="fullscreen; autoplay"></iframe>
 <script>
 var frame=document.querySelector('iframe');
-if(location.search||location.hash)frame.src='app/'+location.search+location.hash;
+if(location.search||location.hash)frame.src='app/'+location.search+location.hash;${entry.designInHash ? `
+window.addEventListener('hashchange',function(){location.reload()});` : ''}
 frame.addEventListener('load',function(){frame.contentWindow.focus()});${entry.needsWebGL ? `
 (function(){var c=document.createElement('canvas'),ok=false;try{ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
 if(!ok){document.querySelector('.webgl').hidden=false;frame.remove()}})();` : ''}

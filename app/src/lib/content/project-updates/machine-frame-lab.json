@@ -1,45 +1,52 @@
 {
-  "commit": "2f234e73c0227876d83eb5a7711ad349d7d6ea4a",
+  "commit": "ad9af17ef003002a6ebfc4e98363191d1af921b1",
   "updates": [
     {
-      "date": "2026-07-10",
-      "title": "Upgrade engineering analysis workflow",
-      "commit": "2f234e7"
+      "date": "2026-12-26",
+      "title": "Design and compare whole CNC machines in 3D",
+      "summary": "Start with three editable machines, inspect parts, compare deflection and vibration modes, and export a cut list. Keep existing beam designs available in Beam lab.",
+      "commit": "ad9af17"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Merge July engineering-analysis upgrade into the rewrite",
+      "summary": "Keeps the July work (and its hosted docs/ build) in history. Where both touched the same file, the rewrite's version wins: its 3D machine compiler supersedes the single-beam app those files belonged to.",
+      "commit": "023b5cf"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Add simulation, BOM and the build-check gate",
+      "summary": "Tool-point stiffness per axis with a strain-energy budget of where the deflection comes from, axis motion limits (motor curve, screw whip, DN), and a priced BOM with cut lists. npm run check gates typecheck, closed-form FE tests and three reference machines that must compile, solve and bill.",
+      "commit": "e1acbf9"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Compile a machine document into placed parts, an FE model and a 3D scene",
+      "summary": "A moving-gantry router is laid out from a small document: every extrusion, rail, carriage, ball screw, motor, plate, gusset and fastener is placed with its catalogue item, and the same calls build the whole-machine FE model (members, carriage slides, joint springs, drive springs, masses). Parts render instanced by shape with PBR materials and image-based light. Carriage, ball nut, support and belt stiffness from HIWIN, THK and Gates catalogues; motor torque curves from StepperOnline.",
+      "commit": "f9d1c85"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Add sparse 3D frame FE solver for whole-machine models",
+      "summary": "Six-DOF Euler-Bernoulli beams with torsion, six-DOF joint springs and point masses; skyline LDLt after reverse Cuthill-McKee; lowest modes by subspace iteration. Held to closed-form cantilever, oriented-member, modal and series-spring results. Adds the React 19 + three/R3F stack.",
+      "commit": "0ed7ebe"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Rewrite single-beam analysis on sourced data and a composite section",
+      "summary": "80/20 section properties from 8020.net and HIWIN rail data replace the fudge-factor catalogue. Rails and fill bend about a shared composite neutral axis. Tool deflection is steady plus tooth-pass vibration from the FE receptance, in both bending planes. The design lives in the URL hash. Every catalogue profile is ranked under the current setup.",
+      "commit": "38c2c28"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Add FE beam solver with real modal analysis and closed-form checks",
+      "summary": "Euler-Bernoulli elements with consistent mass, the carriage as a point mass on a node placed exactly at the tool, and a generalized eigen solve (Cholesky + tred2/tql2). Tool-point receptance by modal superposition. Verified against closed-form deflection and frequencies for pinned, fixed and cantilever beams.",
+      "commit": "d97327b"
     },
     {
       "date": "2026-05-30",
       "title": "Add subtle workflow polish",
       "commit": "c65f8b9"
-    },
-    {
-      "date": "2026-05-30",
-      "title": "Improve mobile slider touch targets",
-      "commit": "9f3e821"
-    },
-    {
-      "date": "2026-05-30",
-      "title": "Use source profile icons",
-      "commit": "6f01ba5"
-    },
-    {
-      "date": "2026-05-30",
-      "title": "Flatten workstation UI surfaces",
-      "commit": "46e0113"
-    },
-    {
-      "date": "2026-05-30",
-      "title": "Tune layout for full HD workstations",
-      "commit": "40a4e54"
-    },
-    {
-      "date": "2026-05-30",
-      "title": "Pack input panel more tightly",
-      "commit": "ded01a6"
-    },
-    {
-      "date": "2026-05-29",
-      "title": "Improve profile cutaway visualization",
-      "commit": "353a1d3"
     }
   ]
 }
