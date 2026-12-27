@@ -81,49 +81,30 @@ export const aerospacePage = {
     subtitle: 'Starship launches and test campaigns at Starbase, Texas.',
     imageAlt: 'Starship climbing above its smoke at dusk at Starbase, Texas',
   },
-  /** Shortest shutter speed to longest. Times, cameras and focal lengths come from the photo files. */
-  exposures: {
-    title: 'How they were shot',
-    description: 'From 1/8000 of a second to 24 minutes.',
-    shots: [
-      {
-        photo: 'aerospace/starbase/skd-starbase-print-2025-01-16-print-5',
-        time: '1/8000 second',
-        subject: 'Booster returning',
-        gear: 'Canon R7 at 451mm',
-      },
-      {
-        photo: 'aerospace/starbase/skd-starbase-print-2025-01-16-print-1',
-        time: '1/1000 second',
-        subject: 'Starship at liftoff',
-        gear: 'Canon R7 at 500mm',
-      },
-      {
-        photo: 'aerospace/starbase/skd-starbase-print-2025-01-14-print-2',
-        time: '30 seconds',
-        subject: 'Starship in the fog',
-        gear: 'Canon R7 at 16mm',
-      },
-      {
-        photo: 'aerospace/astro/skd-star-trails-2024-12-29',
-        time: '24 minutes',
-        subject: 'Stars turning overhead',
-        gear: 'Canon R5',
-      },
-    ],
-  },
   equipment: [
-    { group: 'Digital', items: ['Canon R5', 'Canon R7', 'Canon RP, remote'] },
-    { group: 'Film', items: ['Canon A-1, destroyed', 'Minolta Maxxum 5000', 'Polaroid Now+'] },
+    {
+      group: 'Digital',
+      items: [
+        { name: 'Canon R5', note: 'Primary' },
+        { name: 'Canon RP', note: 'Remote' },
+      ],
+    },
+    {
+      group: 'Film',
+      items: [
+        { name: 'Canon A-1', note: '35mm, destroyed' },
+        { name: 'Minolta Maxxum 5000', note: '35mm' },
+        { name: 'Polaroid Now+', note: 'Instant' },
+      ],
+    },
     {
       group: 'Lenses',
       items: [
-        'RF 16mm f/2.8',
-        'RF 24-105mm f/4L',
-        'RF 50mm f/1.8',
-        'RF 85mm f/1.2L',
-        'RF 100-500mm f/4.5-7.1L',
-        'Helios 44-2 58mm f/2',
+        { name: 'RF 24-105mm f/4L', note: 'Zoom' },
+        { name: 'RF 50mm f/1.8', note: 'Prime' },
+        { name: 'RF 85mm f/1.2L', note: 'Prime' },
+        { name: 'RF 500mm f/6.3', note: 'Telephoto' },
+        { name: 'Helios 44-2 f/2', note: 'Vintage' },
       ],
     },
   ],
