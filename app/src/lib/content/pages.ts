@@ -86,6 +86,7 @@ export const aerospacePage = {
       group: 'Digital',
       items: [
         { name: 'Canon R5', note: 'Primary' },
+        { name: 'Canon R7', note: 'APS-C' },
         { name: 'Canon RP', note: 'Remote' },
       ],
     },
@@ -101,6 +102,8 @@ export const aerospacePage = {
       group: 'Lenses',
       items: [
         { name: 'RF 24-105mm f/4L', note: 'Zoom' },
+        { name: 'RF 100-500mm f/4.5-7.1L', note: 'Zoom' },
+        { name: 'RF 16mm f/2.8', note: 'Prime' },
         { name: 'RF 50mm f/1.8', note: 'Prime' },
         { name: 'RF 85mm f/1.2L', note: 'Prime' },
         { name: 'RF 500mm f/6.3', note: 'Telephoto' },
