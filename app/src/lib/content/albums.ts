@@ -54,48 +54,185 @@ export const weddingAlbums = [
   },
 ];
 
-// ─── AEROSPACE ALBUMS ──────────────────────────────────────────────────────────
+// ─── AEROSPACE SECTIONS ────────────────────────────────────────────────────────
 
-export const aerospaceAlbums = [
+export interface AerospaceSection {
+  id: string;
+  title: string;
+  description: string;
+  /** Hand-picked photos ('album/photo'), shown first and in this order. */
+  photos?: readonly string[];
+  /** Whole albums, minus any photo picked by hand in some section. */
+  albums?: readonly string[];
+  /** 'lead' opens with one large photo; 'strip' is a sideways run of frames. */
+  layout?: 'lead' | 'strip';
+  link?: { href: string; label: string };
+}
+
+const digital = (...ids: string[]) => ids.map((id) => `aerospace/starbase/skd-starbase-${id}`);
+const film = (roll: string, ...frames: Array<number | string>) =>
+  frames.map((frame) => `aerospace/starbase-film/skd-${roll}${frame && `-${frame}`}`);
+
+/** Near-repeats and weaker frames. They stay in their albums but off the page. */
+export const aerospaceLeftOut: readonly string[] = [
+  ...film('film-2024-11-25', 3, 9, 12, 14, 18, 21, 27, 31, 36, 38, 43, 50, 54, 56, 61, 74, 78, ''),
+  ...film('film-2025-09-02', 106, 108, 109, 116),
+  ...film('starbase-print-2024-11-19', 'print-2', 'print-3'),
+  ...film('starbase-film-portra-400-2024-11-19', 4),
+  ...film('film-metropolis-2024-12-23', 16, 17, 18, 19),
+  ...film('film-gold200-2024-12-23', 5, 8, 14, 18, ''),
+  ...film('starbase-print-2024-10-02', 2),
+];
+
+/**
+ * The aerospace page, top to bottom, sorted by subject. Starbase takes every
+ * photo of its two albums that is not picked elsewhere or left out, so a new
+ * photo always has a place and none shows twice.
+ */
+export const aerospaceSections: readonly AerospaceSection[] = [
+  {
+    id: 'launches',
+    title: 'Launches',
+    description: 'Starship on the pad and climbing away, on digital and film. The bronze torch frame is a composite.',
+    layout: 'lead',
+    photos: [
+      ...digital(
+        'flight-9-2025-05-27-9',
+        'print-2025-01-16-print-1',
+        '2025-01-16',
+        '2025-01-16-13',
+        '2025-01-16-19',
+        '2026-11-13-torch-composite',
+        'flight-9-2025-05-27',
+        'flight-9-2025-05-27-2',
+        'flight-9-2025-05-27-5',
+        'flight-9-2025-05-27-6',
+        '2025-01-16-skd-starbase-2',
+        'flight-9-2025-05-27-3',
+        'flight-9-2025-05-27-4',
+        'flight-9-2025-05-27-7',
+        'flight-9-2025-05-27-8',
+      ),
+      ...film('starbase-film-portra-400-2024-11-19', 2),
+      ...film('starbase-film-portra-300-2024-11-19', ''),
+      ...film('film-2024-11-25', 94, 95),
+      ...film('film-2025-05-17', 27, 30, 31, 32),
+    ],
+  },
+  {
+    id: 'liftoff',
+    title: 'Liftoff, frame by frame',
+    description: 'One launch in fifteen frames of film.',
+    layout: 'strip',
+    albums: ['aerospace/film-launch-animation-sequence'],
+  },
+  {
+    id: 'coming-home',
+    title: 'Coming home',
+    description: 'Boosters flying back to the launch tower, and a ship on its arms after the catch.',
+    photos: digital(
+      'print-2025-01-16-print-5',
+      'print-2025-01-16-print-4',
+      'print-2025-01-16-print-2',
+      '2026-11-13-booster-return',
+      '2026-11-13-ship-catch',
+    ),
+  },
   {
     id: 'starbase',
-    galleryId: 'aerospace/starbase',
     title: 'Starbase',
-    description:
-      'SpaceX Starship development and launches at Starbase, Texas.',
-    specs: ['4K video', 'Remote cameras', 'Launch coverage'],
+    description: 'The rockets, the towers and the coast around them.',
+    layout: 'lead',
+    photos: [
+      ...film('starbase-print-2024-10-02', 'print-3'),
+      ...digital(
+        '2024-12-30-100',
+        '2024-12-30-52',
+        '2024-12-30-90',
+        '2024-12-30-131',
+        '2024-12-27-62',
+        '2025-01-03-wai-daily-59',
+        '2025-01-02-66',
+      ),
+    ],
+    albums: ['aerospace/starbase', 'aerospace/starbase-film'],
   },
   {
-    id: 'starbase-film',
-    galleryId: 'aerospace-starbase-film',
-    title: 'Starbase film',
-    description:
-      'The Starship program on 35mm and 120 film.',
-    specs: ['35mm film', '120 film', 'Kodak', 'Portra'],
+    id: 'after-dark',
+    title: 'After dark',
+    description: 'Night work, floodlights and fireworks over the pad.',
+    layout: 'lead',
+    photos: [
+      ...digital(
+        '2025-01-10',
+        '2025-01-09-wai-daily-6',
+        '2025-01-09-wai-daily-46',
+        'print-2025-01-14-print-2',
+        '2025-01-09-wai-daily-51',
+        '2025-01-09-wai-daily-11',
+        '2024-11-14-wai-daily-127',
+        '2025-01-09-wai-daily-23',
+        '2024-12-12-67',
+      ),
+      ...film('film-2025-09-02', 115),
+      ...digital('print-2024-09-23'),
+      ...film('film-metropolis-2024-12-23', 23, 10, 27, 11, 8, 22, 12, 28, 9),
+      ...film('film-2025-09-02', 64, 65, 66, 51, 53, 50, 67, 177, 176, 175, 173, 171, 172, 174, 114, 170, 169, 178),
+      ...film('film-2024-12-23', ''),
+      ...film('film-2024-11-25', 68, 72, 69, 71),
+      ...film('film-gold200-2024-12-23', 21, 12, 20, 6, 10, 2, 4, 15, 9),
+    ],
   },
   {
-    id: 'astro',
-    galleryId: 'aerospace/astro',
-    title: 'Astro',
-    description:
-      'Deep sky and planetary astrophotography from dark sky locations across the American Southwest.',
-    specs: ['Deep sky', 'Planetary', 'Tracking mount'],
+    id: 'people',
+    title: 'The people watching',
+    description: 'Photographers, friends and crowds waiting on a rocket.',
+    layout: 'lead',
+    photos: [
+      ...film('film-2025-05-17', 28, 29, 33),
+      ...film('film-2024-11-25', 48, 24, 40, 37, 25, 30, 32, 42, 35, 41, 60, 55, 49, 51, 52, 77, 80),
+    ],
+  },
+  {
+    id: 'from-the-air',
+    title: 'From the air',
+    description: 'Starbase and the Gulf coast from above, on digital and film.',
+    layout: 'lead',
+    photos: [
+      ...digital(
+        'print-2025-01-12-print-3',
+        '2025-01-12-wai-daily-10',
+        '2025-01-12-wai-daily-45',
+        '2025-01-12-wai-daily-111',
+        '2025-01-18-219',
+        '2025-01-18-199',
+      ),
+      'aerospace/helicopter-starbase-film/skd-film-2024-11-25-114',
+    ],
+    albums: ['aerospace/helicopter-starbase-film'],
   },
   {
     id: 'charlie-duke',
-    galleryId: 'aerospace/astronauts-charlie-duke',
     title: 'Charlie Duke',
-    description:
-      'Portrait session with Apollo 16 astronaut Charlie Duke, the tenth person to walk on the Moon.',
-    specs: ['Portrait', 'Historical', 'Apollo 16'],
+    description: 'Apollo 16 astronaut and the tenth person to walk on the Moon.',
+    layout: 'lead',
+    photos: ['aerospace/charlie-duke/skd-starbase-2025-01-26-2'],
+    albums: ['aerospace/charlie-duke'],
   },
   {
     id: 'fred-haise',
-    galleryId: 'aerospace/astronauts-fred-haise',
     title: 'Fred Haise',
-    description:
-      'Portrait session with Apollo 13 astronaut Fred Haise, lunar module pilot on Apollo 13.',
-    specs: ['Portrait', 'Historical', 'Apollo 13'],
+    description: 'Lunar module pilot on Apollo 13.',
+    albums: ['aerospace/fred-haise'],
+  },
+  {
+    id: 'night-sky',
+    title: 'Night sky',
+    description: 'Star trails, the Pleiades, the Andromeda Galaxy and the Orion Nebula.',
+    layout: 'lead',
+    photos: ['aerospace/astro/skd-star-trails-2024-12-29'],
+    albums: ['aerospace/astro'],
+    link: { href: '/astronomy/', label: 'See my astronomy work' },
   },
 ];
 

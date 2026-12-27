@@ -68,8 +68,11 @@ const photoFocalPoints: Record<string, string> = {
   'weddings/rachel-andrew/rachel-andrew-17': '46% 18%',
   'portraits/hillary-astrid/astrid-1': '44% 12%',
   'events/beach-house-concert/beach-house-concert-6': '50% 15%',
-  'aerospace/starbase/skd-starbase-flight-9-2025-05-27': '50% 10%',
   'aerospace/starbase/skd-starbase-flight-9-2025-05-27-9': '58% 25%',
+  'aerospace/starbase/skd-starbase-print-2025-01-12-print-3': '50% 25%',
+  'aerospace/starbase-film/skd-film-2025-05-17-28': '50% 5%',
+  'aerospace/starbase-film/skd-starbase-print-2024-10-02-print-3': '50% 30%',
+  'aerospace/charlie-duke/skd-starbase-2025-01-26-2': '50% 100%',
 };
 
 function hydratePhoto(albumId: string, albumPath: string, photo: ManifestPhoto): GalleryImage {
@@ -109,9 +112,6 @@ const categories: Record<string, CategoryConfig> = Object.fromEntries(
 
 // Legacy mappings from IDs used in content files to build-gallery.mjs album IDs
 const legacyMappings: Record<string, string> = {
-  'aerospace-starbase-film': 'aerospace/starbase-film',
-  'aerospace/astronauts-charlie-duke': 'aerospace/charlie-duke',
-  'aerospace/astronauts-fred-haise': 'aerospace/fred-haise',
   'weddings-lauren-2024': 'weddings/lauren-elphin',
   'portraits-hillary-astrid': 'portraits/hillary-astrid',
   'portraits-blackbeltbbj': 'portraits/blackbeltbbj',
@@ -190,10 +190,10 @@ export const weddingHeroPhoto: GalleryImage = requireGalleryImage(
 );
 export const homeHeroImage = homeHeroPhoto.src;
 
-/** Starship Flight 9 liftoff, 2025-05-27 (portrait 2:3). */
+/** Starship climbing out of its smoke at dusk, on film (landscape, rocket centered). */
 export const aerospaceHeroPhoto: GalleryImage = requireGalleryImage(
-  'aerospace/starbase',
-  'skd-starbase-flight-9-2025-05-27',
+  'aerospace/starbase-film',
+  'skd-starbase-film-portra-400-2024-11-19-2',
 );
 
 /** Clean borderless landscape Starship liftoff for cards and landscape heroes. */
@@ -202,13 +202,39 @@ export const aerospaceCardPhoto: GalleryImage = requireGalleryImage(
   'skd-starbase-flight-9-2025-05-27-9',
 );
 
-const albumCoverOverrides: Record<string, GalleryImage> = {
-  'aerospace/starbase': aerospaceCardPhoto,
-};
-
-/** Return the curated cover for an album, falling back to its first image. */
-export function getAlbumCoverImage(albumId: string): GalleryImage | undefined {
-  return albumCoverOverrides[albumId] ?? getFirstGalleryImage(albumId);
+/**
+ * Fill page sections with photos: hand-picked ones first, then the rest of the
+ * section's albums. Each photo appears once, and `leftOut` photos not at all. A
+ * missing photo or album, or a photo claimed twice, fails the build.
+ */
+export function resolveSections<T extends { photos?: readonly string[]; albums?: readonly string[] }>(
+  sections: readonly T[],
+  leftOut: readonly string[] = [],
+): Array<T & { images: readonly GalleryImage[] }> {
+  const placed = new Set<GalleryImage>();
+  const place = (image: GalleryImage) => {
+    if (placed.has(image)) throw new Error(`Gallery image "${image.src}" is listed twice.`);
+    placed.add(image);
+    return image;
+  };
+  const pick = (ref: string) => {
+    const slash = ref.lastIndexOf('/');
+    return place(requireGalleryImage(ref.slice(0, slash), ref.slice(slash + 1)));
+  };
+  leftOut.forEach(pick);
+  // Picks claim their photos before any album is spread, whatever the section order.
+  const picks = sections.map((section) => (section.photos ?? []).map(pick));
+  return sections.map((section, i) => ({
+    ...section,
+    images: [
+      ...picks[i],
+      ...(section.albums ?? []).flatMap((albumId) => {
+        const images = getGalleryImages(albumId);
+        if (images.length === 0) throw new Error(`Missing gallery album "${albumId}".`);
+        return images.filter((image) => !placed.has(image)).map(place);
+      }),
+    ],
+  }));
 }
 
 /** Sean's own frame, not a client portrait. Swap for a headshot when one exists. */
