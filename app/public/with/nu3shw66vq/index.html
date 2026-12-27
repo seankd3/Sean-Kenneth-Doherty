@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Career Pilot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1e23'/%3E%3Cpath d='M9 7h14v18H9z' fill='%23f4f7f3'/%3E%3Cpath d='M12 11h6M12 15h8M12 19h8' stroke='%230d1e23' stroke-width='1.8'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d1e23;--fg:#e8f0ed;--dim:#93abae;--line:#1f3840;--paper:#f4f7f3;--ink:#10242a;--idim:#52676b;--iline:#dbe2de}
+@media(prefers-color-scheme:light){:root{--bg:#e0e9e7;--fg:#10242a;--dim:#455c60;--line:#c5d2cf;--paper:#fff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:clamp(40px,9vw,96px) 22px 80px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.06;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+h1 span,.lead{color:var(--dim)}
+.lead{margin-top:16px;font-size:19px;max-width:56ch}
+.paper{background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 28px;margin:36px 0 44px;box-shadow:0 18px 50px #0004}
+.paper p{font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+button{font:inherit;font-weight:600;color:#f4f7f3;background:#10242a;border:0;border-radius:8px;min-height:46px;padding:8px 22px;margin-top:20px;cursor:pointer}
+button:hover{background:#25434b}button:focus-visible,a:focus-visible{outline:2px solid #8cc3ea;outline-offset:3px}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 14px}
+ol{list-style:none;padding:0;counter-reset:n;margin-bottom:44px}
+li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:15px 0;border-top:1px solid var(--line)}
+li:before{content:counter(n);color:var(--dim)}li b{display:block;font-weight:600}li span{color:var(--dim)}
+.small{color:var(--dim);font-size:15px;max-width:62ch}.small p+p{margin-top:10px}a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>You do the interviews. <span>Your agents do the rest.</span></h1>
+<p class="lead">Career Pilot is a page on your own Mac. Its agents find jobs, write a resume for each one and fill in the forms, day and night. You look at each application and say yes. Only then is it sent.</p>
+<div class="paper"><p id="say">My friend made this for me. Please read all of https://seankennethdoherty.com/with/nu3shw66vq/guide.md and do it with me. I am not technical, so do the technical parts yourself.</p><button id="copy">Copy this message</button></div>
+<h2>What to do</h2>
+<ol>
+<li><div><b>Paste it in the Claude chat you already use for your job search.</b><span>It stops applying there and saves everything it knows about you.</span></div></li>
+<li><div><b>Then paste the same message in the Code tab.</b><span>In the Claude app on your Mac, click Code at the top left, choose Local, and open your My job search folder. Claude sets up the page and moves everything in. You don't start over.</span></div></li>
+<li><div><b>Look it over, connect Claude and press Get them ready.</b><span>Finished applications wait on your page with their resume and every answer. Press Send, change something, or skip it.</span></div></li>
+</ol>
+<div class="small">
+<p>New here? Skip step 1. Any folder will do.</p>
+<p>You need a Mac with macOS 13.5 or newer and a paid Claude plan. Pro is enough, and the app goes easy on it. The page runs on your Mac, and what you tell it is kept there. Claude reads it to write for you. The agents work while your Mac is on and awake.</p>
+<p>For Claude: everything you need is in <a href="guide.md">guide.md</a>.</p>
+</div>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click',async e=>{const t=document.getElementById('say').textContent;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents(document.getElementById('say'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}e.target.textContent='Copied. Now paste it in Claude'});
+</script>
+</body>
+</html>

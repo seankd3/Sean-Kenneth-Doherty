@@ -33,3 +33,8 @@
 
 /play/*
   X-Robots-Tag: noindex
+
+# Pages for one person. Whoever has the link can open them, and search engines leave them out.
+/with/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=0, must-revalidate
