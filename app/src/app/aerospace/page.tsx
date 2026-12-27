@@ -9,7 +9,6 @@ import GalleryLightbox, { type LightboxPosition } from '@/components/GalleryLigh
 import Photo from '@/components/Photo';
 import { aerospaceHeroPhoto, resolveSections } from '@/lib/gallery-config';
 import { aerospaceLeftOut, aerospacePage, aerospaceSections, contactHref, getInquiryType } from '@/lib/content';
-import { cn } from '@/lib/utils';
 
 const sections = resolveSections(aerospaceSections, aerospaceLeftOut);
 
@@ -59,7 +58,8 @@ export default function AerospacePage() {
                 </Link>
               )}
             </div>
-            <div className={cn('page-column', section.fullBleed && 'lg:max-w-none lg:px-2')}>
+            {/* Photos run the full window width on desktop. Text stays in the page column. */}
+            <div className="page-column lg:max-w-none lg:px-2">
               {section.layout === 'strip' ? (
                 <PhotoStrip images={section.images} title={section.title} onOpen={onOpen} />
               ) : (
@@ -68,7 +68,6 @@ export default function AerospacePage() {
                   title={section.title}
                   onOpen={onOpen}
                   lead={section.layout === 'lead'}
-                  fullBleed={section.fullBleed}
                 />
               )}
             </div>

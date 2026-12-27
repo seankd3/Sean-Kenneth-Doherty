@@ -11,10 +11,8 @@ interface PhotoRowsProps {
   images: readonly GalleryImage[];
   title: string;
   onOpen: (index: number) => void;
-  /** Show the first photo large above the rows. */
+  /** Show the first photo large above the rows, trimmed to fit the screen on desktop. */
   lead?: boolean;
-  /** The rows span the window on desktop, so the lead is trimmed to fit the screen. */
-  fullBleed?: boolean;
 }
 
 /**
@@ -22,7 +20,7 @@ interface PhotoRowsProps {
  * shrink by aspect ratio, so each row fills the width at one height. The row
  * height is a share of the container, which sets how many photos fit a row.
  */
-export default function PhotoRows({ images, title, onOpen, lead = false, fullBleed = false }: PhotoRowsProps) {
+export default function PhotoRows({ images, title, onOpen, lead = false }: PhotoRowsProps) {
   const first = lead ? 1 : 0;
   const oneRow = images.length - first <= ONE_ROW_MAX;
 
@@ -45,7 +43,7 @@ export default function PhotoRows({ images, title, onOpen, lead = false, fullBle
           alt={`${title}, photo ${index + 1} of ${images.length}`}
           className={cn(
             'h-auto w-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-active:opacity-80',
-            !inRow && fullBleed && 'lg:max-h-[calc(100svh-6rem)]',
+            !inRow && 'lg:max-h-[calc(100svh-6rem)]',
           )}
           style={{ aspectRatio: aspect }}
         />
@@ -55,7 +53,7 @@ export default function PhotoRows({ images, title, onOpen, lead = false, fullBle
 
   return (
     <div className="space-y-2 [container-type:inline-size]">
-      {lead && photoButton(0, fullBleed ? '100vw' : '(max-width: 1151px) 100vw, 1056px', false)}
+      {lead && photoButton(0, '100vw', false)}
       <div
         className={cn(
           'flex flex-wrap items-start gap-2 lg:[--row:20cqw]',
